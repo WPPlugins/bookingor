@@ -1,0 +1,470 @@
+.bookingor {
+   .row {
+        padding: 0 !important;
+    }
+   input,
+    select,
+    textarea, .select2  {
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    }
+   .ad-valid {
+        color: #f74040;
+    }
+   .main-top {
+        margin-bottom: 21.34px;
+   }
+   ul{
+        padding-left: 0;
+        margin-bottom: 0;
+        list-style-type: none;
+   }
+    .main-top-heading {
+       h1 {
+            font-style: normal;
+            font-weight: normal;
+            font-size: 24px;
+            line-height: 28px;
+            margin-bottom: 0;
+       }
+    }
+   .main-top-content {
+       align-self: flex-end;
+   }
+   .btn-top {
+        display: flex;
+    }
+   .left {
+        label {
+            font-style: normal;
+            font-weight: normal;
+            font-size: $labelFontSize;
+            line-height: $labelLineHeight;
+            margin-bottom: 0;
+            margin-right: 21.13px;
+        }
+       input {
+           border: $categoryInputBorder;
+            font-size: 14px;
+            line-height: 14px;
+           &:focus {
+                box-shadow: none;
+                border-color: $color-gray-300;
+            }
+           &::placeholder {
+                color: $color-black-20;
+            }
+        }
+    }
+   a {
+        cursor: pointer;
+    }
+   .main-top-buttons {
+        font-family: $montserrat;
+       font-weight: 600;
+        font-size: 17px;
+        line-height: 15px;
+        border-color: transparent;
+        background: transparent;
+        padding: 11px 20px;
+        border-radius: 50px;
+        color: $color-gray-400;
+       &.btn_gray {
+            background-color: $color-gray-400;
+            color: white;
+        }
+       &.btn_blue {
+            background-color: $color-indigo-100;
+            color: white;
+        }
+    }
+}
+.bookingor {
+    .main-content {
+        .nav-pills {
+           .nav-item {
+                margin-bottom: 1px !important;
+               .nav-link.active,
+                .nav-pills .show>.nav-link {
+                    background-color: #E6E6E6;
+                    border-radius: 50px;
+                }
+               .nav-link,
+                .nav-link:hover {
+                    color: $color-black-10;
+                    font-size: 17px;
+                   padding: 12px 15px;
+                    font-weight: 500;
+               }
+           }
+        }
+       #myTab {
+            margin: 0;
+            flex-direction: column;
+            padding-right: 17px;
+        }
+       #inner-tabs {
+            flex-direction: row;
+        }
+       .tab-content {
+            flex: 756.02px;
+           .card {
+                border: none;
+               padding-bottom: 57px;
+                box-shadow: 0 1px 21px 0 rgba(135, 140, 157, 0.20);
+                border-radius: 4px;
+                max-width: 100% !important;
+                margin-top: 0 !important;
+               .card-header {
+                    background-color: white;
+                    border-bottom: $cardBorder;
+                    padding-left: 0 !important;
+                   h3 {
+                        font-size: 24px;
+                        line-height: 20px;
+                        color: $color-gray-790;
+                        margin-bottom: 0;
+                        font-weight: 600;
+                        margin-top: 0;
+                    }
+                }
+               .card-body {
+
+                   .form-group {
+
+                       label {
+                           font-size: $labelFontSize;
+                           color: $color-gray-790;
+                            margin-bottom: 0;
+                            font-weight: 600;
+                       }
+                       .above-label {
+                            font-size: 13px;
+                           padding-bottom: 6px;
+                            display: block;
+                        }
+
+                       .switch-text {
+                            font-size: 16px;
+                            padding: 6px;
+                        }
+                       .info-detail {
+                           font-size: 1    px;
+                           display: block;
+                            margin-top: 5px;
+                            color: var(--bookingor-gray-600);
+                        }
+                       //h = heading l = label 
+                        .h-l-n {
+                            padding: 6px 0 1px 0;
+                            display: block;
+                        }
+                       .tx-togle {
+                            font-size: 15px;
+                            font-weight: 500;
+                        }
+                       .remove-input {
+                            width: 25px;
+                            padding-right: 2px;
+                            display: block;
+                            margin-left: 4px;
+                            font-size: 26px;
+                            align-items: center;
+                            display: flex;
+                        }
+                    }
+                   .upload {
+                       visibility: hidden;
+                       .uploaded-icon {
+                            width: 153px;
+                            height: 153px;
+                            border: $uploadedIconBorder;
+                            margin-bottom: 8px;
+                        }
+                       .uploaded-icon-buttons {
+                            button {
+                                font-size: 17px;
+                               color: $color-black-20;
+                                border: none;
+                                background-color: $color-white-1;
+                               &#cancel-btn {
+                                    width: 20px;
+                                    height: 20px;
+                                    border-radius: 100%;
+                                    visibility: hidden;
+                                }
+                               &#upload-btn {
+                                    font-weight: 500;
+                                    padding: 12px 25px;
+                                    border-radius: 50px;
+                               }
+                            }
+                        }
+                    }
+                   .add-sub-cat {
+                        font-size: 18px;
+                        line-height: 14px;
+                        font-weight: 600;
+                        color: $color-indigo-100;
+                        border: none;
+                        background-color: transparent;
+                        visibility: hidden;
+                        cursor: pointer;
+                    }
+                   .added-input {
+                       input {
+                           border: 1px solid $addedCategoryInputBorder;
+                           &:focus {
+                                box-shadow: none;
+                            }
+                        }
+                       img {
+                            cursor: pointer;
+                        }
+                    }
+               }
+            }
+        }
+    }
+}
+.bookingor {
+    .select2-container {
+        width: 100% !important;
+    }
+   .lft {
+        text-align: left !important;
+    }
+   .abcd {
+        display: none;
+    }
+   .break-delete-i {
+        margin: 0 14px;
+        font-size: 21px;
+        align-self: center;
+    }
+
+   label {
+       font-size: 15px;
+       color: $color-gray-790;
+        margin-bottom: 0;
+        font-weight: 500;
+       .sub-cate {
+            font-size: 15px;
+            font-weight: 500;
+        }
+   }
+   input {
+        border: 1px solid #c5c6c9;
+   }
+   .pd-1 {
+        padding-right: 17px !important;
+    }
+   .switch-text {
+        font-size: 15px;
+   }
+   .bk-pd {
+        padding: 10px;
+    }
+   .time {
+        width: 96px !important;
+    }
+   .switch-txt {
+        width: 70px;
+        margin-left: 11px;
+    }
+   .wk-name {
+        width: 15%;
+    }
+
+   .info-label {
+        font-weight: 400;
+        font-size: 12px;
+       display: block;
+        margin-top: 5px;
+    }
+   //h = heading l = label 
+    .h-l-n {
+        padding: 6px 0 8px 0;
+        display: block;
+    }
+   .tx-togle {
+        font-size: 15px;
+        font-weight: 500;
+    }
+   .remove-input {
+       padding-right: 2px;
+        display: block;
+        margin-left: 4px;
+        font-size: 26px;
+        align-items: center;
+        display: flex;
+    }
+   .slf-algn {
+        align-self: baseline;
+   }
+   .extra-st {
+        padding: 22px;
+        border: 1px solid gray;
+        border-radius: 10px;
+        margin-bottom: 28px;
+    }
+   .add-extra {
+        display: flex;
+        justify-content: space-between;
+    }
+   .extra-close {
+        font-size: 24px;
+        cursor: pointer;
+        position: relative;
+        z-index: 5;
+    }
+   .extra-close {
+        display: flex;
+        justify-content: flex-end;
+    }
+   img.tcn-category-icon.del-icon {
+        width: 150px;
+        height: 150px;
+        background-size: cover;
+        object-fit: contain;
+    }
+   button.add-sub-cat {
+        visibility: hidden;
+    }
+   .add-sub-cat {
+        font-size: 18px;
+        line-height: 14px;
+        font-weight: 600;
+        color: #6049CD;
+        border: none;
+        background-color: transparent;
+        visibility: hidden;
+        cursor: pointer;
+    }
+   .nav-tabs>a .active {
+        border-bottom: 1px solid #2196F3
+    }
+   .nav-tabs li {
+        margin: 2px 5px 0px 5px;
+        padding-bottom: 10px;
+        cursor: pointer;
+    }
+   .sub-cate {
+        font-size: 15px;
+        font-weight: 500;
+    }
+   .two-sides-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 30px;
+    }
+   .three-sides-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-gap: 30px;
+    }
+   .p-cards {
+        padding: 1.6rem;
+    }
+   .ui-timepicker-wrapper {
+       font-size: initial;
+        width: fit-content !important;
+    }
+   .time-space {
+        margin: 0px 8px;
+        font-family: initial;
+        align-self: center;
+    }
+   .form-control select {
+        font-size: initial !important;
+    }
+   .tier-input {
+        border: none !important;
+    }
+   .bg-thread {
+        background-color: #f5f5f5;
+    }
+   .gap-input {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 10px;
+    }
+   .bg-1tr-col {
+        background-color: #fafafa;
+    }
+
+
+   button {
+        cursor: pointer;
+    }
+   .bg-1tr-col {
+        padding: 24px;
+    }
+   #service-tier td,
+    #service-tier th {
+        padding: 20px 10px;
+    }
+   .bp-icons {
+        width: 150px;
+        height: 150px;
+    }
+   .break-time {
+        cursor: pointer;
+    }
+   .set-p {
+        align-items: center;
+        padding: 5px 0;
+        margin-bottom: 9px;
+        border-bottom: 1px solid #e1e1e1;
+    }
+   .sun-day {
+        display: block;
+    }
+   .t-staff-sp-day {
+        width: 100%;
+    }
+   .b-sp-day {
+        padding: 18px;
+    }
+   #added-break {
+        margin-bottom: 8px;
+    }
+   .extra-btn {
+        text-align: center;
+    }
+   .exta-imge {
+        display: flex;
+        justify-content: center;
+    }
+   .adm-valid-tabs-txt {
+        position: relative;
+        line-height: 1;
+        padding-left: 15px;
+        color: #f74040;
+    }
+   .adm-valid-tabs {
+        border: 1px solid #ff6868 !important;
+        border-radius: 50px;
+    }
+   td .above-label {
+        font-size: 13px;
+        font-weight: 500;
+    }
+   .wek-sh {
+        width: 100%;
+    }
+   #service-tier-all-3 td {
+        border: 1px solid #e3e3e3 !important;
+   }
+   #service-tier-all-3 td>input {
+        font-size: 14px;
+   }
+   #service-tier-all-3 select {
+        font-size: 14px;
+    }
+   #service-tier-all-3 .lft {
+        font-size: 14px;
+    }
+}
+.bookingor-icn-delete{
+    width: 25px;
+}

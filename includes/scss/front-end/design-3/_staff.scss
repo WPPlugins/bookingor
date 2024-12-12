@@ -1,0 +1,266 @@
+.bookingor-ft {
+   .select_heading {
+        margin-bottom: 14px;
+       h3 {
+            color: $black;
+           font-style: normal;
+            font-weight: 500;
+            font-size: 22px;
+            line-height: 27px;
+            margin-bottom: 0;
+        }
+       #clearFilter {
+            visibility: hidden;
+            cursor: pointer;
+        }
+   }
+   .select-list-1 {
+       &#selectListEmployee-1 {
+            &.list {
+                .shop-list {
+                    width: calc(((100% / 2) - 20px) + 20px / 2);
+                    height: fit-content;
+                    padding: 5px;
+                    box-shadow: 3px 3px 7px #d7d7d7;
+                    border: 1px solid transparent;
+                    background-color: #ffffff;
+                    cursor: pointer;
+                    margin-bottom: 15px;
+                   &.bookingor-active,
+                    &:hover {
+                        border-color: $active-card;
+                    }
+                   i {
+                        display: block;
+                        margin-right: 20px;
+                        color: $gray-light;
+                    }
+                   .right {
+                        align-items: center;
+                        margin-top: 0;
+                       img {
+                            display: none;
+                        }
+                       p {
+                            display: block;
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+        }
+       ul {
+           .lc-gp {
+                gap: 3px;
+            }
+           margin: 0;
+            padding-left: 0;
+            padding-right: 0;
+            list-style: none;
+            position: relative;
+           &.max-h-89 {
+                height: 89px;
+            }
+           &.max-h-74 {
+                height: 74px;
+            }
+           &.mt-15 {
+                margin-top: 15px;
+            }
+           &.py-15 {
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+           &.px-10 {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+           &.pr-10 {
+                padding-right: 10px;
+            }
+           &.gap-x-20 {
+                gap: 0 20px;
+            }
+           &.scrolled {
+                overflow-y: scroll;
+                scroll-behavior: smooth;
+               &::-webkit-scrollbar {
+                    width: 3px;
+                }
+               &::-webkit-scrollbar-thumb {
+                    background: $bg-scrollbar-thumb;
+                }
+               &::-webkit-scrollbar-track {
+                    background: $bg-scrollbar-track;
+                }
+            }
+           &.select-four {
+                gap: 10px 12px;
+                max-height: 450px;
+                overflow-y: scroll;
+                padding: 0 7px;
+               .select_list {
+                   width: 100%;
+                    border: 1px solid #9e9e9e;
+                    font-weight: 500;
+                    border-radius: 5px;
+                    align-items: center;
+                    display: flex;
+                    justify-content: center;
+                    padding: 5px;
+                   h4 {
+                        font-size: 14px;
+                        font-weight: 300;
+                        color: $select-cat-text;
+                        margin-top: 13px;
+                        margin-bottom: 0;
+                    }
+                   i {
+                        font-size: 30px;
+                        color: $pink;
+                        margin-bottom: 12px;
+                    }
+                }
+            }
+           &.select-two {
+                padding-right: 20px;
+               .select_row {
+                    width: 100%;
+                    gap: 0 14px;
+                   .select_list {
+                        width: calc(((100% / 2) - 14px));
+                        border-radius: 5px;
+                        padding: 10px;
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+           .select_list {
+                border: 1px solid transparent;
+                background-color: $white;
+                cursor: pointer;
+                padding: 15px;
+               &.no-shadow {
+                    box-shadow: none;
+                }
+               &.disabled {
+                    background-color: $select-disabled;
+                    color: $select-disabled-text;
+                    cursor: not-allowed;
+                }
+               &.bookingor-active:not(.disabled) {
+                    border: 2px solid;
+                    box-shadow: $card-item-shadow;
+                    border-color: $active-card;
+                }
+               &:hover:not(.disabled) {
+                    border-color: $active-card;
+                    box-shadow: $card-item-shadow;
+                }
+               &.no-padding {
+                    padding: 0;
+                }
+               &.padding-y-5 {
+                    padding: 6px 0;
+                }
+               &.shop-list {
+                    background-color: transparent;
+                   &:hover {
+                        border-color: transparent;
+                        box-shadow: none;
+                    }
+                   i {
+                        display: none;
+                    }
+                   .right {
+                        img {
+                            width: 56px;
+                            height: 56px;
+                            border-radius: 56px;
+                            border: 1px solid $white;
+                            box-shadow: $card-item-shadow;
+                            overflow: hidden;
+                            margin-bottom: 5px;
+                           &:hover {
+                                border-color: $active-card;
+                               &+p {
+                                    display: block;
+                                }
+                            }
+                           &.bookingor-active {
+                                border-color: $active-card;
+                               &+p {
+                                    display: block;
+                                }
+                            }
+                        }
+                       p {
+                            color: $select-disabled-text;
+                            font-size: 12px !important;
+                            margin-bottom: 0;
+                            display: none;
+                        }
+                    }
+                }
+               &.shop-list-1 {
+                    background-color: transparent;
+                   padding: 5px;
+                    width: calc(100% / 3 - 10px);
+                    text-align: center;
+                    justify-content: center;
+                    display: flex;
+                    padding: 17px;
+                    border: 1px solid #ccc;
+                   &.bookingor-active {
+                        border-color: $active-card;
+                        background-color: white;
+                        box-shadow: $card-item-shadow;
+                   }
+                   .staff {
+                       &-name {
+                            font-size: 15px;
+                            margin-bottom: 7px;
+                            font-weight: 600;
+                        }
+                       &-data {
+                            font-size: 12px;
+                       }
+                       &-timing {
+                            font-size: 12px;
+                            color: #858585;
+                            margin-bottom: 2px;
+                        }
+                       &-cl {
+                            font-size: 12px;
+                            color: #858585
+                        }
+                    }
+                   .right {
+                        gap: 10px;
+                        align-items: center;
+                       img {
+                            width: 75px;
+                            height: 75px;
+                            border-radius: 56px;
+                            border: 1px solid $white;
+                            overflow: hidden;
+                            margin-bottom: 5px;
+                            object-fit: cover;
+                       }
+                       p {
+                            color: $select-disabled-text;
+                            font-size: 12px !important;
+                            margin-bottom: 0;
+                       }
+                    }
+                }
+           }
+       }
+    }
+}
+.staff-de {
+    line-height: 1.3;
+}
+.staff-data{
+    text-align: center;
+  }

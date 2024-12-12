@@ -1,0 +1,2140 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Bookingor\n"
+"POT-Creation-Date: 2024-11-12 03:59+0500\n"
+"PO-Revision-Date: 2024-10-23 06:55+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bookingor.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/include/booking/booking-control.php:134
+msgid "Booking Status "
+msgstr ""
+
+#: admin/include/booking/booking-control.php:134
+msgid " Updated"
+msgstr ""
+
+#: admin/include/booking/booking-control.php:178
+msgid "Error occurred while saving record"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:9
+msgid "Booking"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:20
+#: admin/partials/payment/payment_view.php:30
+#: admin/partials/payment/payment_view.php:173
+msgid "Booking Date"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:21
+#: admin/partials/customer/customer_view.php:9
+#: admin/partials/customer/customer_view.php:25
+#: admin/partials/notification/notification.php:225
+#: admin/partials/payment/payment_view.php:27
+#: admin/partials/settings/bp_settings.php:942
+msgid "Customer"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:22
+msgid "Time Slots"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:23
+#: admin/partials/services/service_create.php:55
+#: admin/partials/services/service_edit.php:64
+msgid "Assignee"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:24
+#: public/partials/bookingor-design-1.php:297
+msgid "Time"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:25
+#: admin/partials/payment/payment_view.php:28
+msgid "Service"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:26
+#: admin/partials/services/service_view.php:30
+msgid "Duration"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:27
+#: admin/partials/payment/payment_view.php:9
+#: admin/partials/settings/bp_settings.php:23
+#: admin/partials/settings/bp_settings.php:153
+msgid "Payment"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:88
+#: admin/partials/payment/payment_view.php:119
+msgid "Toggle Dropdown"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:93
+#: admin/partials/payment/payment_view.php:125
+#: admin/partials/settings/bp_settings.php:77
+msgid "Pending"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:96
+msgid "In Process"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:99
+#: admin/partials/settings/bp_settings.php:76
+msgid "Approved"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:102
+#: admin/partials/payment/payment_view.php:128
+#: admin/partials/settings/bp_settings.php:79
+msgid "Rejected"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:105
+msgid "Canceled"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:9
+#: admin/partials/settings/bp_settings.php:1350
+msgid "Business Details"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:18
+msgid "Business Name"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:30
+#: admin/partials/category/category_create.php:35
+#: admin/partials/category/category_edit.php:26
+#: admin/partials/location/location_create.php:47
+#: admin/partials/location/location_edit.php:47
+#: admin/partials/services/service_create.php:168
+#: admin/partials/services/service_edit.php:157
+#: admin/partials/staff/staff_create.php:143
+#: admin/partials/staff/staff_edit.php:155
+msgid "Upload"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:39
+msgid "Business Description"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:40
+msgid "Add Business Description or Details about your Business"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:52
+msgid "Business Website"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:53
+msgid "Enter Add Website URL"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:65
+#: admin/partials/customer/customer_view.php:91
+#: admin/partials/settings/bp_settings.php:233
+#: admin/partials/staff/staff_create.php:71
+#: admin/partials/staff/staff_edit.php:82
+#: admin/partials/staff/staff_view.php:28
+#: public/partials/include/customer-book.php:27
+#: public/partials/include/customer-book.php:35
+msgid "Email"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:76
+#: admin/partials/customer/customer_view.php:95
+#: admin/partials/location/location_view.php:25
+#: admin/partials/staff/staff_create.php:63
+#: admin/partials/staff/staff_edit.php:74
+#: admin/partials/staff/staff_view.php:29
+#: public/partials/include/customer-book.php:42
+msgid "Phone"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:87
+#: admin/partials/location/location_create.php:67
+#: admin/partials/location/location_edit.php:67
+msgid "Country"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:99
+#: admin/partials/location/location_create.php:80
+#: admin/partials/location/location_edit.php:80
+msgid "City"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:110
+msgid "Your First Name"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:122
+msgid "Your Last Name"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:135
+#: admin/partials/settings/bp_settings.php:92
+msgid "Business Hours"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:146
+#: admin/partials/staff/staff_create.php:180
+#: admin/partials/staff/staff_edit.php:218
+msgid "Monday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:158
+#: admin/partials/business-details/business_details.php:208
+#: admin/partials/business-details/business_details.php:258
+#: admin/partials/business-details/business_details.php:308
+#: admin/partials/business-details/business_details.php:358
+#: admin/partials/business-details/business_details.php:408
+#: admin/partials/business-details/business_details.php:452
+#: admin/partials/staff/staff_create.php:199
+#: admin/partials/staff/staff_create.php:244
+#: admin/partials/staff/staff_create.php:289
+#: admin/partials/staff/staff_create.php:334
+#: admin/partials/staff/staff_create.php:379
+#: admin/partials/staff/staff_create.php:424
+#: admin/partials/staff/staff_create.php:469
+#: admin/partials/staff/staff_edit.php:236
+#: admin/partials/staff/staff_edit.php:281
+#: admin/partials/staff/staff_edit.php:326
+#: admin/partials/staff/staff_edit.php:371
+#: admin/partials/staff/staff_edit.php:416
+#: admin/partials/staff/staff_edit.php:461
+#: admin/partials/staff/staff_edit.php:506
+msgid "Add Break Time"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:189
+#: admin/partials/business-details/business_details.php:239
+#: admin/partials/business-details/business_details.php:289
+#: admin/partials/business-details/business_details.php:339
+#: admin/partials/business-details/business_details.php:389
+#: admin/partials/business-details/business_details.php:433
+#: admin/partials/staff/staff_create.php:217
+#: admin/partials/staff/staff_create.php:262
+#: admin/partials/staff/staff_create.php:307
+#: admin/partials/staff/staff_create.php:352
+#: admin/partials/staff/staff_create.php:397
+#: admin/partials/staff/staff_create.php:442
+#: admin/partials/staff/staff_edit.php:255
+#: admin/partials/staff/staff_edit.php:300
+#: admin/partials/staff/staff_edit.php:345
+#: admin/partials/staff/staff_edit.php:390
+#: admin/partials/staff/staff_edit.php:435
+#: admin/partials/staff/staff_edit.php:480
+msgid "Available"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:196
+#: admin/partials/staff/staff_create.php:225
+#: admin/partials/staff/staff_edit.php:263
+msgid "Tuesday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:246
+#: admin/partials/staff/staff_create.php:270
+#: admin/partials/staff/staff_edit.php:308
+msgid "Wednesday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:296
+#: admin/partials/staff/staff_create.php:315
+#: admin/partials/staff/staff_edit.php:353
+msgid "Thursday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:346
+#: admin/partials/staff/staff_create.php:360
+#: admin/partials/staff/staff_edit.php:398
+msgid "Friday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:396
+#: admin/partials/staff/staff_create.php:405
+#: admin/partials/staff/staff_edit.php:443
+msgid "Saturday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:440
+#: admin/partials/staff/staff_create.php:450
+#: admin/partials/staff/staff_edit.php:488
+msgid "Sunday"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:483
+#: admin/partials/services/service_create.php:355
+#: admin/partials/services/service_edit.php:339
+#: admin/partials/staff/staff_create.php:125
+#: admin/partials/staff/staff_create.php:487
+#: admin/partials/staff/staff_edit.php:530
+msgid "OFF"
+msgstr ""
+
+#: admin/partials/business-details/business_details.php:495
+#: admin/partials/notification/notification.php:124
+#: admin/partials/settings/bp_settings.php:11
+msgid "Save"
+msgstr ""
+
+#: admin/partials/calendar/calendar_event.php:6
+msgid "Calendar"
+msgstr ""
+
+#: admin/partials/category/category_create.php:13
+msgid "Add New category details and information."
+msgstr ""
+
+#: admin/partials/category/category_create.php:63
+#: admin/partials/category/category_edit.php:52
+#: admin/partials/location/location_create.php:146
+#: admin/partials/location/location_edit.php:151
+#: admin/partials/services/service_create.php:16
+#: admin/partials/services/service_edit.php:18
+#: admin/partials/staff/staff_edit.php:14
+msgid "Draft"
+msgstr ""
+
+#: admin/partials/category/category_create.php:65
+msgid "Save Category"
+msgstr ""
+
+#: admin/partials/category/category_edit.php:10
+msgid "Update Category"
+msgstr ""
+
+#: admin/partials/category/category_edit.php:12
+msgid "Update category details and information."
+msgstr ""
+
+#: admin/partials/category/category_edit.php:32
+#: admin/partials/category/category_view.php:30
+msgid "Category Name"
+msgstr ""
+
+#: admin/partials/category/category_edit.php:53
+msgid "update Category"
+msgstr ""
+
+#: admin/partials/category/category_view.php:9
+#: admin/partials/notification/notification.php:133
+#: admin/partials/services/service_create.php:28
+#: admin/partials/services/service_edit.php:30
+#: admin/partials/settings/bp_settings.php:1030
+msgid "Category"
+msgstr ""
+
+#: admin/partials/category/category_view.php:11
+msgid "Add Category"
+msgstr ""
+
+#: admin/partials/category/category_view.php:29
+msgid "Category Icon"
+msgstr ""
+
+#: admin/partials/category/category_view.php:33
+msgid "Subcategory"
+msgstr ""
+
+#: admin/partials/category/category_view.php:35
+#: admin/partials/location/location_view.php:27
+#: admin/partials/services/service_view.php:31
+#: admin/partials/staff/staff_view.php:30
+msgid "Status"
+msgstr ""
+
+#: admin/partials/category/category_view.php:36
+#: admin/partials/customer/customer_view.php:30
+#: admin/partials/location/location_view.php:28
+#: admin/partials/payment/payment_view.php:35
+#: admin/partials/services/service_view.php:32
+#: admin/partials/staff/staff_view.php:31
+msgid "Action"
+msgstr ""
+
+#: admin/partials/category/category_view.php:69
+#: admin/partials/location/location_view.php:60
+#: admin/partials/services/service_view.php:84
+#: admin/partials/staff/staff_view.php:76
+msgid "Edit"
+msgstr ""
+
+#: admin/partials/category/category_view.php:70
+#: admin/partials/location/location_view.php:62
+#: admin/partials/services/service_view.php:87
+#: admin/partials/staff/staff_view.php:80
+msgid "Remove"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:26
+msgid "total Bookings"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:27
+msgid "Last Appointment"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:28
+msgid "Paid Amount"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:29
+msgid "Bookingor Login"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:67
+msgid "Details"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:77
+msgid "Customer Info:"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:82
+msgid "First Name:"
+msgstr ""
+
+#: admin/partials/customer/customer_view.php:86
+msgid "Last Name:"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:6
+msgid "Dashboard"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:42
+msgid "Revenue"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:65
+msgid "Customers"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:83
+msgid "Approved Appointment"
+msgstr ""
+
+#: admin/partials/dashboard/dashboard_view.php:103
+msgid "Revenue Statistics"
+msgstr ""
+
+#: admin/partials/location/location_create.php:14
+msgid "Add Location details"
+msgstr ""
+
+#: admin/partials/location/location_create.php:56
+#: admin/partials/location/location_edit.php:56
+msgid "Name"
+msgstr ""
+
+#: admin/partials/location/location_create.php:71
+#: admin/partials/location/location_edit.php:71
+msgid "Select Country"
+msgstr ""
+
+#: admin/partials/location/location_create.php:89
+#: admin/partials/location/location_edit.php:91
+msgid "Phone Number"
+msgstr ""
+
+#: admin/partials/location/location_create.php:101
+#: admin/partials/location/location_edit.php:102
+#: admin/partials/location/location_view.php:26
+msgid "Address"
+msgstr ""
+
+#: admin/partials/location/location_create.php:119
+#: admin/partials/location/location_edit.php:119
+msgid "Latitude"
+msgstr ""
+
+#: admin/partials/location/location_create.php:127
+#: admin/partials/location/location_edit.php:129
+msgid "Longitude"
+msgstr ""
+
+#: admin/partials/location/location_create.php:147
+msgid "Save Location"
+msgstr ""
+
+#: admin/partials/location/location_edit.php:17
+msgid "Edit Location details"
+msgstr ""
+
+#: admin/partials/location/location_edit.php:25
+#: admin/partials/services/service_create.php:82
+#: admin/partials/services/service_edit.php:89
+#: admin/partials/settings/bp_settings.php:20
+msgid "Basic"
+msgstr ""
+
+#: admin/partials/location/location_edit.php:152
+msgid "Update Location"
+msgstr ""
+
+#: admin/partials/location/location_view.php:10
+#: admin/partials/notification/notification.php:186
+#: admin/partials/services/service_create.php:97
+#: admin/partials/services/service_create.php:557
+#: admin/partials/services/service_create.php:564
+#: admin/partials/services/service_edit.php:109
+#: admin/partials/services/service_edit.php:499
+#: admin/partials/services/service_edit.php:506
+#: admin/partials/settings/bp_settings.php:1205
+#: admin/partials/staff/staff_create.php:97
+#: admin/partials/staff/staff_edit.php:116
+msgid "Location"
+msgstr ""
+
+#: admin/partials/location/location_view.php:12
+msgid "Add Location"
+msgstr ""
+
+#: admin/partials/location/location_view.php:24
+#: admin/partials/settings/bp_settings.php:566
+msgid "Title"
+msgstr ""
+
+#: admin/partials/location/location_view.php:41
+msgid "Activated"
+msgstr ""
+
+#: admin/partials/notification/notification.php:10
+msgid "Email Notifications"
+msgstr ""
+
+#: admin/partials/notification/notification.php:22
+msgid "To Customer"
+msgstr ""
+
+#: admin/partials/notification/notification.php:26
+msgid "To Employee"
+msgstr ""
+
+#: admin/partials/notification/notification.php:33
+msgid "Customer Notifications"
+msgstr ""
+
+#: admin/partials/notification/notification.php:61
+msgid "Employee Notifications"
+msgstr ""
+
+#: admin/partials/notification/notification.php:107
+msgid "Subject"
+msgstr ""
+
+#: admin/partials/notification/notification.php:140
+#: admin/partials/settings/bp_settings.php:593
+#: admin/partials/settings/bp_settings.php:805
+msgid "[#category_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:149
+#: admin/partials/payment/payment_view.php:215
+#: admin/partials/services/service_view.php:10
+#: admin/partials/settings/bp_settings.php:1087
+#: public/partials/service/service-only.php:54
+msgid "Services"
+msgstr ""
+
+#: admin/partials/notification/notification.php:156
+msgid "[#currency_symbol]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:157
+msgid "[#service_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:158
+#: admin/partials/settings/bp_settings.php:609
+#: admin/partials/settings/bp_settings.php:821
+msgid "[#service_cost]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:159
+#: admin/partials/settings/bp_settings.php:610
+#: admin/partials/settings/bp_settings.php:822
+msgid "[#service_duration]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:160
+msgid "[#service_duration_type]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:161
+msgid "[#status]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:170
+msgid "Extra"
+msgstr ""
+
+#: admin/partials/notification/notification.php:176
+#: admin/partials/settings/bp_settings.php:626
+#: admin/partials/settings/bp_settings.php:838
+msgid "[#extra_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:177
+#: admin/partials/settings/bp_settings.php:627
+#: admin/partials/settings/bp_settings.php:839
+msgid "[#extra_cost]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:178
+#: admin/partials/settings/bp_settings.php:628
+#: admin/partials/settings/bp_settings.php:840
+msgid "[#extra_duration]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:193
+msgid "[#location_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:194
+msgid "[#location_country]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:195
+#: admin/partials/settings/bp_settings.php:641
+#: admin/partials/settings/bp_settings.php:853
+msgid "[#location_city]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:196
+#: admin/partials/settings/bp_settings.php:643
+#: admin/partials/settings/bp_settings.php:855
+msgid "[#location_address]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:197
+#: admin/partials/settings/bp_settings.php:642
+#: admin/partials/settings/bp_settings.php:854
+msgid "[#location_phone]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:206
+#: admin/partials/payment/payment_view.php:29
+msgid "Employee"
+msgstr ""
+
+#: admin/partials/notification/notification.php:213
+#: admin/partials/settings/bp_settings.php:658
+#: admin/partials/settings/bp_settings.php:870
+msgid "[#staff_first_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:214
+#: admin/partials/settings/bp_settings.php:659
+#: admin/partials/settings/bp_settings.php:871
+msgid "[#staff_last_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:215
+#: admin/partials/settings/bp_settings.php:660
+#: admin/partials/settings/bp_settings.php:872
+msgid "[#staff_email]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:216
+#: admin/partials/settings/bp_settings.php:661
+#: admin/partials/settings/bp_settings.php:873
+msgid "[#staff_phone]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:232
+#: admin/partials/settings/bp_settings.php:678
+#: admin/partials/settings/bp_settings.php:889
+msgid "[#customer_first_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:233
+#: admin/partials/settings/bp_settings.php:679
+#: admin/partials/settings/bp_settings.php:890
+msgid "[#customer_last_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:234
+#: admin/partials/settings/bp_settings.php:680
+#: admin/partials/settings/bp_settings.php:891
+msgid "[#customer_phone]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:235
+#: admin/partials/settings/bp_settings.php:681
+#: admin/partials/settings/bp_settings.php:682
+#: admin/partials/settings/bp_settings.php:892
+msgid "[#customer_email]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:244
+msgid "Appointment"
+msgstr ""
+
+#: admin/partials/notification/notification.php:250
+msgid "[#book_start_time]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:251
+msgid "[#book_end_time]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:252
+msgid "[#book_date]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:253
+msgid "[#book_payment_method]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:254
+msgid "[#book_paid_amount]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:263
+msgid "Business"
+msgstr ""
+
+#: admin/partials/notification/notification.php:269
+msgid "[#business_name]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:270
+msgid "[#business_email]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:271
+msgid "[#business_phone]"
+msgstr ""
+
+#: admin/partials/notification/notification.php:272
+msgid "[#business_website]"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:26
+msgid "Payment Date"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:31
+msgid "Amount"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:32
+#: admin/partials/payment/payment_view.php:270
+msgid "Due"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:33
+#: admin/partials/payment/payment_view.php:252
+msgid "Paid"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:34
+msgid "Payment Status"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:131
+msgid "Completed"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:166
+#: public/partials/include/customer-book.php:73
+msgid "New York"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:177
+msgid "Employee Name"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:185
+msgid "CUSTOMER"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:197
+msgid "PAYMENT"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:199
+#: public/partials/include/customer-book.php:77
+msgid "Date:"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:202
+msgid "Method:"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:211
+msgid "Order Summary"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:225
+msgid "Discount"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:234
+#: admin/partials/services/service_create.php:224
+#: admin/partials/services/service_edit.php:208
+msgid "Tax"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:243
+msgid "Subtotal"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:279
+#: public/partials/include/customer-book.php:121
+msgid "Total"
+msgstr ""
+
+#: admin/partials/services/service_create.php:10
+#: admin/partials/services/service_view.php:11
+msgid "Add Services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:17
+#: admin/partials/services/service_edit.php:19
+#: admin/partials/staff/staff_create.php:13
+#: admin/partials/staff/staff_edit.php:15
+msgid "Publish"
+msgstr ""
+
+#: admin/partials/services/service_create.php:33
+#: admin/partials/services/service_create.php:570
+#: admin/partials/services/service_edit.php:37
+#: admin/partials/services/service_edit.php:512
+msgid "Select Category"
+msgstr ""
+
+#: admin/partials/services/service_create.php:86
+#: admin/partials/services/service_edit.php:93
+msgid " Price & Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:91
+#: admin/partials/services/service_create.php:467
+#: admin/partials/services/service_edit.php:98
+#: admin/partials/services/service_edit.php:413
+msgid "Add Extra's"
+msgstr ""
+
+#: admin/partials/services/service_create.php:94
+#: admin/partials/services/service_edit.php:106
+msgid "Advance Settings"
+msgstr ""
+
+#: admin/partials/services/service_create.php:106
+msgid "ADD Service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:113
+#: admin/partials/services/service_edit.php:126
+msgid "Service Name"
+msgstr ""
+
+#: admin/partials/services/service_create.php:114
+#: admin/partials/services/service_edit.php:127
+msgid "Only add one Service Name"
+msgstr ""
+
+#: admin/partials/services/service_create.php:123
+msgid "Service Title"
+msgstr ""
+
+#: admin/partials/services/service_create.php:127
+msgid ""
+"Service Title display on the booking form where customer can able to book "
+"service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:136
+#: admin/partials/services/service_create.php:145
+#: admin/partials/services/service_edit.php:136
+msgid "Service Description"
+msgstr ""
+
+#: admin/partials/services/service_create.php:140
+#: admin/partials/services/service_edit.php:140
+msgid "Write some info about Services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:149
+msgid ""
+"Service Description is a small text that display on blow in service Title."
+msgstr ""
+
+#: admin/partials/services/service_create.php:158
+#: admin/partials/services/service_edit.php:147
+msgid "Service Icon"
+msgstr ""
+
+#: admin/partials/services/service_create.php:181
+#: admin/partials/services/service_edit.php:170
+msgid "Price and Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:188
+#: admin/partials/services/service_edit.php:177
+msgid "Cost"
+msgstr ""
+
+#: admin/partials/services/service_create.php:189
+#: admin/partials/services/service_edit.php:178
+msgid "cost of services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:202
+#: admin/partials/services/service_edit.php:190
+msgid "Service Cost"
+msgstr ""
+
+#: admin/partials/services/service_create.php:207
+#: admin/partials/services/service_edit.php:194
+msgid ""
+"Fixed Cost of your service that you are offering.if you want to change the "
+"currency or symbol goto settings or link on blow"
+msgstr ""
+
+#: admin/partials/services/service_create.php:210
+#: admin/partials/services/service_edit.php:196
+msgid "Change Currency"
+msgstr ""
+
+#: admin/partials/services/service_create.php:237
+#: admin/partials/services/service_edit.php:221
+msgid "Service Tax"
+msgstr ""
+
+#: admin/partials/services/service_create.php:241
+#: admin/partials/services/service_edit.php:224
+msgid "Add taxes to your service By default tax is off"
+msgstr ""
+
+#: admin/partials/services/service_create.php:248
+msgid "Set Service Capacity Limit"
+msgstr ""
+
+#: admin/partials/services/service_create.php:249
+msgid "Set a limit of space/size can book this service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:258
+#: admin/partials/services/service_edit.php:241
+msgid "Single"
+msgstr ""
+
+#: admin/partials/services/service_create.php:264
+msgid "Minimum Limit"
+msgstr ""
+
+#: admin/partials/services/service_create.php:268
+msgid "Maximum Limit"
+msgstr ""
+
+#: admin/partials/services/service_create.php:277
+#: admin/partials/services/service_edit.php:259
+msgid "Capacity Limit"
+msgstr ""
+
+#: admin/partials/services/service_create.php:282
+#: admin/partials/services/service_edit.php:263
+msgid "Set How many people can book the same time"
+msgstr ""
+
+#: admin/partials/services/service_create.php:283
+#: admin/partials/services/service_edit.php:264
+msgid "Usage:"
+msgstr ""
+
+#: admin/partials/services/service_create.php:285
+#: admin/partials/services/service_edit.php:266
+msgid "Group Booking"
+msgstr ""
+
+#: admin/partials/services/service_create.php:286
+#: admin/partials/services/service_edit.php:267
+msgid "Session Group"
+msgstr ""
+
+#: admin/partials/services/service_create.php:287
+#: admin/partials/services/service_edit.php:268
+msgid "Seats Limit Booking"
+msgstr ""
+
+#: admin/partials/services/service_create.php:289
+#: admin/partials/services/service_edit.php:270
+msgid "Note"
+msgstr ""
+
+#: admin/partials/services/service_create.php:290
+#: admin/partials/services/service_edit.php:271
+msgid ""
+"Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
+"customer can book max 2 slots"
+msgstr ""
+
+#: admin/partials/services/service_create.php:300
+#: admin/partials/services/service_edit.php:281
+msgid "Total Service Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:326
+msgid " Add time in minutes or hours"
+msgstr ""
+
+#: admin/partials/services/service_create.php:333
+msgid "Pick Service Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:337
+msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgstr ""
+
+#: admin/partials/services/service_create.php:344
+#: admin/partials/services/service_edit.php:328
+msgid "Start Time Slot Increments"
+msgstr ""
+
+#: admin/partials/services/service_create.php:345
+#: admin/partials/services/service_edit.php:329
+msgid "Time slot space of service is total number of slots available"
+msgstr ""
+
+#: admin/partials/services/service_create.php:369
+#: admin/partials/services/service_edit.php:354
+msgid "Time Slot After Every"
+msgstr ""
+
+#: admin/partials/services/service_create.php:398
+msgid "Time Slot Increment"
+msgstr ""
+
+#: admin/partials/services/service_create.php:402
+msgid "Time Slot increment base on duration that you set in above"
+msgstr ""
+
+#: admin/partials/services/service_create.php:408
+#: admin/partials/services/service_edit.php:383
+msgid "Buffer Time"
+msgstr ""
+
+#: admin/partials/services/service_create.php:409
+#: admin/partials/services/service_edit.php:384
+msgid ""
+"Service Duration time period between the start Service and the finished."
+msgstr ""
+
+#: admin/partials/services/service_create.php:414
+#: admin/partials/services/service_edit.php:389
+msgid "Before Buffer Time"
+msgstr ""
+
+#: admin/partials/services/service_create.php:430
+#: admin/partials/services/service_edit.php:395
+msgid "After Buffer Time"
+msgstr ""
+
+#: admin/partials/services/service_create.php:451
+msgid "Service Buffer Time"
+msgstr ""
+
+#: admin/partials/services/service_create.php:455
+msgid "Buffer is padding time allow user before and after service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:472
+#: admin/partials/services/service_edit.php:419
+msgid "Add Extra"
+msgstr ""
+
+#: admin/partials/services/service_create.php:482
+#: admin/partials/services/service_edit.php:434
+msgid "Advance Service Settings"
+msgstr ""
+
+#: admin/partials/services/service_create.php:490
+#: admin/partials/services/service_edit.php:443
+msgid "wooCommerce Product Name "
+msgstr ""
+
+#: admin/partials/services/service_create.php:491
+#: admin/partials/services/service_edit.php:444
+msgid "Add WooCommerce product name to use WooCommerce payment"
+msgstr ""
+
+#: admin/partials/services/service_create.php:506
+#: admin/partials/services/service_edit.php:466
+msgid "Minimum Time Required Before Book"
+msgstr ""
+
+#: admin/partials/services/service_create.php:507
+#: admin/partials/services/service_edit.php:467
+msgid ""
+"Set Minimum time for customer to book before the booking time near to Start"
+msgstr ""
+
+#: admin/partials/services/service_create.php:528
+msgid "Minimum Time Required Before Cancel Booking"
+msgstr ""
+
+#: admin/partials/services/service_create.php:529
+msgid "Set time for a Customer to cancel the booking before start"
+msgstr ""
+
+#: admin/partials/services/service_create.php:565
+#: admin/partials/services/service_edit.php:507
+msgid "Add service location for service"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:13
+msgid "Edit Services"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:119
+msgid "Edit Service"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:231
+msgid "Limit Booking"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:232
+msgid "Total number of space available can book this service"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:247
+msgid "Minimum Space"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:251
+msgid "Maximum Space"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:479
+msgid "Cancel Booking"
+msgstr ""
+
+#: admin/partials/services/service_edit.php:480
+msgid "Set the time to Customer can cancel booking the before booking start"
+msgstr ""
+
+#: admin/partials/services/service_view.php:27
+msgid "Services Name"
+msgstr ""
+
+#: admin/partials/services/service_view.php:28
+msgid "category Name"
+msgstr ""
+
+#: admin/partials/services/service_view.php:29
+#: public/partials/bookingor-design-2.php:116
+#: public/partials/service/bookingor-woocommerce-service.php:52
+msgid "Price"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:8
+msgid "Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:26
+msgid "Email Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:29
+msgid "Integration"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:32
+msgid "Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:35
+msgid "UI Design Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:44
+msgid "Basic Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:51
+msgid "Default Time Slot Increment Length"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:71
+msgid "Default Appointment Status"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:78
+msgid "Cancel"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:80
+msgid "Terminate"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:87
+msgid "Set Weekly Time Sheet"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:102
+msgid "Duration Conversion"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:107
+msgid "Convert Duration (eg. Minutes to Hours)"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:108
+msgid "Do not Convert Duration"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:115
+msgid "Date Format"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:126
+msgid "Mon, Date, Year (short Dae)"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:127
+msgid "Week Month Date, Year (Long Date)"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:134
+msgid "Time Format"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:139
+#: admin/partials/settings/bp_settings.php:140
+msgid "Hour"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:158
+msgid "Payment Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:163
+msgid "Currency"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:180
+msgid "Currency Symbol"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:194
+msgid "Currency Format"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:209
+msgid "Currency Decimal"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:240
+msgid "Email Setup"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:259
+msgid "Sender Email"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:271
+msgid "Sender Name"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:281
+msgid "Test Email Wp Mail"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:291
+msgid "Integrations"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:299
+msgid "PayPal"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:302
+msgid "Stripe"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:305
+msgid "Google Calender"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:308
+msgid "Zoom"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:311
+msgid "Google Maps"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:314
+msgid "woocommerce"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:325
+msgid "Paypal Stand box API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:332
+#: admin/partials/settings/bp_settings.php:368
+#: admin/partials/settings/bp_settings.php:406
+#: admin/partials/settings/bp_settings.php:442
+#: admin/partials/settings/bp_settings.php:481
+#: admin/partials/settings/bp_settings.php:520
+#: admin/partials/settings/bp_settings.php:534
+#: admin/partials/settings/bp_settings.php:548
+#: admin/partials/settings/bp_settings.php:754
+#: admin/partials/settings/bp_settings.php:971
+#: admin/partials/settings/bp_settings.php:1000
+#: admin/partials/settings/bp_settings.php:1037
+#: admin/partials/settings/bp_settings.php:1094
+#: admin/partials/settings/bp_settings.php:1176
+#: admin/partials/settings/bp_settings.php:1212
+#: admin/partials/settings/bp_settings.php:1248
+#: admin/partials/settings/bp_settings.php:1285
+#: admin/partials/settings/bp_settings.php:1321
+#: admin/partials/settings/bp_settings.php:1357
+msgid "Disabled"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:339
+#: admin/partials/settings/bp_settings.php:375
+msgid "Paypal Public Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:347
+#: admin/partials/settings/bp_settings.php:383
+msgid "Paypal Secret Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:361
+msgid "Paypal Live API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:399
+msgid "Stripe Stand box API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:413
+#: admin/partials/settings/bp_settings.php:449
+msgid "Stripe Public Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:421
+#: admin/partials/settings/bp_settings.php:457
+msgid "Stripe Secret Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:435
+msgid "Stripe Live API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:474
+msgid "Google Calendar API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:488
+msgid "Client ID"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:496
+msgid "Client Secret Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:504
+msgid "Redirect URI"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:512
+msgid "Enable Google Meet"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:526
+msgid "Add Attendee to Google Calendar"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:540
+msgid "Customer view other Attendees"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:557
+msgid "Google Calender Preview Setting"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:574
+msgid "Description"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:594
+#: admin/partials/settings/bp_settings.php:806
+msgid "[#subcategory_name]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:608
+#: admin/partials/settings/bp_settings.php:820
+msgid "[#Service_name]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:611
+#: admin/partials/settings/bp_settings.php:823
+msgid "[#service_tax]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:612
+#: admin/partials/settings/bp_settings.php:824
+msgid "[#service_discount]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:613
+#: admin/partials/settings/bp_settings.php:825
+msgid "[#padding_start_time]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:644
+#: admin/partials/settings/bp_settings.php:856
+msgid "[#zip_code]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:662
+#: admin/partials/settings/bp_settings.php:874
+msgid "[#staff_about]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:663
+#: admin/partials/settings/bp_settings.php:875
+msgid "[#staff_image]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:677
+msgid "[#customer_name]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:696
+#: admin/partials/settings/bp_settings.php:906
+msgid "[#appointment_name]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:697
+#: admin/partials/settings/bp_settings.php:907
+msgid "[#appointment_phone]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:698
+#: admin/partials/settings/bp_settings.php:699
+#: admin/partials/settings/bp_settings.php:908
+#: admin/partials/settings/bp_settings.php:909
+msgid "[#appointment_email]"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:723
+msgid "Google Map API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:730
+msgid "API Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:747
+msgid "woocommerce Payment"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:761
+msgid "Default Page"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:766
+msgid "Cart"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:767
+msgid "Checkout"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:777
+msgid "Woocommcerce Additional Data"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:786
+msgid "Meta Data"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:935
+msgid "User Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:945
+#: admin/partials/settings/bp_settings.php:1169
+#: admin/partials/staff/staff_view.php:11
+msgid "Staff"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:956
+msgid "Customer Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:963
+msgid "Create an Wordpress Bookingor Account when Customer booking"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:985
+msgid "Staff Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:992
+msgid "Allow Staff to create an Wordpress Bookingor Account"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1020
+msgid "Design Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1044
+msgid "Category Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1052
+msgid "Category Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1060
+msgid "Category Position"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1068
+msgid "Show Categry Images/Icons"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1073
+#: admin/partials/settings/bp_settings.php:1154
+msgid "Images"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1075
+#: admin/partials/settings/bp_settings.php:1156
+msgid "Icons"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1101
+msgid "Service Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1109
+msgid "Show Service Description in Services"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1117
+msgid "Show Service Price in Services"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1125
+msgid "Show Service Duration in Services"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1133
+msgid "Show Service Capacity in Services"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1141
+msgid "Service Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1149
+msgid "Show Service Images/Icons"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1183
+msgid "Staff Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1191
+msgid "Staff Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1219
+msgid "location Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1227
+msgid "Location Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1241
+msgid "Date and Time"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1255
+msgid "Time Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1263
+msgid "Date Time Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1278
+msgid "Customer Details"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1292
+msgid "Customer Details Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1300
+#: admin/partials/settings/bp_settings.php:1336
+msgid "Customer Details Label"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1314
+msgid "Customer Payment"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1328
+msgid "Customer Payment Required"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1364
+msgid "Show Business Logo"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1372
+msgid "Show Business Description"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1380
+msgid "Show Business Name"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1388
+msgid "Show Business Phone Number"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1396
+msgid "Show Business Email"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1410
+msgid "Sidebar Background Color"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1411
+#: admin/partials/settings/bp_settings.php:1422
+#: admin/partials/settings/bp_settings.php:1433
+#: admin/partials/settings/bp_settings.php:1444
+#: admin/partials/settings/bp_settings.php:1454
+#: admin/partials/settings/bp_settings.php:1465
+#: admin/partials/settings/bp_settings.php:1476
+#: admin/partials/settings/bp_settings.php:1487
+msgid "Set predefined or use website fonts"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1421
+msgid "Sidebar Text Color"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1432
+msgid "Sidebar Text Active Color"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1443
+msgid "Border Color"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1453
+msgid "Continue Button Background:"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1464
+msgid "Continue Button Text Color:"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1475
+msgid "Back Button Background:"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1486
+msgid "Back Button Text Color:"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1497
+#: admin/partials/settings/bp_settings.php:1508
+msgid "Continue Button Text:"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1498
+msgid "Set Text for Continue Button"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:1509
+msgid "Set Text for Back Button"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:8
+#: admin/partials/staff/staff_create.php:40
+#: admin/partials/staff/staff_view.php:12
+msgid "Add Staff"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:22
+#: admin/partials/staff/staff_edit.php:24
+msgid "Basic Detail"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:25
+#: admin/partials/staff/staff_edit.php:27
+msgid "Working Hours"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:28
+#: admin/partials/staff/staff_edit.php:30
+msgid "Special Days"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:31
+#: admin/partials/staff/staff_edit.php:33
+msgid "Holidays"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:47
+#: admin/partials/staff/staff_edit.php:51
+msgid "Staff First Name"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:55
+#: admin/partials/staff/staff_edit.php:59
+msgid "Staff Last Name"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:79
+#: admin/partials/staff/staff_edit.php:97
+msgid "Assign Service"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:115
+msgid "Wordpress Login:"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:134
+#: admin/partials/staff/staff_edit.php:139
+msgid "Add Staff Image"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:150
+#: admin/partials/staff/staff_edit.php:181
+msgid "Tag Line"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:158
+#: admin/partials/staff/staff_edit.php:195
+msgid "About"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:172
+#: admin/partials/staff/staff_edit.php:209
+msgid "Working Hour Schedule"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:500
+#: admin/partials/staff/staff_edit.php:543
+msgid "Special Day"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:505
+#: admin/partials/staff/staff_edit.php:550
+msgid "Add Special Days"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:513
+#: admin/partials/staff/staff_edit.php:558
+msgid "Holiday"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:8
+msgid "Edit Staff"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:44
+msgid "Edit Staff Details"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:173
+msgid "Signout from Google"
+msgstr ""
+
+#: admin/partials/staff/staff_view.php:27
+msgid "Staff Profile"
+msgstr ""
+
+#: admin/partials/staff/staff_view.php:59
+msgid "activated"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:3
+msgid "Design Templates"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:15
+msgid "Template 1"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:16
+msgid ""
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:17
+msgid "[BOOKINGOR_DESIGN_1]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:25
+msgid "Template 2"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:26
+msgid ""
+" This Template has category services and location on a landing page. You can "
+"turn off category or location base on your needs."
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:27
+msgid "[BOOKINGOR_DESIGN_2]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:35
+msgid "Template 3"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:36
+msgid ""
+" This Template has a step by step booking allow to make booking in process "
+"way. you can turn off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:37
+msgid "[BOOKINGOR_DESIGN_3]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:45
+msgid "Template 4"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:46
+msgid ""
+"This Template has a a progress bar with step by step booking. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:47
+msgid "[BOOKINGOR_DESIGN_4]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:55
+msgid "Template 5"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:56
+msgid ""
+"This Template has unique slider calendar with select option. if you don't "
+"have any images of services or category it best way to use it. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:57
+msgid "[BOOKINGOR_DESIGN_5]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:65
+msgid "Template 6"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:66
+msgid ""
+"This Template has a single service  booking form with location. if you want "
+"to show only one services then youse services or category ID"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:67
+msgid "[BOOKINGOR_DESIGN_6]"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:45
+msgid "Must Select a Location"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:132
+#: public/partials/bookingor-design-2.php:121
+#: public/partials/bookingor-design-3.php:157
+#: public/partials/bookingor-design-4.php:99
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:56
+#: public/partials/service/bookingor-woocommerce-service.php:57
+#: public/partials/service/service-only.php:35
+msgid "min"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:136
+#: public/partials/bookingor-design-2.php:125
+#: public/partials/bookingor-design-3.php:161
+#: public/partials/bookingor-design-4.php:103
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:60
+#: public/partials/service/bookingor-woocommerce-service.php:61
+#: public/partials/service/service-only.php:39
+msgid "max"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:140
+#: public/partials/bookingor-design-2.php:129
+#: public/partials/bookingor-design-4.php:107
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:64
+#: public/partials/service/bookingor-woocommerce-service.php:65
+#: public/partials/service/service-only.php:43
+msgid "apply"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:154
+#: public/partials/bookingor-design-2.php:151
+#: public/partials/bookingor-design-3.php:187
+#: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-6.php:53
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:79
+#: public/partials/service/bookingor-woocommerce-service.php:79
+msgid "Select a "
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:152
+#: public/partials/bookingor-design-3.php:188
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:54
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:80
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "No "
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:152
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:80
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "Try another"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:226
+#: public/partials/bookingor-design-2.php:227
+msgid "Must Select a employee"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:294
+#: public/partials/bookingor-design-2.php:292
+#: public/partials/bookingor-design-3.php:413
+#: public/partials/bookingor-design-4.php:367
+#: public/partials/bookingor-design-6.php:130
+msgid "Must Select a Time"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:314
+#: public/partials/bookingor-design-2.php:312
+#: public/partials/bookingor-design-3.php:432
+#: public/partials/bookingor-design-4.php:388
+#: public/partials/bookingor-design-5.php:138
+#: public/partials/bookingor-design-6.php:149
+msgid "Book"
+msgstr ""
+
+#: public/partials/bookingor-design-2.php:27
+#: public/partials/bookingor-design-3.php:257
+msgid "Must Select a "
+msgstr ""
+
+#: public/partials/bookingor-design-2.php:295
+#: public/partials/bookingor-design-3.php:416
+#: public/partials/bookingor-design-4.php:370
+#: public/partials/bookingor-design-6.php:133
+msgid "Pick Time"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:95
+msgid "Done"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:117
+#: public/partials/bookingor-design-5.php:65
+#: public/partials/bookingor-design-5.php:80
+#: public/partials/bookingor-design-5.php:94
+#: public/partials/bookingor-design-5.php:114
+msgid "Select "
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:165
+msgid "Apply"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:188
+msgid "Try Another. Services Not Found"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:242
+#: public/partials/bookingor-design-3.php:305
+#: public/partials/bookingor-design-3.php:389
+msgid "Continue"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:302
+#: public/partials/bookingor-design-3.php:386
+#: public/partials/bookingor-design-3.php:428
+msgid "Back"
+msgstr ""
+
+#: public/partials/bookingor-design-3.php:319
+#: public/partials/bookingor-design-4.php:270
+msgid "Search "
+msgstr ""
+
+#: public/partials/bookingor-design-4.php:120
+msgid " Select a "
+msgstr ""
+
+#: public/partials/bookingor-design-4.php:205
+msgid "Please Select a "
+msgstr ""
+
+#: public/partials/bookingor-design-5.php:71
+#: public/partials/bookingor-design-5.php:86
+#: public/partials/bookingor-design-5.php:106
+#: public/partials/bookingor-design-5.php:119
+#: public/partials/bookingor-design-5.php:127
+msgid "Must Select "
+msgstr ""
+
+#: public/partials/bookingor-design-6.php:54
+msgid " Try another"
+msgstr ""
+
+#: public/partials/include/customer-book.php:12
+msgid "First Name"
+msgstr ""
+
+#: public/partials/include/customer-book.php:19
+msgid "Last Name"
+msgstr ""
+
+#: public/partials/include/customer-book.php:66
+msgid "Employee:"
+msgstr ""
+
+#: public/partials/include/customer-book.php:67
+msgid "Jhon Doe"
+msgstr ""
+
+#: public/partials/include/customer-book.php:72
+msgid "Location:"
+msgstr ""
+
+#: public/partials/include/customer-book.php:81
+msgid "Time:"
+msgstr ""
+
+#: public/partials/include/customer-book.php:86
+msgid "Service:"
+msgstr ""
+
+#: public/partials/include/customer-book.php:99
+msgid "Extra:"
+msgstr ""
+
+#: public/partials/include/customer-book.php:110
+msgid "SubTotal"
+msgstr ""
+
+#: public/partials/include/customer-book.php:143
+msgid "Confirm Book"
+msgstr ""
+
+#: public/partials/include/customer-payment.php:17
+msgid "Pay On visit"
+msgstr ""
+
+#: public/partials/include/customer-payment.php:29
+msgid "Confirm Payment"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:14
+msgid "Thank you"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:15
+msgid "Booking Confirmed"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:19
+msgid "Add to Google Calendar"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:20
+msgid "Add to Outlook Calendar"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:21
+msgid "Add to Yahoo Calendar"
+msgstr ""
+
+#: public/partials/include/customer-thankyou.php:22
+msgid "Add to iCal"
+msgstr ""
+
+#: public/partials/service/service-only.php:58
+msgid "No Services Try another"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Bookingor"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for  any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Bookingor.com"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://bookingor.com"
+msgstr ""

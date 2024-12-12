@@ -1,0 +1,2530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookingor\n"
+"POT-Creation-Date: 2024-10-23 07:03+0500\n"
+"PO-Revision-Date: 2024-10-23 07:03+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bookingor.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2;bookingor__trans\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/include/booking/booking-control.php:135
+#, fuzzy
+#| msgid "Booking Status"
+msgid "Booking Status "
+msgstr "予約ステータス"
+
+#: admin/include/booking/booking-control.php:135
+#, fuzzy
+#| msgid "Update"
+msgid " Updated"
+msgstr "更新"
+
+#: admin/include/booking/booking-control.php:179
+msgid "Error occurred while saving record"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:6
+msgid "Booking"
+msgstr "予約"
+
+#: admin/partials/booking/booking_view.php:17
+#: admin/partials/payment/payment_view.php:27
+#: admin/partials/payment/payment_view.php:170
+msgid "Booking Date"
+msgstr "予約日"
+
+#: admin/partials/booking/booking_view.php:18
+#: admin/partials/customer/customer_view.php:6
+#: admin/partials/customer/customer_view.php:22
+#: admin/partials/notification/notification.php:222
+#: admin/partials/payment/payment_view.php:24
+#: admin/partials/settings/bp_settings.php:939
+msgid "Customer"
+msgstr "顧客"
+
+#: admin/partials/booking/booking_view.php:19
+msgid "Time Slots"
+msgstr "時間帯"
+
+#: admin/partials/booking/booking_view.php:20
+#: admin/partials/services/service_create.php:53
+#: admin/partials/services/service_edit.php:61
+msgid "Assignee"
+msgstr "担当者"
+
+#: admin/partials/booking/booking_view.php:21
+#: public/partials/bookingor-design-1.php:349
+msgid "Time"
+msgstr "時間"
+
+#: admin/partials/booking/booking_view.php:22
+#: admin/partials/payment/payment_view.php:25
+msgid "Service"
+msgstr "サービス"
+
+#: admin/partials/booking/booking_view.php:23
+#: admin/partials/services/service_view.php:27
+msgid "Duration"
+msgstr "期間"
+
+#: admin/partials/booking/booking_view.php:24
+#: admin/partials/payment/payment_view.php:6
+#: admin/partials/settings/bp_settings.php:20
+#: admin/partials/settings/bp_settings.php:150
+msgid "Payment"
+msgstr "支払い"
+
+#: admin/partials/booking/booking_view.php:25
+msgid "Booking Status"
+msgstr "予約ステータス"
+
+#: admin/partials/booking/booking_view.php:85
+#: admin/partials/payment/payment_view.php:116
+msgid "Toggle Dropdown"
+msgstr "ドロップダウンを切り替える"
+
+#: admin/partials/booking/booking_view.php:90
+#: admin/partials/payment/payment_view.php:122
+#: admin/partials/settings/bp_settings.php:74
+msgid "Pending"
+msgstr "保留中"
+
+#: admin/partials/booking/booking_view.php:93
+msgid "In Process"
+msgstr "処理中"
+
+#: admin/partials/booking/booking_view.php:96
+#: admin/partials/settings/bp_settings.php:73
+msgid "Approved"
+msgstr "承認済み"
+
+#: admin/partials/booking/booking_view.php:99
+#: admin/partials/payment/payment_view.php:125
+#: admin/partials/settings/bp_settings.php:76
+msgid "Rejected"
+msgstr "拒否"
+
+#: admin/partials/booking/booking_view.php:102
+msgid "Canceled"
+msgstr "キャンセル済み"
+
+#: admin/partials/business-details/business_details.php:6
+#: admin/partials/settings/bp_settings.php:1347
+msgid "Business Details"
+msgstr "ビジネスの詳細"
+
+#: admin/partials/business-details/business_details.php:15
+msgid "Business Name"
+msgstr "ビジネス名"
+
+#: admin/partials/business-details/business_details.php:27
+#: admin/partials/category/category_create.php:32
+#: admin/partials/category/category_edit.php:23
+#: admin/partials/location/location_create.php:44
+#: admin/partials/location/location_edit.php:44
+#: admin/partials/services/service_create.php:166
+#: admin/partials/services/service_edit.php:154
+#: admin/partials/staff/staff_create.php:140
+#: admin/partials/staff/staff_edit.php:152
+msgid "Upload"
+msgstr "アップロード"
+
+#: admin/partials/business-details/business_details.php:36
+msgid "Business Description"
+msgstr "ビジネスの説明"
+
+#: admin/partials/business-details/business_details.php:37
+msgid "Add Business Description or Details about your Business"
+msgstr "ビジネスの説明またはビジネスの詳細を追加"
+
+#: admin/partials/business-details/business_details.php:49
+msgid "Business Website"
+msgstr "ビジネス ウェブサイト"
+
+#: admin/partials/business-details/business_details.php:50
+msgid "Enter Add Website URL"
+msgstr "ウェブサイトの URL を追加を入力"
+
+#: admin/partials/business-details/business_details.php:62
+#: admin/partials/customer/customer_view.php:88
+#: admin/partials/settings/bp_settings.php:230
+#: admin/partials/staff/staff_create.php:68
+#: admin/partials/staff/staff_edit.php:79
+#: admin/partials/staff/staff_view.php:25
+#: public/partials/include/customer-book.php:24
+#: public/partials/include/customer-book.php:32
+msgid "Email"
+msgstr "メール"
+
+#: admin/partials/business-details/business_details.php:73
+#: admin/partials/customer/customer_view.php:92
+#: admin/partials/location/location_view.php:22
+#: admin/partials/staff/staff_create.php:60
+#: admin/partials/staff/staff_edit.php:71
+#: admin/partials/staff/staff_view.php:26
+#: public/partials/include/customer-book.php:39
+msgid "Phone"
+msgstr "電話"
+
+#: admin/partials/business-details/business_details.php:84
+#: admin/partials/location/location_create.php:64
+#: admin/partials/location/location_edit.php:64
+msgid "Country"
+msgstr "国"
+
+#: admin/partials/business-details/business_details.php:96
+#: admin/partials/location/location_create.php:77
+#: admin/partials/location/location_edit.php:77
+msgid "City"
+msgstr "市区町村"
+
+#: admin/partials/business-details/business_details.php:107
+msgid "Your First Name"
+msgstr "お名前"
+
+#: admin/partials/business-details/business_details.php:119
+msgid "Your Last Name"
+msgstr "姓"
+
+#: admin/partials/business-details/business_details.php:132
+#: admin/partials/settings/bp_settings.php:89
+msgid "Business Hours"
+msgstr "営業時間"
+
+#: admin/partials/business-details/business_details.php:143
+#: admin/partials/staff/staff_create.php:177
+#: admin/partials/staff/staff_edit.php:215
+msgid "Monday"
+msgstr "月曜日"
+
+#: admin/partials/business-details/business_details.php:155
+#: admin/partials/business-details/business_details.php:205
+#: admin/partials/business-details/business_details.php:255
+#: admin/partials/business-details/business_details.php:305
+#: admin/partials/business-details/business_details.php:355
+#: admin/partials/business-details/business_details.php:405
+#: admin/partials/business-details/business_details.php:449
+#: admin/partials/staff/staff_create.php:196
+#: admin/partials/staff/staff_create.php:241
+#: admin/partials/staff/staff_create.php:286
+#: admin/partials/staff/staff_create.php:331
+#: admin/partials/staff/staff_create.php:376
+#: admin/partials/staff/staff_create.php:421
+#: admin/partials/staff/staff_create.php:466
+#: admin/partials/staff/staff_edit.php:233
+#: admin/partials/staff/staff_edit.php:278
+#: admin/partials/staff/staff_edit.php:323
+#: admin/partials/staff/staff_edit.php:368
+#: admin/partials/staff/staff_edit.php:413
+#: admin/partials/staff/staff_edit.php:458
+#: admin/partials/staff/staff_edit.php:503
+#: admin/partials/staff/staff_edit.php:574
+msgid "Add Break Time"
+msgstr "休憩時間を追加"
+
+#: admin/partials/business-details/business_details.php:186
+#: admin/partials/business-details/business_details.php:236
+#: admin/partials/business-details/business_details.php:286
+#: admin/partials/business-details/business_details.php:336
+#: admin/partials/business-details/business_details.php:386
+#: admin/partials/business-details/business_details.php:430
+#: admin/partials/staff/staff_create.php:214
+#: admin/partials/staff/staff_create.php:259
+#: admin/partials/staff/staff_create.php:304
+#: admin/partials/staff/staff_create.php:349
+#: admin/partials/staff/staff_create.php:394
+#: admin/partials/staff/staff_create.php:439
+#: admin/partials/staff/staff_edit.php:252
+#: admin/partials/staff/staff_edit.php:297
+#: admin/partials/staff/staff_edit.php:342
+#: admin/partials/staff/staff_edit.php:387
+#: admin/partials/staff/staff_edit.php:432
+#: admin/partials/staff/staff_edit.php:477
+msgid "Available"
+msgstr "利用可能"
+
+#: admin/partials/business-details/business_details.php:193
+#: admin/partials/staff/staff_create.php:222
+#: admin/partials/staff/staff_edit.php:260
+msgid "Tuesday"
+msgstr "火曜日"
+
+#: admin/partials/business-details/business_details.php:243
+#: admin/partials/staff/staff_create.php:267
+#: admin/partials/staff/staff_edit.php:305
+msgid "Wednesday"
+msgstr "水曜日"
+
+#: admin/partials/business-details/business_details.php:293
+#: admin/partials/staff/staff_create.php:312
+#: admin/partials/staff/staff_edit.php:350
+msgid "Thursday"
+msgstr "木曜日"
+
+#: admin/partials/business-details/business_details.php:343
+#: admin/partials/staff/staff_create.php:357
+#: admin/partials/staff/staff_edit.php:395
+msgid "Friday"
+msgstr "金曜日"
+
+#: admin/partials/business-details/business_details.php:393
+#: admin/partials/staff/staff_create.php:402
+#: admin/partials/staff/staff_edit.php:440
+msgid "Saturday"
+msgstr "土曜日"
+
+#: admin/partials/business-details/business_details.php:437
+#: admin/partials/staff/staff_create.php:447
+#: admin/partials/staff/staff_edit.php:485
+msgid "Sunday"
+msgstr "日曜日"
+
+#: admin/partials/business-details/business_details.php:480
+#: admin/partials/services/service_create.php:353
+#: admin/partials/services/service_edit.php:336
+#: admin/partials/staff/staff_create.php:122
+#: admin/partials/staff/staff_create.php:484
+#: admin/partials/staff/staff_edit.php:527
+msgid "OFF"
+msgstr "休み"
+
+#: admin/partials/business-details/business_details.php:492
+#: admin/partials/notification/notification.php:121
+#: admin/partials/settings/bp_settings.php:8
+msgid "Save"
+msgstr "保存"
+
+#: admin/partials/calendar/calendar_event.php:6
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: admin/partials/category/category_create.php:10
+msgid "Add New category details and information."
+msgstr "新しいカテゴリの詳細と情報を追加します。"
+
+#: admin/partials/category/category_create.php:60
+#: admin/partials/category/category_edit.php:49
+#: admin/partials/location/location_create.php:143
+#: admin/partials/location/location_edit.php:148
+#: admin/partials/services/service_create.php:14
+#: admin/partials/services/service_edit.php:15
+#: admin/partials/staff/staff_edit.php:11
+msgid "Draft"
+msgstr "下書き"
+
+#: admin/partials/category/category_create.php:62
+msgid "Save Category"
+msgstr "カテゴリを保存"
+
+#: admin/partials/category/category_edit.php:7
+msgid "Update Category"
+msgstr "カテゴリを更新"
+
+#: admin/partials/category/category_edit.php:9
+msgid "Update category details and information."
+msgstr "カテゴリの詳細と情報を更新します。"
+
+#: admin/partials/category/category_edit.php:29
+#: admin/partials/category/category_view.php:27
+msgid "Category Name"
+msgstr "カテゴリ名"
+
+#: admin/partials/category/category_edit.php:50
+msgid "update Category"
+msgstr "カテゴリを更新"
+
+#: admin/partials/category/category_view.php:6
+#: admin/partials/notification/notification.php:130
+#: admin/partials/services/service_create.php:26
+#: admin/partials/services/service_edit.php:27
+#: admin/partials/settings/bp_settings.php:1027
+msgid "Category"
+msgstr "カテゴリ"
+
+#: admin/partials/category/category_view.php:8
+msgid "Add Category"
+msgstr "カテゴリを追加"
+
+#: admin/partials/category/category_view.php:26
+msgid "Category Icon"
+msgstr "カテゴリアイコン"
+
+#: admin/partials/category/category_view.php:30
+msgid "Subcategory"
+msgstr "サブカテゴリ"
+
+#: admin/partials/category/category_view.php:32
+#: admin/partials/location/location_view.php:24
+#: admin/partials/services/service_view.php:28
+#: admin/partials/staff/staff_view.php:27
+msgid "Status"
+msgstr "ステータス"
+
+#: admin/partials/category/category_view.php:33
+#: admin/partials/customer/customer_view.php:27
+#: admin/partials/location/location_view.php:25
+#: admin/partials/payment/payment_view.php:32
+#: admin/partials/services/service_view.php:29
+#: admin/partials/staff/staff_view.php:28
+msgid "Action"
+msgstr "アクション"
+
+#: admin/partials/category/category_view.php:66
+#: admin/partials/location/location_view.php:57
+#: admin/partials/services/service_view.php:81
+#: admin/partials/staff/staff_view.php:73
+msgid "Edit"
+msgstr "編集"
+
+#: admin/partials/category/category_view.php:67
+#: admin/partials/location/location_view.php:59
+#: admin/partials/services/service_view.php:84
+#: admin/partials/staff/staff_view.php:77
+msgid "Remove"
+msgstr "削除"
+
+#: admin/partials/customer/customer_view.php:23
+msgid "total Bookings"
+msgstr "予約合計"
+
+#: admin/partials/customer/customer_view.php:24
+msgid "Last Appointment"
+msgstr "最終予約"
+
+#: admin/partials/customer/customer_view.php:25
+msgid "Paid Amount"
+msgstr "支払額"
+
+#: admin/partials/customer/customer_view.php:26
+msgid "Bookingor Login"
+msgstr "予約またはログイン"
+
+#: admin/partials/customer/customer_view.php:64
+#, fuzzy
+#| msgid "Basic Detail"
+msgid "Details"
+msgstr "基本の詳細"
+
+#: admin/partials/customer/customer_view.php:74
+msgid "Customer Info:"
+msgstr "顧客情報:"
+
+#: admin/partials/customer/customer_view.php:79
+msgid "First Name:"
+msgstr "名:"
+
+#: admin/partials/customer/customer_view.php:83
+msgid "Last Name:"
+msgstr "姓:"
+
+#: admin/partials/dashboard/dashboard_view.php:3
+msgid "Dashboard"
+msgstr "ダッシュボード"
+
+#: admin/partials/dashboard/dashboard_view.php:21
+msgid "Total Bookings"
+msgstr "予約合計"
+
+#: admin/partials/dashboard/dashboard_view.php:39
+msgid "Revenue"
+msgstr "収益"
+
+#: admin/partials/dashboard/dashboard_view.php:62
+msgid "Customers"
+msgstr "顧客"
+
+#: admin/partials/dashboard/dashboard_view.php:80
+msgid "Approved Appointment"
+msgstr "承認された予約"
+
+#: admin/partials/dashboard/dashboard_view.php:100
+msgid "Revenue Statistics"
+msgstr "収益統計"
+
+#: admin/partials/location/location_create.php:11
+msgid "Add Location details"
+msgstr "場所の詳細を追加"
+
+#: admin/partials/location/location_create.php:53
+#: admin/partials/location/location_edit.php:53
+msgid "Name"
+msgstr "名前"
+
+#: admin/partials/location/location_create.php:68
+#: admin/partials/location/location_edit.php:68
+msgid "Select Country"
+msgstr "国を選択"
+
+#: admin/partials/location/location_create.php:86
+#: admin/partials/location/location_edit.php:88
+msgid "Phone Number"
+msgstr "電話番号"
+
+#: admin/partials/location/location_create.php:98
+#: admin/partials/location/location_edit.php:99
+#: admin/partials/location/location_view.php:23
+msgid "Address"
+msgstr "住所"
+
+#: admin/partials/location/location_create.php:116
+#: admin/partials/location/location_edit.php:116
+msgid "Latitude"
+msgstr "緯度"
+
+#: admin/partials/location/location_create.php:124
+#: admin/partials/location/location_edit.php:126
+msgid "Longitude"
+msgstr "経度"
+
+#: admin/partials/location/location_create.php:144
+msgid "Save Location"
+msgstr "場所を保存"
+
+#: admin/partials/location/location_edit.php:14
+msgid "Edit Location details"
+msgstr "場所の詳細を編集"
+
+#: admin/partials/location/location_edit.php:22
+#: admin/partials/services/service_create.php:80
+#: admin/partials/services/service_edit.php:86
+#: admin/partials/settings/bp_settings.php:17
+msgid "Basic"
+msgstr "基本"
+
+#: admin/partials/location/location_edit.php:149
+msgid "Update Location"
+msgstr "場所を更新"
+
+#: admin/partials/location/location_view.php:7
+#: admin/partials/notification/notification.php:183
+#: admin/partials/services/service_create.php:95
+#: admin/partials/services/service_create.php:555
+#: admin/partials/services/service_create.php:562
+#: admin/partials/services/service_edit.php:106
+#: admin/partials/services/service_edit.php:496
+#: admin/partials/services/service_edit.php:503
+#: admin/partials/settings/bp_settings.php:1202
+#: admin/partials/staff/staff_create.php:94
+#: admin/partials/staff/staff_edit.php:113
+msgid "Location"
+msgstr "場所"
+
+#: admin/partials/location/location_view.php:9
+msgid "Add Location"
+msgstr "場所を追加"
+
+#: admin/partials/location/location_view.php:21
+#: admin/partials/settings/bp_settings.php:563
+msgid "Title"
+msgstr "タイトル"
+
+#: admin/partials/location/location_view.php:38
+msgid "Activated"
+msgstr "有効"
+
+#: admin/partials/notification/notification.php:7
+#, fuzzy
+#| msgid "Employee Notifications"
+msgid "Email Notifications"
+msgstr "従業員通知"
+
+#: admin/partials/notification/notification.php:19
+#, fuzzy
+#| msgid "Customer"
+msgid "To Customer"
+msgstr "顧客"
+
+#: admin/partials/notification/notification.php:23
+#, fuzzy
+#| msgid "Employee"
+msgid "To Employee"
+msgstr "従業員"
+
+#: admin/partials/notification/notification.php:30
+msgid "Customer Notifications"
+msgstr "顧客通知"
+
+#: admin/partials/notification/notification.php:58
+msgid "Employee Notifications"
+msgstr "従業員通知"
+
+#: admin/partials/notification/notification.php:104
+msgid "Subject"
+msgstr "件名"
+
+#: admin/partials/notification/notification.php:137
+#: admin/partials/settings/bp_settings.php:590
+#: admin/partials/settings/bp_settings.php:802
+msgid "[#category_name]"
+msgstr "[#category_name]"
+
+#: admin/partials/notification/notification.php:146
+#: admin/partials/payment/payment_view.php:212
+#: admin/partials/services/service_view.php:7
+#: admin/partials/settings/bp_settings.php:1084
+#: public/partials/service/service-only.php:54
+msgid "Services"
+msgstr "サービス"
+
+#: admin/partials/notification/notification.php:153
+#, fuzzy
+#| msgid "Currency Symbol"
+msgid "[#currency_symbol]"
+msgstr "通貨記号"
+
+#: admin/partials/notification/notification.php:154
+msgid "[#service_name]"
+msgstr "[#service_name]"
+
+#: admin/partials/notification/notification.php:155
+#: admin/partials/settings/bp_settings.php:606
+#: admin/partials/settings/bp_settings.php:818
+msgid "[#service_cost]"
+msgstr "[#service_cost]"
+
+#: admin/partials/notification/notification.php:156
+#: admin/partials/settings/bp_settings.php:607
+#: admin/partials/settings/bp_settings.php:819
+msgid "[#service_duration]"
+msgstr "[#service_duration]"
+
+#: admin/partials/notification/notification.php:157
+msgid "[#service_duration_type]"
+msgstr "[#service_duration_type]"
+
+#: admin/partials/notification/notification.php:158
+msgid "[#status]"
+msgstr "[#status]"
+
+#: admin/partials/notification/notification.php:167
+msgid "Extra"
+msgstr "追加"
+
+#: admin/partials/notification/notification.php:173
+#: admin/partials/settings/bp_settings.php:623
+#: admin/partials/settings/bp_settings.php:835
+msgid "[#extra_name]"
+msgstr "[#extra_name]"
+
+#: admin/partials/notification/notification.php:174
+#: admin/partials/settings/bp_settings.php:624
+#: admin/partials/settings/bp_settings.php:836
+msgid "[#extra_cost]"
+msgstr "[#ext ra_cost]"
+
+#: admin/partials/notification/notification.php:175
+#: admin/partials/settings/bp_settings.php:625
+#: admin/partials/settings/bp_settings.php:837
+msgid "[#extra_duration]"
+msgstr "[#extra_duration]"
+
+#: admin/partials/notification/notification.php:190
+msgid "[#location_name]"
+msgstr "[#location_name]"
+
+#: admin/partials/notification/notification.php:191
+msgid "[#location_country]"
+msgstr "[#location_country]"
+
+#: admin/partials/notification/notification.php:192
+#: admin/partials/settings/bp_settings.php:638
+#: admin/partials/settings/bp_settings.php:850
+msgid "[#location_city]"
+msgstr "[#location_city]"
+
+#: admin/partials/notification/notification.php:193
+#: admin/partials/settings/bp_settings.php:640
+#: admin/partials/settings/bp_settings.php:852
+msgid "[#location_address]"
+msgstr "[#location_address]"
+
+#: admin/partials/notification/notification.php:194
+#: admin/partials/settings/bp_settings.php:639
+#: admin/partials/settings/bp_settings.php:851
+msgid "[#location_phone]"
+msgstr "[#location_phone]"
+
+#: admin/partials/notification/notification.php:203
+#: admin/partials/payment/payment_view.php:26
+msgid "Employee"
+msgstr "従業員"
+
+#: admin/partials/notification/notification.php:210
+#: admin/partials/settings/bp_settings.php:655
+#: admin/partials/settings/bp_settings.php:867
+msgid "[#staff_first_name]"
+msgstr "[#staff_first_name]"
+
+#: admin/partials/notification/notification.php:211
+#: admin/partials/settings/bp_settings.php:656
+#: admin/partials/settings/bp_settings.php:868
+msgid "[#staff_last_name]"
+msgstr "[#staff_last_name]"
+
+#: admin/partials/notification/notification.php:212
+#: admin/partials/settings/bp_settings.php:657
+#: admin/partials/settings/bp_settings.php:869
+msgid "[#staff_email]"
+msgstr "[#staff_email]"
+
+#: admin/partials/notification/notification.php:213
+#: admin/partials/settings/bp_settings.php:658
+#: admin/partials/settings/bp_settings.php:870
+msgid "[#staff_phone]"
+msgstr "[#staff_phone]"
+
+#: admin/partials/notification/notification.php:229
+#: admin/partials/settings/bp_settings.php:675
+#: admin/partials/settings/bp_settings.php:886
+msgid "[#customer_first_name]"
+msgstr "[#customer_first_name]"
+
+#: admin/partials/notification/notification.php:230
+#: admin/partials/settings/bp_settings.php:676
+#: admin/partials/settings/bp_settings.php:887
+msgid "[#customer_last_name]"
+msgstr "[#customer_last_name]"
+
+#: admin/partials/notification/notification.php:231
+#: admin/partials/settings/bp_settings.php:677
+#: admin/partials/settings/bp_settings.php:888
+msgid "[#customer_phone]"
+msgstr "[#customer_phone]"
+
+#: admin/partials/notification/notification.php:232
+#: admin/partials/settings/bp_settings.php:678
+#: admin/partials/settings/bp_settings.php:679
+#: admin/partials/settings/bp_settings.php:889
+msgid "[#customer_email]"
+msgstr "[#customer_email]"
+
+#: admin/partials/notification/notification.php:241
+msgid "Appointment"
+msgstr "予約"
+
+#: admin/partials/notification/notification.php:247
+msgid "[#book_start_time]"
+msgstr "[#book_start_time]"
+
+#: admin/partials/notification/notification.php:248
+msgid "[#book_end_time]"
+msgstr "[#book_end_time]"
+
+#: admin/partials/notification/notification.php:249
+msgid "[#book_date]"
+msgstr "[#book_date]"
+
+#: admin/partials/notification/notification.php:250
+msgid "[#book_payment_method]"
+msgstr "[#book_payment_method]"
+
+#: admin/partials/notification/notification.php:251
+msgid "[#book_paid_amount]"
+msgstr "[#book_paid_amount]"
+
+#: admin/partials/notification/notification.php:260
+msgid "Business"
+msgstr "ビジネス"
+
+#: admin/partials/notification/notification.php:266
+msgid "[#business_name]"
+msgstr "[#business_name]"
+
+#: admin/partials/notification/notification.php:267
+msgid "[#business_email]"
+msgstr "[#business_email]"
+
+#: admin/partials/notification/notification.php:268
+msgid "[#business_phone]"
+msgstr "[#business_phone]"
+
+#: admin/partials/notification/notification.php:269
+msgid "[#business_website]"
+msgstr "[#business_website]"
+
+#: admin/partials/payment/payment_view.php:23
+msgid "Payment Date"
+msgstr "支払い日付"
+
+#: admin/partials/payment/payment_view.php:28
+msgid "Amount"
+msgstr "金額"
+
+#: admin/partials/payment/payment_view.php:29
+#: admin/partials/payment/payment_view.php:267
+msgid "Due"
+msgstr "支払期限"
+
+#: admin/partials/payment/payment_view.php:30
+#: admin/partials/payment/payment_view.php:249
+msgid "Paid"
+msgstr "支払済み"
+
+#: admin/partials/payment/payment_view.php:31
+msgid "Payment Status"
+msgstr "支払い状況"
+
+#: admin/partials/payment/payment_view.php:128
+msgid "Completed"
+msgstr "完了"
+
+#: admin/partials/payment/payment_view.php:163
+#: public/partials/include/customer-book.php:70
+msgid "New York"
+msgstr "ニューヨーク"
+
+#: admin/partials/payment/payment_view.php:174
+msgid "Employee Name"
+msgstr "従業員名"
+
+#: admin/partials/payment/payment_view.php:182
+msgid "CUSTOMER"
+msgstr "顧客"
+
+#: admin/partials/payment/payment_view.php:194
+msgid "PAYMENT"
+msgstr "支払い"
+
+#: admin/partials/payment/payment_view.php:196
+#: public/partials/include/customer-book.php:74
+msgid "Date:"
+msgstr "日付:"
+
+#: admin/partials/payment/payment_view.php:199
+msgid "Method:"
+msgstr "方法:"
+
+#: admin/partials/payment/payment_view.php:208
+msgid "Order Summary"
+msgstr "注文概要"
+
+#: admin/partials/payment/payment_view.php:222
+msgid "Discount"
+msgstr "割引"
+
+#: admin/partials/payment/payment_view.php:231
+#: admin/partials/services/service_create.php:222
+#: admin/partials/services/service_edit.php:205
+msgid "Tax"
+msgstr "税金"
+
+#: admin/partials/payment/payment_view.php:240
+msgid "Subtotal"
+msgstr "小計"
+
+#: admin/partials/payment/payment_view.php:276
+#: public/partials/include/customer-book.php:118
+msgid "Total"
+msgstr "合計"
+
+#: admin/partials/services/service_create.php:8
+#: admin/partials/services/service_view.php:8
+msgid "Add Services"
+msgstr "サービスを追加"
+
+#: admin/partials/services/service_create.php:15
+#: admin/partials/services/service_edit.php:16
+#: admin/partials/staff/staff_create.php:10
+#: admin/partials/staff/staff_edit.php:12
+msgid "Publish"
+msgstr "公開"
+
+#: admin/partials/services/service_create.php:31
+#: admin/partials/services/service_create.php:568
+#: admin/partials/services/service_edit.php:34
+#: admin/partials/services/service_edit.php:509
+msgid "Select Category"
+msgstr "カテゴリを選択"
+
+#: admin/partials/services/service_create.php:84
+#: admin/partials/services/service_edit.php:90
+msgid " Price & Duration"
+msgstr "価格と期間"
+
+#: admin/partials/services/service_create.php:89
+#: admin/partials/services/service_create.php:465
+#: admin/partials/services/service_edit.php:95
+#: admin/partials/services/service_edit.php:410
+msgid "Add Extra's"
+msgstr "追加機能を追加"
+
+#: admin/partials/services/service_create.php:92
+#: admin/partials/services/service_edit.php:103
+msgid "Advance Settings"
+msgstr "詳細設定"
+
+#: admin/partials/services/service_create.php:104
+msgid "ADD Service"
+msgstr "サービスを追加"
+
+#: admin/partials/services/service_create.php:111
+#: admin/partials/services/service_edit.php:123
+msgid "Service Name"
+msgstr "サービス名"
+
+#: admin/partials/services/service_create.php:112
+#: admin/partials/services/service_edit.php:124
+msgid "Only add one Service Name"
+msgstr "サービス名は 1 つだけ追加"
+
+#: admin/partials/services/service_create.php:121
+msgid "Service Title"
+msgstr "サービス タイトル"
+
+#: admin/partials/services/service_create.php:125
+msgid ""
+"Service Title display on the booking form where customer can able to book "
+"service"
+msgstr ""
+"サービス タイトルは、顧客がサービスを予約できる予約フォームに表示されます"
+
+#: admin/partials/services/service_create.php:134
+#: admin/partials/services/service_create.php:143
+#: admin/partials/services/service_edit.php:133
+msgid "Service Description"
+msgstr "サービスの説明"
+
+#: admin/partials/services/service_create.php:138
+#: admin/partials/services/service_edit.php:137
+msgid "Write some info about Services"
+msgstr "サービスに関する情報を記入します"
+
+#: admin/partials/services/service_create.php:147
+msgid ""
+"Service Description is a small text that display on blow in service Title."
+msgstr ""
+"サービスの説明は、サービス タイトルの下に表示される小さなテキストです。"
+
+#: admin/partials/services/service_create.php:156
+#: admin/partials/services/service_edit.php:144
+msgid "Service Icon"
+msgstr "サービス アイコン"
+
+#: admin/partials/services/service_create.php:179
+#: admin/partials/services/service_edit.php:167
+msgid "Price and Duration"
+msgstr "価格と期間"
+
+#: admin/partials/services/service_create.php:186
+#: admin/partials/services/service_edit.php:174
+msgid "Cost"
+msgstr "コスト"
+
+#: admin/partials/services/service_create.php:187
+#: admin/partials/services/service_edit.php:175
+msgid "cost of services"
+msgstr "サービスのコスト"
+
+#: admin/partials/services/service_create.php:200
+#: admin/partials/services/service_edit.php:187
+msgid "Service Cost"
+msgstr "サービス コスト"
+
+#: admin/partials/services/service_create.php:205
+#: admin/partials/services/service_edit.php:191
+msgid ""
+"Fixed Cost of your service that you are offering.if you want to change the "
+"currency or symbol goto settings or link on blow"
+msgstr ""
+"提供しているサービスの固定コスト。通貨または記号を変更する場合は、設定に移動"
+"するか、下のリンクをクリックしてください"
+
+#: admin/partials/services/service_create.php:208
+#: admin/partials/services/service_edit.php:193
+msgid "Change Currency"
+msgstr "通貨の変更"
+
+#: admin/partials/services/service_create.php:235
+#: admin/partials/services/service_edit.php:218
+msgid "Service Tax"
+msgstr "サービス税"
+
+#: admin/partials/services/service_create.php:239
+#: admin/partials/services/service_edit.php:221
+msgid "Add taxes to your service By default tax is off"
+msgstr "サービスに税金を追加します。デフォルトでは税金はオフになっています"
+
+#: admin/partials/services/service_create.php:246
+msgid "Set Service Capacity Limit"
+msgstr "サービス容量制限の設定"
+
+#: admin/partials/services/service_create.php:247
+msgid "Set a limit of space/size can book this service"
+msgstr "このサービスを予約できるスペース/サイズの制限を設定します"
+
+#: admin/partials/services/service_create.php:256
+#: admin/partials/services/service_edit.php:238
+msgid "Single"
+msgstr "シングル"
+
+#: admin/partials/services/service_create.php:262
+msgid "Minimum Limit"
+msgstr "最小制限"
+
+#: admin/partials/services/service_create.php:266
+msgid "Maximum Limit"
+msgstr "最大制限"
+
+#: admin/partials/services/service_create.php:275
+#: admin/partials/services/service_edit.php:256
+msgid "Capacity Limit"
+msgstr "容量制限"
+
+#: admin/partials/services/service_create.php:280
+#: admin/partials/services/service_edit.php:260
+msgid "Set How many people can book the same time"
+msgstr "同時に予約できる人数を設定します"
+
+#: admin/partials/services/service_create.php:281
+#: admin/partials/services/service_edit.php:261
+msgid "Usage:"
+msgstr "使用方法:"
+
+#: admin/partials/services/service_create.php:283
+#: admin/partials/services/service_edit.php:263
+msgid "Group Booking"
+msgstr "グループ予約"
+
+#: admin/partials/services/service_create.php:284
+#: admin/partials/services/service_edit.php:264
+msgid "Session Group"
+msgstr "セッション グループ"
+
+#: admin/partials/services/service_create.php:285
+#: admin/partials/services/service_edit.php:265
+msgid "Seats Limit Booking"
+msgstr "座席制限予約"
+
+#: admin/partials/services/service_create.php:287
+#: admin/partials/services/service_edit.php:267
+msgid "Note"
+msgstr "注"
+
+#: admin/partials/services/service_create.php:288
+#: admin/partials/services/service_edit.php:268
+msgid ""
+"Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
+"customer can book max 2 slots"
+msgstr ""
+
+#: admin/partials/services/service_create.php:298
+#: admin/partials/services/service_edit.php:278
+msgid "Total Service Duration"
+msgstr "サービスの合計期間"
+
+#: admin/partials/services/service_create.php:324
+msgid " Add time in minutes or hours"
+msgstr "時間を分または時間単位で追加します"
+
+#: admin/partials/services/service_create.php:331
+msgid "Pick Service Duration"
+msgstr "サービス期間の選択"
+
+#: admin/partials/services/service_create.php:335
+msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgstr "期間を分、時間、日次、週次で設定します"
+
+#: admin/partials/services/service_create.php:342
+#: admin/partials/services/service_edit.php:325
+msgid "Start Time Slot Increments"
+msgstr "開始タイム スロットの増分"
+
+#: admin/partials/services/service_create.php:343
+#: admin/partials/services/service_edit.php:326
+msgid "Time slot space of service is total number of slots available"
+msgstr "サービスのタイム スロット スペースは、利用可能なスロットの合計数です"
+
+#: admin/partials/services/service_create.php:367
+#: admin/partials/services/service_edit.php:351
+msgid "Time Slot After Every"
+msgstr "タイム スロットの間隔"
+
+#: admin/partials/services/service_create.php:396
+msgid "Time Slot Increment"
+msgstr "タイム スロットの増分"
+
+#: admin/partials/services/service_create.php:400
+msgid "Time Slot increment base on duration that you set in above"
+msgstr "上記で設定した期間に基づくタイム スロットの増分"
+
+#: admin/partials/services/service_create.php:406
+#: admin/partials/services/service_edit.php:380
+msgid "Buffer Time"
+msgstr "バッファ時間"
+
+#: admin/partials/services/service_create.php:407
+#: admin/partials/services/service_edit.php:381
+msgid ""
+"Service Duration time period between the start Service and the finished."
+msgstr "サービス開始から終了までのサービス期間。"
+
+#: admin/partials/services/service_create.php:412
+#: admin/partials/services/service_edit.php:386
+msgid "Before Buffer Time"
+msgstr "バッファ時間前"
+
+#: admin/partials/services/service_create.php:428
+#: admin/partials/services/service_edit.php:392
+msgid "After Buffer Time"
+msgstr "バッファ時間後"
+
+#: admin/partials/services/service_create.php:449
+msgid "Service Buffer Time"
+msgstr "サービス バッファ時間"
+
+#: admin/partials/services/service_create.php:453
+msgid "Buffer is padding time allow user before and after service"
+msgstr "バッファは、サービス前後にユーザーが利用できるパディング時間です"
+
+#: admin/partials/services/service_create.php:470
+#: admin/partials/services/service_edit.php:416
+msgid "Add Extra"
+msgstr "追加"
+
+#: admin/partials/services/service_create.php:480
+#: admin/partials/services/service_edit.php:431
+msgid "Advance Service Settings"
+msgstr "高度なサービス設定"
+
+#: admin/partials/services/service_create.php:488
+#: admin/partials/services/service_edit.php:440
+msgid "wooCommerce Product Name "
+msgstr "wooCommerce 製品名"
+
+#: admin/partials/services/service_create.php:489
+#: admin/partials/services/service_edit.php:441
+msgid "Add WooCommerce product name to use WooCommerce payment"
+msgstr "WooCommerce 支払いを使用するために WooCommerce 製品名を追加します"
+
+#: admin/partials/services/service_create.php:504
+#: admin/partials/services/service_edit.php:463
+msgid "Minimum Time Required Before Book"
+msgstr "予約前に必要な最小時間"
+
+#: admin/partials/services/service_create.php:505
+#: admin/partials/services/service_edit.php:464
+msgid ""
+"Set Minimum time for customer to book before the booking time near to Start"
+msgstr "開始時刻近くまでに顧客が予約できる最小時間を設定します"
+
+#: admin/partials/services/service_create.php:526
+msgid "Minimum Time Required Before Cancel Booking"
+msgstr "予約をキャンセルする前に必要な最小時間"
+
+#: admin/partials/services/service_create.php:527
+msgid "Set time for a Customer to cancel the booking before start"
+msgstr "開始前に顧客が予約をキャンセルできる時間を設定します"
+
+#: admin/partials/services/service_create.php:563
+#: admin/partials/services/service_edit.php:504
+msgid "Add service location for service"
+msgstr "サービスのサービス場所を追加します"
+
+#: admin/partials/services/service_edit.php:10
+msgid "Edit Services"
+msgstr "サービスの編集"
+
+#: admin/partials/services/service_edit.php:116
+msgid "Edit Service"
+msgstr "サービスの編集"
+
+#: admin/partials/services/service_edit.php:228
+msgid "Limit Booking"
+msgstr "予約の制限"
+
+#: admin/partials/services/service_edit.php:229
+msgid "Total number of space available can book this service"
+msgstr "このサービスを予約できる利用可能なスペースの合計数"
+
+#: admin/partials/services/service_edit.php:244
+msgid "Minimum Space"
+msgstr "最小スペース"
+
+#: admin/partials/services/service_edit.php:248
+msgid "Maximum Space"
+msgstr "最大スペース"
+
+#: admin/partials/services/service_edit.php:320
+msgid "Add time in minutes or hours"
+msgstr "分または時間単位で時間を追加"
+
+#: admin/partials/services/service_edit.php:476
+msgid "Cancel Booking"
+msgstr "予約のキャンセル"
+
+#: admin/partials/services/service_edit.php:477
+msgid "Set the time to Customer can cancel booking the before booking start"
+msgstr "予約開始前に顧客が予約をキャンセルできる時間を設定します"
+
+#: admin/partials/services/service_view.php:24
+msgid "Services Name"
+msgstr "サービス名"
+
+#: admin/partials/services/service_view.php:25
+msgid "category Name"
+msgstr "カテゴリ名"
+
+#: admin/partials/services/service_view.php:26
+#: public/partials/bookingor-design-2.php:161
+#: public/partials/service/bookingor-woocommerce-service.php:49
+msgid "Price"
+msgstr "価格"
+
+#: admin/partials/settings/bp_settings.php:5
+msgid "Settings"
+msgstr "設定"
+
+#: admin/partials/settings/bp_settings.php:23
+msgid "Email Settings"
+msgstr "メール設定"
+
+#: admin/partials/settings/bp_settings.php:26
+msgid "Integration"
+msgstr "統合"
+
+#: admin/partials/settings/bp_settings.php:29
+msgid "Role Settings"
+msgstr "ロール設定"
+
+#: admin/partials/settings/bp_settings.php:32
+msgid "UI Design Settings"
+msgstr "UI デザイン設定"
+
+#: admin/partials/settings/bp_settings.php:41
+msgid "Basic Settings"
+msgstr "基本設定"
+
+#: admin/partials/settings/bp_settings.php:48
+msgid "Default Time Slot Increment Length"
+msgstr "デフォルトのタイム スロット増分の長さ"
+
+#: admin/partials/settings/bp_settings.php:68
+msgid "Default Appointment Status"
+msgstr "デフォルトの予約ステータス"
+
+#: admin/partials/settings/bp_settings.php:75
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: admin/partials/settings/bp_settings.php:77
+msgid "Terminate"
+msgstr "終了"
+
+#: admin/partials/settings/bp_settings.php:84
+msgid "Set Weekly Time Sheet"
+msgstr "週単位のタイムシートの設定"
+
+#: admin/partials/settings/bp_settings.php:99
+msgid "Duration Conversion"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:104
+#, fuzzy
+#| msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgid "Convert Duration (eg. Minutes to Hours)"
+msgstr "期間を分、時間、日次、週次で設定します"
+
+#: admin/partials/settings/bp_settings.php:105
+#, fuzzy
+#| msgid "Total Service Duration"
+msgid "Do not Convert Duration"
+msgstr "サービスの合計期間"
+
+#: admin/partials/settings/bp_settings.php:112
+msgid "Date Format"
+msgstr "日付形式"
+
+#: admin/partials/settings/bp_settings.php:123
+msgid "Mon, Date, Year (short Dae)"
+msgstr "月、日、年 (短い Dae)"
+
+#: admin/partials/settings/bp_settings.php:124
+msgid "Week Month Date, Year (Long Date)"
+msgstr "週 月 日、年 (長い日付)"
+
+#: admin/partials/settings/bp_settings.php:131
+msgid "Time Format"
+msgstr "時刻形式"
+
+#: admin/partials/settings/bp_settings.php:136
+#: admin/partials/settings/bp_settings.php:137
+msgid "Hour"
+msgstr "時間"
+
+#: admin/partials/settings/bp_settings.php:155
+msgid "Payment Settings"
+msgstr "支払い設定"
+
+#: admin/partials/settings/bp_settings.php:160
+msgid "Currency"
+msgstr "通貨"
+
+#: admin/partials/settings/bp_settings.php:177
+msgid "Currency Symbol"
+msgstr "通貨記号"
+
+#: admin/partials/settings/bp_settings.php:191
+msgid "Currency Format"
+msgstr "通貨形式"
+
+#: admin/partials/settings/bp_settings.php:206
+msgid "Currency Decimal"
+msgstr "通貨小数"
+
+#: admin/partials/settings/bp_settings.php:237
+msgid "Email Setup"
+msgstr "メール設定"
+
+#: admin/partials/settings/bp_settings.php:256
+msgid "Sender Email"
+msgstr "送信者メール"
+
+#: admin/partials/settings/bp_settings.php:268
+msgid "Sender Name"
+msgstr "送信者名"
+
+#: admin/partials/settings/bp_settings.php:278
+msgid "Test Email Wp Mail"
+msgstr "テストメール Wp メール"
+
+#: admin/partials/settings/bp_settings.php:288
+msgid "Integrations"
+msgstr "統合"
+
+#: admin/partials/settings/bp_settings.php:296
+msgid "PayPal"
+msgstr "PayPal"
+
+#: admin/partials/settings/bp_settings.php:299
+msgid "Stripe"
+msgstr "Stripe"
+
+#: admin/partials/settings/bp_settings.php:302
+msgid "Google Calender"
+msgstr "Google カレンダー"
+
+#: admin/partials/settings/bp_settings.php:305
+msgid "Zoom"
+msgstr "Zoom"
+
+#: admin/partials/settings/bp_settings.php:308
+msgid "Google Maps"
+msgstr "Google マップ"
+
+#: admin/partials/settings/bp_settings.php:311
+msgid "woocommerce"
+msgstr "woocommerce"
+
+#: admin/partials/settings/bp_settings.php:322
+msgid "Paypal Stand box API"
+msgstr "Paypal Stand box API"
+
+#: admin/partials/settings/bp_settings.php:329
+#: admin/partials/settings/bp_settings.php:365
+#: admin/partials/settings/bp_settings.php:403
+#: admin/partials/settings/bp_settings.php:439
+#: admin/partials/settings/bp_settings.php:478
+#: admin/partials/settings/bp_settings.php:517
+#: admin/partials/settings/bp_settings.php:531
+#: admin/partials/settings/bp_settings.php:545
+#: admin/partials/settings/bp_settings.php:751
+#: admin/partials/settings/bp_settings.php:968
+#: admin/partials/settings/bp_settings.php:997
+#: admin/partials/settings/bp_settings.php:1034
+#: admin/partials/settings/bp_settings.php:1091
+#: admin/partials/settings/bp_settings.php:1173
+#: admin/partials/settings/bp_settings.php:1209
+#: admin/partials/settings/bp_settings.php:1245
+#: admin/partials/settings/bp_settings.php:1282
+#: admin/partials/settings/bp_settings.php:1318
+#: admin/partials/settings/bp_settings.php:1354
+msgid "Disabled"
+msgstr "無効"
+
+#: admin/partials/settings/bp_settings.php:336
+#: admin/partials/settings/bp_settings.php:372
+msgid "Paypal Public Key"
+msgstr "Paypal 公開キー"
+
+#: admin/partials/settings/bp_settings.php:344
+#: admin/partials/settings/bp_settings.php:380
+msgid "Paypal Secret Key"
+msgstr "Paypal 秘密キー"
+
+#: admin/partials/settings/bp_settings.php:358
+msgid "Paypal Live API"
+msgstr "Paypal Live API"
+
+#: admin/partials/settings/bp_settings.php:396
+msgid "Stripe Stand box API"
+msgstr "Stripe Stand box API"
+
+#: admin/partials/settings/bp_settings.php:410
+#: admin/partials/settings/bp_settings.php:446
+msgid "Stripe Public Key"
+msgstr "Stripe 公開キー"
+
+#: admin/partials/settings/bp_settings.php:418
+#: admin/partials/settings/bp_settings.php:454
+msgid "Stripe Secret Key"
+msgstr "Stripe 秘密キー"
+
+#: admin/partials/settings/bp_settings.php:432
+msgid "Stripe Live API"
+msgstr "Stripe Live API"
+
+#: admin/partials/settings/bp_settings.php:471
+msgid "Google Calendar API"
+msgstr "Google カレンダー API"
+
+#: admin/partials/settings/bp_settings.php:485
+msgid "Client ID"
+msgstr "クライアント ID"
+
+#: admin/partials/settings/bp_settings.php:493
+msgid "Client Secret Key"
+msgstr "クライアント秘密キー"
+
+#: admin/partials/settings/bp_settings.php:501
+msgid "Redirect URI"
+msgstr "リダイレクト URI"
+
+#: admin/partials/settings/bp_settings.php:509
+msgid "Enable Google Meet"
+msgstr "Google Meet を有効にする"
+
+#: admin/partials/settings/bp_settings.php:523
+msgid "Add Attendee to Google Calendar"
+msgstr "Google カレンダーに参加者を追加"
+
+#: admin/partials/settings/bp_settings.php:537
+msgid "Customer view other Attendees"
+msgstr "顧客が他の参加者を表示"
+
+#: admin/partials/settings/bp_settings.php:554
+msgid "Google Calender Preview Setting"
+msgstr "Google カレンダープレビュー設定"
+
+#: admin/partials/settings/bp_settings.php:571
+msgid "Description"
+msgstr "説明"
+
+#: admin/partials/settings/bp_settings.php:591
+#: admin/partials/settings/bp_settings.php:803
+msgid "[#subcategory_name]"
+msgstr "[#subcategory_name]"
+
+#: admin/partials/settings/bp_settings.php:605
+#: admin/partials/settings/bp_settings.php:817
+msgid "[#Service_name]"
+msgstr "[#Service_name]"
+
+#: admin/partials/settings/bp_settings.php:608
+#: admin/partials/settings/bp_settings.php:820
+msgid "[#service_tax]"
+msgstr "[#service_tax]"
+
+#: admin/partials/settings/bp_settings.php:609
+#: admin/partials/settings/bp_settings.php:821
+msgid "[#service_discount]"
+msgstr "[#service_discount]"
+
+#: admin/partials/settings/bp_settings.php:610
+#: admin/partials/settings/bp_settings.php:822
+msgid "[#padding_start_time]"
+msgstr "[#padding_start_time]"
+
+#: admin/partials/settings/bp_settings.php:641
+#: admin/partials/settings/bp_settings.php:853
+msgid "[#zip_code]"
+msgstr "[#zip_code]"
+
+#: admin/partials/settings/bp_settings.php:659
+#: admin/partials/settings/bp_settings.php:871
+msgid "[#staff_about]"
+msgstr "[#staff_about]"
+
+#: admin/partials/settings/bp_settings.php:660
+#: admin/partials/settings/bp_settings.php:872
+msgid "[#staff_image]"
+msgstr "[#staff_image]"
+
+#: admin/partials/settings/bp_settings.php:674
+msgid "[#customer_name]"
+msgstr "[#customer_name]"
+
+#: admin/partials/settings/bp_settings.php:693
+#: admin/partials/settings/bp_settings.php:903
+msgid "[#appointment_name]"
+msgstr "[#appointment_name]"
+
+#: admin/partials/settings/bp_settings.php:694
+#: admin/partials/settings/bp_settings.php:904
+msgid "[#appointment_phone]"
+msgstr "[#appointment_phone]"
+
+#: admin/partials/settings/bp_settings.php:695
+#: admin/partials/settings/bp_settings.php:696
+#: admin/partials/settings/bp_settings.php:905
+#: admin/partials/settings/bp_settings.php:906
+msgid "[#appointment_email]"
+msgstr "[#appointment_email]"
+
+#: admin/partials/settings/bp_settings.php:720
+msgid "Google Map API"
+msgstr "Google Map API"
+
+#: admin/partials/settings/bp_settings.php:727
+msgid "API Key"
+msgstr "API キー"
+
+#: admin/partials/settings/bp_settings.php:744
+msgid "woocommerce Payment"
+msgstr "woocommerce 支払い"
+
+#: admin/partials/settings/bp_settings.php:758
+msgid "Default Page"
+msgstr "デフォルト ページ"
+
+#: admin/partials/settings/bp_settings.php:763
+msgid "Cart"
+msgstr "カート"
+
+#: admin/partials/settings/bp_settings.php:764
+msgid "Checkout"
+msgstr "チェックアウト"
+
+#: admin/partials/settings/bp_settings.php:774
+msgid "Woocommcerce Additional Data"
+msgstr "Woocommcerce 追加データ"
+
+#: admin/partials/settings/bp_settings.php:783
+msgid "Meta Data"
+msgstr "メタデータ"
+
+#: admin/partials/settings/bp_settings.php:932
+msgid "User Role Settings"
+msgstr "ユーザー ロール設定"
+
+#: admin/partials/settings/bp_settings.php:942
+#: admin/partials/settings/bp_settings.php:1166
+#: admin/partials/staff/staff_view.php:8
+msgid "Staff"
+msgstr "スタッフ"
+
+#: admin/partials/settings/bp_settings.php:953
+msgid "Customer Role Settings"
+msgstr "顧客ロール設定"
+
+#: admin/partials/settings/bp_settings.php:960
+msgid "Create an Wordpress Bookingor Account when Customer booking"
+msgstr "顧客予約時に WordPress 予約またはアカウントを作成"
+
+#: admin/partials/settings/bp_settings.php:982
+msgid "Staff Role Settings"
+msgstr "スタッフ ロール設定"
+
+#: admin/partials/settings/bp_settings.php:989
+msgid "Allow Staff to create an Wordpress Bookingor Account"
+msgstr "スタッフが WordPress 予約またはアカウントを作成できるようにする"
+
+#: admin/partials/settings/bp_settings.php:1017
+msgid "Design Settings"
+msgstr "デザイン設定"
+
+#: admin/partials/settings/bp_settings.php:1041
+msgid "Category Required"
+msgstr "必須のカテゴリ"
+
+#: admin/partials/settings/bp_settings.php:1049
+msgid "Category Label"
+msgstr "カテゴリ ラベル"
+
+#: admin/partials/settings/bp_settings.php:1057
+msgid "Category Position"
+msgstr "カテゴリの位置"
+
+#: admin/partials/settings/bp_settings.php:1065
+msgid "Show Categry Images/Icons"
+msgstr "カテゴリ画像/アイコンを表示"
+
+#: admin/partials/settings/bp_settings.php:1070
+#: admin/partials/settings/bp_settings.php:1151
+msgid "Images"
+msgstr "画像"
+
+#: admin/partials/settings/bp_settings.php:1072
+#: admin/partials/settings/bp_settings.php:1153
+msgid "Icons"
+msgstr "アイコン"
+
+#: admin/partials/settings/bp_settings.php:1098
+msgid "Service Required"
+msgstr "必須のサービス"
+
+#: admin/partials/settings/bp_settings.php:1106
+msgid "Show Service Description in Services"
+msgstr "サービスにサービスの説明を表示"
+
+#: admin/partials/settings/bp_settings.php:1114
+msgid "Show Service Price in Services"
+msgstr "サービスにサービスの価格を表示"
+
+#: admin/partials/settings/bp_settings.php:1122
+msgid "Show Service Duration in Services"
+msgstr "サービスにサービスの期間を表示"
+
+#: admin/partials/settings/bp_settings.php:1130
+msgid "Show Service Capacity in Services"
+msgstr "サービスにサービスの容量を表示"
+
+#: admin/partials/settings/bp_settings.php:1138
+msgid "Service Label"
+msgstr "サービス ラベル"
+
+#: admin/partials/settings/bp_settings.php:1146
+msgid "Show Service Images/Icons"
+msgstr "サービス画像/アイコンを表示"
+
+#: admin/partials/settings/bp_settings.php:1180
+msgid "Staff Required"
+msgstr "必須のスタッフ"
+
+#: admin/partials/settings/bp_settings.php:1188
+msgid "Staff Label"
+msgstr "スタッフ ラベル"
+
+#: admin/partials/settings/bp_settings.php:1216
+msgid "location Required"
+msgstr "必須の場所"
+
+#: admin/partials/settings/bp_settings.php:1224
+msgid "Location Label"
+msgstr "場所ラベル"
+
+#: admin/partials/settings/bp_settings.php:1238
+msgid "Date and Time"
+msgstr "日付と時刻"
+
+#: admin/partials/settings/bp_settings.php:1252
+msgid "Time Required"
+msgstr "必須の時間"
+
+#: admin/partials/settings/bp_settings.php:1260
+msgid "Date Time Label"
+msgstr "日付と時刻ラベル"
+
+#: admin/partials/settings/bp_settings.php:1275
+msgid "Customer Details"
+msgstr "顧客の詳細"
+
+#: admin/partials/settings/bp_settings.php:1289
+msgid "Customer Details Required"
+msgstr "必須の顧客の詳細"
+
+#: admin/partials/settings/bp_settings.php:1297
+#: admin/partials/settings/bp_settings.php:1333
+msgid "Customer Details Label"
+msgstr "顧客の詳細ラベル"
+
+#: admin/partials/settings/bp_settings.php:1311
+msgid "Customer Payment"
+msgstr "顧客の支払い"
+
+#: admin/partials/settings/bp_settings.php:1325
+msgid "Customer Payment Required"
+msgstr "顧客の支払い必須"
+
+#: admin/partials/settings/bp_settings.php:1361
+msgid "Show Business Logo"
+msgstr "ビジネス ロゴを表示"
+
+#: admin/partials/settings/bp_settings.php:1369
+#, fuzzy
+#| msgid "Business Description"
+msgid "Show Business Description"
+msgstr "ビジネスの説明"
+
+#: admin/partials/settings/bp_settings.php:1377
+msgid "Show Business Name"
+msgstr "ビジネス名を表示"
+
+#: admin/partials/settings/bp_settings.php:1385
+msgid "Show Business Phone Number"
+msgstr "ビジネス電話番号を表示"
+
+#: admin/partials/settings/bp_settings.php:1393
+msgid "Show Business Email"
+msgstr "ビジネス メールを表示"
+
+#: admin/partials/settings/bp_settings.php:1407
+msgid "Sidebar Background Color"
+msgstr "サイドバーの背景色"
+
+#: admin/partials/settings/bp_settings.php:1408
+#: admin/partials/settings/bp_settings.php:1419
+#: admin/partials/settings/bp_settings.php:1430
+#: admin/partials/settings/bp_settings.php:1441
+#: admin/partials/settings/bp_settings.php:1451
+#: admin/partials/settings/bp_settings.php:1462
+#: admin/partials/settings/bp_settings.php:1473
+#: admin/partials/settings/bp_settings.php:1484
+msgid "Set predefined or use website fonts"
+msgstr "定義済みのフォントを設定するか、ウェブサイトのフォントを使用します"
+
+#: admin/partials/settings/bp_settings.php:1418
+msgid "Sidebar Text Color"
+msgstr "サイドバーのテキストの色"
+
+#: admin/partials/settings/bp_settings.php:1429
+msgid "Sidebar Text Active Color"
+msgstr "サイドバーのテキストのアクティブ色"
+
+#: admin/partials/settings/bp_settings.php:1440
+msgid "Border Color"
+msgstr "境界線の色"
+
+#: admin/partials/settings/bp_settings.php:1450
+msgid "Continue Button Background:"
+msgstr "続行ボタンの背景:"
+
+#: admin/partials/settings/bp_settings.php:1461
+msgid "Continue Button Text Color:"
+msgstr "続行ボタンのテキストの色:"
+
+#: admin/partials/settings/bp_settings.php:1472
+msgid "Back Button Background:"
+msgstr "戻るボタンの背景:"
+
+#: admin/partials/settings/bp_settings.php:1483
+msgid "Back Button Text Color:"
+msgstr "戻るボタンのテキストの色:"
+
+#: admin/partials/settings/bp_settings.php:1494
+#: admin/partials/settings/bp_settings.php:1505
+msgid "Continue Button Text:"
+msgstr "続行ボタンのテキスト:"
+
+#: admin/partials/settings/bp_settings.php:1495
+msgid "Set Text for Continue Button"
+msgstr "続行ボタンのテキストを設定"
+
+#: admin/partials/settings/bp_settings.php:1506
+msgid "Set Text for Back Button"
+msgstr "戻るボタンのテキストを設定"
+
+#: admin/partials/staff/staff_create.php:5
+#: admin/partials/staff/staff_create.php:37
+#: admin/partials/staff/staff_view.php:9
+#, fuzzy
+#| msgid "Staff"
+msgid "Add Staff"
+msgstr "スタッフ"
+
+#: admin/partials/staff/staff_create.php:19
+#: admin/partials/staff/staff_edit.php:21
+msgid "Basic Detail"
+msgstr "基本の詳細"
+
+#: admin/partials/staff/staff_create.php:22
+#: admin/partials/staff/staff_edit.php:24
+msgid "Working Hours"
+msgstr "勤務時間"
+
+#: admin/partials/staff/staff_create.php:25
+#: admin/partials/staff/staff_edit.php:27
+msgid "Special Days"
+msgstr "特別な日"
+
+#: admin/partials/staff/staff_create.php:28
+#: admin/partials/staff/staff_edit.php:30
+msgid "Holidays"
+msgstr "休日"
+
+#: admin/partials/staff/staff_create.php:44
+#: admin/partials/staff/staff_edit.php:48
+#, fuzzy
+#| msgid "First Name"
+msgid "Staff First Name"
+msgstr "名"
+
+#: admin/partials/staff/staff_create.php:52
+#: admin/partials/staff/staff_edit.php:56
+#, fuzzy
+#| msgid "Last Name"
+msgid "Staff Last Name"
+msgstr "姓"
+
+#: admin/partials/staff/staff_create.php:76
+#: admin/partials/staff/staff_edit.php:94
+msgid "Assign Service"
+msgstr "サービスの割り当て"
+
+#: admin/partials/staff/staff_create.php:112
+msgid "Wordpress Login:"
+msgstr "Wordpress ログイン:"
+
+#: admin/partials/staff/staff_create.php:131
+#: admin/partials/staff/staff_edit.php:136
+#, fuzzy
+#| msgid "Add Member Image"
+msgid "Add Staff Image"
+msgstr "メンバーの画像を追加"
+
+#: admin/partials/staff/staff_create.php:147
+#: admin/partials/staff/staff_edit.php:178
+msgid "Tag Line"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:155
+#: admin/partials/staff/staff_edit.php:192
+msgid "About"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:169
+#: admin/partials/staff/staff_edit.php:206
+msgid "Working Hour Schedule"
+msgstr "勤務時間スケジュール"
+
+#: admin/partials/staff/staff_create.php:497
+#: admin/partials/staff/staff_edit.php:540
+msgid "Special Day"
+msgstr "特別な日"
+
+#: admin/partials/staff/staff_create.php:502
+#: admin/partials/staff/staff_edit.php:596
+msgid "Add Special Days"
+msgstr "特別な日を追加"
+
+#: admin/partials/staff/staff_create.php:510
+#: admin/partials/staff/staff_edit.php:604
+msgid "Holiday"
+msgstr "休日"
+
+#: admin/partials/staff/staff_edit.php:5
+#, fuzzy
+#| msgid "Staff"
+msgid "Edit Staff"
+msgstr "スタッフ"
+
+#: admin/partials/staff/staff_edit.php:41
+#, fuzzy
+#| msgid "Edit Location details"
+msgid "Edit Staff Details"
+msgstr "場所の詳細を編集"
+
+#: admin/partials/staff/staff_edit.php:170
+msgid "Signout from Google"
+msgstr "Google からサインアウト"
+
+#: admin/partials/staff/staff_edit.php:556
+msgid "Dates"
+msgstr "日付"
+
+#: admin/partials/staff/staff_view.php:24
+#, fuzzy
+#| msgid "Profile"
+msgid "Staff Profile"
+msgstr "プロフィール"
+
+#: admin/partials/staff/staff_view.php:56
+msgid "activated"
+msgstr "アクティブ化"
+
+#: admin/partials/templates/design-templates.php:3
+msgid "Design Templates"
+msgstr "デザイン テンプレート"
+
+#: admin/partials/templates/design-templates.php:15
+msgid "Template 1"
+msgstr "テンプレート 1"
+
+#: admin/partials/templates/design-templates.php:16
+msgid ""
+" This Template has a Location, Services and Staff booking a landing page, "
+"you can turn off location or staff base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:17
+msgid "[BOOKINGOR_DESIGN_1]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:25
+msgid "Template 2"
+msgstr "テンプレート 2"
+
+#: admin/partials/templates/design-templates.php:26
+msgid ""
+" This Template has category services and location on a landing page. You can "
+"turn off category or location base on your needs."
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:27
+msgid "[BOOKINGOR_DESIGN_2]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:35
+msgid "Template 3"
+msgstr "テンプレート 3"
+
+#: admin/partials/templates/design-templates.php:36
+msgid ""
+" This Template has a step by step booking allow to make booking in process "
+"way. you can turn off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:37
+msgid "[BOOKINGOR_DESIGN_3]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:45
+msgid "Template 4"
+msgstr "テンプレート 4"
+
+#: admin/partials/templates/design-templates.php:46
+msgid ""
+"This Template has a a progress bar with step by step booking. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:47
+msgid "[BOOKINGOR_DESIGN_4]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:55
+msgid "Template 5"
+msgstr "テンプレート 5"
+
+#: admin/partials/templates/design-templates.php:56
+msgid ""
+"This Template has unique slider calendar with select option. if you don't "
+"have any images of services or category it best way to use it. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:57
+msgid "[BOOKINGOR_DESIGN_5]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:65
+msgid "Template 6"
+msgstr "テンプレート 6"
+
+#: admin/partials/templates/design-templates.php:66
+msgid ""
+"This Template has a single service  booking form with location. if you want "
+"to show only one services then youse services or category ID"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:67
+msgid "[BOOKINGOR_DESIGN_6]"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:97
+msgid "Must Select a Location"
+msgstr "場所を選択する必要があります"
+
+#: public/partials/bookingor-design-1.php:184
+#: public/partials/bookingor-design-2.php:166
+#: public/partials/bookingor-design-3.php:204
+#: public/partials/bookingor-design-4.php:147
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:53
+#: public/partials/service/bookingor-woocommerce-service.php:54
+#: public/partials/service/service-only.php:35
+msgid "min"
+msgstr "最小"
+
+#: public/partials/bookingor-design-1.php:188
+#: public/partials/bookingor-design-2.php:170
+#: public/partials/bookingor-design-3.php:208
+#: public/partials/bookingor-design-4.php:151
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:57
+#: public/partials/service/bookingor-woocommerce-service.php:58
+#: public/partials/service/service-only.php:39
+msgid "max"
+msgstr "最大"
+
+#: public/partials/bookingor-design-1.php:192
+#: public/partials/bookingor-design-2.php:174
+#: public/partials/bookingor-design-4.php:155
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:61
+#: public/partials/service/bookingor-woocommerce-service.php:62
+#: public/partials/service/service-only.php:43
+msgid "apply"
+msgstr "適用"
+
+#: public/partials/bookingor-design-1.php:206
+#: public/partials/bookingor-design-2.php:196
+#: public/partials/bookingor-design-3.php:233
+#: public/partials/bookingor-design-4.php:75
+#: public/partials/bookingor-design-6.php:103
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:76
+#: public/partials/service/bookingor-woocommerce-service.php:76
+msgid "Select a "
+msgstr "選択"
+
+#: public/partials/bookingor-design-1.php:207
+#: public/partials/bookingor-design-2.php:197
+#: public/partials/bookingor-design-3.php:234
+#: public/partials/bookingor-design-4.php:169
+#: public/partials/bookingor-design-6.php:104
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:77
+#: public/partials/service/bookingor-woocommerce-service.php:77
+msgid "No "
+msgstr "いいえ"
+
+#: public/partials/bookingor-design-1.php:207
+#: public/partials/bookingor-design-2.php:197
+#: public/partials/bookingor-design-4.php:169
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:77
+#: public/partials/service/bookingor-woocommerce-service.php:77
+msgid "Try another"
+msgstr "別のものを試す"
+
+#: public/partials/bookingor-design-1.php:278
+#: public/partials/bookingor-design-2.php:272
+msgid "Must Select a employee"
+msgstr "従業員を選択する必要があります"
+
+#: public/partials/bookingor-design-1.php:346
+#: public/partials/bookingor-design-2.php:337
+#: public/partials/bookingor-design-3.php:459
+#: public/partials/bookingor-design-4.php:415
+#: public/partials/bookingor-design-6.php:180
+msgid "Must Select a Time"
+msgstr "時間を選択する必要があります"
+
+#: public/partials/bookingor-design-1.php:366
+#: public/partials/bookingor-design-2.php:357
+#: public/partials/bookingor-design-3.php:478
+#: public/partials/bookingor-design-4.php:436
+#: public/partials/bookingor-design-5.php:187
+#: public/partials/bookingor-design-6.php:199
+msgid "Book"
+msgstr "予約"
+
+#: public/partials/bookingor-design-2.php:72
+#: public/partials/bookingor-design-3.php:303
+msgid "Must Select a "
+msgstr "選択する必要があります"
+
+#: public/partials/bookingor-design-2.php:340
+#: public/partials/bookingor-design-3.php:462
+#: public/partials/bookingor-design-4.php:418
+#: public/partials/bookingor-design-6.php:183
+msgid "Pick Time"
+msgstr "選択時間"
+
+#: public/partials/bookingor-design-3.php:143
+msgid "Done"
+msgstr "完了"
+
+#: public/partials/bookingor-design-3.php:165
+#: public/partials/bookingor-design-5.php:114
+#: public/partials/bookingor-design-5.php:129
+#: public/partials/bookingor-design-5.php:143
+#: public/partials/bookingor-design-5.php:163
+msgid "Select "
+msgstr "選択"
+
+#: public/partials/bookingor-design-3.php:212
+msgid "Apply"
+msgstr "適用"
+
+#: public/partials/bookingor-design-3.php:234
+msgid "Try Another. Services Not Found"
+msgstr "別のサービスを試す。サービスが見つかりません"
+
+#: public/partials/bookingor-design-3.php:288
+#: public/partials/bookingor-design-3.php:351
+#: public/partials/bookingor-design-3.php:435
+msgid "Continue"
+msgstr "続行"
+
+#: public/partials/bookingor-design-3.php:348
+#: public/partials/bookingor-design-3.php:432
+#: public/partials/bookingor-design-3.php:474
+msgid "Back"
+msgstr "戻る"
+
+#: public/partials/bookingor-design-3.php:365
+#: public/partials/bookingor-design-4.php:318
+msgid "Search "
+msgstr "検索 "
+
+#: public/partials/bookingor-design-4.php:168
+msgid " Select a "
+msgstr " 選択してください "
+
+#: public/partials/bookingor-design-4.php:253
+msgid "Please Select a "
+msgstr "選択してください "
+
+#: public/partials/bookingor-design-5.php:120
+#: public/partials/bookingor-design-5.php:135
+#: public/partials/bookingor-design-5.php:155
+#: public/partials/bookingor-design-5.php:168
+#: public/partials/bookingor-design-5.php:176
+msgid "Must Select "
+msgstr "選択する必要があります "
+
+#: public/partials/bookingor-design-6.php:104
+msgid " Try another"
+msgstr "別のサービスを試す"
+
+#: public/partials/include/customer-book.php:9
+msgid "First Name"
+msgstr "名"
+
+#: public/partials/include/customer-book.php:16
+msgid "Last Name"
+msgstr "姓"
+
+#: public/partials/include/customer-book.php:63
+msgid "Employee:"
+msgstr "従業員:"
+
+#: public/partials/include/customer-book.php:64
+msgid "Jhon Doe"
+msgstr "Jhon Doe"
+
+#: public/partials/include/customer-book.php:69
+msgid "Location:"
+msgstr "場所:"
+
+#: public/partials/include/customer-book.php:78
+msgid "Time:"
+msgstr "時間:"
+
+#: public/partials/include/customer-book.php:83
+msgid "Service:"
+msgstr "サービス:"
+
+#: public/partials/include/customer-book.php:96
+msgid "Extra:"
+msgstr "追加:"
+
+#: public/partials/include/customer-book.php:107
+msgid "SubTotal"
+msgstr "小計"
+
+#: public/partials/include/customer-book.php:140
+msgid "Confirm Book"
+msgstr "予約の確認"
+
+#: public/partials/include/customer-payment.php:14
+msgid "Pay On visit"
+msgstr ""
+
+#: public/partials/include/customer-payment.php:26
+#, fuzzy
+#| msgid "Customer Payment"
+msgid "Confirm Payment"
+msgstr "顧客の支払い"
+
+#: public/partials/include/customer-thankyou.php:11
+msgid "Thank you"
+msgstr "ありがとうございます"
+
+#: public/partials/include/customer-thankyou.php:12
+msgid "Booking Confirmed"
+msgstr "予約が確定しました"
+
+#: public/partials/include/customer-thankyou.php:16
+msgid "Add to Google Calendar"
+msgstr "Google カレンダーに追加"
+
+#: public/partials/include/customer-thankyou.php:17
+msgid "Add to Outlook Calendar"
+msgstr "Outlook カレンダーに追加"
+
+#: public/partials/include/customer-thankyou.php:18
+msgid "Add to Yahoo Calendar"
+msgstr "Yahoo カレンダーに追加"
+
+#: public/partials/include/customer-thankyou.php:19
+msgid "Add to iCal"
+msgstr "iCal に追加"
+
+#: public/partials/service/service-only.php:58
+msgid "No Services Try another"
+msgstr "サービスなし 別のサービスを試す"
+
+#. Plugin Name of the plugin/theme
+#, fuzzy
+#| msgid "Booking"
+msgid "Bookingor"
+msgstr "予約"
+
+#. Plugin URI of the plugin/theme
+#. Author URI of the plugin/theme
+msgid "https://bookingor.com"
+msgstr "https://bookingor.com"
+
+#. Description of the plugin/theme
+msgid ""
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for  any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "The Creative Next"
+msgstr "The Creative Next"
+
+#~ msgid "Order Date"
+#~ msgstr "注文日"
+
+#~ msgid "Business Category"
+#~ msgstr "ビジネス カテゴリ"
+
+#~ msgid "Health Care"
+#~ msgstr "ヘルスケア"
+
+#~ msgid "E Commerce"
+#~ msgstr "E コマース"
+
+#~ msgid "Marketing"
+#~ msgstr "マーケティング"
+
+#~ msgid "Real Estate"
+#~ msgstr "不動産"
+
+#~ msgid ""
+#~ "If this service have any parent category turn to Yes and Select category"
+#~ msgstr ""
+#~ "このサービスに親カテゴリがある場合は、[はい] を選択してカテゴリを選択"
+
+#~ msgid "Translate"
+#~ msgstr "翻訳"
+
+#~ msgid "City Name"
+#~ msgstr "市区町村名"
+
+#~ msgid "[#service_description]"
+#~ msgstr "[#service_description]"
+
+#~ msgid "[#service_deposit]"
+#~ msgstr "[#service_deposit]"
+
+#~ msgid "[#service_deposit_type]"
+#~ msgstr "[#service_deposit_type]"
+
+#~ msgid "[#timeslot_length]"
+#~ msgstr "[#timeslot_length]"
+
+#~ msgid "[#service_slot_increment]"
+#~ msgstr "[#service_slot_increment]"
+
+#~ msgid "[#padding_before]"
+#~ msgstr "[#padding_before]"
+
+#~ msgid "[#padding_after]"
+#~ msgstr "[#padding_after]"
+
+#~ msgid "[#service_capacity_min]"
+#~ msgstr "[#service_capacity_min]"
+
+#~ msgid "[#service_capacity_max]"
+#~ msgstr "[#service_capacity_max]"
+
+#~ msgid "[#recurring_status]"
+#~ msgstr "[#recurring_status]"
+
+#~ msgid "[#recurring_type]"
+#~ msgstr "[#recurring_type]"
+
+#~ msgid "[#recurring_payment]"
+#~ msgstr "[#recurring_payment]"
+
+#~ msgid "[#business_address]"
+#~ msgstr "[#business_address]"
+
+#~ msgid "Max Quantity"
+#~ msgstr "最大数量"
+
+#~ msgid "Hourly"
+#~ msgstr "時間単位"
+
+#~ msgid "Day"
+#~ msgstr "日"
+
+#~ msgid "Week"
+#~ msgstr "週"
+
+#~ msgid "Learn More"
+#~ msgstr "詳細"
+
+#~ msgid "Set Booking Limit for each Customer"
+#~ msgstr "顧客ごとに予約制限を設定します"
+
+#~ msgid "Total number customer can book the services at the time"
+#~ msgstr "その時点で顧客がサービスを予約できる合計数"
+
+#~ msgid "Minimum LImit"
+#~ msgstr "最小制限"
+
+#~ msgid "$"
+#~ msgstr "$"
+
+#~ msgid "Extra Duration"
+#~ msgstr "追加期間"
+
+#~ msgid "Staff Hours"
+#~ msgstr "スタッフの時間数"
+
+#~ msgid "Location Hours"
+#~ msgstr "場所の時間数"
+
+#~ msgid "Use Each Service Hour"
+#~ msgstr "各サービス時間の使用"
+
+#~ msgid "SMTP Host"
+#~ msgstr "SMTP ホスト"
+
+#~ msgid "SMTP Port"
+#~ msgstr "SMTP ポート"
+
+#~ msgid "SMTP Source"
+#~ msgstr "SMTP ソース"
+
+#~ msgid "Email Name"
+#~ msgstr "メール名"
+
+#~ msgid "Password"
+#~ msgstr "パスワード"
+
+#~ msgid "Test Email SMTP"
+#~ msgstr "テストメール SMTP"
+
+#~ msgid "Extra Required"
+#~ msgstr "追加必須"
+
+#~ msgid "Extra Label"
+#~ msgstr "追加ラベル"
+
+#~ msgid "Repeat"
+#~ msgstr "繰り返し"
+
+#~ msgid "Repeat Required"
+#~ msgstr "繰り返し必須"
+
+#~ msgid "Repeat Label"
+#~ msgstr "繰り返しラベル"
+
+#, fuzzy
+#~| msgid "Customer Details"
+#~ msgid "Customer Dashboard"
+#~ msgstr "顧客の詳細"
+
+#, fuzzy
+#~| msgid "Dashboard"
+#~ msgid "Staff Dashboard"
+#~ msgstr "ダッシュボード"
+
+#~ msgid "Login"
+#~ msgstr "ログイン"
+
+#~ msgid "Bookingor Staff"
+#~ msgstr "予約またはスタッフ"
+
+#~ msgid "Bookingor Customer"
+#~ msgstr "予約または顧客"
+
+#~ msgid "Bring with you"
+#~ msgstr "同伴者"
+
+#~ msgid "Profile"
+#~ msgstr "プロフィール"
+
+#~ msgid "Logout"
+#~ msgstr "ログアウト"
+
+#~ msgid "Bookings"
+#~ msgstr "予約"
+
+#~ msgid "staff"
+#~ msgstr "スタッフ"
+
+#~ msgid "Slots"
+#~ msgstr "スロット"
+
+#~ msgid "Payment Method"
+#~ msgstr "支払い方法"
+
+#~ msgid "Reschedule"
+#~ msgstr "再スケジュール"
+
+#~ msgid "Edit Team Member"
+#~ msgstr "チーム メンバーの編集"
+
+#~ msgid "Change Password"
+#~ msgstr "パスワードの変更"
+
+#~ msgid "Update"
+#~ msgstr "更新"
+
+#~ msgid "ADD"
+#~ msgstr "追加"
+
+#~ msgid "VAT(TAX)"
+#~ msgstr "VAT(税)"
+
+#~ msgid "Pay"
+#~ msgstr "支払い"
+
+#~ msgid "Deposit Amount"
+#~ msgstr "デポジット額"
+
+#~ msgid "Due Amount"
+#~ msgstr "未払い額"
+
+#, fuzzy
+#~| msgid "PayPal"
+#~ msgid "payPal"
+#~ msgstr "PayPal"
+
+#~ msgid "Must Select a Extra Item"
+#~ msgstr "追加項目を選択する必要があります"
+
+#~ msgid "Skip"
+#~ msgstr "スキップ"
+
+#, fuzzy
+#~| msgid "Change Password"
+#~ msgid "Forget Password"
+#~ msgstr "パスワードの変更"
+
+#, fuzzy
+#~| msgid "Password"
+#~ msgid "Reset Password"
+#~ msgstr "パスワード"
+
+#~ msgid "Work Hours"
+#~ msgstr "勤務時間"
+
+#~ msgid " Booking"
+#~ msgstr " 予約"
+
+#~ msgid "Member First Name"
+#~ msgstr "メンバーの名"
+
+#~ msgid "Member Last Name"
+#~ msgstr "メンバーの姓"
+
+#~ msgid "Add Member Image"
+#~ msgstr "メンバーの画像を追加"
+
+#~ msgid "Bookingor Pro"
+#~ msgstr "Bookingor Pro"
+
+#~ msgid "Read Documentation"
+#~ msgstr "ドキュメントを読む"
+
+#~ msgid "Disable"
+#~ msgstr "無効"
+
+#~ msgid "Test Email"
+#~ msgstr "テストメール"
+
+#~ msgid "Add More Duration"
+#~ msgstr "期間の追加"
+
+#~ msgid "Service duration Total Length"
+#~ msgstr "サービス期間の合計の長さ"
+
+#~ msgid "Minimum Time Before Book"
+#~ msgstr "予約前の最小時間予約"
+
+#~ msgid "0 hour"
+#~ msgstr "0 時間"
+
+#~ msgid "1 hour"
+#~ msgstr "1 時間"
+
+#~ msgid "2 hour"
+#~ msgstr "2 時間"
+
+#~ msgid "3 hour"
+#~ msgstr "3 時間"
+
+#~ msgid "4 hour"
+#~ msgstr "4 時間"
+
+#~ msgid "5 hour"
+#~ msgstr "5 時間"
+
+#~ msgid "Set calendar Style"
+#~ msgstr "カレンダー スタイルの設定"
+
+#~ msgid "30 Days Full Calendar"
+#~ msgstr "30 日間のフル カレンダー"
+
+#~ msgid "Slider Calendar"
+#~ msgstr "スライダー カレンダー"
+
+#~ msgid "Time zone display"
+#~ msgstr "タイム ゾーンの表示"
+
+#~ msgid "Automatically detect your invitee's time zone"
+#~ msgstr "招待者のタイムゾーンを自動的に検出"
+
+#~ msgid "Lock the timezone (best for in-person events)"
+#~ msgstr "タイムゾーンをロック (対面イベントに最適)"
+
+#~ msgid "Booking Days"
+#~ msgstr "予約日"
+
+#~ msgid "Add Team Member"
+#~ msgstr "チーム メンバーの追加"
+
+#~ msgid "Preview"
+#~ msgstr "プレビュー"
+
+#~ msgid "Assign Staff Services"
+#~ msgstr "スタッフ サービスの割り当て"
+
+#~ msgid "Team"
+#~ msgstr "チーム"
+
+#~ msgid "Add Member"
+#~ msgstr "メンバーの追加"
+
+#~ msgid "Member Profile"
+#~ msgstr "メンバー プロフィール"
+
+#~ msgid " This Template has a booking form with a booking button"
+#~ msgstr "このテンプレートには、予約ボタンのある予約フォームがあります"
+
+#~ msgid "you"
+#~ msgstr "あなた"
+
+#~ msgid "Select a service"
+#~ msgstr "サービスを選択"
+
+#~ msgid "View"
+#~ msgstr "表示"
+
+#~ msgid "User Name or Email"
+#~ msgstr "ユーザー名またはメール"
+
+#~ msgid "Lost Your Password ?"
+#~ msgstr "パスワードを忘れましたか?"
+
+#~ msgid "Payment Type"
+#~ msgstr "支払いタイプ"

@@ -1,0 +1,152 @@
+=== Booking Appointment and Schedule Booking Calendar - Bookingor ===
+Contributors: BOOKINGOR  
+Tags: appointment, booking, booking system, calendar, scheduling
+Requires at least: 3.4 
+Tested up to: 6.7
+Donate link: https://bookingor.com
+Stable tag: 1.0.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Bookingor is a Best Booking System for Appointment and Booking Management. Unlimited Schedule Appointment Calendar events, Automated scheduling
+== Description ==
+
+**Bookingor** is your all-in-one solution for handling appointments and bookings directly from your WordPress site. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+
+Its has modern six UI design Templates, responsive designs, and robust feature set ensure that managing bookings is intuitive and stress-free. Whether you need flexible service hours, buffer times, schedules a demo or advanced customization, Bookingor has the tools to fit your business perfectly.
+
+Bookingor goes beyond basic scheduling by integrating advanced tools like search services, search locations, price filters, and both grid and list view layouts, giving your clients the power to find and book what they need quickly. The plugin also automates scheduling, reminders, and notifications, ensuring you never miss an appointment or follow-up.
+
+We’re committed to providing top-notch support to help you make the most of our plugin. From step-by-step documentation to helpful video tutorials, you’ll find everything you need to get started. If you encounter challenges or require tailored assistance, our responsive support team is here to help. Visit our Bookingor Support Page to access resources or submit a ticket, or live chat.
+
+
+Elevate your appointment and reservation system with Bookingor all-in-one appointment plugin designed to simplify and automate scheduling for businesses across various industries.
+
+==Bookingor Useful For:==
+[Salons Services](https://beauty.bookingor.com)
+- Salon professionals enjoy features like automated reminders, ensuring clients show up on time; payment integrations to secure timely payments; and location-based services for better customer convenience.
+**Beauty Salons:** Facials, Skin Care, Waxing, Eyebrow Shaping, Eyelash Extensions, Makeup Services
+**Nail Salons:** Manicures, Pedicures, Gel Nails, Acrylic Nails, Nail Art, Nail Treatments
+**Spa Salons:** Massages, Body Treatments, Aromatherapy, Reflexology, Hot Stone Therapy, Sauna and Steam Room Services
+[**Barber Shops:**](https://barber.bookingor.com) Men's Haircuts, Beard Trimming, Shaving, Men's Grooming Services
+**Medical Spas (Med Spas):** Botox, Laser Hair Removal, Skin Rejuvenation, Chemical Peels, Acne Treatments, Non-Surgical Facelifts
+**Bridal and Event Salons:** Wedding Makeup, Bridal Hair Styling, Event Makeup, Special Occasion Hair Styling
+**Tanning Salons:** Spray Tanning, Tanning Beds, Sunless Tanning, UV Tanning
+
+==Schedule a Demo and Meetings==
+**Product Demos:** Software Demos, App Demos, SaaS Platform Demos, Technology Product Demos
+**Service Demos:** Consultation Demos, Marketing Strategy Demos, Design Service Demos, Content Creation Demos
+**Business Meetings:** Corporate Meeting Demos, Client Meeting Demos, Team Collaboration Tool Demos, Project Management Software Demos
+**Sales and Marketing Meetings:** CRM Software Demos, Sales Pipeline Demos, Marketing Automation Tool Demos, Lead Generation Platform Demos
+**Web Conferencing & Communication:** Video Conference Software Demos, Virtual Meeting Room Demos, Webinars & Online Meeting Demos, Remote Collaboration Tools Demos
+**HR and Recruitment Meetings:** HR Software Demos, Applicant Tracking System Demos, Employee Onboarding Platform Demos, Recruitment Management System Demos
+**Customer Support Meetings:** Helpdesk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
+
+**Consultants & Professionals**
+coaches, lawyers, psychologists, accountants
+- Bookingor's recurring appointments bring financial stability, while group booking options help consultants cater to more clients simultaneously. Integrations with video conferencing tools simplify remote consultations.
+
+==Healthcare Providers==
+- Manage your booking with service categories, and break times in schedules. Customize services to meet your patients' unique needs while automating your workflows.
+
+**Healthcare:** Healthcare Providers,  Medical Center,  Pediatrician, Cardiologists, Neurologists, Dermatologists, Orthopedic Doctors, Gynecologists, Oncologist, Psychiatrists, Dentist
+**Clinics:** Private, General, Specialist, Urgent Care Clinic, Wellness Clinic, IVF Clinic, Pain Management Clinic, Mental Health Clinic, Cosmetic Surgery Clinic, Speech Therapy Clinic, Occupational Therapy Clinic, Dental Clinic
+**Hospitals:** General Hospital, Specialist Hospital, Pediatric Hospital, Cardiac Hospital, Psychiatric Hospital, Oncology Hospital
+
+
+**Education & Training**
+- Teachers love Bookingors availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
+
+**Fitness & Wellness Centers**
+ (yoga studios, personal trainers, gyms)
+- Make booking effortless with 24/7 online scheduling and offer incentives through discount coupons. Automate notifications to ensure clients never miss a session.
+
+
+**General Services**
+ (photographers, caterers, auto services)
+- Bookingor ensures your services are always available with 24/7 online booking forms. Use staff and location-based scheduling for greater flexibility.
+
+
+
+**Key Features:**
+- Customizable booking forms and appointment schedules
+- Search Services
+- Search Locations
+- Services List and Grid view
+- Price filters (min and max)
+- Calendars UI Designs: 30 days and Slider Calendar
+- Payment Woocommcerce integration for transactions
+- Six Mobile-friendly design Templates, ensuring clients can book on any device
+- Flexible service and category management
+- Email notifications and reminders for bookings
+
+**Ideal for:**
+- Any business that requires efficient scheduling, Book a Demo, Appointment, Reservation 
+
+== Installation ==
+
+1. **Upload the Plugin Files:**
+   Upload the `bookingor.zip` file to your WordPress site via the "Plugins" menu or unzip the file and upload it to the `/wp-content/plugins/` directory.
+
+2. **Activate the Plugin:**
+   Go to **Plugins** in your WordPress dashboard, find Bookingor, and click **Activate**.
+
+3. **Configure Bookingor Settings:**
+   Once activated, navigate to the **Bookingor** menu in your WordPress admin panel to configure the plugin settings, add services, set up booking forms, and customize the booking experience for your customers.
+
+
+= Where can I get Bookingor docs? =
+
+[https://bookingor.com/docs/](https://bookingor.com/docs/)
+
+
+== Screenshots ==
+
+1. Booking Appointment Demo 1
+2. Booking Appointment Demo 2
+3. Booking Appointment Demo 3
+4. Booking Appointment Demo 4
+
+
+
+== Frequently Asked Questions ==
+
+= How do I add a new service? =
+To add a new service, go to the **Services** section in the Bookingor dashboard, click on **Add New Service**, fill in the details (service name, duration, price, etc.), and save.
+
+= Can I book with payment Woocommcerce? =
+Yes! Bookingor supports woocommcerce payment Checkout. Simply create a product and match it with your preferred service in the service section.
+
+
+
+= Is Bookingor mobile-friendly? =
+Absolutely! Bookingor is designed with a responsive layout, ensuring that both you and your clients have an optimal experience on mobile devices.
+
+### Third-party Services
+
+This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to auto-detect the user's country based on their IP address. This feature is used to initialize country-specific settings, such as phone number input.
+
+- [Terms of Use](https://ipinfo.io/terms)
+- [Privacy Policy](https://ipinfo.io/privacy)
+
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release of Bookingor plugin.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+This is the first stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+
+== License ==
+
+This plugin is licensed under the GPLv2 or later license. You are free to modify, distribute, and use the plugin for personal or commercial purposes, provided you adhere to the license terms.
+
+
+== Support ==
+
+For support or any issues, please visit our [support page] or contact us at [Bookingor](https://bookingor.com/contact).

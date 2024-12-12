@@ -1,0 +1,2547 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookingor\n"
+"POT-Creation-Date: 2024-11-12 04:01+0500\n"
+"PO-Revision-Date: 2024-11-12 04:01+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bookingor.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/include/booking/booking-control.php:134
+msgid "Booking Status "
+msgstr "حالة الحجز "
+
+#: admin/include/booking/booking-control.php:134
+#, fuzzy
+#| msgid "Update"
+msgid " Updated"
+msgstr "تحديث"
+
+#: admin/include/booking/booking-control.php:178
+msgid "Error occurred while saving record"
+msgstr ""
+
+#: admin/partials/booking/booking_view.php:9
+msgid "Booking"
+msgstr "الحجز"
+
+#: admin/partials/booking/booking_view.php:20
+#: admin/partials/payment/payment_view.php:30
+#: admin/partials/payment/payment_view.php:173
+msgid "Booking Date"
+msgstr "تاريخ الحجز"
+
+#: admin/partials/booking/booking_view.php:21
+#: admin/partials/customer/customer_view.php:9
+#: admin/partials/customer/customer_view.php:25
+#: admin/partials/notification/notification.php:225
+#: admin/partials/payment/payment_view.php:27
+#: admin/partials/settings/bp_settings.php:942
+msgid "Customer"
+msgstr "العميل"
+
+#: admin/partials/booking/booking_view.php:22
+msgid "Time Slots"
+msgstr "الفترات الزمنية"
+
+#: admin/partials/booking/booking_view.php:23
+#: admin/partials/services/service_create.php:55
+#: admin/partials/services/service_edit.php:64
+msgid "Assignee"
+msgstr "المُعيَّن"
+
+#: admin/partials/booking/booking_view.php:24
+#: public/partials/bookingor-design-1.php:297
+msgid "Time"
+msgstr "الوقت"
+
+#: admin/partials/booking/booking_view.php:25
+#: admin/partials/payment/payment_view.php:28
+msgid "Service"
+msgstr "الخدمة"
+
+#: admin/partials/booking/booking_view.php:26
+#: admin/partials/services/service_view.php:30
+msgid "Duration"
+msgstr "المدة"
+
+#: admin/partials/booking/booking_view.php:27
+#: admin/partials/payment/payment_view.php:9
+#: admin/partials/settings/bp_settings.php:23
+#: admin/partials/settings/bp_settings.php:153
+msgid "Payment"
+msgstr "الدفع"
+
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
+msgstr "حالة الحجز"
+
+#: admin/partials/booking/booking_view.php:88
+#: admin/partials/payment/payment_view.php:119
+msgid "Toggle Dropdown"
+msgstr "تبديل القائمة المنسدلة"
+
+#: admin/partials/booking/booking_view.php:93
+#: admin/partials/payment/payment_view.php:125
+#: admin/partials/settings/bp_settings.php:77
+msgid "Pending"
+msgstr "معلق"
+
+#: admin/partials/booking/booking_view.php:96
+msgid "In Process"
+msgstr "قيد المعالجة"
+
+#: admin/partials/booking/booking_view.php:99
+#: admin/partials/settings/bp_settings.php:76
+msgid "Approved"
+msgstr "تمت الموافقة عليه"
+
+#: admin/partials/booking/booking_view.php:102
+#: admin/partials/payment/payment_view.php:128
+#: admin/partials/settings/bp_settings.php:79
+msgid "Rejected"
+msgstr "تم رفضه"
+
+#: admin/partials/booking/booking_view.php:105
+msgid "Canceled"
+msgstr "تم إلغاؤه"
+
+#: admin/partials/business-details/business_details.php:9
+#: admin/partials/settings/bp_settings.php:1350
+msgid "Business Details"
+msgstr "تفاصيل العمل"
+
+#: admin/partials/business-details/business_details.php:18
+msgid "Business Name"
+msgstr "اسم العمل"
+
+#: admin/partials/business-details/business_details.php:30
+#: admin/partials/category/category_create.php:35
+#: admin/partials/category/category_edit.php:26
+#: admin/partials/location/location_create.php:47
+#: admin/partials/location/location_edit.php:47
+#: admin/partials/services/service_create.php:168
+#: admin/partials/services/service_edit.php:157
+#: admin/partials/staff/staff_create.php:143
+#: admin/partials/staff/staff_edit.php:155
+msgid "Upload"
+msgstr "تحميل"
+
+#: admin/partials/business-details/business_details.php:39
+msgid "Business Description"
+msgstr "وصف العمل"
+
+#: admin/partials/business-details/business_details.php:40
+msgid "Add Business Description or Details about your Business"
+msgstr "إضافة وصف عمل أو تفاصيل حول عملك"
+
+#: admin/partials/business-details/business_details.php:52
+msgid "Business Website"
+msgstr "موقع الويب الخاص بالعمل"
+
+#: admin/partials/business-details/business_details.php:53
+msgid "Enter Add Website URL"
+msgstr "أدخل عنوان URL الخاص بإضافة موقع الويب"
+
+#: admin/partials/business-details/business_details.php:65
+#: admin/partials/customer/customer_view.php:91
+#: admin/partials/settings/bp_settings.php:233
+#: admin/partials/staff/staff_create.php:71
+#: admin/partials/staff/staff_edit.php:82
+#: admin/partials/staff/staff_view.php:28
+#: public/partials/include/customer-book.php:27
+#: public/partials/include/customer-book.php:35
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: admin/partials/business-details/business_details.php:76
+#: admin/partials/customer/customer_view.php:95
+#: admin/partials/location/location_view.php:25
+#: admin/partials/staff/staff_create.php:63
+#: admin/partials/staff/staff_edit.php:74
+#: admin/partials/staff/staff_view.php:29
+#: public/partials/include/customer-book.php:42
+msgid "Phone"
+msgstr "الهاتف"
+
+#: admin/partials/business-details/business_details.php:87
+#: admin/partials/location/location_create.php:67
+#: admin/partials/location/location_edit.php:67
+msgid "Country"
+msgstr "البلد"
+
+#: admin/partials/business-details/business_details.php:99
+#: admin/partials/location/location_create.php:80
+#: admin/partials/location/location_edit.php:80
+msgid "City"
+msgstr "المدينة"
+
+#: admin/partials/business-details/business_details.php:110
+msgid "Your First Name"
+msgstr "اسمك الأول"
+
+#: admin/partials/business-details/business_details.php:122
+msgid "Your Last Name"
+msgstr "اسمك الأخير"
+
+#: admin/partials/business-details/business_details.php:135
+#: admin/partials/settings/bp_settings.php:92
+msgid "Business Hours"
+msgstr "ساعات العمل"
+
+#: admin/partials/business-details/business_details.php:146
+#: admin/partials/staff/staff_create.php:180
+#: admin/partials/staff/staff_edit.php:218
+msgid "Monday"
+msgstr "الاثنين"
+
+#: admin/partials/business-details/business_details.php:158
+#: admin/partials/business-details/business_details.php:208
+#: admin/partials/business-details/business_details.php:258
+#: admin/partials/business-details/business_details.php:308
+#: admin/partials/business-details/business_details.php:358
+#: admin/partials/business-details/business_details.php:408
+#: admin/partials/business-details/business_details.php:452
+#: admin/partials/staff/staff_create.php:199
+#: admin/partials/staff/staff_create.php:244
+#: admin/partials/staff/staff_create.php:289
+#: admin/partials/staff/staff_create.php:334
+#: admin/partials/staff/staff_create.php:379
+#: admin/partials/staff/staff_create.php:424
+#: admin/partials/staff/staff_create.php:469
+#: admin/partials/staff/staff_edit.php:236
+#: admin/partials/staff/staff_edit.php:281
+#: admin/partials/staff/staff_edit.php:326
+#: admin/partials/staff/staff_edit.php:371
+#: admin/partials/staff/staff_edit.php:416
+#: admin/partials/staff/staff_edit.php:461
+#: admin/partials/staff/staff_edit.php:506
+msgid "Add Break Time"
+msgstr "إضافة وقت استراحة"
+
+#: admin/partials/business-details/business_details.php:189
+#: admin/partials/business-details/business_details.php:239
+#: admin/partials/business-details/business_details.php:289
+#: admin/partials/business-details/business_details.php:339
+#: admin/partials/business-details/business_details.php:389
+#: admin/partials/business-details/business_details.php:433
+#: admin/partials/staff/staff_create.php:217
+#: admin/partials/staff/staff_create.php:262
+#: admin/partials/staff/staff_create.php:307
+#: admin/partials/staff/staff_create.php:352
+#: admin/partials/staff/staff_create.php:397
+#: admin/partials/staff/staff_create.php:442
+#: admin/partials/staff/staff_edit.php:255
+#: admin/partials/staff/staff_edit.php:300
+#: admin/partials/staff/staff_edit.php:345
+#: admin/partials/staff/staff_edit.php:390
+#: admin/partials/staff/staff_edit.php:435
+#: admin/partials/staff/staff_edit.php:480
+msgid "Available"
+msgstr "متاح"
+
+#: admin/partials/business-details/business_details.php:196
+#: admin/partials/staff/staff_create.php:225
+#: admin/partials/staff/staff_edit.php:263
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#: admin/partials/business-details/business_details.php:246
+#: admin/partials/staff/staff_create.php:270
+#: admin/partials/staff/staff_edit.php:308
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#: admin/partials/business-details/business_details.php:296
+#: admin/partials/staff/staff_create.php:315
+#: admin/partials/staff/staff_edit.php:353
+msgid "Thursday"
+msgstr "الخميس"
+
+#: admin/partials/business-details/business_details.php:346
+#: admin/partials/staff/staff_create.php:360
+#: admin/partials/staff/staff_edit.php:398
+msgid "Friday"
+msgstr "الجمعة"
+
+#: admin/partials/business-details/business_details.php:396
+#: admin/partials/staff/staff_create.php:405
+#: admin/partials/staff/staff_edit.php:443
+msgid "Saturday"
+msgstr "السبت"
+
+#: admin/partials/business-details/business_details.php:440
+#: admin/partials/staff/staff_create.php:450
+#: admin/partials/staff/staff_edit.php:488
+msgid "Sunday"
+msgstr "الأحد"
+
+#: admin/partials/business-details/business_details.php:483
+#: admin/partials/services/service_create.php:355
+#: admin/partials/services/service_edit.php:339
+#: admin/partials/staff/staff_create.php:125
+#: admin/partials/staff/staff_create.php:487
+#: admin/partials/staff/staff_edit.php:530
+msgid "OFF"
+msgstr "إيقاف"
+
+#: admin/partials/business-details/business_details.php:495
+#: admin/partials/notification/notification.php:124
+#: admin/partials/settings/bp_settings.php:11
+msgid "Save"
+msgstr "حفظ"
+
+#: admin/partials/calendar/calendar_event.php:6
+msgid "Calendar"
+msgstr "التقويم"
+
+#: admin/partials/category/category_create.php:13
+msgid "Add New category details and information."
+msgstr "إضافة تفاصيل ومعلومات فئة جديدة."
+
+#: admin/partials/category/category_create.php:63
+#: admin/partials/category/category_edit.php:52
+#: admin/partials/location/location_create.php:146
+#: admin/partials/location/location_edit.php:151
+#: admin/partials/services/service_create.php:16
+#: admin/partials/services/service_edit.php:18
+#: admin/partials/staff/staff_edit.php:14
+msgid "Draft"
+msgstr "مسودة"
+
+#: admin/partials/category/category_create.php:65
+msgid "Save Category"
+msgstr "حفظ الفئة"
+
+#: admin/partials/category/category_edit.php:10
+msgid "Update Category"
+msgstr "تحديث الفئة"
+
+#: admin/partials/category/category_edit.php:12
+msgid "Update category details and information."
+msgstr "تحديث تفاصيل الفئة والمعلومات."
+
+#: admin/partials/category/category_edit.php:32
+#: admin/partials/category/category_view.php:30
+msgid "Category Name"
+msgstr "اسم الفئة"
+
+#: admin/partials/category/category_edit.php:53
+msgid "update Category"
+msgstr "تحديث الفئة"
+
+#: admin/partials/category/category_view.php:9
+#: admin/partials/notification/notification.php:133
+#: admin/partials/services/service_create.php:28
+#: admin/partials/services/service_edit.php:30
+#: admin/partials/settings/bp_settings.php:1030
+msgid "Category"
+msgstr "الفئة"
+
+#: admin/partials/category/category_view.php:11
+msgid "Add Category"
+msgstr "إضافة فئة"
+
+#: admin/partials/category/category_view.php:29
+msgid "Category Icon"
+msgstr "أيقونة الفئة"
+
+#: admin/partials/category/category_view.php:33
+msgid "Subcategory"
+msgstr "الفئة الفرعية"
+
+#: admin/partials/category/category_view.php:35
+#: admin/partials/location/location_view.php:27
+#: admin/partials/services/service_view.php:31
+#: admin/partials/staff/staff_view.php:30
+msgid "Status"
+msgstr "الحالة"
+
+#: admin/partials/category/category_view.php:36
+#: admin/partials/customer/customer_view.php:30
+#: admin/partials/location/location_view.php:28
+#: admin/partials/payment/payment_view.php:35
+#: admin/partials/services/service_view.php:32
+#: admin/partials/staff/staff_view.php:31
+msgid "Action"
+msgstr "الإجراء"
+
+#: admin/partials/category/category_view.php:69
+#: admin/partials/location/location_view.php:60
+#: admin/partials/services/service_view.php:84
+#: admin/partials/staff/staff_view.php:76
+msgid "Edit"
+msgstr "تحرير"
+
+#: admin/partials/category/category_view.php:70
+#: admin/partials/location/location_view.php:62
+#: admin/partials/services/service_view.php:87
+#: admin/partials/staff/staff_view.php:80
+msgid "Remove"
+msgstr "إزالة"
+
+#: admin/partials/customer/customer_view.php:26
+msgid "total Bookings"
+msgstr "إجمالي الحجوزات"
+
+#: admin/partials/customer/customer_view.php:27
+msgid "Last Appointment"
+msgstr "آخر موعد"
+
+#: admin/partials/customer/customer_view.php:28
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+#: admin/partials/customer/customer_view.php:29
+msgid "Bookingor Login"
+msgstr "الحجز أو تسجيل الدخول"
+
+#: admin/partials/customer/customer_view.php:67
+#, fuzzy
+#| msgid "Basic Detail"
+msgid "Details"
+msgstr "التفاصيل الأساسية"
+
+#: admin/partials/customer/customer_view.php:77
+msgid "Customer Info:"
+msgstr "معلومات العميل:"
+
+#: admin/partials/customer/customer_view.php:82
+msgid "First Name:"
+msgstr "الاسم الأول:"
+
+#: admin/partials/customer/customer_view.php:86
+msgid "Last Name:"
+msgstr "الاسم الأخير:"
+
+#: admin/partials/dashboard/dashboard_view.php:6
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
+msgstr "إجمالي الحجوزات"
+
+#: admin/partials/dashboard/dashboard_view.php:42
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#: admin/partials/dashboard/dashboard_view.php:65
+msgid "Customers"
+msgstr "العملاء"
+
+#: admin/partials/dashboard/dashboard_view.php:83
+msgid "Approved Appointment"
+msgstr "الموعد المعتمد"
+
+#: admin/partials/dashboard/dashboard_view.php:103
+msgid "Revenue Statistics"
+msgstr "إحصائيات الإيرادات"
+
+#: admin/partials/location/location_create.php:14
+msgid "Add Location details"
+msgstr "إضافة تفاصيل الموقع"
+
+#: admin/partials/location/location_create.php:56
+#: admin/partials/location/location_edit.php:56
+msgid "Name"
+msgstr "الاسم"
+
+#: admin/partials/location/location_create.php:71
+#: admin/partials/location/location_edit.php:71
+msgid "Select Country"
+msgstr "تحديد الدولة"
+
+#: admin/partials/location/location_create.php:89
+#: admin/partials/location/location_edit.php:91
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+#: admin/partials/location/location_create.php:101
+#: admin/partials/location/location_edit.php:102
+#: admin/partials/location/location_view.php:26
+msgid "Address"
+msgstr "العنوان"
+
+#: admin/partials/location/location_create.php:119
+#: admin/partials/location/location_edit.php:119
+msgid "Latitude"
+msgstr "خط العرض"
+
+#: admin/partials/location/location_create.php:127
+#: admin/partials/location/location_edit.php:129
+msgid "Longitude"
+msgstr "خط الطول"
+
+#: admin/partials/location/location_create.php:147
+msgid "Save Location"
+msgstr "حفظ الموقع"
+
+#: admin/partials/location/location_edit.php:17
+msgid "Edit Location details"
+msgstr "تعديل تفاصيل الموقع"
+
+#: admin/partials/location/location_edit.php:25
+#: admin/partials/services/service_create.php:82
+#: admin/partials/services/service_edit.php:89
+#: admin/partials/settings/bp_settings.php:20
+msgid "Basic"
+msgstr "الأساسي"
+
+#: admin/partials/location/location_edit.php:152
+msgid "Update Location"
+msgstr "تحديث الموقع"
+
+#: admin/partials/location/location_view.php:10
+#: admin/partials/notification/notification.php:186
+#: admin/partials/services/service_create.php:97
+#: admin/partials/services/service_create.php:557
+#: admin/partials/services/service_create.php:564
+#: admin/partials/services/service_edit.php:109
+#: admin/partials/services/service_edit.php:499
+#: admin/partials/services/service_edit.php:506
+#: admin/partials/settings/bp_settings.php:1205
+#: admin/partials/staff/staff_create.php:97
+#: admin/partials/staff/staff_edit.php:116
+msgid "Location"
+msgstr "الموقع"
+
+#: admin/partials/location/location_view.php:12
+msgid "Add Location"
+msgstr "إضافة موقع"
+
+#: admin/partials/location/location_view.php:24
+#: admin/partials/settings/bp_settings.php:566
+msgid "Title"
+msgstr "العنوان"
+
+#: admin/partials/location/location_view.php:41
+msgid "Activated"
+msgstr "مفعل"
+
+#: admin/partials/notification/notification.php:10
+#, fuzzy
+#| msgid "Employee Notifications"
+msgid "Email Notifications"
+msgstr "إشعارات الموظفين"
+
+#: admin/partials/notification/notification.php:22
+#, fuzzy
+#| msgid "Customer"
+msgid "To Customer"
+msgstr "العميل"
+
+#: admin/partials/notification/notification.php:26
+#, fuzzy
+#| msgid "Employee"
+msgid "To Employee"
+msgstr "الموظف"
+
+#: admin/partials/notification/notification.php:33
+msgid "Customer Notifications"
+msgstr "إشعارات العملاء"
+
+#: admin/partials/notification/notification.php:61
+msgid "Employee Notifications"
+msgstr "إشعارات الموظفين"
+
+#: admin/partials/notification/notification.php:107
+msgid "Subject"
+msgstr "الموضوع"
+
+#: admin/partials/notification/notification.php:140
+#: admin/partials/settings/bp_settings.php:593
+#: admin/partials/settings/bp_settings.php:805
+msgid "[#category_name]"
+msgstr "[#category_name]"
+
+#: admin/partials/notification/notification.php:149
+#: admin/partials/payment/payment_view.php:215
+#: admin/partials/services/service_view.php:10
+#: admin/partials/settings/bp_settings.php:1087
+#: public/partials/service/service-only.php:54
+msgid "Services"
+msgstr "الخدمات"
+
+#: admin/partials/notification/notification.php:156
+#, fuzzy
+#| msgid "Currency Symbol"
+msgid "[#currency_symbol]"
+msgstr "رمز العملة"
+
+#: admin/partials/notification/notification.php:157
+msgid "[#service_name]"
+msgstr "[#service_name]"
+
+#: admin/partials/notification/notification.php:158
+#: admin/partials/settings/bp_settings.php:609
+#: admin/partials/settings/bp_settings.php:821
+msgid "[#service_cost]"
+msgstr "[#service_cost]"
+
+#: admin/partials/notification/notification.php:159
+#: admin/partials/settings/bp_settings.php:610
+#: admin/partials/settings/bp_settings.php:822
+msgid "[#service_duration]"
+msgstr "[#service_duration]"
+
+#: admin/partials/notification/notification.php:160
+msgid "[#service_duration_type]"
+msgstr "[#service_duration_type]"
+
+#: admin/partials/notification/notification.php:161
+msgid "[#status]"
+msgstr "[#status]"
+
+#: admin/partials/notification/notification.php:170
+msgid "Extra"
+msgstr "إضافي"
+
+#: admin/partials/notification/notification.php:176
+#: admin/partials/settings/bp_settings.php:626
+#: admin/partials/settings/bp_settings.php:838
+msgid "[#extra_name]"
+msgstr "[#extra_name]"
+
+#: admin/partials/notification/notification.php:177
+#: admin/partials/settings/bp_settings.php:627
+#: admin/partials/settings/bp_settings.php:839
+msgid "[#extra_cost]"
+msgstr "[#ext ra_cost]"
+
+#: admin/partials/notification/notification.php:178
+#: admin/partials/settings/bp_settings.php:628
+#: admin/partials/settings/bp_settings.php:840
+msgid "[#extra_duration]"
+msgstr "[#extra_duration]"
+
+#: admin/partials/notification/notification.php:193
+msgid "[#location_name]"
+msgstr "[#location_name]"
+
+#: admin/partials/notification/notification.php:194
+msgid "[#location_country]"
+msgstr "[#location_country]"
+
+#: admin/partials/notification/notification.php:195
+#: admin/partials/settings/bp_settings.php:641
+#: admin/partials/settings/bp_settings.php:853
+msgid "[#location_city]"
+msgstr "[#location_city]"
+
+#: admin/partials/notification/notification.php:196
+#: admin/partials/settings/bp_settings.php:643
+#: admin/partials/settings/bp_settings.php:855
+msgid "[#location_address]"
+msgstr "[#location_address]"
+
+#: admin/partials/notification/notification.php:197
+#: admin/partials/settings/bp_settings.php:642
+#: admin/partials/settings/bp_settings.php:854
+msgid "[#location_phone]"
+msgstr "[#location_phone]"
+
+#: admin/partials/notification/notification.php:206
+#: admin/partials/payment/payment_view.php:29
+msgid "Employee"
+msgstr "الموظف"
+
+#: admin/partials/notification/notification.php:213
+#: admin/partials/settings/bp_settings.php:658
+#: admin/partials/settings/bp_settings.php:870
+msgid "[#staff_first_name]"
+msgstr "[#staff_first_name]"
+
+#: admin/partials/notification/notification.php:214
+#: admin/partials/settings/bp_settings.php:659
+#: admin/partials/settings/bp_settings.php:871
+msgid "[#staff_last_name]"
+msgstr "[#staff_last_name]"
+
+#: admin/partials/notification/notification.php:215
+#: admin/partials/settings/bp_settings.php:660
+#: admin/partials/settings/bp_settings.php:872
+msgid "[#staff_email]"
+msgstr "[#staff_email]"
+
+#: admin/partials/notification/notification.php:216
+#: admin/partials/settings/bp_settings.php:661
+#: admin/partials/settings/bp_settings.php:873
+msgid "[#staff_phone]"
+msgstr "[#staff_phone]"
+
+#: admin/partials/notification/notification.php:232
+#: admin/partials/settings/bp_settings.php:678
+#: admin/partials/settings/bp_settings.php:889
+msgid "[#customer_first_name]"
+msgstr "[#customer_first_name]"
+
+#: admin/partials/notification/notification.php:233
+#: admin/partials/settings/bp_settings.php:679
+#: admin/partials/settings/bp_settings.php:890
+msgid "[#customer_last_name]"
+msgstr "[#customer_last_name]"
+
+#: admin/partials/notification/notification.php:234
+#: admin/partials/settings/bp_settings.php:680
+#: admin/partials/settings/bp_settings.php:891
+msgid "[#customer_phone]"
+msgstr "[#customer_phone]"
+
+#: admin/partials/notification/notification.php:235
+#: admin/partials/settings/bp_settings.php:681
+#: admin/partials/settings/bp_settings.php:682
+#: admin/partials/settings/bp_settings.php:892
+msgid "[#customer_email]"
+msgstr "[#customer_email]"
+
+#: admin/partials/notification/notification.php:244
+msgid "Appointment"
+msgstr "الموعد"
+
+#: admin/partials/notification/notification.php:250
+msgid "[#book_start_time]"
+msgstr "[#book_start_time]"
+
+#: admin/partials/notification/notification.php:251
+msgid "[#book_end_time]"
+msgstr "[#book_end_time]"
+
+#: admin/partials/notification/notification.php:252
+msgid "[#book_date]"
+msgstr "[#book_date]"
+
+#: admin/partials/notification/notification.php:253
+msgid "[#book_payment_method]"
+msgstr "[#book_payment_method]"
+
+#: admin/partials/notification/notification.php:254
+msgid "[#book_paid_amount]"
+msgstr "[#book_paid_amount]"
+
+#: admin/partials/notification/notification.php:263
+#, fuzzy
+#| msgid "Business Name"
+msgid "Business"
+msgstr "اسم العمل"
+
+#: admin/partials/notification/notification.php:269
+#, fuzzy
+#| msgid "[#service_name]"
+msgid "[#business_name]"
+msgstr "[#service_name]"
+
+#: admin/partials/notification/notification.php:270
+#, fuzzy
+#| msgid "[#customer_email]"
+msgid "[#business_email]"
+msgstr "[#customer_email]"
+
+#: admin/partials/notification/notification.php:271
+#, fuzzy
+#| msgid "[#customer_phone]"
+msgid "[#business_phone]"
+msgstr "[#customer_phone]"
+
+#: admin/partials/notification/notification.php:272
+#, fuzzy
+#| msgid "Business Website"
+msgid "[#business_website]"
+msgstr "موقع الويب الخاص بالعمل"
+
+#: admin/partials/payment/payment_view.php:26
+msgid "Payment Date"
+msgstr "الدفع التاريخ"
+
+#: admin/partials/payment/payment_view.php:31
+msgid "Amount"
+msgstr "المبلغ"
+
+#: admin/partials/payment/payment_view.php:32
+#: admin/partials/payment/payment_view.php:270
+msgid "Due"
+msgstr "المستحق"
+
+#: admin/partials/payment/payment_view.php:33
+#: admin/partials/payment/payment_view.php:252
+msgid "Paid"
+msgstr "المدفوع"
+
+#: admin/partials/payment/payment_view.php:34
+msgid "Payment Status"
+msgstr "حالة الدفع"
+
+#: admin/partials/payment/payment_view.php:131
+msgid "Completed"
+msgstr "مكتمل"
+
+#: admin/partials/payment/payment_view.php:166
+#: public/partials/include/customer-book.php:73
+msgid "New York"
+msgstr "نيويورك"
+
+#: admin/partials/payment/payment_view.php:177
+msgid "Employee Name"
+msgstr "اسم الموظف"
+
+#: admin/partials/payment/payment_view.php:185
+msgid "CUSTOMER"
+msgstr "العميل"
+
+#: admin/partials/payment/payment_view.php:197
+msgid "PAYMENT"
+msgstr "الدفع"
+
+#: admin/partials/payment/payment_view.php:199
+#: public/partials/include/customer-book.php:77
+msgid "Date:"
+msgstr "التاريخ:"
+
+#: admin/partials/payment/payment_view.php:202
+msgid "Method:"
+msgstr "الطريقة:"
+
+#: admin/partials/payment/payment_view.php:211
+msgid "Order Summary"
+msgstr "ملخص الطلب"
+
+#: admin/partials/payment/payment_view.php:225
+msgid "Discount"
+msgstr "خصم"
+
+#: admin/partials/payment/payment_view.php:234
+#: admin/partials/services/service_create.php:224
+#: admin/partials/services/service_edit.php:208
+msgid "Tax"
+msgstr "ضريبة"
+
+#: admin/partials/payment/payment_view.php:243
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#: admin/partials/payment/payment_view.php:279
+#: public/partials/include/customer-book.php:121
+msgid "Total"
+msgstr "المجموع"
+
+#: admin/partials/services/service_create.php:10
+#: admin/partials/services/service_view.php:11
+msgid "Add Services"
+msgstr "إضافة الخدمات"
+
+#: admin/partials/services/service_create.php:17
+#: admin/partials/services/service_edit.php:19
+#: admin/partials/staff/staff_create.php:13
+#: admin/partials/staff/staff_edit.php:15
+msgid "Publish"
+msgstr "نشر"
+
+#: admin/partials/services/service_create.php:33
+#: admin/partials/services/service_create.php:570
+#: admin/partials/services/service_edit.php:37
+#: admin/partials/services/service_edit.php:512
+msgid "Select Category"
+msgstr "تحديد الفئة"
+
+#: admin/partials/services/service_create.php:86
+#: admin/partials/services/service_edit.php:93
+msgid " Price & Duration"
+msgstr "السعر والمدة"
+
+#: admin/partials/services/service_create.php:91
+#: admin/partials/services/service_create.php:467
+#: admin/partials/services/service_edit.php:98
+#: admin/partials/services/service_edit.php:413
+msgid "Add Extra's"
+msgstr "إضافة إضافات"
+
+#: admin/partials/services/service_create.php:94
+#: admin/partials/services/service_edit.php:106
+msgid "Advance Settings"
+msgstr "إعدادات متقدمة"
+
+#: admin/partials/services/service_create.php:106
+msgid "ADD Service"
+msgstr "إضافة خدمة"
+
+#: admin/partials/services/service_create.php:113
+#: admin/partials/services/service_edit.php:126
+msgid "Service Name"
+msgstr "اسم الخدمة"
+
+#: admin/partials/services/service_create.php:114
+#: admin/partials/services/service_edit.php:127
+msgid "Only add one Service Name"
+msgstr "أضف اسم خدمة واحد فقط"
+
+#: admin/partials/services/service_create.php:123
+msgid "Service Title"
+msgstr "عنوان الخدمة"
+
+#: admin/partials/services/service_create.php:127
+msgid ""
+"Service Title display on the booking form where customer can able to book "
+"service"
+msgstr "يعرض عنوان الخدمة في نموذج الحجز حيث يمكن للعميل حجز الخدمة"
+
+#: admin/partials/services/service_create.php:136
+#: admin/partials/services/service_create.php:145
+#: admin/partials/services/service_edit.php:136
+msgid "Service Description"
+msgstr "وصف الخدمة"
+
+#: admin/partials/services/service_create.php:140
+#: admin/partials/services/service_edit.php:140
+msgid "Write some info about Services"
+msgstr "اكتب بعض المعلومات حول الخدمات"
+
+#: admin/partials/services/service_create.php:149
+msgid ""
+"Service Description is a small text that display on blow in service Title."
+msgstr "وصف الخدمة عبارة عن نص صغير يتم عرضه في عنوان الخدمة."
+
+#: admin/partials/services/service_create.php:158
+#: admin/partials/services/service_edit.php:147
+msgid "Service Icon"
+msgstr "أيقونة الخدمة"
+
+#: admin/partials/services/service_create.php:181
+#: admin/partials/services/service_edit.php:170
+msgid "Price and Duration"
+msgstr "السعر والمدة"
+
+#: admin/partials/services/service_create.php:188
+#: admin/partials/services/service_edit.php:177
+msgid "Cost"
+msgstr "التكلفة"
+
+#: admin/partials/services/service_create.php:189
+#: admin/partials/services/service_edit.php:178
+msgid "cost of services"
+msgstr "تكلفة الخدمات"
+
+#: admin/partials/services/service_create.php:202
+#: admin/partials/services/service_edit.php:190
+msgid "Service Cost"
+msgstr "تكلفة الخدمة"
+
+#: admin/partials/services/service_create.php:207
+#: admin/partials/services/service_edit.php:194
+msgid ""
+"Fixed Cost of your service that you are offering.if you want to change the "
+"currency or symbol goto settings or link on blow"
+msgstr ""
+
+#: admin/partials/services/service_create.php:210
+#: admin/partials/services/service_edit.php:196
+msgid "Change Currency"
+msgstr "تغيير العملة"
+
+#: admin/partials/services/service_create.php:237
+#: admin/partials/services/service_edit.php:221
+msgid "Service Tax"
+msgstr "ضريبة الخدمة"
+
+#: admin/partials/services/service_create.php:241
+#: admin/partials/services/service_edit.php:224
+msgid "Add taxes to your service By default tax is off"
+msgstr "\\"
+
+#: admin/partials/services/service_create.php:248
+msgid "Set Service Capacity Limit"
+msgstr "تعيين حد سعة الخدمة"
+
+#: admin/partials/services/service_create.php:249
+msgid "Set a limit of space/size can book this service"
+msgstr "تعيين حد للمساحة/الحجم الذي يمكن حجز هذه الخدمة فيه"
+
+#: admin/partials/services/service_create.php:258
+#: admin/partials/services/service_edit.php:241
+msgid "Single"
+msgstr "فردي"
+
+#: admin/partials/services/service_create.php:264
+msgid "Minimum Limit"
+msgstr "الحد الأدنى"
+
+#: admin/partials/services/service_create.php:268
+msgid "Maximum Limit"
+msgstr "الحد الأقصى"
+
+#: admin/partials/services/service_create.php:277
+#: admin/partials/services/service_edit.php:259
+msgid "Capacity Limit"
+msgstr "حد السعة"
+
+#: admin/partials/services/service_create.php:282
+#: admin/partials/services/service_edit.php:263
+msgid "Set How many people can book the same time"
+msgstr "تعيين عدد الأشخاص الذين يمكنهم الحجز في نفس الوقت"
+
+#: admin/partials/services/service_create.php:283
+#: admin/partials/services/service_edit.php:264
+msgid "Usage:"
+msgstr "الاستخدام:"
+
+#: admin/partials/services/service_create.php:285
+#: admin/partials/services/service_edit.php:266
+msgid "Group Booking"
+msgstr "حجز المجموعات"
+
+#: admin/partials/services/service_create.php:286
+#: admin/partials/services/service_edit.php:267
+msgid "Session Group"
+msgstr "جلسات المجموعات"
+
+#: admin/partials/services/service_create.php:287
+#: admin/partials/services/service_edit.php:268
+msgid "Seats Limit Booking"
+msgstr "حجز حد المقاعد"
+
+#: admin/partials/services/service_create.php:289
+#: admin/partials/services/service_edit.php:270
+msgid "Note"
+msgstr "ملاحظة"
+
+#: admin/partials/services/service_create.php:290
+#: admin/partials/services/service_edit.php:271
+msgid ""
+"Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
+"customer can book max 2 slots"
+msgstr ""
+
+#: admin/partials/services/service_create.php:300
+#: admin/partials/services/service_edit.php:281
+msgid "Total Service Duration"
+msgstr "إجمالي مدة الخدمة"
+
+#: admin/partials/services/service_create.php:326
+msgid " Add time in minutes or hours"
+msgstr "إضافة الوقت بالدقائق أو الساعات"
+
+#: admin/partials/services/service_create.php:333
+msgid "Pick Service Duration"
+msgstr "اختيار مدة الخدمة"
+
+#: admin/partials/services/service_create.php:337
+msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgstr "تعيين المدة بالدقائق أو الساعات أو يوميًا أو أسبوعيًا"
+
+#: admin/partials/services/service_create.php:344
+#: admin/partials/services/service_edit.php:328
+msgid "Start Time Slot Increments"
+msgstr "زيادات فترة بدء الخدمة"
+
+#: admin/partials/services/service_create.php:345
+#: admin/partials/services/service_edit.php:329
+msgid "Time slot space of service is total number of slots available"
+msgstr "مساحة فترة الخدمة هي العدد الإجمالي للفترات الزمنية المتاحة"
+
+#: admin/partials/services/service_create.php:369
+#: admin/partials/services/service_edit.php:354
+msgid "Time Slot After Every"
+msgstr "الفترة الزمنية بعد كل"
+
+#: admin/partials/services/service_create.php:398
+msgid "Time Slot Increment"
+msgstr "زيادة فترة زمنية"
+
+#: admin/partials/services/service_create.php:402
+msgid "Time Slot increment base on duration that you set in above"
+msgstr "الوقت زيادة الفتحة بناءً على المدة التي قمت بتعيينها أعلاه"
+
+#: admin/partials/services/service_create.php:408
+#: admin/partials/services/service_edit.php:383
+msgid "Buffer Time"
+msgstr "وقت التخزين المؤقت"
+
+#: admin/partials/services/service_create.php:409
+#: admin/partials/services/service_edit.php:384
+msgid ""
+"Service Duration time period between the start Service and the finished."
+msgstr "مدة الخدمة الفترة الزمنية بين بدء الخدمة وانتهائها."
+
+#: admin/partials/services/service_create.php:414
+#: admin/partials/services/service_edit.php:389
+msgid "Before Buffer Time"
+msgstr "قبل وقت التخزين المؤقت"
+
+#: admin/partials/services/service_create.php:430
+#: admin/partials/services/service_edit.php:395
+msgid "After Buffer Time"
+msgstr "بعد وقت التخزين المؤقت"
+
+#: admin/partials/services/service_create.php:451
+msgid "Service Buffer Time"
+msgstr "وقت التخزين المؤقت للخدمة"
+
+#: admin/partials/services/service_create.php:455
+msgid "Buffer is padding time allow user before and after service"
+msgstr "يسمح وقت التخزين المؤقت للمستخدم قبل وبعد الخدمة"
+
+#: admin/partials/services/service_create.php:472
+#: admin/partials/services/service_edit.php:419
+msgid "Add Extra"
+msgstr "إضافة إضافي"
+
+#: admin/partials/services/service_create.php:482
+#: admin/partials/services/service_edit.php:434
+msgid "Advance Service Settings"
+msgstr "إعدادات الخدمة المتقدمة"
+
+#: admin/partials/services/service_create.php:490
+#: admin/partials/services/service_edit.php:443
+msgid "wooCommerce Product Name "
+msgstr "اسم منتج WooCommerce"
+
+#: admin/partials/services/service_create.php:491
+#: admin/partials/services/service_edit.php:444
+msgid "Add WooCommerce product name to use WooCommerce payment"
+msgstr "إضافة اسم منتج WooCommerce لاستخدام دفع WooCommerce"
+
+#: admin/partials/services/service_create.php:506
+#: admin/partials/services/service_edit.php:466
+msgid "Minimum Time Required Before Book"
+msgstr "الحد الأدنى للوقت المطلوب قبل الحجز"
+
+#: admin/partials/services/service_create.php:507
+#: admin/partials/services/service_edit.php:467
+msgid ""
+"Set Minimum time for customer to book before the booking time near to Start"
+msgstr ""
+
+#: admin/partials/services/service_create.php:528
+msgid "Minimum Time Required Before Cancel Booking"
+msgstr "الحد الأدنى للوقت المطلوب قبل إلغاء الحجز"
+
+#: admin/partials/services/service_create.php:529
+msgid "Set time for a Customer to cancel the booking before start"
+msgstr "تعيين الوقت الذي يمكن للعميل فيه إلغاء الحجز قبل البدء"
+
+#: admin/partials/services/service_create.php:565
+#: admin/partials/services/service_edit.php:507
+msgid "Add service location for service"
+msgstr "إضافة موقع الخدمة للخدمة"
+
+#: admin/partials/services/service_edit.php:13
+msgid "Edit Services"
+msgstr "تحرير الخدمات"
+
+#: admin/partials/services/service_edit.php:119
+msgid "Edit Service"
+msgstr "تحرير الخدمة"
+
+#: admin/partials/services/service_edit.php:231
+msgid "Limit Booking"
+msgstr "تحديد الحجز"
+
+#: admin/partials/services/service_edit.php:232
+msgid "Total number of space available can book this service"
+msgstr "إجمالي عدد المساحات المتاحة التي يمكن حجز هذه الخدمة بها"
+
+#: admin/partials/services/service_edit.php:247
+msgid "Minimum Space"
+msgstr "الحد الأدنى للمساحة"
+
+#: admin/partials/services/service_edit.php:251
+msgid "Maximum Space"
+msgstr "الحد الأقصى للمساحة"
+
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
+msgstr "إضافة الوقت بالدقائق أو الساعات"
+
+#: admin/partials/services/service_edit.php:479
+msgid "Cancel Booking"
+msgstr "إلغاء الحجز"
+
+#: admin/partials/services/service_edit.php:480
+msgid "Set the time to Customer can cancel booking the before booking start"
+msgstr "تعيين الوقت الذي يمكن للعميل إلغاء الحجز فيه قبل بدء الحجز"
+
+#: admin/partials/services/service_view.php:27
+msgid "Services Name"
+msgstr "اسم الخدمات"
+
+#: admin/partials/services/service_view.php:28
+msgid "category Name"
+msgstr "اسم الفئة"
+
+#: admin/partials/services/service_view.php:29
+#: public/partials/bookingor-design-2.php:116
+#: public/partials/service/bookingor-woocommerce-service.php:52
+msgid "Price"
+msgstr "السعر"
+
+#: admin/partials/settings/bp_settings.php:8
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: admin/partials/settings/bp_settings.php:26
+msgid "Email Settings"
+msgstr "إعدادات البريد الإلكتروني"
+
+#: admin/partials/settings/bp_settings.php:29
+msgid "Integration"
+msgstr "التكامل"
+
+#: admin/partials/settings/bp_settings.php:32
+msgid "Role Settings"
+msgstr "إعدادات الدور"
+
+#: admin/partials/settings/bp_settings.php:35
+msgid "UI Design Settings"
+msgstr "إعدادات تصميم واجهة المستخدم"
+
+#: admin/partials/settings/bp_settings.php:44
+msgid "Basic Settings"
+msgstr "الإعدادات الأساسية"
+
+#: admin/partials/settings/bp_settings.php:51
+msgid "Default Time Slot Increment Length"
+msgstr "طول الزيادة في الفترة الزمنية الافتراضية"
+
+#: admin/partials/settings/bp_settings.php:71
+msgid "Default Appointment Status"
+msgstr "حالة الموعد الافتراضية"
+
+#: admin/partials/settings/bp_settings.php:78
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: admin/partials/settings/bp_settings.php:80
+msgid "Terminate"
+msgstr "إنهاء"
+
+#: admin/partials/settings/bp_settings.php:87
+msgid "Set Weekly Time Sheet"
+msgstr "تعيين جدول زمني أسبوعي"
+
+#: admin/partials/settings/bp_settings.php:102
+msgid "Duration Conversion"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:107
+#, fuzzy
+#| msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgid "Convert Duration (eg. Minutes to Hours)"
+msgstr "تعيين المدة بالدقائق أو الساعات أو يوميًا أو أسبوعيًا"
+
+#: admin/partials/settings/bp_settings.php:108
+#, fuzzy
+#| msgid "Total Service Duration"
+msgid "Do not Convert Duration"
+msgstr "إجمالي مدة الخدمة"
+
+#: admin/partials/settings/bp_settings.php:115
+msgid "Date Format"
+msgstr "تنسيق التاريخ"
+
+#: admin/partials/settings/bp_settings.php:126
+msgid "Mon, Date, Year (short Dae)"
+msgstr "\\"
+
+#: admin/partials/settings/bp_settings.php:127
+msgid "Week Month Date, Year (Long Date)"
+msgstr "\\"
+
+#: admin/partials/settings/bp_settings.php:134
+msgid "Time Format"
+msgstr "تنسيق الوقت"
+
+#: admin/partials/settings/bp_settings.php:139
+#: admin/partials/settings/bp_settings.php:140
+msgid "Hour"
+msgstr "الساعة"
+
+#: admin/partials/settings/bp_settings.php:158
+msgid "Payment Settings"
+msgstr "إعدادات الدفع"
+
+#: admin/partials/settings/bp_settings.php:163
+msgid "Currency"
+msgstr "العملة"
+
+#: admin/partials/settings/bp_settings.php:180
+msgid "Currency Symbol"
+msgstr "رمز العملة"
+
+#: admin/partials/settings/bp_settings.php:194
+msgid "Currency Format"
+msgstr "تنسيق العملة"
+
+#: admin/partials/settings/bp_settings.php:209
+msgid "Currency Decimal"
+msgstr "عملة عشرية"
+
+#: admin/partials/settings/bp_settings.php:240
+msgid "Email Setup"
+msgstr "إعداد البريد الإلكتروني"
+
+#: admin/partials/settings/bp_settings.php:259
+msgid "Sender Email"
+msgstr "بريد المرسل الإلكتروني"
+
+#: admin/partials/settings/bp_settings.php:271
+msgid "Sender Name"
+msgstr "اسم المرسل"
+
+#: admin/partials/settings/bp_settings.php:281
+msgid "Test Email Wp Mail"
+msgstr "بريد إلكتروني اختباري Wp Mail"
+
+#: admin/partials/settings/bp_settings.php:291
+msgid "Integrations"
+msgstr "التكاملات"
+
+#: admin/partials/settings/bp_settings.php:299
+msgid "PayPal"
+msgstr "PayPal"
+
+#: admin/partials/settings/bp_settings.php:302
+msgid "Stripe"
+msgstr "Stripe"
+
+#: admin/partials/settings/bp_settings.php:305
+msgid "Google Calender"
+msgstr "تقويم Google"
+
+#: admin/partials/settings/bp_settings.php:308
+msgid "Zoom"
+msgstr "Zoom"
+
+#: admin/partials/settings/bp_settings.php:311
+msgid "Google Maps"
+msgstr "خرائط Google"
+
+#: admin/partials/settings/bp_settings.php:314
+msgid "woocommerce"
+msgstr "woocommerce"
+
+#: admin/partials/settings/bp_settings.php:325
+msgid "Paypal Stand box API"
+msgstr "Paypal Stand box API"
+
+#: admin/partials/settings/bp_settings.php:332
+#: admin/partials/settings/bp_settings.php:368
+#: admin/partials/settings/bp_settings.php:406
+#: admin/partials/settings/bp_settings.php:442
+#: admin/partials/settings/bp_settings.php:481
+#: admin/partials/settings/bp_settings.php:520
+#: admin/partials/settings/bp_settings.php:534
+#: admin/partials/settings/bp_settings.php:548
+#: admin/partials/settings/bp_settings.php:754
+#: admin/partials/settings/bp_settings.php:971
+#: admin/partials/settings/bp_settings.php:1000
+#: admin/partials/settings/bp_settings.php:1037
+#: admin/partials/settings/bp_settings.php:1094
+#: admin/partials/settings/bp_settings.php:1176
+#: admin/partials/settings/bp_settings.php:1212
+#: admin/partials/settings/bp_settings.php:1248
+#: admin/partials/settings/bp_settings.php:1285
+#: admin/partials/settings/bp_settings.php:1321
+#: admin/partials/settings/bp_settings.php:1357
+msgid "Disabled"
+msgstr "معطل"
+
+#: admin/partials/settings/bp_settings.php:339
+#: admin/partials/settings/bp_settings.php:375
+msgid "Paypal Public Key"
+msgstr "Paypal Public Key"
+
+#: admin/partials/settings/bp_settings.php:347
+#: admin/partials/settings/bp_settings.php:383
+msgid "Paypal Secret Key"
+msgstr "Paypal Secret Key"
+
+#: admin/partials/settings/bp_settings.php:361
+msgid "Paypal Live API"
+msgstr "Paypal Live API"
+
+#: admin/partials/settings/bp_settings.php:399
+msgid "Stripe Stand box API"
+msgstr "Stripe Stand box API"
+
+#: admin/partials/settings/bp_settings.php:413
+#: admin/partials/settings/bp_settings.php:449
+msgid "Stripe Public Key"
+msgstr "Stripe Public Key"
+
+#: admin/partials/settings/bp_settings.php:421
+#: admin/partials/settings/bp_settings.php:457
+msgid "Stripe Secret Key"
+msgstr "Stripe Secret Key"
+
+#: admin/partials/settings/bp_settings.php:435
+msgid "Stripe Live API"
+msgstr "Stripe Live API"
+
+#: admin/partials/settings/bp_settings.php:474
+msgid "Google Calendar API"
+msgstr "Google Calendar API"
+
+#: admin/partials/settings/bp_settings.php:488
+msgid "Client ID"
+msgstr "معرف العميل"
+
+#: admin/partials/settings/bp_settings.php:496
+msgid "Client Secret Key"
+msgstr "مفتاح العميل السري"
+
+#: admin/partials/settings/bp_settings.php:504
+msgid "Redirect URI"
+msgstr "عنوان URI لإعادة التوجيه"
+
+#: admin/partials/settings/bp_settings.php:512
+msgid "Enable Google Meet"
+msgstr "تمكين Google Meet"
+
+#: admin/partials/settings/bp_settings.php:526
+msgid "Add Attendee to Google Calendar"
+msgstr "إضافة أحد الحاضرين إلى تقويم Google"
+
+#: admin/partials/settings/bp_settings.php:540
+msgid "Customer view other Attendees"
+msgstr "عرض العميل للحاضرين الآخرين"
+
+#: admin/partials/settings/bp_settings.php:557
+msgid "Google Calender Preview Setting"
+msgstr "معاينة تقويم Google الإعداد"
+
+#: admin/partials/settings/bp_settings.php:574
+msgid "Description"
+msgstr "الوصف"
+
+#: admin/partials/settings/bp_settings.php:594
+#: admin/partials/settings/bp_settings.php:806
+msgid "[#subcategory_name]"
+msgstr "[#subcategory_name]"
+
+#: admin/partials/settings/bp_settings.php:608
+#: admin/partials/settings/bp_settings.php:820
+msgid "[#Service_name]"
+msgstr "[#Service_name]"
+
+#: admin/partials/settings/bp_settings.php:611
+#: admin/partials/settings/bp_settings.php:823
+msgid "[#service_tax]"
+msgstr "[#service_tax]"
+
+#: admin/partials/settings/bp_settings.php:612
+#: admin/partials/settings/bp_settings.php:824
+msgid "[#service_discount]"
+msgstr "[#service_discount]"
+
+#: admin/partials/settings/bp_settings.php:613
+#: admin/partials/settings/bp_settings.php:825
+msgid "[#padding_start_time]"
+msgstr "[#padding_start_time]"
+
+#: admin/partials/settings/bp_settings.php:644
+#: admin/partials/settings/bp_settings.php:856
+msgid "[#zip_code]"
+msgstr "[#zip_code]"
+
+#: admin/partials/settings/bp_settings.php:662
+#: admin/partials/settings/bp_settings.php:874
+msgid "[#staff_about]"
+msgstr "[#staff_about]"
+
+#: admin/partials/settings/bp_settings.php:663
+#: admin/partials/settings/bp_settings.php:875
+msgid "[#staff_image]"
+msgstr "[#staff_image]"
+
+#: admin/partials/settings/bp_settings.php:677
+msgid "[#customer_name]"
+msgstr "[#customer_name]"
+
+#: admin/partials/settings/bp_settings.php:696
+#: admin/partials/settings/bp_settings.php:906
+msgid "[#appointment_name]"
+msgstr "[#appointment_name]"
+
+#: admin/partials/settings/bp_settings.php:697
+#: admin/partials/settings/bp_settings.php:907
+msgid "[#appointment_phone]"
+msgstr "[#appointment_phone]"
+
+#: admin/partials/settings/bp_settings.php:698
+#: admin/partials/settings/bp_settings.php:699
+#: admin/partials/settings/bp_settings.php:908
+#: admin/partials/settings/bp_settings.php:909
+msgid "[#appointment_email]"
+msgstr "[#appointment_email]"
+
+#: admin/partials/settings/bp_settings.php:723
+msgid "Google Map API"
+msgstr "واجهة برمجة تطبيقات خرائط Google"
+
+#: admin/partials/settings/bp_settings.php:730
+msgid "API Key"
+msgstr "مفتاح واجهة برمجة التطبيقات"
+
+#: admin/partials/settings/bp_settings.php:747
+msgid "woocommerce Payment"
+msgstr "الدفع في woocommerce"
+
+#: admin/partials/settings/bp_settings.php:761
+msgid "Default Page"
+msgstr "الصفحة الافتراضية"
+
+#: admin/partials/settings/bp_settings.php:766
+msgid "Cart"
+msgstr "عربة التسوق"
+
+#: admin/partials/settings/bp_settings.php:767
+msgid "Checkout"
+msgstr "الدفع"
+
+#: admin/partials/settings/bp_settings.php:777
+msgid "Woocommcerce Additional Data"
+msgstr "بيانات إضافية في Woocommcerce"
+
+#: admin/partials/settings/bp_settings.php:786
+msgid "Meta Data"
+msgstr "بيانات التعريف"
+
+#: admin/partials/settings/bp_settings.php:935
+msgid "User Role Settings"
+msgstr "إعدادات دور المستخدم"
+
+#: admin/partials/settings/bp_settings.php:945
+#: admin/partials/settings/bp_settings.php:1169
+#: admin/partials/staff/staff_view.php:11
+msgid "Staff"
+msgstr "الموظفون"
+
+#: admin/partials/settings/bp_settings.php:956
+msgid "Customer Role Settings"
+msgstr "إعدادات دور العميل"
+
+#: admin/partials/settings/bp_settings.php:963
+msgid "Create an Wordpress Bookingor Account when Customer booking"
+msgstr "إنشاء حجز أو حساب في Wordpress عند حجز العميل"
+
+#: admin/partials/settings/bp_settings.php:985
+msgid "Staff Role Settings"
+msgstr "إعدادات دور الموظف"
+
+#: admin/partials/settings/bp_settings.php:992
+msgid "Allow Staff to create an Wordpress Bookingor Account"
+msgstr "السماح للموظفين بإنشاء حجز أو حساب في Wordpress"
+
+#: admin/partials/settings/bp_settings.php:1020
+msgid "Design Settings"
+msgstr "إعدادات التصميم"
+
+#: admin/partials/settings/bp_settings.php:1044
+msgid "Category Required"
+msgstr "الفئة المطلوبة"
+
+#: admin/partials/settings/bp_settings.php:1052
+msgid "Category Label"
+msgstr "علامة الفئة"
+
+#: admin/partials/settings/bp_settings.php:1060
+msgid "Category Position"
+msgstr "موضع الفئة"
+
+#: admin/partials/settings/bp_settings.php:1068
+msgid "Show Categry Images/Icons"
+msgstr "إظهار صور/أيقونات الفئة"
+
+#: admin/partials/settings/bp_settings.php:1073
+#: admin/partials/settings/bp_settings.php:1154
+msgid "Images"
+msgstr "الصور"
+
+#: admin/partials/settings/bp_settings.php:1075
+#: admin/partials/settings/bp_settings.php:1156
+msgid "Icons"
+msgstr "الأيقونات"
+
+#: admin/partials/settings/bp_settings.php:1101
+msgid "Service Required"
+msgstr "الخدمة المطلوبة"
+
+#: admin/partials/settings/bp_settings.php:1109
+msgid "Show Service Description in Services"
+msgstr "إظهار وصف الخدمة في الخدمات"
+
+#: admin/partials/settings/bp_settings.php:1117
+msgid "Show Service Price in Services"
+msgstr "إظهار سعر الخدمة في الخدمات"
+
+#: admin/partials/settings/bp_settings.php:1125
+msgid "Show Service Duration in Services"
+msgstr "إظهار مدة الخدمة في الخدمات"
+
+#: admin/partials/settings/bp_settings.php:1133
+msgid "Show Service Capacity in Services"
+msgstr "إظهار سعة الخدمة في الخدمات"
+
+#: admin/partials/settings/bp_settings.php:1141
+msgid "Service Label"
+msgstr "ملصق الخدمة"
+
+#: admin/partials/settings/bp_settings.php:1149
+msgid "Show Service Images/Icons"
+msgstr "إظهار صور/أيقونات الخدمة"
+
+#: admin/partials/settings/bp_settings.php:1183
+msgid "Staff Required"
+msgstr "مطلوب موظف"
+
+#: admin/partials/settings/bp_settings.php:1191
+msgid "Staff Label"
+msgstr "ملصق موظف"
+
+#: admin/partials/settings/bp_settings.php:1219
+msgid "location Required"
+msgstr "مطلوب الموقع"
+
+#: admin/partials/settings/bp_settings.php:1227
+msgid "Location Label"
+msgstr "ملصق الموقع"
+
+#: admin/partials/settings/bp_settings.php:1241
+msgid "Date and Time"
+msgstr "التاريخ والوقت"
+
+#: admin/partials/settings/bp_settings.php:1255
+msgid "Time Required"
+msgstr "مطلوب الوقت"
+
+#: admin/partials/settings/bp_settings.php:1263
+msgid "Date Time Label"
+msgstr "ملصق التاريخ والوقت"
+
+#: admin/partials/settings/bp_settings.php:1278
+msgid "Customer Details"
+msgstr "تفاصيل العميل"
+
+#: admin/partials/settings/bp_settings.php:1292
+msgid "Customer Details Required"
+msgstr "مطلوب تفاصيل العميل"
+
+#: admin/partials/settings/bp_settings.php:1300
+#: admin/partials/settings/bp_settings.php:1336
+msgid "Customer Details Label"
+msgstr "ملصق تفاصيل العميل"
+
+#: admin/partials/settings/bp_settings.php:1314
+msgid "Customer Payment"
+msgstr "سداد العميل"
+
+#: admin/partials/settings/bp_settings.php:1328
+msgid "Customer Payment Required"
+msgstr "مطلوب سداد العميل"
+
+#: admin/partials/settings/bp_settings.php:1364
+msgid "Show Business Logo"
+msgstr "إظهار شعار الشركة"
+
+#: admin/partials/settings/bp_settings.php:1372
+#, fuzzy
+#| msgid "Business Description"
+msgid "Show Business Description"
+msgstr "وصف العمل"
+
+#: admin/partials/settings/bp_settings.php:1380
+msgid "Show Business Name"
+msgstr "إظهار اسم الشركة"
+
+#: admin/partials/settings/bp_settings.php:1388
+msgid "Show Business Phone Number"
+msgstr "إظهار رقم هاتف الشركة"
+
+#: admin/partials/settings/bp_settings.php:1396
+msgid "Show Business Email"
+msgstr "إظهار بريد الشركة الإلكتروني"
+
+#: admin/partials/settings/bp_settings.php:1410
+msgid "Sidebar Background Color"
+msgstr "لون خلفية الشريط الجانبي"
+
+#: admin/partials/settings/bp_settings.php:1411
+#: admin/partials/settings/bp_settings.php:1422
+#: admin/partials/settings/bp_settings.php:1433
+#: admin/partials/settings/bp_settings.php:1444
+#: admin/partials/settings/bp_settings.php:1454
+#: admin/partials/settings/bp_settings.php:1465
+#: admin/partials/settings/bp_settings.php:1476
+#: admin/partials/settings/bp_settings.php:1487
+msgid "Set predefined or use website fonts"
+msgstr "تعيين خطوط محددة مسبقًا أو استخدام خطوط موقع الويب"
+
+#: admin/partials/settings/bp_settings.php:1421
+msgid "Sidebar Text Color"
+msgstr "لون نص الشريط الجانبي"
+
+#: admin/partials/settings/bp_settings.php:1432
+msgid "Sidebar Text Active Color"
+msgstr "لون نص الشريط الجانبي النشط"
+
+#: admin/partials/settings/bp_settings.php:1443
+msgid "Border Color"
+msgstr "لون الحدود"
+
+#: admin/partials/settings/bp_settings.php:1453
+msgid "Continue Button Background:"
+msgstr "خلفية زر الاستمرار:"
+
+#: admin/partials/settings/bp_settings.php:1464
+msgid "Continue Button Text Color:"
+msgstr "لون نص زر الاستمرار:"
+
+#: admin/partials/settings/bp_settings.php:1475
+msgid "Back Button Background:"
+msgstr "خلفية زر الرجوع:"
+
+#: admin/partials/settings/bp_settings.php:1486
+msgid "Back Button Text Color:"
+msgstr "لون نص زر الرجوع:"
+
+#: admin/partials/settings/bp_settings.php:1497
+#: admin/partials/settings/bp_settings.php:1508
+msgid "Continue Button Text:"
+msgstr "نص زر الاستمرار:"
+
+#: admin/partials/settings/bp_settings.php:1498
+msgid "Set Text for Continue Button"
+msgstr "تعيين نص لزر الاستمرار"
+
+#: admin/partials/settings/bp_settings.php:1509
+msgid "Set Text for Back Button"
+msgstr "تعيين نص لزر الرجوع"
+
+#: admin/partials/staff/staff_create.php:8
+#: admin/partials/staff/staff_create.php:40
+#: admin/partials/staff/staff_view.php:12
+#, fuzzy
+#| msgid "Staff"
+msgid "Add Staff"
+msgstr "الموظفون"
+
+#: admin/partials/staff/staff_create.php:22
+#: admin/partials/staff/staff_edit.php:24
+msgid "Basic Detail"
+msgstr "التفاصيل الأساسية"
+
+#: admin/partials/staff/staff_create.php:25
+#: admin/partials/staff/staff_edit.php:27
+msgid "Working Hours"
+msgstr "ساعات العمل"
+
+#: admin/partials/staff/staff_create.php:28
+#: admin/partials/staff/staff_edit.php:30
+msgid "Special Days"
+msgstr "الأيام الخاصة"
+
+#: admin/partials/staff/staff_create.php:31
+#: admin/partials/staff/staff_edit.php:33
+msgid "Holidays"
+msgstr "العطلات"
+
+#: admin/partials/staff/staff_create.php:47
+#: admin/partials/staff/staff_edit.php:51
+#, fuzzy
+#| msgid "First Name"
+msgid "Staff First Name"
+msgstr "الاسم الأول"
+
+#: admin/partials/staff/staff_create.php:55
+#: admin/partials/staff/staff_edit.php:59
+#, fuzzy
+#| msgid "Last Name"
+msgid "Staff Last Name"
+msgstr "الاسم الأخير"
+
+#: admin/partials/staff/staff_create.php:79
+#: admin/partials/staff/staff_edit.php:97
+msgid "Assign Service"
+msgstr "تعيين الخدمة"
+
+#: admin/partials/staff/staff_create.php:115
+msgid "Wordpress Login:"
+msgstr "ووردبريس تسجيل الدخول:"
+
+#: admin/partials/staff/staff_create.php:134
+#: admin/partials/staff/staff_edit.php:139
+#, fuzzy
+#| msgid "Add Member Image"
+msgid "Add Staff Image"
+msgstr "إضافة صورة العضو"
+
+#: admin/partials/staff/staff_create.php:150
+#: admin/partials/staff/staff_edit.php:181
+msgid "Tag Line"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:158
+#: admin/partials/staff/staff_edit.php:195
+msgid "About"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:172
+#: admin/partials/staff/staff_edit.php:209
+msgid "Working Hour Schedule"
+msgstr "جدول ساعات العمل"
+
+#: admin/partials/staff/staff_create.php:500
+#: admin/partials/staff/staff_edit.php:543
+msgid "Special Day"
+msgstr "يوم خاص"
+
+#: admin/partials/staff/staff_create.php:505
+#: admin/partials/staff/staff_edit.php:550
+msgid "Add Special Days"
+msgstr "إضافة أيام خاصة"
+
+#: admin/partials/staff/staff_create.php:513
+#: admin/partials/staff/staff_edit.php:558
+msgid "Holiday"
+msgstr "عطلة"
+
+#: admin/partials/staff/staff_edit.php:8
+#, fuzzy
+#| msgid "Staff"
+msgid "Edit Staff"
+msgstr "الموظفون"
+
+#: admin/partials/staff/staff_edit.php:44
+#, fuzzy
+#| msgid "Edit Location details"
+msgid "Edit Staff Details"
+msgstr "تعديل تفاصيل الموقع"
+
+#: admin/partials/staff/staff_edit.php:173
+msgid "Signout from Google"
+msgstr "تسجيل الخروج من Google"
+
+#: admin/partials/staff/staff_view.php:27
+#, fuzzy
+#| msgid "Profile"
+msgid "Staff Profile"
+msgstr "الملف الشخصي"
+
+#: admin/partials/staff/staff_view.php:59
+msgid "activated"
+msgstr "مفعل"
+
+#: admin/partials/templates/design-templates.php:3
+msgid "Design Templates"
+msgstr "قوالب التصميم"
+
+#: admin/partials/templates/design-templates.php:15
+msgid "Template 1"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:16
+msgid ""
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:17
+msgid "[BOOKINGOR_DESIGN_1]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:25
+#, fuzzy
+#| msgid "Template 1"
+msgid "Template 2"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:26
+msgid ""
+" This Template has category services and location on a landing page. You can "
+"turn off category or location base on your needs."
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:27
+msgid "[BOOKINGOR_DESIGN_2]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:35
+#, fuzzy
+#| msgid "Template 1"
+msgid "Template 3"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:36
+msgid ""
+" This Template has a step by step booking allow to make booking in process "
+"way. you can turn off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:37
+msgid "[BOOKINGOR_DESIGN_3]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:45
+#, fuzzy
+#| msgid "Template 1"
+msgid "Template 4"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:46
+msgid ""
+"This Template has a a progress bar with step by step booking. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:47
+msgid "[BOOKINGOR_DESIGN_4]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:55
+#, fuzzy
+#| msgid "Template 1"
+msgid "Template 5"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:56
+msgid ""
+"This Template has unique slider calendar with select option. if you don't "
+"have any images of services or category it best way to use it. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:57
+msgid "[BOOKINGOR_DESIGN_5]"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:65
+#, fuzzy
+#| msgid "Template 1"
+msgid "Template 6"
+msgstr "القالب 1"
+
+#: admin/partials/templates/design-templates.php:66
+msgid ""
+"This Template has a single service  booking form with location. if you want "
+"to show only one services then youse services or category ID"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:67
+msgid "[BOOKINGOR_DESIGN_6]"
+msgstr ""
+
+#: public/partials/bookingor-design-1.php:45
+msgid "Must Select a Location"
+msgstr "يجب تحديد موقع"
+
+#: public/partials/bookingor-design-1.php:132
+#: public/partials/bookingor-design-2.php:121
+#: public/partials/bookingor-design-3.php:157
+#: public/partials/bookingor-design-4.php:99
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:56
+#: public/partials/service/bookingor-woocommerce-service.php:57
+#: public/partials/service/service-only.php:35
+msgid "min"
+msgstr "الحد الأدنى"
+
+#: public/partials/bookingor-design-1.php:136
+#: public/partials/bookingor-design-2.php:125
+#: public/partials/bookingor-design-3.php:161
+#: public/partials/bookingor-design-4.php:103
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:60
+#: public/partials/service/bookingor-woocommerce-service.php:61
+#: public/partials/service/service-only.php:39
+msgid "max"
+msgstr "الحد الأقصى"
+
+#: public/partials/bookingor-design-1.php:140
+#: public/partials/bookingor-design-2.php:129
+#: public/partials/bookingor-design-4.php:107
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:64
+#: public/partials/service/bookingor-woocommerce-service.php:65
+#: public/partials/service/service-only.php:43
+msgid "apply"
+msgstr "تطبيق"
+
+#: public/partials/bookingor-design-1.php:154
+#: public/partials/bookingor-design-2.php:151
+#: public/partials/bookingor-design-3.php:187
+#: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-6.php:53
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:79
+#: public/partials/service/bookingor-woocommerce-service.php:79
+msgid "Select a "
+msgstr "حدد"
+
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:152
+#: public/partials/bookingor-design-3.php:188
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:54
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:80
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "No "
+msgstr "لا"
+
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:152
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:80
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "Try another"
+msgstr "جرب آخر"
+
+#: public/partials/bookingor-design-1.php:226
+#: public/partials/bookingor-design-2.php:227
+msgid "Must Select a employee"
+msgstr "يجب تحديد موظف"
+
+#: public/partials/bookingor-design-1.php:294
+#: public/partials/bookingor-design-2.php:292
+#: public/partials/bookingor-design-3.php:413
+#: public/partials/bookingor-design-4.php:367
+#: public/partials/bookingor-design-6.php:130
+msgid "Must Select a Time"
+msgstr "تحديد وقت"
+
+#: public/partials/bookingor-design-1.php:314
+#: public/partials/bookingor-design-2.php:312
+#: public/partials/bookingor-design-3.php:432
+#: public/partials/bookingor-design-4.php:388
+#: public/partials/bookingor-design-5.php:138
+#: public/partials/bookingor-design-6.php:149
+msgid "Book"
+msgstr "الحجز"
+
+#: public/partials/bookingor-design-2.php:27
+#: public/partials/bookingor-design-3.php:257
+msgid "Must Select a "
+msgstr "يجب تحديد"
+
+#: public/partials/bookingor-design-2.php:295
+#: public/partials/bookingor-design-3.php:416
+#: public/partials/bookingor-design-4.php:370
+#: public/partials/bookingor-design-6.php:133
+msgid "Pick Time"
+msgstr "اختيار وقت"
+
+#: public/partials/bookingor-design-3.php:95
+msgid "Done"
+msgstr "تم"
+
+#: public/partials/bookingor-design-3.php:117
+#: public/partials/bookingor-design-5.php:65
+#: public/partials/bookingor-design-5.php:80
+#: public/partials/bookingor-design-5.php:94
+#: public/partials/bookingor-design-5.php:114
+msgid "Select "
+msgstr "حدد"
+
+#: public/partials/bookingor-design-3.php:165
+msgid "Apply"
+msgstr "تطبيق"
+
+#: public/partials/bookingor-design-3.php:188
+msgid "Try Another. Services Not Found"
+msgstr "جرب آخر. لم يتم العثور على الخدمات"
+
+#: public/partials/bookingor-design-3.php:242
+#: public/partials/bookingor-design-3.php:305
+#: public/partials/bookingor-design-3.php:389
+msgid "Continue"
+msgstr "متابعة"
+
+#: public/partials/bookingor-design-3.php:302
+#: public/partials/bookingor-design-3.php:386
+#: public/partials/bookingor-design-3.php:428
+msgid "Back"
+msgstr "رجوع"
+
+#: public/partials/bookingor-design-3.php:319
+#: public/partials/bookingor-design-4.php:270
+msgid "Search "
+msgstr "بحث"
+
+#: public/partials/bookingor-design-4.php:120
+msgid " Select a "
+msgstr "تحديد"
+
+#: public/partials/bookingor-design-4.php:205
+msgid "Please Select a "
+msgstr "يرجى تحديد"
+
+#: public/partials/bookingor-design-5.php:71
+#: public/partials/bookingor-design-5.php:86
+#: public/partials/bookingor-design-5.php:106
+#: public/partials/bookingor-design-5.php:119
+#: public/partials/bookingor-design-5.php:127
+msgid "Must Select "
+msgstr "يجب تحديد"
+
+#: public/partials/bookingor-design-6.php:54
+msgid " Try another"
+msgstr "جرب آخر"
+
+#: public/partials/include/customer-book.php:12
+msgid "First Name"
+msgstr "الاسم الأول"
+
+#: public/partials/include/customer-book.php:19
+msgid "Last Name"
+msgstr "الاسم الأخير"
+
+#: public/partials/include/customer-book.php:66
+msgid "Employee:"
+msgstr "الموظف:"
+
+#: public/partials/include/customer-book.php:67
+msgid "Jhon Doe"
+msgstr "جون دو"
+
+#: public/partials/include/customer-book.php:72
+msgid "Location:"
+msgstr "الموقع:"
+
+#: public/partials/include/customer-book.php:81
+msgid "Time:"
+msgstr "الوقت:"
+
+#: public/partials/include/customer-book.php:86
+msgid "Service:"
+msgstr "الخدمة:"
+
+#: public/partials/include/customer-book.php:99
+msgid "Extra:"
+msgstr "إضافي:"
+
+#: public/partials/include/customer-book.php:110
+msgid "SubTotal"
+msgstr "المجموع الفرعي"
+
+#: public/partials/include/customer-book.php:143
+msgid "Confirm Book"
+msgstr "تأكيد الحجز"
+
+#: public/partials/include/customer-payment.php:17
+msgid "Pay On visit"
+msgstr ""
+
+#: public/partials/include/customer-payment.php:29
+#, fuzzy
+#| msgid "Customer Payment"
+msgid "Confirm Payment"
+msgstr "سداد العميل"
+
+#: public/partials/include/customer-thankyou.php:14
+msgid "Thank you"
+msgstr "شكرًا لك"
+
+#: public/partials/include/customer-thankyou.php:15
+msgid "Booking Confirmed"
+msgstr "تم تأكيد الحجز"
+
+#: public/partials/include/customer-thankyou.php:19
+msgid "Add to Google Calendar"
+msgstr "إضافة إلى تقويم Google"
+
+#: public/partials/include/customer-thankyou.php:20
+#, fuzzy
+#| msgid "Add to Google Calendar"
+msgid "Add to Outlook Calendar"
+msgstr "إضافة إلى تقويم Google"
+
+#: public/partials/include/customer-thankyou.php:21
+#, fuzzy
+#| msgid "Add to Google Calendar"
+msgid "Add to Yahoo Calendar"
+msgstr "إضافة إلى تقويم Google"
+
+#: public/partials/include/customer-thankyou.php:22
+#, fuzzy
+#| msgid "Add to Google Calendar"
+msgid "Add to iCal"
+msgstr "إضافة إلى تقويم Google"
+
+#: public/partials/service/service-only.php:58
+msgid "No Services Try another"
+msgstr "لا توجد خدمات جرب آخر"
+
+#. Plugin Name of the plugin/theme
+#, fuzzy
+#| msgid "Booking"
+msgid "Bookingor"
+msgstr "الحجز"
+
+#. Description of the plugin/theme
+msgid ""
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for  any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
+msgstr ""
+
+#. Author of the plugin/theme
+#, fuzzy
+#| msgid "Booking"
+msgid "Bookingor.com"
+msgstr "الحجز"
+
+#. Author URI of the plugin/theme
+msgid "https://bookingor.com"
+msgstr "https://bookingor.com"
+
+#~ msgid "Dates"
+#~ msgstr "التواريخ"
+
+#~ msgid "The Creative Next"
+#~ msgstr "The Creative Next"
+
+#~ msgid "Order Date"
+#~ msgstr "تاريخ الطلب"
+
+#~ msgid "Business Category"
+#~ msgstr "فئة العمل"
+
+#~ msgid "Health Care"
+#~ msgstr "الرعاية الصحية"
+
+#~ msgid "E Commerce"
+#~ msgstr "التجارة الإلكترونية"
+
+#~ msgid "Marketing"
+#~ msgstr "التسويق"
+
+#~ msgid "Real Estate"
+#~ msgstr "العقارات"
+
+#~ msgid "Translate"
+#~ msgstr "ترجمة"
+
+#~ msgid "City Name"
+#~ msgstr "اسم المدينة"
+
+#~ msgid "[#service_description]"
+#~ msgstr "[#service_description]"
+
+#~ msgid "[#service_deposit]"
+#~ msgstr "[#service_deposit]"
+
+#~ msgid "[#service_deposit_type]"
+#~ msgstr "[#service_deposit_type]"
+
+#~ msgid "[#timeslot_length]"
+#~ msgstr "[#timeslot_length]"
+
+#~ msgid "[#service_slot_increment]"
+#~ msgstr "[#service_slot_increment]"
+
+#~ msgid "[#padding_before]"
+#~ msgstr "[#padding_before]"
+
+#~ msgid "[#padding_after]"
+#~ msgstr "[#padding_after]"
+
+#~ msgid "[#service_capacity_min]"
+#~ msgstr "[#service_capacity_min]"
+
+#~ msgid "[#service_capacity_max]"
+#~ msgstr "[#service_capacity_max]"
+
+#~ msgid "[#recurring_status]"
+#~ msgstr "[#recurring_status]"
+
+#~ msgid "[#recurring_type]"
+#~ msgstr "[#recurring_type]"
+
+#~ msgid "[#recurring_payment]"
+#~ msgstr "[#recurring_payment]"
+
+#, fuzzy
+#~| msgid "[#location_address]"
+#~ msgid "[#business_address]"
+#~ msgstr "[#location_address]"
+
+#~ msgid "Max Quantity"
+#~ msgstr "الكمية القصوى"
+
+#~ msgid "Hourly"
+#~ msgstr "كل ساعة"
+
+#~ msgid "Day"
+#~ msgstr "يوم"
+
+#~ msgid "Week"
+#~ msgstr "أسبوع"
+
+#~ msgid "Learn More"
+#~ msgstr "معرفة المزيد"
+
+#~ msgid "Set Booking Limit for each Customer"
+#~ msgstr "تعيين حد الحجز لكل عميل"
+
+#~ msgid "Total number customer can book the services at the time"
+#~ msgstr "إجمالي عدد العملاء الذين يمكنهم حجز الخدمات في ذلك الوقت"
+
+#~ msgid "Minimum LImit"
+#~ msgstr "الحد الأدنى"
+
+#~ msgid "Extra Duration"
+#~ msgstr "المدة الإضافية"
+
+#~ msgid "Staff Hours"
+#~ msgstr "ساعات عمل الموظفين"
+
+#~ msgid "Location Hours"
+#~ msgstr "ساعات الموقع"
+
+#~ msgid "Use Each Service Hour"
+#~ msgstr "استخدام كل ساعة خدمة"
+
+#~ msgid "SMTP Host"
+#~ msgstr "مضيف SMTP"
+
+#~ msgid "SMTP Port"
+#~ msgstr "منفذ SMTP"
+
+#~ msgid "SMTP Source"
+#~ msgstr "مصدر SMTP"
+
+#~ msgid "Email Name"
+#~ msgstr "اسم البريد الإلكتروني"
+
+#~ msgid "Password"
+#~ msgstr "كلمة المرور"
+
+#~ msgid "Test Email SMTP"
+#~ msgstr "بريد إلكتروني اختباري SMTP"
+
+#~ msgid "Extra Required"
+#~ msgstr "مطلوب إضافي"
+
+#~ msgid "Extra Label"
+#~ msgstr "ملصق إضافي"
+
+#~ msgid "Repeat"
+#~ msgstr "تكرار"
+
+#~ msgid "Repeat Required"
+#~ msgstr "مطلوب التكرار"
+
+#~ msgid "Repeat Label"
+#~ msgstr "تكرار الملصق"
+
+#, fuzzy
+#~| msgid "Customer Details"
+#~ msgid "Customer Dashboard"
+#~ msgstr "تفاصيل العميل"
+
+#, fuzzy
+#~| msgid "Dashboard"
+#~ msgid "Staff Dashboard"
+#~ msgstr "لوحة المعلومات"
+
+#~ msgid "Login"
+#~ msgstr "تسجيل الدخول"
+
+#~ msgid "Bookingor Staff"
+#~ msgstr "الحجز أو الموظفين"
+
+#~ msgid "Bookingor Customer"
+#~ msgstr "الحجز أو العميل"
+
+#~ msgid "Bring with you"
+#~ msgstr "إحضاره معك"
+
+#~ msgid "Profile"
+#~ msgstr "الملف الشخصي"
+
+#~ msgid "Logout"
+#~ msgstr "تسجيل الخروج"
+
+#~ msgid "Bookings"
+#~ msgstr "الحجوزات"
+
+#~ msgid "staff"
+#~ msgstr "الموظفون"
+
+#~ msgid "Slots"
+#~ msgstr "الفترات الزمنية"
+
+#~ msgid "Payment Method"
+#~ msgstr "طريقة الدفع"
+
+#~ msgid "Reschedule"
+#~ msgstr "إعادة الجدولة"
+
+#~ msgid "Edit Team Member"
+#~ msgstr "تعديل عضو الفريق"
+
+#~ msgid "Change Password"
+#~ msgstr "تغيير كلمة المرور"
+
+#~ msgid "Update"
+#~ msgstr "تحديث"
+
+#~ msgid "ADD"
+#~ msgstr "إضافة"
+
+#~ msgid "VAT(TAX)"
+#~ msgstr "ضريبة القيمة المضافة (الضريبة)"
+
+#~ msgid "Pay"
+#~ msgstr "دفع"
+
+#~ msgid "Deposit Amount"
+#~ msgstr "مبلغ الوديعة"
+
+#~ msgid "Due Amount"
+#~ msgstr "المبلغ المستحق"
+
+#, fuzzy
+#~| msgid "PayPal"
+#~ msgid "payPal"
+#~ msgstr "PayPal"
+
+#~ msgid "Must Select a Extra Item"
+#~ msgstr "يجب تحديد عنصر إضافي"
+
+#~ msgid "Skip"
+#~ msgstr "تخطي"
+
+#, fuzzy
+#~| msgid "Change Password"
+#~ msgid "Forget Password"
+#~ msgstr "تغيير كلمة المرور"
+
+#, fuzzy
+#~| msgid "Password"
+#~ msgid "Reset Password"
+#~ msgstr "كلمة المرور"
+
+#~ msgid "Work Hours"
+#~ msgstr "ساعات العمل"
+
+#~ msgid " Booking"
+#~ msgstr "الحجز"
+
+#~ msgid "Member First Name"
+#~ msgstr "الاسم الأول للعضو"
+
+#~ msgid "Member Last Name"
+#~ msgstr "الاسم الأخير للعضو"
+
+#~ msgid "Add Member Image"
+#~ msgstr "إضافة صورة العضو"
+
+#~ msgid "Bookingor Pro"
+#~ msgstr "Bookingor Pro"
+
+#~ msgid "Read Documentation"
+#~ msgstr "قراءة الوثائق"
+
+#~ msgid "Disable"
+#~ msgstr "تعطيل"
+
+#~ msgid "Test Email"
+#~ msgstr "اختبار البريد الإلكتروني"
+
+#~ msgid "Add More Duration"
+#~ msgstr "إضافة المزيد من المدة"
+
+#~ msgid "Service duration Total Length"
+#~ msgstr "مدة الخدمة الطول الإجمالي"
+
+#~ msgid "Minimum Time Before Book"
+#~ msgstr "الحد الأدنى للوقت قبل الحجز"
+
+#~ msgid "0 hour"
+#~ msgstr "0 ساعة"
+
+#~ msgid "1 hour"
+#~ msgstr "1 ساعة"
+
+#~ msgid "2 hour"
+#~ msgstr "2 ساعة"
+
+#~ msgid "3 hour"
+#~ msgstr "3 ساعات"
+
+#~ msgid "4 hour"
+#~ msgstr "4 ساعات"
+
+#~ msgid "5 hour"
+#~ msgstr "5 ساعات"
+
+#~ msgid "Set calendar Style"
+#~ msgstr "تعيين نمط التقويم"
+
+#~ msgid "30 Days Full Calendar"
+#~ msgstr "تقويم كامل لمدة 30 يومًا"
+
+#~ msgid "Slider Calendar"
+#~ msgstr "تقويم منزلق"
+
+#~ msgid "Time zone display"
+#~ msgstr "عرض المنطقة الزمنية"
+
+#~ msgid "Automatically detect your invitee's time zone"
+#~ msgstr "الكشف تلقائيًا عن المنطقة الزمنية للمدعو"
+
+#~ msgid "Lock the timezone (best for in-person events)"
+#~ msgstr "قفل المنطقة الزمنية (الأفضل للأحداث الشخصية)"
+
+#~ msgid "Booking Days"
+#~ msgstr "أيام الحجز"
+
+#~ msgid "Add Team Member"
+#~ msgstr "إضافة عضو فريق"
+
+#~ msgid "Preview"
+#~ msgstr "معاينة"
+
+#~ msgid "Assign Staff Services"
+#~ msgstr "تعيين خدمات الموظفين"
+
+#~ msgid "Team"
+#~ msgstr "الفريق"
+
+#~ msgid "Add Member"
+#~ msgstr "إضافة عضو"
+
+#~ msgid "Member Profile"
+#~ msgstr "ملف تعريف العضو"
+
+#~ msgid " This Template has a booking form with a booking button"
+#~ msgstr "يحتوي هذا القالب على نموذج حجز مع زر حجز"
+
+#~ msgid "you"
+#~ msgstr "يجب"
+
+#~ msgid "Select a service"
+#~ msgstr "تحديد خدمة"
+
+#~ msgid "View"
+#~ msgstr "عرض"
+
+#~ msgid "User Name or Email"
+#~ msgstr "اسم المستخدم أو البريد الإلكتروني"
+
+#~ msgid "Lost Your Password ?"
+#~ msgstr "نسيت كلمة مرورك؟"
+
+#~ msgid "Payment Type"
+#~ msgstr "نوع الدفع"

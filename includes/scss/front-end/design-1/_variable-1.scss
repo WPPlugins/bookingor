@@ -1,0 +1,64 @@
+$bg-body:#CECECE;
+$bg-popup-overlay:rgba(128, 128, 128, 0.856);
+$bg-resume-box:#ADB6BD;
+$bg-sidebar:#F7F7FF;
+$card-shadow: #d7d7d7;
+$active-card:#7752DD;
+$select-cat-text:#485158;
+$main-input-border-color:#CCCCCC;
+$bg-scrollbar-thumb:#3C4249;
+$bg-scrollbar-track: transparent;
+$card-item-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
+$popup-shadow: 0 0 5px $card-shadow;
+$resume-label:#4d4d4d;
+$resume-text-small:#7d868d;
+$resume-selected-cat-sm:#999999;
+$personal-info-heading:#666666;
+$personal-info-checkbox-border:#e9edf0;
+$disabled: #aaaaaa;
+$select-disabled:#E6E6E6;
+$select-disabled-text:#B3B3B3;
+$gray : #202529;
+$gray-light : #6C757D;
+$gray-lighten : #efefef;
+$gray-lighten-1 : #f8f9fa;
+$gray-dark : #232428;
+$white: #ffffff;
+$black: #212528;
+$green: #39b54a;
+$blue: #6049cd;
+$white: #ffffff;
+$pink:#FF7AAC;
+$orange: #F15A25;
+$red:#CB3500;
+$var_blue: var(--bookingor-blue);
+$padding-all: 25px 25px;
+$roboto: 'Roboto', sans-serif;
+$montserrat: 'Montserrat', sans-serif;
+$josefin-sans: 'Josefin Sans', sans-serif;
+$lato: 'Lato', sans-serif;
+.bookingor-d-none {
+    display: none;
+  }
+ .bookingor-d-flex {
+    display: flex;
+  }
+ .bookingor-f-15 {
+    font-size: 15px;
+  }
+ .bookingor-f-14 {
+    font-size: 14px;
+  }
+ .bookingor-gap-5 {
+    gap: 5px;
+  }
+ .bookingor-gap-10 {
+    gap: 10px;
+  }
+ .bookingor-icon-duration{
+    width: 16px;
+  }
+ .bookingor-service-images-show{
+    width: 100% !important;
+    height: 180px !important;
+  }

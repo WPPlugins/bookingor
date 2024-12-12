@@ -1,0 +1,19 @@
+/*!*
+ * All of the CSS for design demo 3
+ * included in this file.
+ */
+#bookingor-design-3{
+@import "_extra";
+@import "_staff";
+@import "_location";
+@import "_customer_details";
+@import "_variable-1";
+@import "_calendar-full";
+@import "_responsive-1";
+@import "_utility-1";
+@import "_main-1";
+@import "_sidebar-1";
+.bookingor-flex{
+    display: flex !important;
+}
+}
