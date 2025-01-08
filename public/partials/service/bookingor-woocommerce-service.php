@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main bookingor-flex j-width flex-column bookingor-g-0">
     <div class="card-body">
         <div class="main-services">
@@ -66,8 +66,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         </div>
                     </div>
                     <div class="view_icons bookingor-flex align-items-center">
-                        <img id="gridView" src="<?php echo esc_url(plugin_dir_url(__DIR__) . 'images/design-1/grid-view.svg'); ?> " alt="" />
-                        <img id="listView" src="<?php echo esc_url(plugin_dir_url(__DIR__) . 'images/design-1/list-view.svg'); ?>" alt="" />
+                        <img id="gridView" src="<?php echo esc_url(plugin_dir_url(__DIR__) . '../images/design-1/grid-view.svg'); ?> " alt="" />
+                        <img id="listView" src="<?php echo esc_url(plugin_dir_url(__DIR__) . '../images/design-1/list-view.svg'); ?>" alt="" />
                     </div>
                 </div>
             </div>

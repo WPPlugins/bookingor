@@ -127,7 +127,7 @@ class BK_NGOR_serviceController_front
 			}
 			if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") {
 				self::$f_service_all = [];
-				
+
 				$wc_products = BK_NGOR_wooCommercePayment_Service::get_all_wooCommerce_products();
 				$results = $wpdb->get_results(
 					$wpdb->prepare("SELECT DISTINCT 
@@ -156,7 +156,8 @@ class BK_NGOR_serviceController_front
 					LEFT JOIN 
 						{$wpdb->prefix}bookingor_categories  c ON s.category_get_id = c.category_id 
 					WHERE 
-						s.status = 1 
+						s.status = 1
+						And s.wc_id > 0
 					GROUP BY
 						s.wc_id
 				")
@@ -165,18 +166,18 @@ class BK_NGOR_serviceController_front
 				$flattenedData = array_map(function ($item) {
 					return (array) $item;
 				}, self::$f_service_all[0]);
-				$matchingItems = array();
-				foreach ($flattenedData as $item1) {
-					foreach ($flattenedData as $item2) {
-						if (isset($item1['wc_id']) && isset($item2['id'])) {
-							if ($item1['wc_id'] === $item2['id']) {
-								$mergedItem = array_merge($item1, $item2);
-								$matchingItems[] = $mergedItem;
+				$mergedData = array();
+
+				foreach ($flattenedData as $item) {
+					if (isset($item['wc_id'])) {
+						foreach ($flattenedData as $product) {
+							if (isset($product['id']) && $item['wc_id'] == $product['id']) {
+								$mergedData[] = array_merge($item, $product);
 							}
 						}
 					}
 				}
-				return $matchingItems;
+				return $mergedData;
 			}
 			if (!empty($location_assign)) {
 				return self::$f_service_all = $wpdb->get_results(

@@ -4,15 +4,17 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4 
 Tested up to: 6.7
 Donate link: https://bookingor.com
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bookingor is a Best Booking System for Appointment and Booking Management. Unlimited Schedule Appointment Calendar events, Automated scheduling
+Bookingor is a Best Booking System for Appointment Booking Plugin. Unlimited Schedule Appointment Calendar events, Automated scheduling
 == Description ==
 
-**Bookingor** is your all-in-one solution for handling appointments and bookings directly from your WordPress site. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+**Bookingor** is a free Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and Wordpress **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+
+<iframe width="800" height="400" src="https://www.youtube.com/embed/-5gLDhSgy2k?si=jjk-Aoj-n5t8VTCw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 Its has modern six UI design Templates, responsive designs, and robust feature set ensure that managing bookings is intuitive and stress-free. Whether you need flexible service hours, buffer times, schedules a demo or advanced customization, Bookingor has the tools to fit your business perfectly.
 
@@ -109,7 +111,6 @@ coaches, lawyers, psychologists, accountants
 4. Booking Appointment Demo 4
 
 
-
 == Frequently Asked Questions ==
 
 = How do I add a new service? =
@@ -136,10 +137,18 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 = 1.0.0 =
 * Initial release of Bookingor plugin.
 
+= 1.0.1 =
+* Fix woocommerce issue.
+* Fix css and js issues.
+
+
 == Upgrade Notice ==
 
 = 1.0.0 =
 This is the first stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.1 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 
 == License ==

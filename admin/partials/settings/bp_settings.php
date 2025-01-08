@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <form id="bp-settings-save">
     <div class="main bookingor">
         <div class="row">
@@ -90,7 +90,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="form-control-select">
                                                     <select class="form-control" name="bookingor_setting_set_default_time_sheet">
                                                         <option value="business-time-sheet" <?php echo  get_option('bookingor_settings_default_time_sheet') === 'business-time-sheet' ? 'selected' : ''; ?>><?php esc_html_e("Business Hours", "bookingor"); ?></option>
-                                                       
+
                                                     </select>
                                                 </div>
                                             </div>
@@ -339,7 +339,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Paypal Public Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-public-key" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-public-key">
                                                                 </div>
                                                             </div>
                                                             <div class="form-group row align-items-center mb-2">
@@ -347,7 +347,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Paypal Secret Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-client-secret" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-client-secret">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -362,7 +362,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 </div>
                                                                 <div class="service-tier-toggle">
                                                                     <label class="switch">
-                                                                        <input type="checkbox"  id="paypal-live-toggle">
+                                                                        <input type="checkbox" id="paypal-live-toggle">
                                                                         <span class="slider round"></span>
                                                                     </label>
                                                                     <span class="switch-text"><?php esc_html_e("Disabled", "bookingor"); ?></span>
@@ -383,7 +383,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Paypal Secret Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-live-client-secret" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-paypal-live-client-secret">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -413,7 +413,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Stripe Public Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-public-key" name="payment_stripe_sandbox_public_key" placeholder="Add Public Key" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-public-key" name="payment_stripe_sandbox_public_key" placeholder="Add Public Key">
                                                                 </div>
                                                             </div>
                                                             <div class="form-group row align-items-center mb-2">
@@ -421,7 +421,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Stripe Secret Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-client-secret" name="payment_stripe_sandbox_secret_key" placeholder="Add Secret Key" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-client-secret" name="payment_stripe_sandbox_secret_key" placeholder="Add Secret Key">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -449,7 +449,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Stripe Public Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-live-public-key" name="payment_stripe_live_public_key" placeholder="Add Public Key" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-live-public-key" name="payment_stripe_live_public_key" placeholder="Add Public Key">
                                                                 </div>
                                                             </div>
                                                             <div class="form-group row align-items-center mb-2">
@@ -457,7 +457,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     <label class="h-l-n"><?php esc_html_e("Stripe Secret Key", "bookingor"); ?></label>
                                                                 </div>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
-                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-live-client-secret" name="payment_stripe_live_secret_key" placeholder="Add Secret Key" >
+                                                                    <input type="text" class="form-control align-self-start" id="payment-stripe-live-client-secret" name="payment_stripe_live_secret_key" placeholder="Add Secret Key">
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -769,7 +769,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="bookingor-col-xl-12 bookingor-col-lg-12 bookingor-col-md-12 bookingor-col-sm-12 bookingor-col-12">
+                                                                <div class="bookingor-col-xl-12 bookingor-col-lg-12 bookingor-col-md-12 bookingor-col-sm-12 bookingor-col-12 bookingor-required-license">
                                                                     <div class="main-bd">
                                                                         <div class="h-ct">
                                                                             <div class="inte-inner-h">
