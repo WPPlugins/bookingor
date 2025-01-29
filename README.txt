@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4 
 Tested up to: 6.7
 Donate link: https://bookingor.com
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,6 +24,10 @@ We’re committed to providing top-notch support to help you make the most of ou
 
 
 Elevate your appointment and reservation system with Bookingor all-in-one appointment plugin designed to simplify and automate scheduling for businesses across various industries.
+
+==Bookingor Live Editor:==
+Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live eidtor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
+
 
 ==Bookingor Useful For:==
 [Salons Services](https://beauty.bookingor.com)
@@ -45,7 +49,7 @@ Elevate your appointment and reservation system with Bookingor all-in-one appoin
 **HR and Recruitment Meetings:** HR Software Demos, Applicant Tracking System Demos, Employee Onboarding Platform Demos, Recruitment Management System Demos
 **Customer Support Meetings:** Helpdesk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
 
-**Consultants & Professionals**
+==Consultants & Professionals==
 coaches, lawyers, psychologists, accountants
 - Bookingor's recurring appointments bring financial stability, while group booking options help consultants cater to more clients simultaneously. Integrations with video conferencing tools simplify remote consultations.
 
@@ -57,21 +61,22 @@ coaches, lawyers, psychologists, accountants
 **Hospitals:** General Hospital, Specialist Hospital, Pediatric Hospital, Cardiac Hospital, Psychiatric Hospital, Oncology Hospital
 
 
-**Education & Training**
+==Education & Training==
 - Teachers love Bookingors availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
 
-**Fitness & Wellness Centers**
+===Fitness & Wellness Centers==
  (yoga studios, personal trainers, gyms)
 - Make booking effortless with 24/7 online scheduling and offer incentives through discount coupons. Automate notifications to ensure clients never miss a session.
 
 
-**General Services**
+==General Services==
  (photographers, caterers, auto services)
 - Bookingor ensures your services are always available with 24/7 online booking forms. Use staff and location-based scheduling for greater flexibility.
 
 
 
-**Key Features:**
+**Key Features:** 
+- Live Editor
 - Customizable booking forms and appointment schedules
 - Search Services
 - Search Locations
@@ -140,6 +145,10 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 = 1.0.1 =
 * Fix woocommerce issue.
 * Fix css and js issues.
+
+= 1.0.2 =
+* Bookingor Live Editor
+* updated css and js files
 
 
 == Upgrade Notice ==

@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="bookingor design-1" id="bookingor-design-2">
 
     <input type="hidden" id="get-time-format" name="get_time_format" value="<?php echo esc_attr(get_option('bookingor_time_format')); ?>">
@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             <div class="card-body">
                                 <div class="main-services">
                                     <div class="align-items-center justify-content-between ">
-                                    <div class="main_top pd-serv-header">
+                                        <div class="main_top pd-serv-header">
                                             <div class="row bookingor-g-0 w-100">
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-9 bookingor-col-xl-9">
                                                     <div class="to-searchs">
@@ -78,10 +78,10 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     $value
                                                                                 ) { ?>
                                                                                     <div class="all-location bookingor-full-location" data-get-location-id="<?php echo esc_attr($value->location_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-get-location-name="<?php echo esc_attr($value->location_city); ?>">
-                                                                                    <div class="text-cr">
-                                                                                
-                                                                                        <?php echo esc_html($value->location_city); ?>
-                                                                                    </div>
+                                                                                        <div class="text-cr">
+
+                                                                                            <?php echo esc_html($value->location_city); ?>
+                                                                                        </div>
                                                                                     </div>
                                                                                 <?php } ?>
                                                                             </div>
@@ -162,7 +162,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 foreach (
                                                     BK_NGOR_serviceController_front::$f_service_all as $key => $value
                                                 ) {  ?>
-                                                    <li data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>"  data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" class="full-service-2 bookingor-full-services get_all_data select_list">
+                                                    <li data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" class="full-service-2 bookingor-full-services get_all_data select_list">
                                                         <div class="list-f-srvs">
                                                             <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
                                                                 <img class="serv-icon" src="<?php echo esc_attr($value->service_icon ? wp_get_attachment_url($value->service_icon) : $this->f_image_default); ?>" alt="" />
@@ -182,7 +182,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                             </div>
                                                                         </div>
                                                                     <?php } ?>
-                                                                  
+
                                                                 </div>
                                                                 <?php if (get_option("bookingor_settings_service_price_show") === "on") { ?>
                                                                     <div class="service-price">
@@ -314,13 +314,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                             <div class="bookingor-flex justify-content-end" id="check-repeat">
                                 <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn"><?php esc_html_e("Book", "bookingor"); ?></button>
-                                
+
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-<?php include_once plugin_dir_path(__FILE__) . 'include/customer-book.php'; ?>
+            <?php include_once plugin_dir_path(__FILE__) . 'include/customer-book.php'; ?>
             <?php include_once plugin_dir_path(__FILE__) . 'include/customer-payment.php'; ?>
             <?php include_once plugin_dir_path(__FILE__) . 'include/customer-thankyou.php'; ?>
         </form>

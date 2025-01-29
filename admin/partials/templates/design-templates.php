@@ -1,3 +1,6 @@
+<?php
+// Exit if accessed directly
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
     <div>
         <h3><?php esc_html_e("Design Templates", "bookingor"); ?></h3>
@@ -13,19 +16,24 @@
                                     <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-1.jpg'); ?>" alt="">
                                     <div class="card-body">
                                         <h5 class="card-title"><?php esc_html_e("Template 1", "bookingor"); ?></h5>
-                                        <p class="card-text"><?php esc_html_e("This Template has a Location, Services and Staff booking a landing page, you can turn off location or staff base on your needs", "bookingor"); ?></p>
+                                        <p class="card-text"><?php esc_html_e(" This Template has a Location, Services and Staff booking a landing page, you can turn off location or staff base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_1]", "bookingor"); ?></span>
                                     </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
                                 <div class="card">
-                                    <img class="card-img-top" src="<?php echo esc_url( plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-2.jpg'); ?>" alt="">
+                                    <img class="card-img-top" src="<?php echo esc_url(plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-2.jpg'); ?>" alt="">
                                     <div class="card-body">
                                         <h5 class="card-title"><?php esc_html_e("Template 2", "bookingor"); ?></h5>
                                         <p class="card-text"><?php esc_html_e(" This Template has category services and location on a landing page. You can turn off category or location base on your needs.", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_2]", "bookingor"); ?></span>
                                     </div>
+
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
+
+
                                 </div>
                             </div>
                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
@@ -36,6 +44,7 @@
                                         <p class="card-text"><?php esc_html_e(" This Template has a step by step booking allow to make booking in process way. you can turn off any step base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_3]", "bookingor"); ?></span>
                                     </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
@@ -46,6 +55,7 @@
                                         <p class="card-text"><?php esc_html_e("This Template has a a progress bar with step by step booking. you can turn off any step base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_4]", "bookingor"); ?></span>
                                     </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
@@ -56,6 +66,7 @@
                                         <p class="card-text"><?php esc_html_e("This Template has unique slider calendar with select option. if you don't have any images of services or category it best way to use it. you can turn off any step base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_5]", "bookingor"); ?></span>
                                     </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
@@ -66,8 +77,10 @@
                                         <p class="card-text"><?php esc_html_e("This Template has a single service  booking form with location. if you want to show only one services then youse services or category ID", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_6]", "bookingor"); ?></span>
                                     </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>

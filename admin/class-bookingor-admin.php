@@ -247,7 +247,6 @@ class Bookingor_Admin
 		wp_enqueue_script($this->plugin_name . '-toastr', plugin_dir_url(dirname(__FILE__)) . 'includes/toastr/js/jquery.toast.js', array(), '2.1.4', true);
 		// datepicker
 		wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', array(), '1.0.0', true);
-
 	}
 	/**
 	 * Add admin menu pages
@@ -290,8 +289,53 @@ class Bookingor_Admin
 	 */
 	public function admin_booking_design()
 	{
-		include plugin_dir_path(__FILE__) . '/partials/templates/design-templates.php';
+		wp_enqueue_script($this->plugin_name . '-edit-templates', plugin_dir_url(__FILE__) . 'js/templates/edit-templates.js',  array('jquery'), $this->version, true);
+		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+		$abc = new Glue_add_on();
+		if (isset($_GET['type']) && $_GET['type'] === 'edit-template') {
+			if ($_GET['id'] === '1') {
+				wp_enqueue_style($this->plugin_name . '-design-1', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-1/design-1.css', [], $this->version, "all");
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-1.php';
+			} else if ($_GET['id'] === '2') {
+				wp_enqueue_style($this->plugin_name . '-design-2', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-2/design-2.css', [], $this->version, "all");
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-2.php';
+			} else if ($_GET['id'] === '3') {
+				wp_enqueue_style($this->plugin_name . '-design-3', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-3/design-3.css', [], $this->version, "all");
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-3.php';
+			} else if ($_GET['id'] === '4') {
+				wp_enqueue_style($this->plugin_name . '-design-4', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-4/design-4.css', [], $this->version, "all");
+
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-4.php';
+			} else if ($_GET['id'] === '5') {
+				wp_enqueue_style($this->plugin_name . '-design-5', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-5/design-5.css', [], $this->version, "all");
+
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-5.php';
+			} else if ($_GET['id'] === '6') {
+				wp_enqueue_style($this->plugin_name . '-design-6', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-6/design-6.css', [], $this->version, "all");
+
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-6.php';
+
+				wp_enqueue_script('jquery');
+
+				// datepicker
+				wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', ['jquery'], '1.0.0', true);
+				// inter tel
+				wp_enqueue_script($this->plugin_name . '-tel-ultis', plugin_dir_url(dirname(__FILE__)) . 'includes/inter-tel/js/intlTelInput-jquery.js',  ['jquery'], "19.5.7", true);
+				// letter avatar
+				wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', true);
+				// calendar
+				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+			}
+		} else {
+			require_once plugin_dir_path(__FILE__) . '/partials/templates/design-templates.php';
+		}
 	}
+
 	/**
 	 * Set the add booking button URL
 	 *

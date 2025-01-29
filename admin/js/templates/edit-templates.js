@@ -1,0 +1,665 @@
+(function ($) {
+    'use strict';
+    $(document).ready(function ($) {
+        var $ = jQuery.noConflict();
+
+$("#main-book").removeClass("bookingor-d-none");
+        function updates_design_templates(e) {
+            e.preventDefault();
+            console.log("updates_design_templates");
+            var post_data = Object.fromEntries(new FormData(e.target).entries());
+            post_data.action = "updates_design_templates"
+            
+            $.post({
+                url: TCN_BIND.GET_URL,
+                data: post_data,
+                dataType: 'json',
+                success: function (res) {
+                    $.toast({
+                        text: res.message,
+                        icon: 'success',
+                        position: 'top-right',
+                      });
+                }
+            });
+        };
+
+
+        $('#bookingor-editing-templates').on("submit", updates_design_templates);
+
+
+
+        function getSettingsDesignTemplateData() {
+            $.ajax({
+                url: TCN_BIND.GET_URL,
+                type: "POST",
+                data: {
+                    action: "bp_settings_get_design_templates_data",
+                },
+                success: function (result) {
+                    var obj = JSON.parse(result);
+                    console.log(obj);
+                    $.each(obj, function (key, value) {
+                        $(".full-head-1").css("--bookingor_color_border", obj.boookingor_css.bookingor_color_border);
+                        $(".sidebar-1").css("--bookingor-sidebar-background", obj.boookingor_css.sidebar_1);
+                        $(".bookingor, .full-service-2").css("--bookingor-border-active-color", obj.boookingor_css.bookingor_color_border);
+                        $(".bookingor").css("--bookingor-full-day-selected", obj.boookingor_css.full_day_selected);
+                        $(".bookingor").css("--bookingor-sidebar-text", obj.boookingor_css.sidebar_text);
+                        $(".bookingor").css("--bookingor-sidebar-text-active", obj.boookingor_css.sidebar_text_active);
+                        $(".bookingor").css("--bookingor-search-bars", obj.boookingor_css.search_bars);
+                        $(".bookingor").css("--bookingor-cont-btn-bg", obj.bookingor_cont_btn.bg);
+                        $(".bookingor").css("--bookingor-cont-btn-color", obj.bookingor_cont_btn.clr);
+                        $(".bookingor").css("--bookingor-back-btn-bg", obj.bookingor_btn_back.bg);
+                        $(".bookingor").css("--bookingor-back-btn-color", obj.bookingor_btn_back.clr);
+                        $(".bookingor").css("--bookingor-sidebar-list-color", obj.boookingor_css.sidebar_text_active);
+                        $(".bookingor-container").css("--bookingor-background-border", obj.boookingor_css.background_border_active);
+                        $(".bookingor-container").css("--bookingor-background-border-color", obj.boookingor_css.background_border_color);
+                        $(".bookingor-container").css("--bookingor-background-radius", obj.boookingor_css.background_border_radius);
+                        $(".bookingor-container").css("--bookingor-button-border-color", obj.boookingor_css.button_border_color);
+                        $(".bookingor-container").css("--bookingor-button-border-radius", obj.boookingor_css.button_border_radius);
+                        $(".bookingor-container").css("--bookingor-button-border", obj.boookingor_css.button_border_active);
+                        $(".bookingor-container").css("--bookingor-heading-font-family", obj.boookingor_css.heading_font_family);
+                        $(".bookingor-container").css("--bookingor-all-font-family", obj.boookingor_css.all_other_font_family);
+
+
+                        var editingId = $("#editing-id").val();
+                        if (editingId === "2") {
+
+                        if (obj.active_category !== "on") {
+                            $("#bookingor-service").addClass("bookingor-col-xl-12");
+                            $("#back-category").remove();
+                        }
+
+                        if (obj.active_staff !== "on") {
+                            $("#bookingor-ser").addClass("bookingor-col-lg-12");
+                        }
+
+                        if (obj.active_category === "on") {
+                            $("#bookingor-service-book").addClass("bookingor-d-none");
+                            $("#back-category").removeClass("bookingor-d-none");
+                        }
+                        if(obj.active_staff !== "on"){
+                          $(".bookingor-staff-editing").hide();
+
+                        }
+                      }
+                      if (editingId === "1") {
+
+                        if (obj.active_staff !== "on") {
+                            $("#bookingor-ser").addClass("bookingor-col-lg-8");
+                        }
+                      }
+                    
+
+                    });
+                },
+                complete: function () {
+                  
+
+
+                }
+            });
+        }
+
+        getSettingsDesignTemplateData();
+
+
+
+        var options = {
+            date: new Date(),
+            disable: function (date) {
+                if (date.getTime() < options.date.getTime()) {
+                    return true;
+                }
+            },
+            onClickDate: selectDate,
+            weekDayLength: 3,
+            enableYearView: false,
+            startOnMonday: true,
+            startOnMonday: true,
+            highlightSelectedWeekday: false,
+            highlightSelectedWeek: false,
+            prevButton: '<svg fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.431 12.822 13 9A1 1 0 0 0 19 21V3a1 1 0 0 0-1.569-.823l-13 9a1.003 1.003 0 0 0 0 1.645z"/></svg>',
+            nextButton: '<svg fill="#000000" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z"/></svg>',
+        };
+        var calendar = $("#calendar-full").calendar(options);
+        var today = calendar.getSelectedDate();
+        function selectDate(date) {
+            $("#calendar-full").updateCalendarOptions({
+                date: date,
+            });
+            if (final_obj.get_time_sheet === "location-time-sheet") {
+                $("#calendar-full").on("click", front_get_location_times_sheet);
+            }
+            if (final_obj.get_time_sheet === "staff-time-sheet") {
+                $("#calendar-full").on("click", front_get_staff_time_sheet);
+            }
+            if (final_obj.get_time_sheet === "business-time-sheet") {
+                bookingor_front_business_weekly_time_sheet();
+                $("#calendar-full").on("click", bookingor_front_business_weekly_time_sheet);
+            }
+            const ds = new Date(date);
+            $("#get-date-full").val(formatDate(ds));
+            final_obj.get_full_date = formatDate(ds);
+            $("#get-days-full").attr("data-get-day", ds.getDay());
+            if (ds.getDay() === 0) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 1) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 2) {
+                $(".bkinz-day-full").addClass("test");
+                $("#get-days-full").val(ds.getDay());
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 3) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 4) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 5) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            if (ds.getDay() === 6) {
+                $("#get-days-full").attr("data-get-day", ds.getDay());
+                $("#get-days-full").val(ds.getDay());
+                final_obj.get_day = ds.getDay();
+            }
+            var list = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            var day = ds.getDay();
+            var curr = list[day];
+            return [true, "", "" + curr + ""];
+            var fullDate = new Date(date);
+            var month = months[fullDate.getMonth()];
+        }
+        $("#heading-font-family").change(function() {
+            var selectedFont = $(this).val();
+            var fontFamily = "Bookingor " + selectedFont + ', sans-serif';
+            if (selectedFont === 'Bitter' || selectedFont === 'Carme') {
+              fontFamily = "Bookingor "+ selectedFont + ", serif";
+            }
+            $(':root').css('--bookingor-heading-font-family', fontFamily);
+            $(".full-head-1").css('font-family', fontFamily);
+            $(".service-heading-1").css('font-family', fontFamily);
+            $("#bookingor-front-confirm-text").css('font-family', fontFamily);
+        });
+
+        $("#all-other-font-family").change(function() {
+            var selectedFont = $(this).val();
+            console.log(selectedFont);
+            $(':root').css('--bookingor-all-font-family', selectedFont + ', sans-serif');   
+            $(".bookingor-container").css('font-family', selectedFont + ', sans-serif');
+        });
+        
+
+        function updateCssVariable(inputElement, cssProperty, cssVariable) {
+            $(inputElement).on('input', function() {
+              var color = $(this).val();
+              $(cssVariable).css(cssProperty, color);
+            });
+          }
+
+            updateCssVariable('input[name="setting_color_sidebar"]', '--bookingor-sidebar-background', '.sidebar-1');
+            updateCssVariable('input[name="setting_color_sidebar_text"]', '--bookingor-sidebar-text-color', '.live-category');
+            updateCssVariable('input[name="setting_color_sidebar_text"]', '--bookingor-sidebar-text-color', '.bookingor-status-head');
+            updateCssVariable('input[name="setting_color_sidebar_text_active"]', '--bookingor-sidebar-list-color', '.category-inside-text');
+            updateCssVariable('input[name="setting_color_continue_button_background"]', '--bookingor-cont-btn-bg', '.bookingor-cont-btn');
+            updateCssVariable('input[name="setting_color_continue_button_text"]', '--bookingor-cont-btn-color', '.bookingor-cont-btn');
+            updateCssVariable('input[name="settings_background_border_color"]', '--bookingor-background-border-color', '.bookingor-container');
+            updateCssVariable('input[name="settings_buttons_border_color"]', '--bookingor-button-border-color', '.bookingor-container');
+
+
+
+        $('input[name="setting_color_border"]').on('input', function() {
+            var color = $(this).val();
+            $('.select_list').hover(function() {
+              $(this).css('--bookingor-border-active-color', color);
+            }, function() {
+              $(this).css('--bookingor-border-active-color', '');
+            });
+          });
+
+        $('input[name="settings_service_images_icons"]').on('change', function() {
+            if ($(this).val() === 'bookingor-service-icons-show') {
+                $('.f-service-image').removeClass('bookingor-service-images-show');
+              $('.f-service-image').addClass('bookingor-service-icons-show');
+            } else if ($(this).val() === 'bookingor-service-images-show') {
+                $('.f-service-image').removeClass('bookingor-service-icons-show');
+                $('.f-service-image').addClass('bookingor-service-images-show');
+            }
+          });
+
+        function toggleElement(e) {
+            if (this.checked) {
+                $(this).parent().next().text("Enable");
+                $(this).val("on");
+                $(".f-height").css('width', 'auto');
+            } else {
+                $(this).val("off");
+                $(this).parent().next().text("Disable");
+                $(".f-height").css('width', '100%');
+
+                    
+            }
+        }
+
+        function CategoryToggle(){
+            if (this.checked) {
+                $(".bookingor-category-editing").show();
+                $(".hide-category-service").css('width', 'revert-layer');
+                $(".f-height").css('width', 'auto');
+                $("#the-category-select-3").show();
+            } else {
+                $(".bookingor-category-editing").hide();
+                $(".hide-category-service").css('width', '100%');
+                $(".f-height").css('width', '100%');
+                $("#the-category-select-3").hide();               
+            }
+        }
+
+        function LocationToggle(){
+            if (this.checked) {
+                $(".editing-search-location").show();
+                $(".service-location").show();
+                $("#cs-selected-location").show();
+                $(".bookingor-staff-editing-1").removeClass("bookingor-col-xl-3");
+                $(".bookingor-service-edit-1").removeClass("bookingor-col-xl-9");
+                $(".bookingor-location-editing-1").show();
+            } else {
+              $(".bookingor-location-editing-1").hide();
+                $(".editing-search-location").hide();
+                $(".bookingor-service-edit-1").addClass("bookingor-col-xl-9");
+                $(".bookingor-staff-editing-1").addClass("bookingor-col-xl-3");
+
+                $(".service-location").hide();
+                $("#cs-selected-location").hide();
+                      
+            }
+        }
+
+function location_staff() {
+    if ($("#location-active-toggle").is(':checked') || $("#staff-active-toggle").is(':checked')) {
+      $(".bookingor-service-edit-1").removeClass("bookingor-col-xl-12");
+    } else {
+      $(".bookingor-service-edit-1").addClass("bookingor-col-xl-12");
+    }
+}
+        $("#staff-active-toggle").on("change", location_staff);
+        $("#location-active-toggle").on("change", location_staff);
+        // $("#location-active-toggle").on("change", location_staff);
+
+        // location_staff();
+        function staffToggle(){
+            if (this.checked) {
+                $(".bookingor-staff-editing-1").show();
+                $("#bookingor-ser").removeClass("bookingor-col-xl-12");
+                $("#bookingor-ser").addClass("bookingor-col-xl-8");
+                $(".bookingor-service-edit-1").removeClass("bookingor-col-xl-8");
+                $(".bookingor-location-editing-1").removeClass("bookingor-col-xl-4");
+                $("#cs-selected-employee").show();
+                $(".bookingor-staff-panel-2").show();
+                
+              } else {
+                $(".bookingor-staff-editing-1").hide();
+                $(".bookingor-service-edit-1").addClass("bookingor-col-xl-8");
+                $(".bookingor-location-editing-1").addClass("bookingor-col-xl-4");
+                $("#bookingor-ser").addClass("bookingor-col-xl-12");
+                $("#cs-selected-employee").hide(); 
+                $(".bookingor-staff-panel-2").hide();
+
+            }
+        }
+
+        function capacityToggle(){
+            if (this.checked) {
+                $("#people-n-custom-duration").show();
+
+
+            } else {
+                $("#people-n-custom-duration").hide();
+            }
+        }
+
+        $("#capacity-required-active-toggle").on("change", capacityToggle);
+        $("#category-active-toggle").on("change", CategoryToggle);
+        $("#location-active-toggle").on("change", LocationToggle);
+        $("#staff-active-toggle").on("change", staffToggle);
+        
+
+        function handleInput(elementId, targetId) {
+            $(this).on("input", function(event) {
+                $("#" + targetId).text(event.target.value);
+                $("#" + targetId).text($(this).val());
+            });
+        }
+        function handleInputClass(elementId, targetId) {
+            $(this).on("input", function(event) {
+                $("." + targetId).text(event.target.value);
+                $("." + targetId).text($(this).val());
+            });
+        }
+
+        handleInputClass.call("#setting-category-name", "live-category", "live-category");
+        handleInputClass.call("#setting-service-name", "live-service", "live-service");
+        handleInputClass.call("#setting-repeat-book-name", "editing-repeat-heading", "editing-repeat-heading");
+       
+        handleInput.call("#setting-customer-payment-name", "setting-edit-payment-name", "setting-edit-payment-name");
+        handleInput.call("#setting-repeat-upcoming-booking-text", "next-upcoming-editing", "next-upcoming-editing");
+        handleInput.call("#setting-repeat-every-text", "repeat-every-editing", "repeat-every-editing");
+        handleInput.call("#setting-repeat-booking-end-text" , "repeat-editing-end-on", "repeat-editing-end-on");
+        handleInput.call("#setting-repeat-pick-date-text", "repeat-editing-end-date", "repeat-editing-end-date");
+        handleInput.call("#setting-staff-name", "bookingor-staff-editing", "bookingor-staff-editing");
+        handleInput.call("#setting-extra-name", "extra-editing", "extra-editing");
+        handleInput.call("#setting-location-name", "location-editing", "location-editing");
+        handleInput.call("#setting-date-time-name", "pick-time-editing", "pick-time-editing");
+        handleInput.call("#live-continue-btn", "ctBtn", "ctBtn");
+        handleInput.call("#setting-customer-payment-name", "setting-edit-payment-name", "setting-edit-payment-name"); 
+        handleInput.call("#setting-customer-book-name", "customer-editing-heading", "customer-editing-heading");
+        handleInput.call("#setting-customer-first-name-label", "customer-label-edit-first-name", "customer-label-edit-first-name");
+        handleInput.call("#setting-customer-last-name-label", "customer-label-edit-last-name", "customer-label-edit-last-name");
+        handleInput.call("#setting-customer-email-label", "customer-label-edit-email", "customer-label-edit-email");
+        handleInput.call("#setting-customer-phone-label", "customer-label-edit-phone", "customer-label-edit-phone");
+        handleInput.call("#setting-pay-on-visit-text", "on-visit-name", "on-visit-name");
+        handleInput.call("#setting-booking-thank-you-text", "bookingor-thank-you-text", "bookingor-thank-you-text");
+        handleInput.call("#setting-booking-confirm-text", "bookingor-front-confirm-text", "bookingor-front-confirm-text");
+        handleInput.call("#setting-capacity-with-you-text", "bring-with-text", "bring-with-text");
+        handleInput.call("#settings_capacity_people_text", "capacity-people-text", "capacity-people-text");
+
+  
+        $('#setting-background-radius').change(function() {
+            var radius = $(this).val();
+            $('.bookingor-container').css('--bookingor-background-radius', radius + 'px');
+          });
+
+          $('#setting-buttons-radius').change(function() {
+            var radius = $(this).val();
+            $('.bookingor-container').css('--bookingor-button-border-radius', radius + 'px');
+          });
+
+          $('#setting-background-border-active').change(function() {
+            var border = $(this).val();
+            $('.bookingor-container').css('--bookingor-background-border', border + 'px');
+          });
+          $('#setting-buttons-border-active').change(function() {
+            var border = $(this).val();
+            $('.bookingor-container').css('--bookingor-button-border', border + 'px');
+          });
+
+        function toggleIsOn(e) {
+            if ($(this).val() === "on") {
+                $(this).attr("checked", true);
+                $(this).parent().next().text("Enable");
+                $(this).val("on");
+            } else if ($(this).val() === "off") {
+                $(this).attr("checked", false);
+                $(this).parent().next().text("Disable");
+                $(this).val("off");
+            }
+        }
+        toggleIsOn.call($("#staff-active-toggle"));
+        toggleIsOn.call($("#capacity-required-active-toggle"));
+        toggleIsOn.call($("#category-active-toggle"));
+        toggleIsOn.call($("#service-active-toggle"));
+        toggleIsOn.call($("#location-active-toggle"));
+        toggleIsOn.call($("#settings-business-details-toggle"));
+        toggleIsOn.call($("#customer-create-account"));
+        toggleIsOn.call($("#staff-allow-account"));
+        $("#customer-create-account").on("change", toggleElement);
+        $("#staff-allow-account").on("change", toggleElement);
+        $("#customer-delete-account").on("change", toggleElement);
+        $("#customer-set-username").on("change", toggleElement);
+        $("#customer-google-signin").on("change", toggleElement);
+        $("#category-active-toggle").on("change", toggleElement);
+        $("#capacity-required-active-toggle").on("change", toggleElement);
+        $("#service-active-toggle").on("change", toggleElement);
+        $("#staff-active-toggle").on("change", toggleElement);
+        $("#location-active-toggle").on("change", toggleElement);
+        $("#settings-business-details-toggle").on("change", toggleElement);
+
+        function checkedToggle(e) {
+            var targetClasses = {
+              'setting-service-required': 'service-required-class',
+              'setting-service-duration-show': 'service-duration',
+              'setting-service-price-show': 'service-price',
+              'setting-service-capacity-show': 'service-capacity',
+              'setting-service-description-show': 'bookingor-f-content',
+              'setting-customer-first-name-required': 'customer-edit-first-name',
+              'setting-customer-last-name-required': 'customer-edit-last-name',
+              'setting-customer-email-required': 'customer-edit-email',
+              'setting-customer-phone-required': 'customer-edit-phone'
+            };
+            var targetClass = targetClasses[$(this).attr('id')];
+            if ($(this).is(':checked')) {
+              $(this).val("on");
+              $(this).attr("checked", true);
+              $('.' + targetClass).show();
+            } else {
+              $(this).val("off");
+              $(this).attr("checked", false);
+              $('.' + targetClass).hide();
+            }
+          }
+
+          function checkedToggleIDs(e) {
+            var targetClasses = {
+              'setting-cart-details-required': 'get-customer-cpy',
+              'setting-cart-details-payment-required': 'customer-pay-details'
+            };
+            var targetClass = targetClasses[$(this).attr('id')];
+            if ($(this).is(':checked')) {
+              $(this).val("on");
+              $(this).attr("checked", true);
+              $('#' + targetClass).hide();
+            } else {
+              $(this).val("off");
+              $(this).attr("checked", false);
+              $('#' + targetClass).show();
+            }
+          }
+
+          function hideCartCustomer(){
+            if ($(this).is(':checked')) {
+                $(".customer-book-details").css("grid-template-columns", "1fr")
+                
+            }
+            else{
+                $(".customer-book-details").removeAttr("style");
+            }
+          }
+          
+          $("#setting-cart-details-required").on("change", hideCartCustomer);
+
+          function hideCartPyamentCustomer(){
+            if ($(this).is(':checked')) {
+                $(".customer-payment-details").css("grid-template-columns", "1fr")
+            }
+            else{
+                $(".customer-payment-details").removeAttr("style");
+            }
+          }
+          
+          $("#setting-cart-details-payment-required").on("change", hideCartPyamentCustomer);
+
+        function isChecked() {
+            if ($(this).val() === "on") {
+                $(this).attr("checked", true);
+            }
+        }
+
+        isChecked.call($("#setting-cart-details-required"));
+        isChecked.call($("#setting-cart-details-payment-required"));
+        isChecked.call($("#setting-category-required"));
+        isChecked.call($("#setting-service-required"));
+        isChecked.call($("#setting-staff-required"));
+        isChecked.call($("#setting-extra-required"));
+        isChecked.call($("#setting-location-required"));
+        isChecked.call($("#setting-service-duration-show"));
+        isChecked.call($("#setting-business-logo-required"));
+        isChecked.call($("#setting-business-description-required"));
+        isChecked.call($("#setting-business-name-required"));
+        isChecked.call($("#setting-business-phone-required"));
+        isChecked.call($("#setting-business-email-required"));
+        isChecked.call($("#setting-service-price-show"));
+        isChecked.call($("#setting-service-capacity-show"));
+        isChecked.call($("#setting-service-description-show"));
+        isChecked.call($("#setting-customer-first-name-required"));
+        isChecked.call($("#setting-customer-last-name-required"));
+        isChecked.call($("#setting-customer-email-required"));
+        isChecked.call($("#setting-customer-phone-required"));
+        isChecked.call($("#setting-customer-payment-required"));
+        isChecked.call($("#setting-customer-required"));
+        isChecked.call($("#setting-timinig-required"));
+        isChecked.call($("#settings-extra-required"));
+        isChecked.call($("#setting-location-address"));
+        isChecked.call($("#setting-location-city"));
+        isChecked.call($("#setting-location-phone"));
+
+        $("#setting-location-phone").on("change", checkedToggleIDs);
+        $("#setting-location-city").on("change", checkedToggleIDs);
+        $("#setting-location-address").on("change", checkedToggleIDs);
+        $("#setting-cart-details-required").on("change", checkedToggleIDs);
+        $("#setting-cart-details-payment-required").on("change", checkedToggleIDs);
+        $("#setting-cart-details-payment-required").on("change", checkedToggle);
+        $("#setting-customer-first-name-required").on("change", checkedToggle);
+        $("#setting-customer-last-name-required").on("change", checkedToggle);
+        $("#setting-customer-phone-required").on("change", checkedToggle);
+        $("#setting-customer-email-required").on("change", checkedToggle);
+
+        $("#setting-category-required").on("change", checkedToggle);
+        $("#setting-service-required").on("change", checkedToggle);
+        $("#setting-service-duration-show").on("change", checkedToggle);
+        $("#setting-service-price-show").on("change", checkedToggle);
+        $("#setting-service-capacity-show").on("change", checkedToggle);
+        $("#setting-staff-required").on("change", checkedToggle);
+        $("#setting-extra-required").on("change", checkedToggle);
+        $("#setting-location-required").on("change", checkedToggle);
+        $("#setting-business-logo-required").on("change", checkedToggle);
+        $("#setting-business-description-required").on("change", checkedToggle);
+        $("#setting-business-name-required").on("change", checkedToggle);
+        $("#setting-business-phone-required").on("change", checkedToggle);
+        $("#setting-business-email-required").on("change", checkedToggle);
+        $("#setting-service-description-show").on("change", checkedToggle);
+        $("#setting-woocommerce-payment-active").on("change", checkedToggle);
+        $("#setting-customer-payment-required").on("change", checkedToggle);
+        $("#setting-customer-required").on("change", checkedToggle);
+        $("#setting-timinig-required").on("change", checkedToggle);
+        $("#settings-extra-required").on("change", checkedToggle);
+
+
+   function toggleServiceSetting(showId, contentClass) {
+     if ($("#" + showId).is(':checked')) {
+       $("." + contentClass).show();
+     } else {
+       $("." + contentClass).hide();
+     }
+   }
+   
+   toggleServiceSetting("setting-service-description-show", "bookingor-f-content");
+   toggleServiceSetting("setting-service-price-show", "service-price");
+   toggleServiceSetting("setting-service-duration-show", "service-duration");
+   toggleServiceSetting("setting-service-capacity-show", "service-capacity");
+    });
+
+
+    function toggleIDWarningOnChange(elementSelector, warningClass) {
+      $(elementSelector).on("change", function() {
+          if ($(this).is(':checked')) {
+              $("#" + warningClass).removeClass("bookingor-d-none");
+          }
+          else{
+              $("#" + warningClass).addClass("bookingor-d-none");
+          }
+      });
+  }
+
+  toggleIDWarningOnChange("#setting-staff-required", "employeeWarning");
+  toggleIDWarningOnChange("#setting-timeing-required", "picktimeWarning");
+  toggleIDWarningOnChange("#setting-payment-required", "picktimeWarning");
+
+
+  function toggleClassOnChange(elementSelector, warningClass) {
+      $(elementSelector).on("change", function() {
+          if ($(this).is(':checked')) {
+              $("." + warningClass).removeClass("bookingor-d-none");
+          }
+          else{
+              $("." + warningClass).addClass("bookingor-d-none");
+          }
+      });
+  }
+  
+  // Usage
+  toggleClassOnChange("#setting-category-required", "category-Warning");
+  toggleClassOnChange("#setting-service-required", "service-waring");
+
+
+
+
+  $(".bookingor-recurring-weeks > div").click(function () {
+    $(this).toggleClass("bookingor-repeat-day-active");
+  });
+  
+  
+  
+  
+  
+    $('#end-repeat-date').datepicker({
+      format: 'yyyy-mm-dd'
+    });
+  
+  
+  
+    $('#end-repeat-date').on('click', function () {
+  
+      $('#repeat-occur').val("");
+      $(this).closest('.c-set').find('input[type="radio"]').prop('checked', true);
+    });
+  
+    $('#repeat-occur').on('click', function () {
+      // $(this).empty();
+      $('#end-repeat-date').val("");
+      $('#flexRadioDefault2').prop('checked', true);
+    });
+  
+    var repeatDate = $("#repeatDateSet");
+    repeatDate.attr("checked", "checked");
+    
+    $('.r-radio-label').click(function () {
+      var repeatDate = $("#repeatDateSet");
+      repeatDate.attr("checked", "checked");
+  
+      var repeatTotal = $("#repeatTotalSet");
+      var date = $(".ac-date").hide();
+      var total = $(".w-ocrs").hide();
+  
+      if (repeatDate.is(':checked')) {
+        repeatDate.parents().addClass("repeat-active");
+        repeatTotal.parents().removeClass("repeat-active");
+        date.show();
+      }
+      if (repeatTotal.is(':checked')) {
+        repeatTotal.parents().addClass("repeat-active");
+        repeatDate.parents().removeClass("repeat-active");
+        total.show();
+      } else {
+  
+      }
+    
+    });
+
+
+
+})(jQuery);

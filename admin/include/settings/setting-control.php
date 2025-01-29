@@ -63,11 +63,48 @@ class settingsController
         add_option(self::$name_prefix . "_settings_staff_frontend", "required");
         // convert Duration 
         add_option(self::$name_prefix . "_settings_convert_duration", "minutes-to-hours");
+        //stripe
+        add_option(self::$name_prefix . "_settings_stripe_sandbox_public_key", "");
+        add_option(self::$name_prefix . "_settings_stripe_sandbox_secret_key", "");
+        add_option(self::$name_prefix . "_settings_stripe_live_public_key", "");
+        add_option(self::$name_prefix . "_settings_stripe_live_secret_key", "");
+        add_option(self::$name_prefix . "_settings_stripe_active", "off");
+        add_option(self::$name_prefix . "_settings_stripe_sandbox", "off");
+        //paypal
+        add_option(self::$name_prefix . "_settings_paypal_sandbox_client_id", "");
+        add_option(self::$name_prefix . "_settings_paypal_sandbox_client_secret", "");
+        add_option(self::$name_prefix . "_settings_paypal_live_client_id", "");
+        add_option(self::$name_prefix . "_settings_paypal_live_client_secret", "");
+        add_option(self::$name_prefix . "_settings_paypal_active", "off");
+        add_option(self::$name_prefix . "_settings_paypal_sandbox", "off");
+        // zoom
+        add_option(self::$name_prefix . "_settings_zoom_active", "");
+        add_option(self::$name_prefix . "_settings_zoom_account_id", "");
+        add_option(self::$name_prefix . "_settings_zoom_client_id", "");
+        add_option(self::$name_prefix . "_settings_zoom_client_secret", "");
+        add_option(self::$name_prefix . "_settings_zoom_meeting_title", "[#service_name]");
+        add_option(self::$name_prefix . "_settings_zoom_meeting_description", "[#service_description]");
 
+        // twilio
+        add_option(self::$name_prefix . "_settings_twilio_active", "");
+        add_option(self::$name_prefix . "_settings_twilio_account_id", "");
+        add_option(self::$name_prefix . "_settings_twilio_account_sid_key", "");
+        add_option(self::$name_prefix . "_settings_twilio_auth_token_secret_key", "");
+        add_option(self::$name_prefix . "_settings_twilio_phone_number", "");
 
+        // google Calender 
+        add_option(self::$name_prefix . "_settings_google_calendar_active", "");
+        add_option(self::$name_prefix . "_settings_google_calendar_client_id", "");
+        add_option(self::$name_prefix . "_settings_google_calendar_client_secret", "");
+        add_option(self::$name_prefix . "_settings_google_calendar_redirect_uri", "");
+        add_option(self::$name_prefix . "_settings_google_calendar_event_title", "");
+        add_option(self::$name_prefix . "_settings_google_calendar_event_description", "");
+        // google maps bp_settings_google_maps_api_key
+        add_option(self::$name_prefix . "_settings_google_maps_api_key", "");
         // woocommerce
         add_option(self::$name_prefix . "_settings_woocommcerce_payment_active", "off");
         add_option(self::$name_prefix . "_settings_woocommcerce_payment_page", "woocommerce-checkout");
+        add_option(self::$name_prefix . "_settings_woocommerce_text_description", "");
         // email Type setting 
         add_option(self::$name_prefix . "_settings_email_type", "smtp");
         // default time slot 
@@ -75,11 +112,28 @@ class settingsController
         //email setings
         add_option(self::$name_prefix . "_settings_wp_email_sender", get_option("admin_email"));
         add_option(self::$name_prefix . "_settings_wp_sender_name", get_option("blogname"));
-
+        add_option(self::$name_prefix . "_settings_SMTP_Host", "");
+        add_option(self::$name_prefix . "_settings_SMTP_Port", "");
+        add_option(self::$name_prefix . "_settings_SMTP_Source", "");
+        add_option(self::$name_prefix . "_settings_SMTP_Username", "");
+        add_option(self::$name_prefix . "_settings_SMTP_email_name", "");
+        add_option(self::$name_prefix . "_settings_SMTP_Password", "");
+        add_option(self::$name_prefix . "_options_service_cancel", "");
+        add_option(self::$name_prefix . "_options_service_before_book", "");
         // booking status 
         add_option(self::$name_prefix . "_settings_default_booking_status", "approved");
-
-
+        // customer settings
+        add_option(self::$name_prefix . "_settings_customer_create_account", "off");
+        add_option(self::$name_prefix . "_settings_customer_delete_account", "");
+        add_option(self::$name_prefix . "_settings_customer_set_username", "");
+        add_option(self::$name_prefix . "_settings_customer_google_signin", "");
+        add_option(self::$name_prefix . "_settings_customer_facebook_signin", "");
+        // staff settings
+        add_option(self::$name_prefix . "_settings_staff_create_account", "");
+        add_option(self::$name_prefix . "_settings_staff_delete_account", "");
+        add_option(self::$name_prefix . "_settings_staff_google_signin", "");
+        add_option(self::$name_prefix . "_settings_staff_facebook_signin", "");
+        add_option(self::$name_prefix . "_settings_staff_allow_account", "off");
         // date setting
         add_option(self::$name_prefix . "_date_format", "d-m-Y");
         // time setting
@@ -93,10 +147,12 @@ class settingsController
         // default time sheet 
         add_option(self::$name_prefix . "_settings_default_time_sheet", "business-time-sheet");
         // UI Category
-        add_option(self::$name_prefix . "_settings_category_active", "off");
-        add_option(self::$name_prefix . "_settings_service_active", "off");
-        add_option(self::$name_prefix . "_settings_staff_active", "off");
+        add_option(self::$name_prefix . "_settings_category_active", "on");
+        add_option(self::$name_prefix . "_settings_service_active", "on");
+        add_option(self::$name_prefix . "_settings_staff_active", "on");
         add_option(self::$name_prefix . "_settings_location_active", "off");
+        add_option(self::$name_prefix . "_settings_customer_details_active", "on");
+        add_option(self::$name_prefix . "_settings_customer_payment_active", "on");
         add_option(self::$name_prefix . "_settings_category_images_icons", "show-icons");
         // business
         add_option(self::$name_prefix . "_settings_business_details_active", "off");
@@ -112,16 +168,24 @@ class settingsController
         add_option(self::$name_prefix . "_settings_staff_required", "on");
         add_option(self::$name_prefix . "_settings_category_name", "Category");
         add_option(self::$name_prefix . "_settings_service_name", "Services");
+        add_option(self::$name_prefix . "_settings_extra_required", "on");
         add_option(self::$name_prefix . "_settings_extra_name", "Extra");
         add_option(self::$name_prefix . "_settings_location_name", "Location");
         add_option(self::$name_prefix . "_settings_staff_name", "Staff");
         add_option(self::$name_prefix . "_settings_date_time_name", "Date & Time");
-        add_option(self::$name_prefix . "_settings_repeat_book_name", "Recurring Booking");
         add_option(self::$name_prefix . "_settings_customer_book_name", "Cart");
         add_option(self::$name_prefix . "_settings_customer_payment_name", "Payment");
+        // recurring Book
+        add_option(self::$name_prefix . "_settings_repeat_book_name", "Recurring Booking");
+        add_option(self::$name_prefix . "_settings_repeat_upcoming_booking_text", "Next upcoming bookings");
+        add_option(self::$name_prefix . "_settings_repeat_every_text", "Repeat Every");
+        add_option(self::$name_prefix . "_settings_repeat_booking_end_text", "Booking End on");
+        add_option(self::$name_prefix . "_settings_repeat_pick_date_text", "Pick Date");
+
         // service show
         add_option(self::$name_prefix . "_settings_service_price_show", "on");
         add_option(self::$name_prefix . "_settings_service_duration_show", "on");
+        add_option(self::$name_prefix . "_settings_service_description_show", "off");
         add_option(self::$name_prefix . "_settings_service_capacity_show", "on");
         add_option(self::$name_prefix . "_settings_service_images_icons", "show-icons");
         add_option(self::$name_prefix . "_setting_category_position", 1);
@@ -142,6 +206,40 @@ class settingsController
         add_option(self::$name_prefix . "_settings_color_bg_border", "#7752DD");
         add_option(self::$name_prefix . "_settings_back_button_text", "Back");
         add_option(self::$name_prefix . "_settings_continue_button_text", "Continue");
+        add_option(self::$name_prefix . "_settings_customer_payment_required", "on");
+        add_option(self::$name_prefix . "_settings_customer_details_required", "on");
+        add_option(self::$name_prefix . "_settings_cart_information_required", "on");
+
+        add_option(self::$name_prefix . "_settings_background_border_active", "1px");
+        add_option(self::$name_prefix . "_settings_background_border_design_1_active", "1px");
+        add_option(self::$name_prefix . "_settings_background_border_design_1_color", "#ccc");
+        add_option(self::$name_prefix . "_settings_background_border_color", "#5e37d5");
+        add_option(self::$name_prefix . "_settings_background_design_1_radius", "0px");
+        add_option(self::$name_prefix . "_settings_background_radius", "16px");
+        add_option(self::$name_prefix . "_settings_buttons_border_active", "0px");
+        add_option(self::$name_prefix . "_settings_buttons_radius", "10px");
+        add_option(self::$name_prefix . "_settings_buttons_border_color", "#000");
+        add_option(self::$name_prefix . "_settings_fonts_headings", "");
+        add_option(self::$name_prefix . "_settings_fonts_all_other", "");
+        add_option(self::$name_prefix . "_settings_customer_first_name_active", "on");
+        add_option(self::$name_prefix . "_settings_customer_last_name_active", "on");
+        add_option(self::$name_prefix . "_settings_customer_email_active", "on");
+        add_option(self::$name_prefix . "_settings_customer_phone_active", "on");
+
+        add_option(self::$name_prefix . "_settings_customer_first_name_label", "First Name");
+        add_option(self::$name_prefix . "_settings_customer_last_name_label", "Last Name");
+        add_option(self::$name_prefix . "_settings_customer_email_label", "Email");
+        add_option(self::$name_prefix . "_settings_customer_phone_label", "Phone");
+        add_option(self::$name_prefix . "_settings_pay_on_visit_name", "Pay On Visit");
+        add_option(self::$name_prefix . "_settings_pay_on_paypal_name", "Paypal");
+        add_option(self::$name_prefix . "_settings_pay_on_stripe_name", "Debit and Credit Card");
+        add_option(self::$name_prefix . "_settings_booking_thank_you_text", "Thank you");
+        add_option(self::$name_prefix . "_settings_booking_confirm_text", "Booking Confirmed");
+        add_option(self::$name_prefix . "_settings_location_city", "on");
+        add_option(self::$name_prefix . "_settings_location_address", "on");
+        add_option(self::$name_prefix . "_settings_location_phone", "on");
+        add_option(self::$name_prefix . "_settings_design_3_active_color_text", "#ccc");
+        add_option(self::$name_prefix . "_settings_time_name", "Pick Time");
     }
     /**
      * Update booking settings
@@ -247,6 +345,8 @@ class settingsController
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (isset($_REQUEST["action"])) {
             $dcimal_point =  get_option(self::$name_prefix . "_currency_decimal_point");
+            $font_family = get_option('stylesheet')->font_family;
+
             $stripe_data = array(
                 'bookingor_business_timesheet' => get_option(self::$name_prefix . "_business_hours"),
                 'is_woocommerce_active' => get_option(self::$name_prefix . "_settings_woocommcerce_payment_active"),
@@ -267,14 +367,23 @@ class settingsController
                     "sidebar_text" => get_option(self::$name_prefix . "_settings_color_sidebar_text"),
                     "sidebar_text_active" => get_option(self::$name_prefix . "_settings_color_sidebar_text_active"),
                     "search_bars" => get_option(self::$name_prefix . "_settings_color_continue_button_background"),
+                    "background_border_active" => get_option(self::$name_prefix . "_settings_background_border_active"),
+                    "background_border_color" => get_option(self::$name_prefix . "_settings_background_border_color"),
+                    "background_border_radius" => get_option(self::$name_prefix . "_settings_background_radius"),
+                    "button_border_active" => get_option(self::$name_prefix . "_settings_buttons_border_active"),
+                    "button_border_color" => get_option(self::$name_prefix . "_settings_buttons_border_color"),
+                    "button_border_radius" => get_option(self::$name_prefix . "_settings_buttons_radius"),
+                    "heading_font_family"  => get_option(self::$name_prefix . "_settings_fonts_headings"),
+                    "all_other_font_family"  => get_option(self::$name_prefix . "_settings_fonts_all_other"),
+                    "theme_font_family" => $font_family,
                 ),
                 "bookingor_cont_btn" => array(
                     "bg" => get_option(self::$name_prefix . "_settings_color_continue_button_background"),
                     "clr" => get_option(self::$name_prefix . "_settings_color_continue_button_text"),
                 ),
                 "bookingor_btn_back"   => array(
-                   "bg" => get_option(self::$name_prefix . "_settings_color_back_button_background"),
-                   "clr" => get_option(self::$name_prefix . "_settings_color_back_button_text"),
+                    "bg" => get_option(self::$name_prefix . "_settings_color_back_button_background"),
+                    "clr" => get_option(self::$name_prefix . "_settings_color_back_button_text"),
                 )
             );
             echo wp_json_encode($stripe_data);

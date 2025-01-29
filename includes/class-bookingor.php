@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The file that defines the core plugin class
  *
@@ -143,6 +144,11 @@ class Bookingor
 		 * The class responsible for defining  actions that occur in the admin area for dashboard.
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/include/dashboard/dashboard-control.php';
+
+		/**
+		 * The class responsible for defining  actions that occur in the admin area for dashboard.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/include/templates/templates-control.php';
 		/* ==================================================
 		 * Public classes add
 		 ================================================ */
@@ -233,6 +239,7 @@ class Bookingor
 			$plugin_admin_profile = new businessProfileController($this->get_plugin_name(), $this->get_version());
 			$plugin_admin_notification = new BK_NGOR_notificationController($this->get_plugin_name(), $this->get_version());
 			$plugin_admin_dashboard = new BK_NGOR_dashboardController($this->get_plugin_name(), $this->get_version());
+			$plugin_admin_templates = new BK_NGOR_templatesController();
 			$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 			$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
 			$this->loader->add_action('admin_menu', $plugin_admin, 'add_admin_pages');
@@ -304,6 +311,12 @@ class Bookingor
 			$this->loader->add_action('wp_ajax_nopriv_show_events_full_calender', $plugin_admin, 'show_events_full_calender');
 			// get_last_booking_data
 			//payment customer 
+
+			// Templates
+			$this->loader->add_action('wp_ajax_updates_design_templates', $plugin_admin_templates, 'updates_design_templates');
+			$this->loader->add_action('wp_ajax_updates_design_templates', $plugin_admin_templates, 'updates_design_templates');
+			$this->loader->add_action('wp_ajax_bp_settings_get_design_templates_data', $plugin_admin_templates, 'bp_settings_get_design_templates_data');
+			$this->loader->add_action('wp_ajax_nopriv_bp_settings_get_design_templates_data', $plugin_admin_templates, 'bp_settings_get_design_templates_data');
 		}
 	}
 	/**===============================================================================================================
@@ -367,7 +380,7 @@ class Bookingor
 		$this->loader->add_action('wp_ajax_bp_get_staff_email', $plugin_public_staff, 'bp_get_staff_email');
 		$this->loader->add_action('wp_ajax_nopriv_bp_get_staff_email', $plugin_public_staff, 'bp_get_staff_email');
 
-			// booking
+		// booking
 		$this->loader->add_action('wp_ajax_change_booking_status', $plugin_public_booking, 'change_booking_status');
 		// location front_get_location
 		$this->loader->add_action('init', $plugin_public_location, 'bp_front_location_view'); // service_staff_location_assign_maps
