@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if (! defined('ABSPATH')) exit;
 /**
  * The public-facing functionality of the plugin.
  *
@@ -197,7 +197,7 @@ class Bookingor_Public
 		 * class.
 		 */
 
-		 wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(__FILE__)) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
+		wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(__FILE__)) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
 
 		if (has_shortcode(get_the_content(), 'BOOKINGOR_DESIGN_1')) {
 			wp_enqueue_style($this->plugin_name . '-design-1', plugin_dir_url(__FILE__) . 'css/design-1/design-1.css', [], $this->version, "all");
@@ -245,7 +245,7 @@ class Bookingor_Public
 
 
 		wp_enqueue_script('jquery');
-		wp_enqueue_script( 'jquery-ui-slider' );
+		wp_enqueue_script('jquery-ui-slider');
 		if (has_shortcode(get_the_content(), 'BOOKINGOR_DESIGN_1')) {
 			wp_enqueue_script($this->plugin_name . '-ultis', plugin_dir_url(dirname(__FILE__)) . 'includes/inter-tel/js/intlTelInput-jquery.min.js', ['jquery'], $this->version, false);
 			wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
@@ -322,7 +322,7 @@ class Bookingor_Public
 		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
 	}
-	
+
 	/**
 	 * Booking form design 2
 	 *
@@ -379,9 +379,11 @@ class Bookingor_Public
 		$atts = shortcode_atts(array(
 			'service' => '',
 			'category' => '',
+			'staff' => '',
 		), $atts);
 		$service_get_id = $atts['service'];
 		$category_get_id = $atts['category'];
+		$staff_get_id = $atts['staff'];
 		BK_NGOR_serviceController_front::bp_front_services_view($service_get_id, $category_get_id);
 		wp_enqueue_style($this->plugin_name . '-inter-tel', plugin_dir_url(__FILE__) . 'css/inter-tel/intlTelInput.css', [], $this->version, 'all');
 		// datepicker
@@ -525,7 +527,4 @@ class Bookingor_Public
 		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
 	}
-
-
-
 }

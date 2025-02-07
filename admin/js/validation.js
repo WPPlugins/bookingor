@@ -8,7 +8,7 @@
         $serviceCostInput = $("input[name='service_cost']"),
         categoryLabel = $categorySelect.parent().parent().prev().children("label").text(),
         serviceNameLabel = $serviceNameInput.parent().prev().children("label").text();
-      if ($categorySelect.val() < 1 && $serviceNameInput.val() === "" && $serviceCostInput.val() < 1) {
+      if ($categorySelect.val() < 1 && $serviceNameInput.val() === "" && $serviceCostInput.val() === "") {
         $serviceNameInput.next().text(`Must Select a ${serviceNameLabel}`);
         $categorySelect.parent().next().text(`Must Select a ${categoryLabel}`);
         $(".adm-valid-tabs-txt").text("Price and Duration Missing");
@@ -35,7 +35,7 @@
         $serviceNameInput.next().text(`Must Select a ${serviceNameLabel}`);
         return false;
       }
-      if ($serviceCostInput.val() < 1) {
+      if ($serviceCostInput.val() === "") {
         $(".adm-valid-tabs-txt").text("Price and Duration Missing");
         $(".adm-valid-tabs-txt").prev().addClass("adm-valid-tabs");
         return false;

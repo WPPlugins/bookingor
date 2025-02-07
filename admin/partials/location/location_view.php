@@ -1,12 +1,12 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <header>
     <div class="bookingor-header">
       <div class="bookingor-flex bookingor-justify-b bookingor-width bookingor-align-items-c p-0-1">
         <div class="bookingor-flex bookingor-align-items-c">
-        <input type="hidden" id="bookingor-limited-free" name="" value="<?php echo esc_attr(BK_NGOR_locationController::count_limit()); ?>" id="">
+          <input type="hidden" id="bookingor-limited-free" name="" value="<?php echo esc_attr(BK_NGOR_locationController::count_limit()); ?>" id="">
           <div class="bookingor-m-0 p-r up-heading"><?php esc_html_e("Location", "bookingor"); ?></div>
           <a href="#" class="bookingor-btn bookingor-btn-primary bookingor-flex shw-bkdrp bookingor-c-white" data-bs-toggle="modal" data-bs-target="#locationModal">
             <box-icon name="plus"></box-icon><span><?php esc_html_e("Add Location", "bookingor"); ?></span>

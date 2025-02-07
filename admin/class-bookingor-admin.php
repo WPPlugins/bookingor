@@ -299,6 +299,7 @@ class Bookingor_Admin
 				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-1.php';
 			} else if ($_GET['id'] === '2') {
 				wp_enqueue_style($this->plugin_name . '-design-2', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-2/design-2.css', [], $this->version, "all");
+				wp_enqueue_style($this->plugin_name . '-design-2', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-2/font.css', [], $this->version, "all");
 
 				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-2.php';
 			} else if ($_GET['id'] === '3') {
@@ -317,8 +318,9 @@ class Bookingor_Admin
 				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-5.php';
 			} else if ($_GET['id'] === '6') {
 				wp_enqueue_style($this->plugin_name . '-design-6', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-6/design-6.css', [], $this->version, "all");
+				wp_enqueue_style($this->plugin_name . '-design-2', plugin_dir_url(dirname(__FILE__)) . 'public/css/design-6/font.css', [], $this->version, "all");
 
-				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-6.php';
+
 
 				wp_enqueue_script('jquery');
 
@@ -330,6 +332,7 @@ class Bookingor_Admin
 				wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', true);
 				// calendar
 				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+				require_once plugin_dir_path(__FILE__) . '/partials/templates/settings-design-6.php';
 			}
 		} else {
 			require_once plugin_dir_path(__FILE__) . '/partials/templates/design-templates.php';
@@ -471,7 +474,6 @@ class Bookingor_Admin
 			include plugin_dir_path(__FILE__) . './partials/staff/staff_view.php';
 		}
 		wp_enqueue_script($this->plugin_name . '-admin-staff', plugins_url('js/staff/staff.js',  __FILE__), array('jquery'), $this->version, true);
-		wp_enqueue_script($this->plugin_name . '-year-calender', plugin_dir_url(dirname(__FILE__)) . 'includes/year-calendar/js/js-year-calendar.min.js', array('jquery'), $this->version, true);
 	}
 	/**
 	 * Admin booking payment

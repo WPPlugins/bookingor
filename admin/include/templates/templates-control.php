@@ -54,8 +54,11 @@ class BK_NGOR_templatesController
             update_option(self::$name_prefix . "_settings_color_continue_button_text", sanitize_text_field($_POST["setting_color_continue_button_text"] ?? ""));
             update_option(self::$name_prefix . "_settings_color_back_button_background", sanitize_text_field($_POST["setting_color_back_button_background"] ?? ""));
             update_option(self::$name_prefix . "_settings_color_back_button_text", sanitize_text_field($_POST["setting_color_back_button_text"] ?? ""));
-            update_option(self::$name_prefix . "_settings_continue_button_text", sanitize_text_field($_POST["settings_continue_button_text"] ?? ""));
             update_option(self::$name_prefix . "_settings_back_button_text", sanitize_text_field($_POST["settings_back_button_text"] ?? ""));
+            update_option(self::$name_prefix . "_settings_continue_button_text", sanitize_text_field($_POST["settings_continue_button_text"] ?? ""));
+
+            update_option(self::$name_prefix . "_settings_button_text_book", sanitize_text_field($_POST["settings_button_text_book"] ?? ""));
+
 
             update_option(self::$name_prefix . "_settings_fonts_headings", sanitize_text_field($_POST["settings_headings_font_family"] ?? ""));
             update_option(self::$name_prefix . "_settings_fonts_all_other", sanitize_text_field($_POST["settings_all_font_family"] ?? ""));
@@ -73,9 +76,22 @@ class BK_NGOR_templatesController
             update_option(self::$name_prefix . "_settings_customer_payment_required", sanitize_text_field($_POST["settings_customer_payment_required"] ?? ""));
             update_option(self::$name_prefix . "_settings_customer_details_required", sanitize_text_field($_POST["settings_customer_details_required"] ?? ""));
             update_option(self::$name_prefix . "_settings_cart_information_required", sanitize_text_field($_POST["settings_cart_information_required"] ?? ""));
+            update_option(self::$name_prefix . "_settings_cart_payment_information_required", sanitize_text_field($_POST["settings_cart_information_payment_required"] ?? ""));
+            update_option(self::$name_prefix . "_settings_customer_payment_method_required", sanitize_text_field($_POST["settings_customer_payment_method_required"] ?? ""));
+
+
             update_option(self::$name_prefix . "_settings_background_border_active", sanitize_text_field($_POST["settings_background_border_active"] . "px" ?? ""));
             update_option(self::$name_prefix . "_settings_background_border_color", sanitize_text_field($_POST["settings_background_border_color"] ?? ""));
             update_option(self::$name_prefix . "_settings_background_radius", sanitize_text_field($_POST["settings_background_radius"] . "px" ?? ""));
+
+            if (isset($_POST["editing_id"]) === "6") {
+                update_option(self::$name_prefix . "_settings_background_border_active_design_6", sanitize_text_field($_POST["settings_background_border_active_design_6"] . "px" ?? ""));
+                update_option(self::$name_prefix . "_settings_background_border_color_design_6", sanitize_text_field($_POST["settings_background_border_color_design_6"] ?? ""));
+                update_option(self::$name_prefix . "_settings_background_radius_design_6", sanitize_text_field($_POST["settings_background_radius_design_6"] . "px" ?? ""));
+                update_option(self::$name_prefix . "_settings_button_text_book", sanitize_text_field($_POST["settings_button_text_book"] ?? ""));
+            }
+
+
             update_option(self::$name_prefix . "_settings_buttons_border_active", sanitize_text_field($_POST["settings_buttons_border_active"] . "px" ?? ""));
             update_option(self::$name_prefix . "_settings_buttons_border_color", sanitize_text_field($_POST["settings_buttons_border_color"] ?? ""));
             update_option(self::$name_prefix . "_settings_buttons_radius", sanitize_text_field($_POST["settings_buttons_radius"] . "px" ?? ""));
@@ -84,8 +100,6 @@ class BK_NGOR_templatesController
             update_option(self::$name_prefix . "_settings_background_border_design_1_color", sanitize_text_field($_POST["settings_background_border_design_1_color"] ?? ""));
 
             update_option(self::$name_prefix . "_settings_pay_on_visit_name", sanitize_text_field($_POST["settings_pay_on_visit_name"] ?? ""));
-            update_option(self::$name_prefix . "_settings_pay_on_paypal_name", sanitize_text_field($_POST["settings_pay_on_paypal_name"] ?? ""));
-            update_option(self::$name_prefix . "_settings_pay_on_stripe_name", sanitize_text_field($_POST["settings_pay_on_stripe_name"] ?? ""));
 
             update_option(self::$name_prefix . "_settings_booking_thank_you_text", sanitize_text_field($_POST["settings_booking_thank_you_text"] ?? ""));
             update_option(self::$name_prefix . "_settings_booking_confirm_text", sanitize_text_field($_POST["settings_booking_confirm_text"] ?? ""));
@@ -105,6 +119,7 @@ class BK_NGOR_templatesController
             update_option(self::$name_prefix . "_settings_business_description_required", sanitize_text_field($_POST["settings_business_description_required"] ?? "off"));
             update_option(self::$name_prefix . "_settings_business_logo_required", sanitize_text_field($_POST["settings_business_logo_required"] ?? "off"));
             update_option(self::$name_prefix . "_settings_business_phone_required", sanitize_text_field($_POST["settings_business_phone_required"] ?? "off"));
+            update_option(self::$name_prefix . "_settings_business_email_required", sanitize_text_field($_POST["settings_business_email_required"] ?? "off"));
 
 
             $response = [
@@ -122,8 +137,6 @@ class BK_NGOR_templatesController
         if (isset($_REQUEST["action"])) {
             //stripe
             $dcimal_point =  get_option(self::$name_prefix . "_currency_decimal_point");
-            get_option(self::$name_prefix . "_settings_stripe_sandbox");
-            get_option(self::$name_prefix . "_settings_stripe_active");
             $theme = wp_get_theme();
             $font_family = get_option('stylesheet')->font_family;
 
@@ -149,6 +162,9 @@ class BK_NGOR_templatesController
                     "button_border_radius" => get_option(self::$name_prefix . "_settings_buttons_radius"),
                     "heading_font_family"  => get_option(self::$name_prefix . "_settings_fonts_headings"),
                     "all_other_font_family"  => get_option(self::$name_prefix . "_settings_fonts_all_other"),
+                    "background_border_active_design_6" => get_option(self::$name_prefix . "_settings_background_border_active_design_6"),
+                    "background_border_color_design_6" => get_option(self::$name_prefix . "_settings_background_border_color_design_6"),
+                    "background_border_radius_design_6" => get_option(self::$name_prefix . "_settings_background_radius_design_6"),
                     "theme_font_family" => $font_family,
                 ),
                 "bookingor_cont_btn" => array(

@@ -32,13 +32,12 @@ class BK_NGOR_locationController
     {
         global $wpdb;
         $count = $wpdb->get_var(
-            
-                "SELECT COUNT(*) FROM {$wpdb->prefix}bookingor_location"
+
+            "SELECT COUNT(*) FROM {$wpdb->prefix}bookingor_location"
         );
         if ($count > 0) {
             return $count;
-        }
-        else{
+        } else {
             return 0;
         }
     }
@@ -69,14 +68,16 @@ class BK_NGOR_locationController
 
 
             $count = $wpdb->get_var(
-           
-                    "SELECT COUNT(*) FROM {$wpdb->prefix}bookingor_location"
-            
+
+                "SELECT COUNT(*) FROM {$wpdb->prefix}bookingor_location"
+
             );
 
             if ($count >= 1) {
-                echo  wp_json_encode($response = ['status' => htmlspecialchars('error'), 
-                'message' => htmlspecialchars('Error: Cannot insert more than 5 services')]);
+                echo  wp_json_encode($response = [
+                    'status' => htmlspecialchars('error'),
+                    'message' => htmlspecialchars('Error: Cannot insert more than 5 services')
+                ]);
                 exit;
             } else {
                 $wpdb->insert(
@@ -173,9 +174,8 @@ class BK_NGOR_locationController
     {
         global $wpdb;
         $location = $wpdb->prefix . self::$dp_prefix . 'location';
-        return self::$location_get_data = $wpdb->get_results($wpdb->prepare("SELECT location_id, location_title, location_address, location_phone
-      FROM {$wpdb->prefix}bookingor_location
-      WHERE location_id = %d", $location));
+        return self::$location_get_data = $wpdb->get_results("SELECT location_id, location_title, location_address, location_phone
+      FROM {$wpdb->prefix}bookingor_location GROUP BY location_id");
     }
     /**
      * Deletes a location from the database.

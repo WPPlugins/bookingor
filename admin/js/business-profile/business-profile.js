@@ -6,7 +6,7 @@
   $(".bookingor-required-license").find("select").attr("disabled", true);
   $(".bookingor-required-license").find("div").attr("disabled", true);
   $(".bookingor-required-license").find("div").css("pointer-events", "none");
-  $(".bookingor-required-license").append('<div class="bookingor-d-flex justify-content-between"> <div>Upgrade to see options</div> <button><a href="https://bookingor.com/pricing" target="_blank">Upgrade Now</a></button></div>');
+  $(".bookingor-required-license").append('<div class="bookingor-d-flex justify-content-between"> <div>Upgrade to see options</div> <a class="bookingor-btn bookingor-btn-primary btn-sm" href="https://bookingor.com/pricing" target="_blank">Upgrade Now</a></div>');
 
 
 
@@ -47,6 +47,71 @@
       }
     });
 
+    $(".time").timepicker({
+      timeFormat: "h:i A",
+      step: 15,
+      showDuration: true,
+      scrollDefault: "now",
+    });
+
+    function timeValidate(e) {
+      e.preventDefault();
+      var validTime = $(this)
+        .val()
+        .match(/^((1[0-2]|0?[0-9]):[0-5]?[0-9]\s([ap][m])|((2[0-3]|[0-1]?[0-9]):[0-5][0-9]))$/);
+      if (!validTime) {
+        var a = $(this).attr("data-time");
+        $(this).val(a);
+      } else {
+        $(this).css("background", "transparent");
+      }
+    }
+    $(".day-start").on("changeTime", function (e) {
+      e.preventDefault();
+      var minTime = $(this).val();
+      const convertTime12to24 = (time12h) => {
+        const [time, modifier] = time12h.split(" ");
+        let [hours, minutes] = time.split(":");
+        if (hours === "12") {
+          hours = "00";
+        }
+        if (modifier === "PM") {
+          hours = parseInt(hours, 10) + 12;
+        }
+        return `${hours}:${minutes}`;
+      };
+      var validTime = $(this)
+        .val()
+        .match(/^((1[0-2]|0?[0-9]):[0-5]?[0-9]\s([ap][m])|((2[0-3]|[0-1]?[0-9]):[0-5][0-9]))$/);
+      if (!validTime) {
+        $(this).attr("data-time", minTime);
+      }
+      $(this).attr("value", convertTime12to24($(this).val()));
+    });
+ 
+    $(".day-end").on("changeTime", function () {
+      const convertTime12to24 = (time12h) => {
+        const [time, modifier] = time12h.split(" ");
+        let [hours, minutes] = time.split(":");
+        if (hours === "12") {
+          hours = "00";
+        }
+        if (modifier === "PM") {
+          hours = parseInt(hours, 10) + 12;
+        }
+        return `${hours}:${minutes}`;
+      };
+      var validTime = $(this)
+        .val()
+        .match(/^((1[0-2]|0?[0-9]):[0-5]?[0-9]\s([ap][m])|((2[0-3]|[0-1]?[0-9]):[0-5][0-9]))$/);
+      if (!validTime) {
+        $(this).attr("data-time", $(this).val());
+      }
+      $(this).attr("value", convertTime12to24($(this).val()));
+    });
+    $(".time").on("blur", timeValidate);
+
+
 
     /**
      * Initializes various functionalities like adding special breaks, time validation, updating business profiles, and more.
@@ -62,6 +127,7 @@
         var startDay = offDay ? " " : $(this).find(".day-start").attr("value");
         var endDay = offDay ? " " : $(this).find(".day-end").attr("value");
         var break_time = [];
+        console.log(startDay);
         if (!offDay) {
           $(this)
             .find(".add-break")
@@ -89,6 +155,7 @@
       });
       var post_data = Object.fromEntries(new FormData(e.target).entries());
       post_data.business_hours = JSON.stringify(business_work_hours);
+      console.log(business_work_hours);
       post_data.action = "profile_update_Options";
       $.post({
         url: TCN_BIND.GET_URL,

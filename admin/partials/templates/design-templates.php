@@ -77,7 +77,7 @@ if (! defined('ABSPATH')) exit; ?>
                                         <p class="card-text"><?php esc_html_e("This Template has a single service  booking form with location. if you want to show only one services then youse services or category ID", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_6]", "bookingor"); ?></span>
                                     </div>
-                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=6'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
 

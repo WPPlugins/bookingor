@@ -11,7 +11,7 @@
         $(".bookingor-required-license").find("div").attr("disabled", true);
         $(".bookingor-required-license").find("div").css("pointer-events", "none");
     
-        $(".bookingor-required-license").append('<div class="bookingor-d-flex justify-content-between"> <div>Upgrade to see options</div> <button><a href="https://bookingor.com/pricing" target="_blank">Upgrade Now</a></button></div>');
+        $(".bookingor-required-license").append('<div class="bookingor-d-flex justify-content-between"> <div>Upgrade to see options</div> <a class="bookingor-btn bookingor-btn-primary btn-sm" href="https://bookingor.com/pricing" target="_blank">Upgrade Now</a></div>');
 
         function bp_settings_update(e) {
             e.preventDefault();

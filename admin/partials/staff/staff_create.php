@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <form id="bp-add-staff">
     <div class="main">
@@ -115,7 +115,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                           <label class="h-l-n"><?php esc_html_e("Wordpress Login:", "bookingor"); ?></label>
                         </div>
                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-7 bookingor-flex align-items-center">
-                          <div >
+                          <div>
                             <label class="switch">
                               <input type="checkbox" name="bp_new_user_create" tabindex="0" id="wp-user-create" />
                               <span class="slider round"></span>
@@ -135,7 +135,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         </div>
                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                           <div class="bookingor-c-set">
-                          <div class="bookingor-circle">
+                            <div class="bookingor-circle">
                               <img id="bkinz-service-icon-add" class="bp-icons del-icon" src="<?php echo esc_attr(Bookingor_Admin::$default_img ? Bookingor_Admin::$default_img :  wp_get_attachment_url($value->service_icon)); ?>" alt="" />
                               <input type="hidden" name="staff_image" id="staff-image-id" class="check_validation" value="" />
                             </div>
@@ -207,7 +207,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -252,7 +252,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -297,7 +297,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -342,7 +342,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -387,7 +387,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -432,7 +432,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="0" />
                                 <span class="slider round"></span>
@@ -477,7 +477,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                           </div>
                           <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                            <div >
+                            <div>
                               <label class="switch">
                                 <input type="checkbox" name="sun_off" value="1" tabindex="0" class="removeDay off_sunday" />
                                 <span class="slider round"></span>
@@ -513,11 +513,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                   <h3><?php esc_html_e("Holiday", "bookingor"); ?></h3>
                 </div>
                 <div class="card-body bookingor-required-license">
-                  <?php
-                  foreach (BK_NGOR_staffController::bp_get_staff_data()->staffDataLeave as $key => $value) {
-                    $a = $value->holiday_date;
-                  } ?>
-                  <div id="calendar" class="calendar" data-date="<?php echo  wp_json_encode(BK_NGOR_staffController::bp_get_staff_data()->staffDataLeave); ?>"></div>
+
                 </div>
               </div>
             </div>

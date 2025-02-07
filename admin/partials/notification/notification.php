@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="bookingor containers">
   <form id="email-notification-all">
     <input type="hidden" id="get-email-id" name="get_email_id" value="" />
@@ -111,7 +111,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                     <div id="customer-email-text-<?php echo esc_attr($value->id); ?>">
                       <div id="<?php echo esc_attr($value->name_action); ?>_text" data-text="">
                         <div class="ql-editor" data-gramm="false" contenteditable="true" spellcheck="false">
-                          <?php echo esc_html($value->text); ?></div>
+                          <?php echo $value->text; ?></div>
                       </div>
                     </div>
                   </div>

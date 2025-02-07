@@ -708,14 +708,7 @@ if (!defined('ABSPATH')) {
                                                                     <input type="checkbox" name="settings_service_duration_show" tabindex="0" id="setting-service-duration-show" value="<?php echo esc_attr(get_option('bookingor_settings_service_duration_show')); ?>">
                                                                 </div>
                                                             </div>
-                                                            <div class="form-group row align-items-center mb-2 mt-2">
-                                                                <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-10 bookingor-col-lg-10 bookingor-col-xl-10 pd-1">
-                                                                    <label class="h-l-n bookingor-f-13"><?php esc_html_e('Show Service Capacity in Services', 'bookingor'); ?></label>
-                                                                </div>
-                                                                <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-g-0">
-                                                                    <input type="checkbox" name="settings_service_capacity_show" tabindex="0" id="setting-service-capacity-show" value="<?php echo esc_attr(get_option('bookingor_settings_service_capacity_show')); ?>">
-                                                                </div>
-                                                            </div>
+
                                                             <div class="form-group row align-items-center mb-2 mt-2">
                                                                 <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-6 bookingor-col-xl-5 pd-1">
                                                                     <label class="h-l-n bookingor-f-13"><?php esc_html_e('Service Label', 'bookingor'); ?></label>
@@ -1187,6 +1180,16 @@ if (!defined('ABSPATH')) {
                                                             <input type="text" name="settings_timing_name" tabindex="0" id="setting-date-time-name" value="<?php echo esc_attr(get_option('bookingor_settings_time_name')); ?>">
                                                         </div>
                                                     </div>
+                                                    <div class="form-group row align-items-top mb-1 bdr-b">
+                                                    <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-7 pd-1">
+                                                        <label class="h-l-n lft bookingor-f-13"><?php esc_html_e('Book Button Text:', 'bookingor'); ?></label>
+                                                    </div>
+                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-5 bookingor-col-lg-5 bookingor-col-xl-5 bookingor-g-0">
+                                                        <div class="form-control-select">
+                                                            <input type="text" class="form-control form-control-sm" id="live-book-btn" name="settings_button_text_book" value="<?php echo esc_attr(get_option('bookingor_settings_button_text_book')); ?>">
+                                                        </div>
+                                                    </div>
+                                                </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1265,8 +1268,13 @@ if (!defined('ABSPATH')) {
                                                                                 <div id="main-time-container">
                                                                                     <div class="select">
                                                                                         <div id="picktimeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
-                                                                                            <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                                                                            <?php esc_html_e('Must Select a Time', 'bookingor'); ?>
+                                                                                            <div class="bookingor-d-flex">
+                                                                                    
+                                                                                                <div class="bookingor-flex align-items-center justify-content-center">!</div>
+                                                                                                <div>
+                                                                                                    <?php esc_html_e('Must Select a Time', 'bookingor'); ?>
+                                                                                                </div>
+                                                                                            </div>
                                                                                         </div>
                                                                                         <div class="respon-padd bookingor-flex align-items-center justify-content-between">
                                                                                             <div id="pick-time-editing" class="full-head-1"><?php esc_html_e(get_option('bookingor_settings_time_name')); ?></div>
@@ -1310,7 +1318,7 @@ if (!defined('ABSPATH')) {
                                                                         <button type="button" id="second-b-back" class="bookingor-btn_back bookingor-button"><?php echo  esc_html(get_option('bookingor_settings_back_button_text')); ?></button>
                                                                     </div>
                                                                     <div class="bookingor-flex justify-content-end" id="check-repeat">
-                                                                        <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn"><?php esc_html_e('Book', 'bookingor'); ?></button>
+                                                                        <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn"><?php echo esc_html(get_option("bookingor_settings_button_text_book")); ?></button>
 
                                                                     </div>
                                                                 </div>
@@ -1347,7 +1355,7 @@ if (!defined('ABSPATH')) {
                                                 </div>
                                                 <div class="form-group row align-items-center mb-2 mt-2">
                                                     <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-10 bookingor-col-lg-10 bookingor-col-xl-10 pd-1">
-                                                        <label class="h-l-n bookingor-f-13"><?php esc_html_e('Hide Cart Details', 'bookingor'); ?></label>
+                                                        <label class="h-l-n bookingor-f-13"><?php esc_html_e('Cart Details', 'bookingor'); ?></label>
                                                     </div>
                                                     <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-g-0">
                                                         <input type="checkbox" name="settings_cart_information_required" tabindex="0" id="setting-cart-details-required" value="<?php echo esc_attr(get_option('bookingor_settings_cart_information_required')); ?>">
@@ -1413,11 +1421,9 @@ if (!defined('ABSPATH')) {
                                                     <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-10 bookingor-col-lg-10 bookingor-col-xl-10 pd-1">
                                                         <label class="h-l-n bookingor-f-13"><?php esc_html_e('Email', 'bookingor'); ?></label>
                                                     </div>
-                                                    <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-g-0">
-                                                        <input type="checkbox" name="settings_customer_email_active" tabindex="0" id="setting-customer-email-required" value="<?php echo esc_attr(get_option('bookingor_settings_customer_email_active')); ?>">
-                                                    </div>
+
                                                 </div>
-                                                <div class="form-group row align-items-center">
+                                                <div class="form-group row align-items-center mb-2">
                                                     <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-6 bookingor-col-xl-6 pd-1">
                                                         <label class="h-l-n bookingor-f-13"><?php esc_html_e('Email Label', 'bookingor'); ?></label>
                                                     </div>
@@ -1614,7 +1620,7 @@ if (!defined('ABSPATH')) {
                                                 </div>
                                                 <div class="form-group row align-items-center mb-2 mt-2">
                                                     <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-10 bookingor-col-lg-10 bookingor-col-xl-10 pd-1">
-                                                        <label class="h-l-n bookingor-f-13"><?php esc_html_e('Hide Cart Details', 'bookingor'); ?></label>
+                                                        <label class="h-l-n bookingor-f-13"><?php esc_html_e('Cart Details', 'bookingor'); ?></label>
                                                     </div>
                                                     <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-g-0">
                                                         <input type="checkbox" name="settings_cart_information_payment_required" tabindex="0" id="setting-cart-details-payment-required" value="<?php echo esc_attr(get_option('bookingor_settings_cart_payment_information_payment_required')); ?>">
@@ -1853,7 +1859,7 @@ if (!defined('ABSPATH')) {
                             <div class="align-items-start">
                                 <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
                                     <button class="nav-link active" id="pills-colors-n-fonts" data-bs-toggle="pill" data-bs-target="#pills-colors-n-fonts" type="button" role="tab" aria-controls="pills-colors-n-fonts" aria-selected="true">Color Scheme & Fonts</button>
-                                    <button class="nav-link" id="v-pills-category-services-tab" data-bs-toggle="pill" data-bs-target="#v-pills-category-services" type="button" role="tab" aria-controls="v-pills-category-services" aria-selected="true">Category and Services</button>
+                                    <button class="nav-link" id="v-pills-category-services-tab" data-bs-toggle="pill" data-bs-target="#v-pills-category-services" type="button" role="tab" aria-controls="v-pills-category-services" aria-selected="true">Category | Services | Location</button>
                                     <button class="nav-link" id="v-pills-staff-date-time-tab" data-bs-toggle="pill" data-bs-target="#v-pills-staff-date-time" type="button" role="tab" aria-controls="v-pills-staff-date-time" aria-selected="false">Staff with Date & Time</button>
                                     <button class="nav-link" id="v-pills-customer-info-tab" data-bs-toggle="pill" data-bs-target="#v-pills-customer-info" type="button" role="tab" aria-controls="v-pills-customer-info" aria-selected="false">Customer Information</button>
                                     <button class="nav-link" id="v-pills-payment-tab" data-bs-toggle="pill" data-bs-target="#v-pills-payment" type="button" role="tab" aria-controls="v-pills-payment" aria-selected="false">Payment</button>

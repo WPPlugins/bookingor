@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4 
 Tested up to: 6.7
 Donate link: https://bookingor.com
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -150,6 +150,10 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 * Bookingor Live Editor
 * updated css and js files
 
+= 1.0.3 =
+* Bookingor Live Editor for new design 
+* updated css and js files
+
 
 == Upgrade Notice ==
 
@@ -157,6 +161,12 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 This is the first stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 = 1.0.1 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.2 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.3 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 

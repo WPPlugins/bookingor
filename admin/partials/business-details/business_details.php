@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
     <div class="main-content">
         <div class="tab-content">
@@ -147,7 +147,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="Monday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " data-time="" value="<?php echo esc_attr($json[0]->Monday === 1 ? "12:00 AM" : Glue_add_on::weekly_time($json[0]->Monday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[0]->Monday === 1 ? "12:00 AM" : Glue_add_on::weekly_time($json[0]->Monday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -163,7 +163,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -197,7 +197,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="tuesday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " data-time="" value="<?php echo esc_attr($json[1]->tuesday === 1 ? "12:00 AM" :  Glue_add_on::weekly_time($json[1]->tuesday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[1]->tuesday === 1 ? "12:00 AM" : Glue_add_on::weekly_time($json[1]->tuesday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -213,7 +213,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -247,7 +247,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="wednesday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " data-time="" value="<?php echo esc_attr($json[2]->wednesday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[2]->wednesday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[2]->wednesday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[2]->wednesday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -263,7 +263,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -297,7 +297,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="thursday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " data-time="" value="<?php echo esc_attr($json[3]->thursday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[3]->thursday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[3]->thursday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[3]->thursday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -313,7 +313,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -347,7 +347,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="friday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " value="<?php echo esc_attr($json[4]->friday === 1 ? "12:00 AM" : Glue_add_on::weekly_time($json[4]->friday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" value="<?php echo esc_attr($json[4]->friday === 1 ? "12:00 AM" : Glue_add_on::weekly_time($json[4]->friday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -363,7 +363,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -397,7 +397,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="saturday">
                                                     <div class="myday align-items-center ">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start" data-time="" value="<?php echo esc_attr($json[5]->saturday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[5]->saturday[0])); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[5]->saturday === 1 ? "12:00 AM" :                                     Glue_add_on::weekly_time($json[5]->saturday[1])); ?>" type="text"> </div>
                                                             </div>
@@ -413,7 +413,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>
@@ -441,7 +441,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-9 bookingor-col-xl-7 staff-week-day" data-day="sunday">
                                                     <div class="myday  align-items-center  row">
                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                            <div class="bookingor-flex">
+                                                            <div class="bookingor-flex mb-2">
                                                                 <div class="wkly-time"> <input class="form-control time day-start " data-time="" value="<?php echo esc_attr($json[6]->sunday === 1 ? "12:00 AM" :  date("H:i", strtotime($json[6]->sunday[0]))); ?>" type="text"> </div> <span class="time-space">—</span>
                                                                 <div class="wkly-time"> <input class="form-control time day-end" data-time="" value="<?php echo esc_attr($json[6]->sunday === 1 ? "12:00 AM" :  date("H:i", strtotime($json[6]->sunday[1]))); ?>" type="text"> </div>
                                                             </div>
@@ -457,7 +457,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                                     <div class="row add-break align-items-center mb-2">
                                                                                         <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-10 row ">
                                                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                                                                                <div class="bookingor-flex">
+                                                                                                <div class="bookingor-flex mb-2">
                                                                                                     <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
                                                                                                     <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
                                                                                                 </div>

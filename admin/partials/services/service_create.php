@@ -1,23 +1,23 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <form id="bp-add-services">
     <div class="main">
       <div class="row bookingor-g-0">
         <div class="bookingor-col-xl-12 main-top">
           <div class="row align-content-center mb-3">
-          <div class="bkinz-m-0 p-r up-heading mt-3 mb-3 bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-col-xxl-2"><?php esc_html_e("Add Services", "bookingor"); ?></div>
-          
-          <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-10 bookingor-col-xl-10 bookingor-col-xxl-10 ">
-            <div class="main-top-content bookingor-flex justify-content-end">
-              <div class="right btn-top bookingor-gap-10">
-                <input type="hidden" name="status" id="service-status" value="0" />
-                <button type="submit" name="status" class="main-top-buttons status btn_gray"><?php esc_html_e("Draft", "bookingor"); ?></button>
-                <button type="submit" class="status main-top-buttons btn_blue ml-2 valid"><?php esc_html_e("Publish", "bookingor"); ?></button>
+            <div class="bkinz-m-0 p-r up-heading mt-3 mb-3 bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-2 bookingor-col-xl-2 bookingor-col-xxl-2"><?php esc_html_e("Add Services", "bookingor"); ?></div>
+
+            <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-10 bookingor-col-xl-10 bookingor-col-xxl-10 ">
+              <div class="main-top-content bookingor-flex justify-content-end">
+                <div class="right btn-top bookingor-gap-10">
+                  <input type="hidden" name="status" id="service-status" value="0" />
+                  <button type="submit" name="status" class="main-top-buttons status btn_gray"><?php esc_html_e("Draft", "bookingor"); ?></button>
+                  <button type="submit" class="status main-top-buttons btn_blue ml-2 valid"><?php esc_html_e("Publish", "bookingor"); ?></button>
+                </div>
               </div>
             </div>
-          </div>
           </div>
           <div class="row justify-content-between top-reverse bookingor-g-0">
             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-col-xxl-8 ">
@@ -193,7 +193,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-4 bookingor-col-xl-12">
                               <div class="form-control-wrap">
                                 <div class="input-group flex-nowrap">
-                                    <span class="input-group-text" id="basic-addon1"><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span>
+                                  <span class="input-group-text" id="basic-addon1"><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span>
                                   <input type="number" step="0.01" name="service_cost" id="services-cost" class="form-control" placeholder="00.00" />
                                   <section class="section-helper box-shadow-z4 service-cost-helper">
                                     <div class="hover-bridge"></div>
@@ -207,7 +207,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                         <?php esc_html_e("Fixed Cost of your service that you are offering.if you want to change the currency or symbol goto settings or link on blow", "bookingor"); ?>
                                       </div>
                                       <div class="co-text-medium">
-                                        <a href="<?php ?>admin.php?page=booking-settings" target="_blank"><?php esc_html_e("Change Currency", "bookingor"); ?></a>
+                                        <a href="<?php ?>admin.php?page=bookingor-settings" target="_blank"><?php esc_html_e("Change Currency", "bookingor"); ?></a>
                                       </div>
                                     </div>
                                   </section>
@@ -218,7 +218,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         </div>
                       </div>
                       <!-- deposit code here -->
-                      
+
                       <div class="row form-group bookingor-flex align-items-center mb-3 bookingor-required-license">
                         <div class="bookingor-col-12 bookingor-col-sm-4 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-4 ">
                           <label class="h-l-n lft"><?php esc_html_e("Tax", "bookingor"); ?></label>
@@ -226,7 +226,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         <div class="bookingor-col-12 bookingor-col-sm-8 bookingor-col-md-8 bookingor-col-lg-4 bookingor-col-xl-3">
                           <div class="form-control-wrap">
                             <div class="input-group flex-nowrap">
-                                <span class="input-group-text" id="basic-addon1"><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span>
+                              <span class="input-group-text" id="basic-addon1"><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span>
                               <input value="" type="number" name="service_tax" id="services-tax" class="form-control align-self-start" placeholder="0.0" />
                             </div>
                           </div>
@@ -481,7 +481,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                 <div class="card-header mt-0 p-4">
                   <h3><?php esc_html_e("Advance Service Settings", "bookingor"); ?></h3>
                 </div>
-                <div class="card-body ">    
+                <div class="card-body ">
                   <div class="two-sides-container-service">
                     <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 mb-2">
                       <?php if (is_plugin_active('woocommerce/woocommerce.php') && get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>

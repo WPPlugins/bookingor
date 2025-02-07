@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
     <form id="bp-staff-update" name="staff_id">
         <div class="main">
@@ -51,7 +51,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                         <label class="h-l-n"><?php esc_html_e('Staff First Name', 'bookingor'); ?></label>
                                                     </div>
                                                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-7">
-                                                        <input type="text" name="staff_first_name"  value="<?php echo esc_attr($row->staff_first_name); ?>"  class="form-control align-self-start" id="staff-first-name"  placeholder="First Name Staff" required />
+                                                        <input type="text" name="staff_first_name" value="<?php echo esc_attr($row->staff_first_name); ?>" class="form-control align-self-start" id="staff-first-name" placeholder="First Name Staff" required />
                                                     </div>
                                                 </div>
                                                 <div class="form-group row align-items-center mb-3">
@@ -103,7 +103,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     BK_NGOR_serviceController::bp_view_service() as $key =>
                                                                     $rows
                                                                 ) { ?>
-                                                                    <option <?php foreach (BK_NGOR_staffController::bp_get_staff_data()->staffAssign as $key => $values) { echo $values->service_get_id === $rows->service_id ? 'selected' : '';
+                                                                    <option <?php foreach (BK_NGOR_staffController::bp_get_staff_data()->staffAssign as $key => $values) {
+                                                                                echo $values->service_get_id === $rows->service_id ? 'selected' : '';
                                                                             } ?> data-service-id="<?php echo esc_attr($rows->service_id); ?>">
                                                                         <?php echo esc_html($rows->service_name); ?></option>
                                                                 <?php } ?>
@@ -123,7 +124,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                     BK_NGOR_locationController::bp_get_location_view() as $key =>
                                                                     $rows
                                                                 ) { ?>
-                                                                    <option <?php foreach (BK_NGOR_staffController::bp_get_staff_data()->staffLocation as $key => $values) { echo $values->location_get_id === $rows->location_id ? 'selected' : '';
+                                                                    <option <?php foreach (BK_NGOR_staffController::bp_get_staff_data()->staffLocation as $key => $values) {
+                                                                                echo $values->location_get_id === $rows->location_id ? 'selected' : '';
                                                                             } ?> data-location-id="<?php echo esc_attr($rows->location_id);                                                                                                                                                                                     ?>">
                                                                         <?php echo esc_html($rows->location_address); ?>
                                                                     </option>
@@ -207,7 +209,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                 <div class="card bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-12 bookingor-col-xl-12">
                                     <div class="card-header mt-0 p-4">
                                         <h3><?php esc_html_e('Working Hour Schedule', 'bookingor'); ?></h3>
-                                        
+
                                     </div>
                                     <div>
                                         <div class="wek-sh bookingor-required-license">
@@ -233,11 +235,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[0]->breaks)) {     foreach ($json[0]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[0]->breaks)) {
+                                                                                                            foreach ($json[0]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -245,7 +261,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo esc_attr($json[0]->Monday === 1 ? '1' : '0'); ?>" />
                                                                     <span class="slider round"></span>
@@ -278,11 +294,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="tues_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="tues_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[1]->breaks)) {     foreach ($json[1]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[1]->breaks)) {
+                                                                                                            foreach ($json[1]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -290,7 +320,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo esc_attr($json[1]->tuesday === 1 ? '1' : '0'); ?>" />
                                                                     <span class="slider round"></span>
@@ -323,11 +353,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="wed_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="wed_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[2]->breaks)) {     foreach ($json[2]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[2]->breaks)) {
+                                                                                                            foreach ($json[2]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -335,7 +379,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo esc_attr($json[2]->wednesday === 1 ? '1' : '0'); ?>" />
                                                                     <span class="slider round"></span>
@@ -368,11 +412,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[3]->breaks)) {     foreach ($json[3]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[3]->breaks)) {
+                                                                                                            foreach ($json[3]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -380,7 +438,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo esc_attr($json[3]->thursday === 1 ? '1' : '0'); ?>" />
                                                                     <span class="slider round"></span>
@@ -413,11 +471,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[4]->breaks)) {     foreach ($json[4]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } } ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[4]->breaks)) {
+                                                                                                            foreach ($json[4]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        } ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -425,7 +497,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo $json[4]->friday === 1 ? '1' : '0'; ?>" />
                                                                     <span class="slider round"></span>
@@ -458,11 +530,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[5]->breaks)) {     foreach ($json[5]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[5]->breaks)) {
+                                                                                                            foreach ($json[5]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -470,7 +556,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input type="checkbox" name="staff_off_day" tabindex="0" class="removeDay on-days" value="<?php echo $json[5]->saturday === 1 ? '1' : '0'; ?>" />
                                                                     <span class="slider round"></span>
@@ -503,11 +589,25 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                                 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-flex">
                                                                     <div class="row">
                                                                         <div class="bookingor-col-12 g-0">
-                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+     <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
+                                                                            <div class="bk-pd"> <a class="adding-b break-time" name="monday_add_break">+ <?php esc_html_e('Add Break Time', 'bookingor'); ?></a>
                                                                             </div>
                                                                         </div>
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 pr-1">
-                                                                            <div class="insert-break"> <?php if (!empty($json[6]->breaks)) {     foreach ($json[6]->breaks as $key => $value) { ?>         <div>             <div class="row add-break align-items-center">                 <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">                         <div class="bookingor-flex">                             <div class="wkly-time">                                 <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" />                             </div>                             <span class="time-space">—</span>                             <div class="wkly-time">                                 <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" />                             </div>                         </div>                     </div>                 </div>                 <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>             </div>         </div> <?php } }                                                 ?>
+                                                                            <div class="insert-break"> <?php if (!empty($json[6]->breaks)) {
+                                                                                                            foreach ($json[6]->breaks as $key => $value) { ?> <div>
+                                                                                            <div class="row add-break align-items-center">
+                                                                                                <div class="bookingor-col-10 bookingor-col-xl-8 bookingor-col-lg-8 bookingor-col-sm-12 row g-0">
+                                                                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
+                                                                                                        <div class="bookingor-flex">
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-start" value="<?php echo esc_attr($value[0]); ?>" data-time="<?php echo esc_attr($value[0]); ?>" type="text" /> </div> <span class="time-space">—</span>
+                                                                                                            <div class="wkly-time"> <input class="form-control time break-end" value="<?php echo esc_attr($value[1]); ?>" data-time="<?php echo esc_attr($value[1]); ?>" type="text" /> </div>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="bookingor-col-2"><i class="fa fa-trash remove-break break-delete-i" aria-hidden="true"></i></div>
+                                                                                            </div>
+                                                                                        </div> <?php }
+                                                                                                        }                                                 ?>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -515,7 +615,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                         <div class="bookingor-col-4 bookingor-col-sm-3 bookingor-col-md-3 bookingor-col-lg-3 bookingor-col-xl-3 pd-tb-1 bookingor-flex">
-                                                            <div >
+                                                            <div>
                                                                 <label class="switch">
                                                                     <input
                                                                         type="checkbox"
@@ -544,7 +644,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                     </div>
                                     <div class="card-body">
                                         <div class="update-special-day staff-sp-day">
-                                       
+
                                         </div>
                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-required-license">
                                             <a class="bookingor-btn bookingor-btn-primary add-special-day adding-spl-break" id="add-special-day"><?php esc_html_e('Add Special Days', 'bookingor'); ?></a>
@@ -558,8 +658,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                         <h3><?php esc_html_e('Holiday', 'bookingor'); ?></h3>
                                     </div>
                                     <div class="card-body bookingor-required-license">
-                                      
-                                        <div id="calendar" class="calendar" data-date="<?php echo wp_json_encode(BK_NGOR_staffController::bp_get_staff_data()->staffDataLeave); ?>"></div>
+
                                     </div>
                                 </div>
                             </div>
