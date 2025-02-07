@@ -1294,7 +1294,7 @@ if (!defined('ABSPATH')) {
                                                                                     </div>
                                                                                 </div>
                                                                                 <?php if (get_option('bookingor_settings_staff_active') === 'on') { ?>
-                                                                                    <div class="c-h" id="cs-selected-employee">
+                                                                                    <div class="c-h bookingor-staff-editing-6" id="cs-selected-employee">
                                                                                         <label id="cart-editing-staff-name" class="checkout-lbl-fw"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
                                                                                         <div class="csd" id="customer-sel-employee"><?php esc_html_e('Jhon Doe', 'bookingor'); ?></div>
                                                                                     </div>
@@ -1507,7 +1507,7 @@ if (!defined('ABSPATH')) {
                                                                                     </div>
                                                                                 </div>
                                                                                 <?php if (get_option('bookingor_settings_staff_active') === 'on') { ?>
-                                                                                    <div class="c-h" id="cs-selected-employee">
+                                                                                    <div class="c-h bookingor-staff-editing-6" id="cs-selected-employee">
                                                                                         <label class="checkout-lbl-fw"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
                                                                                         <div class="csd" id="customer-sel-employee"><?php esc_html_e('Jhon Doe', 'bookingor'); ?></div>
                                                                                     </div>

@@ -13,6 +13,12 @@ class BK_NGOR_templatesController
     public function updates_design_templates()
     {
         if (isset($_REQUEST["action"])) {
+            if (isset($_POST['editingId']) === "6") {
+                update_option(self::$name_prefix . "_settings_background_border_active_design_6", sanitize_text_field($_POST["settings_background_border_active_design_6"] . "px" ?? ""));
+                update_option(self::$name_prefix . "_settings_background_border_color_design_6", sanitize_text_field($_POST["settings_background_border_color_design_6"] ?? ""));
+                update_option(self::$name_prefix . "_settings_background_radius_design_6", sanitize_text_field($_POST["settings_background_radius_design_6"] . "px" ?? ""));
+                update_option(self::$name_prefix . "_settings_button_text_book", sanitize_text_field($_POST["settings_button_text_book"] ?? ""));
+            }
             update_option(self::$name_prefix . "_settings_category_active", sanitize_text_field($_POST["category_front_active"] ?? ""));
             update_option(self::$name_prefix . "_settings_service_active", sanitize_text_field($_POST["service_front_active"] ?? ""));
             update_option(self::$name_prefix . "_settings_staff_active", sanitize_text_field(isset($_POST["staff_front_active"]) ? $_POST["staff_front_active"] : ''));
@@ -84,12 +90,7 @@ class BK_NGOR_templatesController
             update_option(self::$name_prefix . "_settings_background_border_color", sanitize_text_field($_POST["settings_background_border_color"] ?? ""));
             update_option(self::$name_prefix . "_settings_background_radius", sanitize_text_field($_POST["settings_background_radius"] . "px" ?? ""));
 
-            if (isset($_POST["editing_id"]) === "6") {
-                update_option(self::$name_prefix . "_settings_background_border_active_design_6", sanitize_text_field($_POST["settings_background_border_active_design_6"] . "px" ?? ""));
-                update_option(self::$name_prefix . "_settings_background_border_color_design_6", sanitize_text_field($_POST["settings_background_border_color_design_6"] ?? ""));
-                update_option(self::$name_prefix . "_settings_background_radius_design_6", sanitize_text_field($_POST["settings_background_radius_design_6"] . "px" ?? ""));
-                update_option(self::$name_prefix . "_settings_button_text_book", sanitize_text_field($_POST["settings_button_text_book"] ?? ""));
-            }
+
 
 
             update_option(self::$name_prefix . "_settings_buttons_border_active", sanitize_text_field($_POST["settings_buttons_border_active"] . "px" ?? ""));

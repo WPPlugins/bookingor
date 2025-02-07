@@ -6,10 +6,10 @@
 $("#main-book").removeClass("bookingor-d-none");
         function updates_design_templates(e) {
             e.preventDefault();
-            console.log("updates_design_templates");
+            var editingId = $("#editing-id").val();
             var post_data = Object.fromEntries(new FormData(e.target).entries());
             post_data.action = "updates_design_templates"
-            
+            post_data.editingId = editingId
             $.post({
                 url: TCN_BIND.GET_URL,
                 data: post_data,

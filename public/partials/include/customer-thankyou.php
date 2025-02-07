@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div id="final-show" class="bookingor-ft bookingor-d-none bk-pd-all f-height">
     <div class="row justify-content-between f-height align-items-center">
         <div class="bookingor-col-lg-12 bookingor-d-flex flex-column align-content-center align-items-center">
@@ -11,15 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                 </svg>
             </div>
             <div class="t-cnter mt-4">
-                <span><?php esc_html_e("Thank you", "bookingor");?></span>
-                <h2><?php esc_html_e("Booking Confirmed", "bookingor");?></h2>
+                <span><?php echo esc_html(get_option('boookingor_settings_booking_thank_you_text')); ?></span>
+                <h2><?php echo esc_html(get_option('bookingor_settings_booking_confirm_text')); ?></h2>
             </div>
             <div class="bookingor-final-calendars-all">
                 <div class="t-cnter bookingor-final-calendars-show">
-                    <button type="button" id="bookingor-customer-add-google-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Google Calendar", "bookingor");?></button>
-                    <button type="button" id="bookingor-customer-add-outlook-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Outlook Calendar", "bookingor");?></button>
-                    <button type="button" id="bookingor-customer-add-yahoo-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Yahoo Calendar", "bookingor");?></button>
-                    <button type="button" id="bookingor-customer-add-ical-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to iCal", "bookingor");?></button>
+                    <button type="button" id="bookingor-customer-add-google-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Google Calendar", "bookingor"); ?></button>
+                    <button type="button" id="bookingor-customer-add-outlook-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Outlook Calendar", "bookingor"); ?></button>
+                    <button type="button" id="bookingor-customer-add-yahoo-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to Yahoo Calendar", "bookingor"); ?></button>
+                    <button type="button" id="bookingor-customer-add-ical-calendar" class="bookingor-customer-thankyou-calendar bookingor-btn"><?php esc_html_e("Add to iCal", "bookingor"); ?></button>
                 </div>
             </div>
         </div>

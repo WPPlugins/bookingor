@@ -3,13 +3,13 @@
 /**
  *
  * @link              Bookingor
- * @since             1.0.3
+ * @since             1.0.4
  * @package           Bookingor
  *
  * @wordpress-plugin
  * Plugin Name:       Bookingor
  * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for  any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
- * Version:           1.0.3
+ * Version:           1.0.4
  * License:           GPL-2.0+
  * Tags:              booking, appointment, booking System, Schedule appointment, calendar, scheduling
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -28,7 +28,7 @@ if (! defined('WPINC')) {
 /**
  * Currently plugin version.
  */
-define('BOOKINGOR_VERSION', '1.0.2');
+define('BOOKINGOR_VERSION', '1.0.4');
 
 /**
  * The code that runs during plugin activation.
