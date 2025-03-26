@@ -70,6 +70,7 @@
                 $(this).attr("checked", true);
             }
         }
+        isChecked.call($("#bookingor-woocommcerce-payment-toggle"));
         isChecked.call($("#setting-category-required"));
         isChecked.call($("#setting-service-required"));
         isChecked.call($("#setting-staff-required"));
@@ -121,6 +122,7 @@
         }
         stripeToggle.call($("#stripe-toggle"));
         stripeToggle.call($("#paypal-toggle"));
+        stripeToggle.call($("#bookingor-woocommcerce-payment-toggle"));
         stripeToggle.call($("#google-calendar-toggle"));
 
         function StripeActiveHide() {

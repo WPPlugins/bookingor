@@ -2,9 +2,9 @@
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
-Tested up to: 6.7
+Tested up to: 6.7.2
 Donate link: https://bookingor.com
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
