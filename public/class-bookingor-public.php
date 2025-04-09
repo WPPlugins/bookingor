@@ -380,10 +380,12 @@ class Bookingor_Public
 			'service' => '',
 			'category' => '',
 			'staff' => '',
+			'staff_active' => ''
 		), $atts);
 		$service_get_id = $atts['service'];
 		$category_get_id = $atts['category'];
 		$staff_get_id = $atts['staff'];
+		$staff_active = $atts['staff_active'];
 		BK_NGOR_serviceController_front::bp_front_services_view($service_get_id, $category_get_id);
 		wp_enqueue_style($this->plugin_name . '-inter-tel', plugin_dir_url(__FILE__) . 'css/inter-tel/intlTelInput.css', [], $this->version, 'all');
 		// datepicker

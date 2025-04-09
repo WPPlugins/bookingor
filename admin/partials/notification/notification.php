@@ -3,7 +3,7 @@
 if (! defined('ABSPATH')) exit; ?>
 <div class="bookingor containers">
   <form id="email-notification-all">
-    <input type="hidden" id="get-email-id" name="get_email_id" value="" />
+    <input type="hidden" id="get-email-id" name="get_email_id" value="1" />
     <input type="hidden" id="notification-type" name="notification_type" value="email" />
     <ul class="nav nav-pills mb-3 n-tabs">
       <li class="nav-item">
@@ -111,7 +111,7 @@ if (! defined('ABSPATH')) exit; ?>
                     <div id="customer-email-text-<?php echo esc_attr($value->id); ?>">
                       <div id="<?php echo esc_attr($value->name_action); ?>_text" data-text="">
                         <div class="ql-editor" data-gramm="false" contenteditable="true" spellcheck="false">
-                          <?php echo $value->text; ?></div>
+                          <?php echo html_entity_decode($value->text, ENT_QUOTES); ?></div>
                       </div>
                     </div>
                   </div>
@@ -280,4 +280,9 @@ if (! defined('ABSPATH')) exit; ?>
       </div>
     </div>
   </form>
+  <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+    <a href="https://bookingor.com/documentation/email-notifications" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <div> | </div>
+    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+  </div>
 </div>

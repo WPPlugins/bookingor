@@ -15,6 +15,7 @@ if (! defined('ABSPATH')) exit; ?>
         <form id="bkinz-booking-design-2" class="bookingor-v-none bookingor-flex flex-column h-100">
             <input type="hidden" name="shortcode_service_id" value="<?php echo esc_attr($service_get_id); ?>">
             <input type="hidden" name="shortcode_staff_id" value="<?php echo esc_attr($staff_get_id); ?>">
+            <input type="hidden" name="shortcode_staff_active" value="<?php echo esc_attr($staff_active); ?>">
             <div id="second-book" class="bookingor-ft  cal-pick ">
                 <div class="row bookingor-g-0 f-height">
                     <div class="bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-5 sidebar-1 bookingor-flex j-width bookingor-g-0">
@@ -47,7 +48,7 @@ if (! defined('ABSPATH')) exit; ?>
                                 <?php } ?>
 
                                 <div>
-                                    <?php if (get_option("bookingor_settings_staff_active") === "on") { ?>
+                                    <?php if ((get_option("bookingor_settings_staff_active") === "on") || $staff_get_id === "on") { ?>
                                         <div class="select">
                                             <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                 <span class="bookingor-flex align-items-center justify-content-center">!</span>

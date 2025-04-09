@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <header>
     <div class="bookingor-header">
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
             <span><?php esc_html_e("Add Category", "bookingor"); ?></span>
           </a>
         </div>
-        
+
       </div>
       <!-- Modal -->
     </div>
@@ -77,5 +77,12 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         </tbody>
       </table>
     </div>
+  </div>
+  <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+    <a href="https://bookingor.com/documentation/add-category" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <div> | </div>
+    <a href="https://youtu.be/15hzR33FmwU" target="_blank" class="bookingor-f-13">Video Tutorial</a>
+    <div> | </div>
+    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 </div>

@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <header>
     <div class="bookingor-header">
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         <div class="bookingor-flex bkinz-align-items-c">
           <div class="bkinz-m-0 p-r up-heading"><?php esc_html_e("Customer", "bookingor"); ?></div>
         </div>
-        
+
       </div>
     </div>
   </header>
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         </thead>
         <tbody>
           <?php
-          foreach ( BK_NGOR_customerController::bp_get_customer_view() as $key => $value ) { ?>
+          foreach (BK_NGOR_customerController::bp_get_customer_view() as $key => $value) { ?>
             <tr class="bookingor-t-row">
               <td class="bookingor-t-f">
                 <div class="custom-control custom-checkbox c-marked">
@@ -109,6 +109,10 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         </tbody>
       </table>
     </div>
-   
+
+  </div>
+  <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+
+    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 </div>

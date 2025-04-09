@@ -373,7 +373,7 @@ class BK_NGOR_staffController
 	{
 		global $wpdb;
 		$view_staff = $wpdb->prefix . self::$dp_prefix . 'staff_add';
-		return self::$staff_view  =  $wpdb->get_results($wpdb->prepare("SELECT staff_id, staff_first_name, staff_last_name, staff_email, staff_phone, staff_location, staff_icon status FROM %1\$s", $view_staff));
+		return self::$staff_view  =  $wpdb->get_results($wpdb->prepare("SELECT staff_id, staff_first_name, staff_last_name, staff_email, staff_phone, staff_location, staff_icon, status FROM %1\$s", $view_staff));
 	}
 
 	/**

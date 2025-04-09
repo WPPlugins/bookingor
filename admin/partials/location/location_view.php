@@ -70,4 +70,9 @@ if (! defined('ABSPATH')) exit; ?>
       </table>
     </div>
   </div>
+  <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+    <a href="https://bookingor.com/docs-category/location" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <div> | </div>
+    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+  </div>
 </div>

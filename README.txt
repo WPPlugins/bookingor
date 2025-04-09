@@ -1,10 +1,10 @@
-=== Booking Appointment and Schedule Booking Calendar - Bookingor ===
-Contributors: BOOKINGOR  
+=== Wordpress Booking plugin for Appointment Calendar and Woocommcerce Booking - Bookingor ===
+Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
-Requires at least: 3.4 
+Requires at least: 3.4
 Tested up to: 6.7
 Donate link: https://bookingor.com
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Bookingor is a Best Booking System for Appointment Booking Plugin. Unlimited Schedule Appointment Calendar events, Automated scheduling
 == Description ==
 
-**Bookingor** is a free Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and Wordpress **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+**Bookingor** is a free Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and Wordpress and Woocommcerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
 
 <iframe width="800" height="400" src="https://www.youtube.com/embed/-5gLDhSgy2k?si=jjk-Aoj-n5t8VTCw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -28,6 +28,7 @@ Elevate your appointment and reservation system with Bookingor all-in-one appoin
 ==Bookingor Live Editor:==
 Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live eidtor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
 
+Checkout Live Editor playground: [Playground](https://bookingor.com/playground)
 
 ==Bookingor Useful For:==
 [Salons Services](https://beauty.bookingor.com)
@@ -105,7 +106,7 @@ coaches, lawyers, psychologists, accountants
 
 = Where can I get Bookingor docs? =
 
-[https://bookingor.com/docs/](https://bookingor.com/docs/)
+[https://bookingor.com/docs/](https://bookingor.com/documentation/)
 
 
 == Screenshots ==
@@ -158,6 +159,10 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 *  Fixed Bookingor Live Editor 
 *  updated plugin files
 
+= 1.0.5 =
+*  Fixed Email notifications
+*  updated plugin files
+
 == Upgrade Notice ==
 
 = 1.0.0 =
@@ -173,6 +178,9 @@ New Version of stable release of Bookingor. Ensure you back up your site before 
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 = 1.0.4 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.5 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 == License ==

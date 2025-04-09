@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <header>
     <div class="bookingor-header">
@@ -40,7 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
           $customerPaymentViewData = BK_NGOR_paymentController::customer_payment_view();
           if (!empty($customerPaymentViewData)) {
             foreach (
-              $customerPaymentViewData as $key => $value ) { ?>
+              $customerPaymentViewData as $key => $value
+            ) { ?>
               <tr class="bookingor-t-row">
                 <td class="bookingor-t-f">
                   <div class="custom-control custom-checkbox c-marked">
@@ -77,7 +78,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                   </div>
                 </td>
                 <td class="bookingor-t-f">
-                  <?php echo esc_html(date(get_option('bookingor_date_format'), strtotime($value->picked_date))) . " " . esc_html(date(get_option('bookingor_time_format'), strtotime($value->picked_date_end))); ?>                </td>
+                  <?php echo esc_html(date(get_option('bookingor_date_format'), strtotime($value->picked_date))) . " " . esc_html(date(get_option('bookingor_time_format'), strtotime($value->picked_date_end))); ?> </td>
                 <td class="bookingor-t-f">
                   <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
                     <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
@@ -196,7 +197,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                               <div class="pay-n-h"><?php esc_html_e("PAYMENT", "bookingor"); ?></div>
                               <div class="mt">
                                 <div class="sm-ft"> <span><i class="bx bx-calendar-check"></i><?php esc_html_e("Date:", "bookingor"); ?></span>
-                                <?php echo esc_html($value->created_at ? date(get_option('bookingor_date_format'), strtotime($value->created_at)) : ''); ?>
+                                  <?php echo esc_html($value->created_at ? date(get_option('bookingor_date_format'), strtotime($value->created_at)) : ''); ?>
                                 </div>
                                 <div class="sm-ft"> <span><i class="bx bx-wallet"></i><?php esc_html_e("Method:", "bookingor"); ?></span><?php echo esc_html($value->payment_method); ?>
                                 </div>
@@ -243,7 +244,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                               <div class="g-clr bookingor-flex">
                                 <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change  ')); ?> bookingor-flex">
                                   <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change  ')); ?>"> <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></div>
-                                  <div class="subtotal"> <?php echo esc_html(Glue_add_on::priceDecimal(number_format((floatval($value->service_get_price)) , 2, '.', ''))); ?> </div>
+                                  <div class="subtotal"> <?php echo esc_html(Glue_add_on::priceDecimal(number_format((floatval($value->service_get_price)), 2, '.', ''))); ?> </div>
                                 </div>
                               </div>
                             </div>
@@ -279,7 +280,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                               <div class="g-clr bookingor-flex">
                                 <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change  ')); ?> bookingor-flex">
                                   <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change  ')); ?>"> <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></div>
-                                  <div class="subtotal"> <?php echo esc_html(Glue_add_on::priceDecimal(number_format((floatval($value->service_get_price) ), 2, '.', ''))); ?> </div>
+                                  <div class="subtotal"> <?php echo esc_html(Glue_add_on::priceDecimal(number_format((floatval($value->service_get_price)), 2, '.', ''))); ?> </div>
                                 </div>
                               </div>
                             </div>
@@ -296,5 +297,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
         </tbody>
       </table>
     </div>
+  </div>
+  <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+
+    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 </div>

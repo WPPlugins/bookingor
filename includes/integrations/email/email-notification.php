@@ -67,9 +67,7 @@ class BK_NGOR_emailNotification
             '[#book_start_time]',
             '[#book_end_time]',
             '[#book_date]',
-            '[#book_discount_price]',
             '[#book_status]',
-            '[#book_tax_amount]',
             '[#book_payment_method]',
             '[#book_paid_amount]',
 

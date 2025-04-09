@@ -43,13 +43,13 @@ class BK_NGOR_notificationController
 	{
 		global $wpdb;
 		$email_notification = $wpdb->prefix . self::$dp_prefix . 'notifications';
-		
+
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 		if (isset($_REQUEST['action'])) {
 			$email_get_id = sanitize_text_field(wp_unslash($_POST['email_id'] ?? ""));
 			$email_subject = sanitize_text_field(wp_unslash($_POST['subject'] ?? ""));
-			$email_content = sanitize_text_field(wp_unslash($_POST['body'] ?? ""));
+			$email_content = wp_kses_post(wp_unslash($_POST['body'] ?? ""));
 			// approved
 			$wpdb->update(
 				$email_notification,

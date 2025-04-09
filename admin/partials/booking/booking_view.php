@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
     <header>
         <div class="bookingor-header">
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                 <div class="bookingor-flex bkinz-align-items-c">
                     <div class="bookingor-m-0 p-r up-heading"><?php esc_html_e("Booking", 'bookingor'); ?></div>
                 </div>
-                
+
             </div>
         </div>
     </header>
@@ -116,5 +116,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                 </tbody>
             </table>
         </div>
+    </div>
+    <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
+
+        <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
     </div>
 </div>
