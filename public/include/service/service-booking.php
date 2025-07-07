@@ -18,9 +18,9 @@ class BK_NGOR_service_booking
 	public static function bp_confirm_booking()
 	{
 		global $wpdb;
-		
+
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 		$default_booking_status = get_option('bookingor_settings_default_booking_status');
 		$email_check = 'customer_email_' . $default_booking_status;
 		$staff_email_check = 'employee_email_' . $default_booking_status;
@@ -353,7 +353,7 @@ class BK_NGOR_service_booking
 				$businessString = $bookingData['businessString'];
 				if (!empty(get_option("bookingor_settings_email_type"))) {
 					$subject_customer = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->subject);
-					$body_customer = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString,  $email_content_customer->text);
+					$body_customer = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->text);
 					BK_NGOR_emailNotification::sendEmail($customer_email_address, $subject_customer, $body_customer);
 					BK_NGOR_emailNotification::sendEmail($customer_email_address, $subject_customer, $body_customer);
 				}

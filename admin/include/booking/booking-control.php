@@ -105,21 +105,22 @@ class BK_NGOR_bookingController
         $services = $wpdb->prefix . self::$dp_prefix . 'services';
         $customer = $wpdb->prefix . self::$dp_prefix . 'customer_add';
         $notifications = $wpdb->prefix . self::$dp_prefix . 'notifications';
-        
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
+
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
         if (isset($_REQUEST['action'])) {
             $get_book_id = sanitize_text_field(wp_unslash($_REQUEST['booking_stats_id'] ?? ""));
             $get_book_status = sanitize_text_field(wp_unslash($_POST['book_status'] ?? ""));
             $bookings = $wpdb->get_row(
                 $wpdb->prepare(
-                    "SELECT book_id, customer_get_id, duration_service, start_time, end_time, picked_date_end, picked_date, people_count, service_get_price, paid_amount, payment_method, customer_time_zone, token_code, appoint_status, category_get_id, service_get_id, staff_get_id, location_get_id FROM {$wpdb->prefix}bookingor_booked_appointment WHERE book_id = %d", $get_book_id
+                    "SELECT book_id, customer_get_id, duration_service, start_time, end_time, picked_date_end, picked_date, people_count, service_get_price, paid_amount, payment_method, customer_time_zone, token_code, appoint_status, category_get_id, service_get_id, staff_get_id, location_get_id FROM {$wpdb->prefix}bookingor_booked_appointment WHERE book_id = %d",
+                    $get_book_id
                 )
             );
             $customer_details = $wpdb->get_row(
                 $wpdb->prepare(
                     "SELECT customer_id, book_get_id, customer_first_name, customer_last_name, customer_email, customer_phone, customer_gender, customer_location, customer_description, customer_image, status FROM {$wpdb->prefix}bookingor_customer_add WHERE customer_id = %d",
-                     $bookings->customer_get_id
+                    $bookings->customer_get_id
                 )
             );
             if ($response) {
@@ -171,7 +172,7 @@ class BK_NGOR_bookingController
                 $businessString = $bookingData['businessString'];
                 if (!empty(get_option("bookingor_settings_email_type"))) {
                     $subject = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content->subject);
-                    $body = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString,  $email_content->text);
+                    $body = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content->text);
                     BK_NGOR_emailNotification::sendEmail($customer_details->customer_email, $subject, $body);
                 }
             } else {

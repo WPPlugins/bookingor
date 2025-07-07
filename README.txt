@@ -1,10 +1,10 @@
-=== Wordpress Booking plugin for Appointment Calendar and Woocommcerce Booking - Bookingor ===
+=== Booking plugin for Appointment Schedule Calendar and WooCommerce Booking - Bookingor ===
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
-Tested up to: 6.7.2
+Tested up to: 6.8.1
 Donate link: https://bookingor.com
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Bookingor is a Best Booking System for Appointment Booking Plugin. Unlimited Schedule Appointment Calendar events, Automated scheduling
 == Description ==
 
-**Bookingor** is a free Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and Wordpress and Woocommcerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular woocommcerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+[**Bookingor**](https://bookingor.com) is a free Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
 
 <iframe width="800" height="400" src="https://www.youtube.com/embed/-5gLDhSgy2k?si=jjk-Aoj-n5t8VTCw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -31,66 +31,195 @@ Bookingor Live Editor is a powerful feature that allows real-time customization 
 Checkout Live Editor playground: [Playground](https://bookingor.com/playground)
 
 ==Bookingor Useful For:==
-[Salons Services](https://beauty.bookingor.com)
-- Salon professionals enjoy features like automated reminders, ensuring clients show up on time; payment integrations to secure timely payments; and location-based services for better customer convenience.
-**Beauty Salons:** Facials, Skin Care, Waxing, Eyebrow Shaping, Eyelash Extensions, Makeup Services
-**Nail Salons:** Manicures, Pedicures, Gel Nails, Acrylic Nails, Nail Art, Nail Treatments
-**Spa Salons:** Massages, Body Treatments, Aromatherapy, Reflexology, Hot Stone Therapy, Sauna and Steam Room Services
-[**Barber Shops:**](https://barber.bookingor.com) Men's Haircuts, Beard Trimming, Shaving, Men's Grooming Services
-**Medical Spas (Med Spas):** Botox, Laser Hair Removal, Skin Rejuvenation, Chemical Peels, Acne Treatments, Non-Surgical Facelifts
-**Bridal and Event Salons:** Wedding Makeup, Bridal Hair Styling, Event Makeup, Special Occasion Hair Styling
-**Tanning Salons:** Spray Tanning, Tanning Beds, Sunless Tanning, UV Tanning
+Best for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservation, One on One Meetings, Online Meetings**. Bookingor support Minutes, Hourly, Daily, Weekly Durations 
 
-==Schedule a Demo and Meetings==
-**Product Demos:** Software Demos, App Demos, SaaS Platform Demos, Technology Product Demos
-**Service Demos:** Consultation Demos, Marketing Strategy Demos, Design Service Demos, Content Creation Demos
-**Business Meetings:** Corporate Meeting Demos, Client Meeting Demos, Team Collaboration Tool Demos, Project Management Software Demos
-**Sales and Marketing Meetings:** CRM Software Demos, Sales Pipeline Demos, Marketing Automation Tool Demos, Lead Generation Platform Demos
-**Web Conferencing & Communication:** Video Conference Software Demos, Virtual Meeting Room Demos, Webinars & Online Meeting Demos, Remote Collaboration Tools Demos
-**HR and Recruitment Meetings:** HR Software Demos, Applicant Tracking System Demos, Employee Onboarding Platform Demos, Recruitment Management System Demos
-**Customer Support Meetings:** Helpdesk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
+==💇‍♀️ Beauty & Personal Care ==
+**Salon** professionals enjoy features like automated reminders, ensuring clients show up on time; payment integrations to secure timely payments; and location-based services for better customer convenience.
+
+- **💄 [**Beauty Salon**](https://beauty.bookingor.com) Facials, Skin Care, Waxing, Eyebrow Shaping, Eyelash Extensions, Makeup Services.
+
+- **💅 Nail Salons:** Manicures, Pedicures, Gel Nails, Acrylic Nails, Nail Art, Nail Treatments
+
+- **💆 Spa Salons:** Massages, Body Treatments, Aromatherapy, Reflexology, Hot Stone Therapy, Sauna and Steam Room Services
+
+- [**✂️ BarberShops:**](https://barber.bookingor.com) Men's Haircuts, Beard Trimming, Shaving, Men's Grooming Services
+
+- **Medical Spas (Med Spas):** Botox, Laser Hair Removal, Skin Rejuvenation, Chemical Peels, Acne Treatments, Non-Surgical Facelifts
+
+- **👰 Bridal and Event Salons:** Wedding Makeup, Bridal Hair Styling, Event Makeup, Special Occasion Hair Styling
+**Tanning Salons:** Spray Tanning, Tanning Beds, Sunless Tanning, UV Tanning
+- Tattoo Artists,  Skincare Clinics
+
+==Product Demo |  Meetings | Sales ==
+- **Product:** Software Demos, App Demos, SaaS Platform Demos, Technology Product Demos
+
+- **Services:** Consultation Demos, Marketing Strategy Demos, Design Service Demos, Content Creation Demos
+
+- **Business:** Corporate Meeting, Client Meeting, Team Collaboration Tool Demos, Project Management Software
+
+- **Sales and Marketing Meetings:** CRM Software Demos, Sales Pipeline Demos, Marketing Automation Tool Demos, Lead Generation Platform Demos
+
+- **Web Conferencing & Communication:** Video Conference Software Demos, Virtual Meeting Room Demos, Webinars & Online Meeting Demos, Remote Collaboration Tools Demos
+
+- **HR and Recruitment Meetings:** HR Software Demos, Applicant Tracking System Demos, Employee Onboarding Platform Demos, Recruitment Management System Demos 
+
+- **Customer Support Meetings:** Helpdesk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
 
 ==Consultants & Professionals==
-coaches, lawyers, psychologists, accountants
+Coaches, Lawyers, Psychologists, Accountants
+
 - Bookingor's recurring appointments bring financial stability, while group booking options help consultants cater to more clients simultaneously. Integrations with video conferencing tools simplify remote consultations.
 
 ==Healthcare Providers==
-- Manage your booking with service categories, and break times in schedules. Customize services to meet your patients' unique needs while automating your workflows.
+ Manage your booking with service categories, and break times in schedules. Customize services to meet your patients' unique needs while automating your workflows.
 
-**Healthcare:** Healthcare Providers,  Medical Center,  Pediatrician, Cardiologists, Neurologists, Dermatologists, Orthopedic Doctors, Gynecologists, Oncologist, Psychiatrists, Dentist
-**Clinics:** Private, General, Specialist, Urgent Care Clinic, Wellness Clinic, IVF Clinic, Pain Management Clinic, Mental Health Clinic, Cosmetic Surgery Clinic, Speech Therapy Clinic, Occupational Therapy Clinic, Dental Clinic
-**Hospitals:** General Hospital, Specialist Hospital, Pediatric Hospital, Cardiac Hospital, Psychiatric Hospital, Oncology Hospital
+- **🏥 Healthcare:** Healthcare Providers,  Medical Center,  Pediatrician, Cardiologists, Neurologists, Dermatologists, Orthopedic Doctors, Gynecologists, Oncologist, Psychiatrists, Dentist
 
+- **🧑‍⚕️ Clinics:** Private, General, Specialist, Urgent Care Clinic, Wellness Clinic, IVF Clinic, Pain Management Clinic, Mental Health Clinic, Cosmetic Surgery Clinic, Speech Therapy Clinic, Occupational Therapy Clinic, Dental Clinic
 
-==Education & Training==
-- Teachers love Bookingors availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
+- **💊 Hospitals:** General Hospital, Specialist Hospital, Pediatric Hospital, Cardiac Hospital, Psychiatric Hospital, Oncology Hospital
+- Fitness Trainers
+- Yoga/Pilates Instructors
+
+==Education & Coaching ==
+Teachers love Bookingors availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
+Tutors
+
+- Language Schools
+- Music Teachers
+- Online Course Creators
+- Life Coaches
+
+== 💼 Business & Services==
+- Consultants (IT, Business, Marketing)
+- Real Estate Agents
+- Financial Advisors
+- Tax Preparers & Accountants
+- Lawyers & Legal Advisors
+- Notaries
+- HR & Recruiting Firms
+
+==🧑‍💻 Tech & Creative Services ==
+- Web Developers
+- Graphic Designers
+- Photographers
+- Videographers
+- Marketing Agencies
+- UI/UX Designers
+- Social Media Managers
 
 ===Fitness & Wellness Centers==
  (yoga studios, personal trainers, gyms)
+
 - Make booking effortless with 24/7 online scheduling and offer incentives through discount coupons. Automate notifications to ensure clients never miss a session.
 
+==🛠️ Home & Field Services==
+- Plumbers
+- Electricians
+- Home Cleaners
+- Landscapers
+- Pest Control
+- HVAC Technicians
+- Car Mechanics (Mobile or Workshop)
 
-==General Services==
- (photographers, caterers, auto services)
-- Bookingor ensures your services are always available with 24/7 online booking forms. Use staff and location-based scheduling for greater flexibility.
-
+==Booking | Appointment | Schedule | Resversions ==
+Bookingor ensures your services are always available with 24/7 online booking forms. Use staff and location-based scheduling for greater flexibility.
 
 
 **Key Features:** 
-- Live Editor
+- 🎨 Live Editor
 - Customizable booking forms and appointment schedules
 - Search Services
 - Search Locations
 - Services List and Grid view
 - Price filters (min and max)
 - Calendars UI Designs: 30 days and Slider Calendar
-- Payment Woocommcerce integration for transactions
+- Payment WooCommerce integration for transactions
 - Six Mobile-friendly design Templates, ensuring clients can book on any device
 - Flexible service and category management
 - Email notifications and reminders for bookings
+- 6 UI templates with live editor.  
+- Customizable color schemes, text, buttons, and background styles.  
+- Icons and image support for categories.  
+- Icons and image support for Services.  
+- Custom fonts options.  
 
 **Ideal for:**
 - Any business that requires efficient scheduling, Book a Demo, Appointment, Reservation 
+
+
+== Premium Features ==  
+
+Upgrade to Bookingor Pro to unlock advanced features:  
+
+- ** 🔥 Advanced Booking Features **  
+- One-on-One, Group, and Collective booking types.  
+- Buffer time before and after appointments.  
+- Service-specific working hours.  
+- Break times within working hours.  
+- Booking time slots with customizable durations.  
+- Recurring appointments for customers.  
+- Multi-step booking process.  
+- Custom booking form fields.  
+
+### 📍 Location & Staff Management  
+- Assign multiple locations to services.  
+- Add location details: title, address, city, country.  
+- Staff members with individual availability.  
+- Holiday and leave management for staff.  
+- Assign different services to different staff members.  
+- Staff dashboard for managing appointments.  
+
+### 💳 Payment & Deposits  
+- Stripe and PayPal payment integrations.  
+- Deposit payment options for services.  
+- Tax settings for services.  
+- Custom currency support.  
+- Price filter for booking services.  
+
+### 📩 Notifications & Reminders  
+- Email notifications for bookings and cancellations.  
+- Custom email templates with dynamic placeholders.  
+- SMTP email setup for reliable email delivery.  
+- Customer email reminders for upcoming bookings.  
+- Staff email notifications for new appointments.  
+
+### 📊 Staff Dashboard  
+- Dedicated dashboard for staff members.  
+- View and manage assigned bookings.  
+- Update availability and working hours.  
+- Approve or decline customer bookings.  
+- View earnings and payment details.  
+- Manage customer communication via email notifications.  
+
+### 👤 Customer Dashboard  
+- Customers can log in to manage their bookings.  
+- View upcoming and past appointments.  
+- Reschedule or cancel bookings if allowed by admin.  
+- Track payment history and invoices.  
+- Save personal details for faster future bookings.  
+
+### 🔑 User Role Management  
+- Assign different roles to staff and customers.  
+- Custom permissions for managing bookings.  
+- Restrict access based on user roles.  
+- WordPress role-based access control.  
+- Separate dashboards for admin, staff, and customers.  
+
+### 🔄 Third-Party Integrations  
+- Phone number input with country auto-detection.  
+- Multi-language translation support.  
+- WooCommerce integration for checkout process.  
+- Google Calendar integration for automatic appointment syncing.  
+
+### 🚀 More Features  
+- Booking shortcode for any page, post, or custom post type.  
+- Advanced service search with filters.  
+- Category and subcategory management for services.  
+- Service image gallery and descriptions.  
+- Coupon and discount system for promotions.  
+- Blackout dates to prevent booking on specific days.  
+- Custom redirect after booking completion.
 
 == Installation ==
 
@@ -122,7 +251,7 @@ coaches, lawyers, psychologists, accountants
 = How do I add a new service? =
 To add a new service, go to the **Services** section in the Bookingor dashboard, click on **Add New Service**, fill in the details (service name, duration, price, etc.), and save.
 
-= Can I book with payment Woocommcerce? =
+= Can I book with payment WooCommerce? =
 Yes! Bookingor supports woocommcerce payment Checkout. Simply create a product and match it with your preferred service in the service section.
 
 
@@ -163,6 +292,14 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 *  Fixed Email notifications
 *  updated plugin files
 
+= 1.0.6 =
+*  Fixed Email notifications
+*  updated plugin files
+
+= 1.0.7 =
+*  woocommerce issue fixed
+*  updated plugin files
+
 == Upgrade Notice ==
 
 = 1.0.0 =
@@ -183,11 +320,16 @@ New Version of stable release of Bookingor. Ensure you back up your site before 
 = 1.0.5 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
-== License ==
+= 1.0.6 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 1.0.7 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
-This plugin is licensed under the GPLv2 or later license. You are free to modify, distribute, and use the plugin for personal or commercial purposes, provided you adhere to the license terms.
+== Useful Links ==
+** Main Page: ** [Bookingor](https://bookingor.com/) || ** Live Editor: ** [Playground](https://bookingor.com/playground) || ** Documentation: ** [Documentation](https://bookingor.com/documentation/) || ** Support: ** [Contact Support](https://bookingor.com/contact-support) || ** Blog: ** [Blog](https://bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)
+
 
 
 == Support ==
 
-For support or any issues, please visit our [support page] or contact us at [Bookingor](https://bookingor.com/contact).
+For support or any issues, please contact us via email at [Email](mailto:contact@bookingor.com) or visit us at [Bookingor Support](https://bookingor.com/contact-support)

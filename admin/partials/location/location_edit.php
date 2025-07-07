@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="wrap bookingor">
   <header>
     <div class="bookingor-header">
@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                   </div>
                                 </div>
                               </div>
-                              
+
                               <div class="bookingor-col-12 bookingor-g-0">
                                 <div class="bookingor-flex up-dn">
                                   <div class="bookingor-col-12 col-sm-12 pd-1">

@@ -179,7 +179,7 @@ class BK_NGOR_templatesController
             get_option(self::$name_prefix . '_settings_stripe_sandbox');
             get_option(self::$name_prefix . '_settings_stripe_active');
             $theme = wp_get_theme();
-            $font_family = get_option('stylesheet')->font_family;
+            // $font_family = get_option('stylesheet')->font_family;
 
             $stripe_data = [
                 'active_category' => get_option(self::$name_prefix . '_settings_category_active'),
@@ -236,7 +236,7 @@ class BK_NGOR_templatesController
                     'background_border_color_design_6' => get_option(self::$name_prefix . '_settings_background_border_color_design_6'),
                     'background_border_radius_design_6' => get_option(self::$name_prefix . '_settings_background_radius_design_6'),
 
-                    'theme_font_family' => $font_family,
+                    // 'theme_font_family' => $font_family,
                 ],
                 'bookingor_cont_btn' => [
                     'bg' => get_option(self::$name_prefix . '_settings_color_continue_button_background'),

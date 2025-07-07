@@ -1,5 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if (! defined('ABSPATH')) exit; // Exit if accessed directly
 class BK_NGOR_wooCommercePayment_Service
 {
     public static $dp_prefix = "bookingor_";
@@ -87,29 +87,55 @@ class BK_NGOR_wooCommercePayment_Service
     public static function bookingor_wc_checkout_page() {}
     public static function bookingor_wc_cart_page()
     {
+
+
+        // Start session
         session_start();
-        
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
+        // Check if WooCommerce is active
+        if (!function_exists('wc_get_cart_url')) {
+            echo wp_json_encode("WooCommerce is not active");
+        }
+
+
+        // exit;
+        // Get product ID and quantity
         $wc_product_id = isset($_REQUEST['product_id']) ? intval($_REQUEST['product_id']) : 0;
         $qty = isset($_REQUEST['quantity']) ? intval($_REQUEST['quantity']) : 0;
-        $js = array_map('sanitize_text_field', wp_unslash($_POST['design_final_booking'] ?? ""));
-        $sanitized_js = wp_kses($js, array());
-        $_SESSION['design_final_booking'] = $sanitized_js;
-        WC()->cart->add_to_cart($wc_product_id, $qty);
+
+        // Sanitize and validate data
+        $js = map_deep(wp_unslash($_POST['design_final_booking'] ?? ""), 'sanitize_text_field');
+
+        $_SESSION['design_final_booking'] = $js;
+
+        // Add product to cart
+        try {
+            WC()->cart->add_to_cart($wc_product_id, $qty);
+        } catch (Exception $e) {
+            echo wp_json_encode("WooCommerce is not active" . $e->getMessage());
+        }
+
+        // Get cart and checkout URLs
         $cart_url = wc_get_cart_url();
         $checkout_url = wc_get_checkout_url();
+
+        // Check if options are set
+        if (!get_option("bookingor_settings_woocommcerce_payment_page")) {
+            error_log('Option "bookingor_settings_woocommcerce_payment_page" is not set');
+            return;
+        }
+
+        // Redirect to cart or checkout page
         if (get_option("bookingor_settings_woocommcerce_payment_page") === "woocommerce-cart") {
             echo wp_json_encode([
                 'redirect_url' => $cart_url,
             ]);
-            die();
         } else {
             echo wp_json_encode([
                 'redirect_url' => $checkout_url,
             ]);
-            die();
         }
+
+        die();
     }
     /**
      * bookingor_wc_created

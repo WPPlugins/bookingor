@@ -35,7 +35,7 @@ class BK_NGOR_emailNotification
 
 
 
-    public static function string_Placeholder_variable($categoryString = [], $serviceString = [], $staffString = [], $customerString = [], $bookedString = [], $locationString = [],  $businessString = [], $text)
+    public static function string_Placeholder_variable($categoryString = [], $serviceString = [], $staffString = [], $customerString = [], $bookedString = [], $locationString = [],  $businessString = [], $text = null)
     {
 
         $all_string_variables = [

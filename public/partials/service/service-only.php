@@ -61,7 +61,7 @@
                 <div id="selectService-2" class="select-list-1 ">
                     <ul class="main-carousel all-services-shw row ">
                         <?php foreach (BK_NGOR_serviceController_front::$f_service_all as $key => $value) {  ?>
-                            <li data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-repeat-status="<?php echo esc_attr($value->recurring_status); ?>" data-repeat-type="<?php echo  esc_attr($value->recurring_type); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" name="service_get_id" class="full-service-2  get_all_data  select_list">
+                            <li data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-repeat-status="<?php echo esc_attr($value->recurring_status); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" name="service_get_id" class="full-service-2  get_all_data  select_list">
                                 <div class="list-f-srvs">
                                     <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
                                         <img class="serv-icon" src="<?php echo esc_url($value->service_icon ?  wp_get_attachment_url($value->service_icon) : $this->f_image_default);  ?>" alt="">

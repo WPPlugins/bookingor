@@ -264,7 +264,7 @@ class settingsController
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if (isset($_REQUEST["action"])) {
             $dcimal_point =  get_option(self::$name_prefix . "_currency_decimal_point");
-            $font_family = get_option('stylesheet')->font_family;
+            // $font_family = get_option('stylesheet')->font_family;
 
             $stripe_data = array(
                 'bookingor_business_timesheet' => get_option(self::$name_prefix . "_business_hours"),
@@ -298,7 +298,7 @@ class settingsController
                     "background_border_color_design_6" => get_option(self::$name_prefix . "_settings_background_border_color_design_6"),
                     "background_border_radius_design_6" => get_option(self::$name_prefix . "_settings_background_radius_design_6"),
 
-                    "theme_font_family" => $font_family,
+                    // "theme_font_family" => $font_family,
                 ),
                 "bookingor_cont_btn" => array(
                     "bg" => get_option(self::$name_prefix . "_settings_color_continue_button_background"),
