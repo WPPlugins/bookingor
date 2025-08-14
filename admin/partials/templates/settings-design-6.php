@@ -388,7 +388,7 @@ if (!defined('ABSPATH')) {
                                                                                                         </div>
 
                                                                                                         <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
-                                                                                                            <img class="serv-icon" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                            <img class="serv-icon" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                         </div>
 
                                                                                                     </div>
@@ -425,7 +425,7 @@ if (!defined('ABSPATH')) {
                                                                                                 <?php esc_html_e("Must Select a Time", "bookingor"); ?>
                                                                                             </div>
                                                                                             <div class="bookingor-flex align-items-center justify-content-between">
-                                                                                                <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php esc_html_e(get_option("bookingor_settings_time_name")); ?></div>
+                                                                                                <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php echo esc_html(get_option("bookingor_settings_time_name"), "bookingor"); ?></div>
                                                                                             </div>
                                                                                             <div id="selectPickTime-1" class="select-list-1">
                                                                                                 <ul class="bookingor-flex flex-wrap all-pick-time select-four max-h-156">
@@ -753,7 +753,7 @@ if (!defined('ABSPATH')) {
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                         </div>
                                                                                     </li>
@@ -786,7 +786,7 @@ if (!defined('ABSPATH')) {
                                                                                             <?php esc_html_e("Must Select a Time", "bookingor"); ?>
                                                                                         </div>
                                                                                         <div class="bookingor-flex align-items-center justify-content-between">
-                                                                                            <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php esc_html_e(get_option("bookingor_settings_time_name")); ?></div>
+                                                                                            <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php echo esc_html(get_option("bookingor_settings_time_name"), "bookingor"); ?></div>
                                                                                         </div>
                                                                                         <div id="selectPickTime-1" class="select-list-1">
                                                                                             <ul class="bookingor-flex flex-wrap all-pick-time select-four max-h-156">
@@ -1052,7 +1052,7 @@ if (!defined('ABSPATH')) {
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                         </div>
                                                                                     </li>
@@ -1085,7 +1085,7 @@ if (!defined('ABSPATH')) {
                                                                                             <?php esc_html_e("Must Select a Time", "bookingor"); ?>
                                                                                         </div>
                                                                                         <div class="bookingor-flex align-items-center justify-content-between">
-                                                                                            <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php esc_html_e(get_option("bookingor_settings_time_name")); ?></div>
+                                                                                            <div class="full-head-1 lf-pd-time pick-time-editing-c"><?php echo esc_html(get_option("bookingor_settings_time_name"), "bookingor"); ?></div>
                                                                                         </div>
                                                                                         <div id="selectPickTime-1" class="select-list-1">
                                                                                             <ul class="bookingor-flex flex-wrap all-pick-time select-four max-h-156">
@@ -1255,23 +1255,23 @@ if (!defined('ABSPATH')) {
                                                                     <div class="mb-5 low-mb">
                                                                         <div class="row">
                                                                             <div id="customer-edit-first-name" class="bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-xl-6 bookingor-col-12 mb-3 customer-edit-first-name">
-                                                                                <label id="customer-label-edit-first-name" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_first_name_label')); ?></label>
+                                                                                <label id="customer-label-edit-first-name" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_first_name_label'), "bookingor"); ?></label>
                                                                                 <input type="text" class="form-control" name="customer_first_name" id="customer-first-name" placeholder="First Name" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-last-name" class="bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-xl-6 bookingor-col-12 mb-3 customer-edit-last-name">
-                                                                                <label id="customer-label-edit-last-name" for="customer-last-name" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_last_name_label')); ?></label>
+                                                                                <label id="customer-label-edit-last-name" for="customer-last-name" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_last_name_label'), "bookingor"); ?></label>
                                                                                 <input type="text" class="form-control" name="customer_last_name" id="customer-last-name" placeholder="Last Name" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-email" class="bookingor-col-12 mb-3 customer-edit-email">
-                                                                                <label id="customer-label-edit-email" for="customer-email-address" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_email_label')); ?></label>
+                                                                                <label id="customer-label-edit-email" for="customer-email-address" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_email_label'), "bookingor"); ?></label>
                                                                                 <input type="email" class="form-control" name="customer_email_address" id="customer-email-address" placeholder="you@your.com" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-phone" class="bookingor-col-12 customer-edit-phone">
                                                                                 <div>
-                                                                                    <label id="customer-label-edit-phone" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_phone_label')); ?></label>
+                                                                                    <label id="customer-label-edit-phone" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_phone_label'), "bookingor");; ?></label>
                                                                                 </div>
                                                                                 <input type="tel" name="customer_phone" class="form-control" id="customer-phone" placeholder="000 000 000" value="" />
                                                                                 <span class="cs-vali"></span>
@@ -1286,7 +1286,7 @@ if (!defined('ABSPATH')) {
                                                                                 <div>
                                                                                     <div id="cs-get-service-n-img">
                                                                                         <div id="customer-get-service-image">
-                                                                                            <img src="<?php echo Bookingor_Admin::$default_img; ?>">
+                                                                                            <img src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>">
                                                                                         </div>
                                                                                         <div>
                                                                                             <div id="customer-sel-service" class="customer-selected-details csd">Service Dummy Name</div>
@@ -1307,7 +1307,7 @@ if (!defined('ABSPATH')) {
                                                                                 <?php } ?>
                                                                                 <div class="c-h" id="cs-selected-date">
                                                                                     <label class="checkout-lbl-fw"><?php esc_html_e('Date:', 'bookingor'); ?></label>
-                                                                                    <div id="customer-sel-date"><?php echo date("Y-m-d") ?></div>
+                                                                                    <div id="customer-sel-date"><?php echo esc_html(date("Y-m-d"), "bookingor"); ?></div>
                                                                                 </div>
                                                                                 <div class="c-h" id="cs-selected-time">
                                                                                     <label id="cart-editing-time-name" class="checkout-lbl-fw"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></label>
@@ -1484,7 +1484,7 @@ if (!defined('ABSPATH')) {
                                                                             </div>
                                                                             <div class="t-ic">
                                                                                 <div class="d-c-icon"><img src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . 'images/icons8-wallet-32.png'); ?>" alt="" /></div>
-                                                                                <label id="on-visit-name"><?php esc_html_e(get_option('bookingor_settings_pay_on_visit_name')); ?></label>
+                                                                                <label id="on-visit-name"><?php echo esc_html(get_option('bookingor_settings_pay_on_visit_name'), "bookingor");; ?></label>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -1499,7 +1499,7 @@ if (!defined('ABSPATH')) {
                                                                                 <div>
                                                                                     <div id="cs-get-service-n-img">
                                                                                         <div id="customer-get-service-image">
-                                                                                            <img src="<?php echo Bookingor_Admin::$default_img; ?>">
+                                                                                            <img src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>">
                                                                                         </div>
                                                                                         <div>
                                                                                             <div id="customer-sel-service" class="customer-selected-details csd">Service Dummy Name</div>
@@ -1520,7 +1520,7 @@ if (!defined('ABSPATH')) {
                                                                                 <?php } ?>
                                                                                 <div class="c-h" id="cs-selected-date">
                                                                                     <label class="checkout-lbl-fw"><?php esc_html_e('Date:', 'bookingor'); ?></label>
-                                                                                    <div id="customer-sel-date"><?php echo date("Y-m-d") ?></div>
+                                                                                    <div id="customer-sel-date"><?php echo esc_html(date("Y-m-d"), 'bookingor'); ?></div>
                                                                                 </div>
                                                                                 <div class="c-h" id="cs-selected-time">
                                                                                     <label class="checkout-lbl-fw"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></label>
@@ -1664,8 +1664,8 @@ if (!defined('ABSPATH')) {
                                                                     </svg>
                                                                 </div>
                                                                 <div class="t-cnter mt-4">
-                                                                    <div id="bookingor-thank-you-text"><?php esc_html_e(get_option('bookingor_settings_booking_thank_you_text')); ?></div>
-                                                                    <h2 id="bookingor-front-confirm-text"><?php esc_html_e(get_option('bookingor_settings_booking_confirm_text')); ?></h2>
+                                                                    <div id="bookingor-thank-you-text"><?php echo esc_html(get_option('bookingor_settings_booking_thank_you_text'), "bookingor"); ?></div>
+                                                                    <h2 id="bookingor-front-confirm-text"><?php echo esc_html(get_option('bookingor_settings_booking_confirm_text'), "bookingor"); ?></h2>
                                                                 </div>
                                                                 <div class="bookingor-final-calendars-all">
                                                                     <div class="t-cnter bookingor-final-calendars-show">

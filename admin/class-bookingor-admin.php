@@ -552,7 +552,25 @@ class Bookingor_Admin
 		$dataArray = Glue_add_on::email_seeder_customer();
 		// Data does not exist, insert it
 		foreach ($dataArray as $data) {
-			$wpdb->insert($table_name, $wpdb->prepare($data));
+			$wpdb->query(
+				$wpdb->prepare(
+					"INSERT INTO $table_name 
+            (name_action, name, subject, text, send_to, type, paid_amount, tax_charges, coupon_id, book_date, book_time, status) 
+            VALUES (%s, %s, %s, %s, %s, %s, %f, %f, %d, %s, %s, %d)",
+					$data['name_action'],
+					$data['name'],
+					$data['subject'],
+					$data['text'],
+					$data['send_to'],
+					$data['type'],
+					$data['paid_amount'],
+					$data['tax_charges'],
+					$data['coupon_id'],
+					$data['book_date'],
+					$data['book_time'],
+					$data['status']
+				)
+			);
 			$my_id = $wpdb->insert_id;
 		}
 	}

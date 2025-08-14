@@ -1,3 +1,6 @@
+<?php
+// Exit if accessed directly
+if (! defined('ABSPATH')) exit; ?>
 <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main d-flex j-width flex-column ">
     <div class="card-body">
         <div class="main-services ">

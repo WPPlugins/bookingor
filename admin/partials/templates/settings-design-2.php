@@ -291,19 +291,19 @@ if (!defined('ABSPATH')) {
                                                                                     <ul class="main-carousel bookingor-flex flex-wrap">
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 1</div>
                                                                                         </li>
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 2</div>
                                                                                         </li>
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 3</div>
                                                                                         </li>
@@ -386,10 +386,10 @@ if (!defined('ABSPATH')) {
                                                                                                 </div>
                                                                                                 <div class="bookingor-gap-5 view_icons bookingor-flex align-items-center">
                                                                                                     <div class="bookingor-grid-icons">
-                                                                                                        <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/grid-view.svg'); ?> " alt="" />
+                                                                                                        <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . 'images/svg/grid-view.svg'); ?> " alt="" />
                                                                                                     </div>
                                                                                                     <div class="bookingor-grid-icons">
-                                                                                                        <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/list-view.svg'); ?>" alt="" />
+                                                                                                        <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . 'images/svg/list-view.svg'); ?>" alt="" />
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
@@ -412,7 +412,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -470,7 +470,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -527,7 +527,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -582,7 +582,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -864,19 +864,19 @@ if (!defined('ABSPATH')) {
                                                                                 <ul class="main-carousel bookingor-flex flex-wrap">
                                                                                     <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                         <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                            <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                            <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                         </div>
                                                                                         <div class="bookingor-line-h category-inside-text">Category 1</div>
                                                                                     </li>
                                                                                     <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                         <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                            <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                            <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                         </div>
                                                                                         <div class="bookingor-line-h category-inside-text">Category 2</div>
                                                                                     </li>
                                                                                     <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                         <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                            <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                            <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                         </div>
                                                                                         <div class="bookingor-line-h category-inside-text">Category 3</div>
                                                                                     </li>
@@ -957,10 +957,10 @@ if (!defined('ABSPATH')) {
                                                                                             </div>
                                                                                             <div class="bookingor-gap-5 view_icons bookingor-flex align-items-center">
                                                                                                 <div class="bookingor-grid-icons">
-                                                                                                    <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/grid-view.svg'); ?> " alt="" />
+                                                                                                    <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/images/svg/grid-view.svg'); ?> " alt="" />
                                                                                                 </div>
                                                                                                 <div class="bookingor-grid-icons">
-                                                                                                    <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/list-view.svg'); ?>" alt="" />
+                                                                                                    <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/images/svg/list-view.svg'); ?>" alt="" />
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -983,7 +983,7 @@ if (!defined('ABSPATH')) {
                                                                                     <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                         <div class="list-f-srvs">
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="service-card-contents">
                                                                                                 <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1033,7 +1033,7 @@ if (!defined('ABSPATH')) {
                                                                                     <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                         <div class="list-f-srvs">
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="service-card-contents">
                                                                                                 <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1087,7 +1087,7 @@ if (!defined('ABSPATH')) {
                                                                                     <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                         <div class="list-f-srvs">
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="service-card-contents">
                                                                                                 <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1140,7 +1140,7 @@ if (!defined('ABSPATH')) {
                                                                                     <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                         <div class="list-f-srvs">
                                                                                             <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="service-card-contents">
                                                                                                 <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1256,19 +1256,19 @@ if (!defined('ABSPATH')) {
                                                                                     <ul class="main-carousel bookingor-flex flex-wrap">
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 1</div>
                                                                                         </li>
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 2</div>
                                                                                         </li>
                                                                                         <li class="full-category-1 bookingor-gap-5 category-list-view boookingor-full-categories carousel-cell bookingor-flex flex-column align-items-center justify-content-center select_list">
                                                                                             <div class="<?php echo esc_attr(get_option('bookingor_settings_category_images_icons')); ?>">
-                                                                                                <img class="lgImg" src="<?php echo Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                <img class="lgImg" src="<?php echo esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                             </div>
                                                                                             <div class="bookingor-line-h category-inside-text">Category 3</div>
                                                                                         </li>
@@ -1355,10 +1355,10 @@ if (!defined('ABSPATH')) {
                                                                                                 </div>
                                                                                                 <div class="bookingor-gap-5 view_icons bookingor-flex align-items-center">
                                                                                                     <div class="bookingor-grid-icons">
-                                                                                                        <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/grid-view.svg'); ?> " alt="" />
+                                                                                                        <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/images/svg/grid-view.svg'); ?> " alt="" />
                                                                                                     </div>
                                                                                                     <div class="bookingor-grid-icons">
-                                                                                                        <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/design-svg/list-view.svg'); ?>" alt="" />
+                                                                                                        <img id="listView" src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/images/svg/list-view.svg'); ?>" alt="" />
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
@@ -1381,7 +1381,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1437,7 +1437,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1489,7 +1489,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1543,7 +1543,7 @@ if (!defined('ABSPATH')) {
                                                                                         <li class="full-service-2 bookingor-full-services get_all_data select_list">
                                                                                             <div class="list-f-srvs">
                                                                                                 <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                                                                                    <img class="serv-icon" src="<?php echo  Bookingor_Admin::$default_img; ?>" alt="" />
+                                                                                                    <img class="serv-icon" src="<?php echo  esc_attr(Bookingor_Admin::$default_img); ?>" alt="" />
                                                                                                 </div>
                                                                                                 <div class="service-card-contents">
                                                                                                     <div class="service-heading-1">Service Dummy Name 1</div>
@@ -1777,7 +1777,7 @@ if (!defined('ABSPATH')) {
                                                     </div>
                                                     <div class="form-group row align-items-center mb-2 mt-2">
                                                         <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-6 bookingor-col-xl-5 pd-1">
-                                                            <label class="h-l-n bookingor-f-13"><?php esc_html_e(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
+                                                            <label class="h-l-n bookingor-f-13"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
                                                         </div>
                                                         <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-6 bookingor-col-xl-7">
                                                             <input type="text" name="settings_capacity_with_you_text" tabindex="0" id="setting-capacity-with-you-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_with_you_text')); ?>">
@@ -1844,13 +1844,13 @@ if (!defined('ABSPATH')) {
                                                                     <div id="people-n-custom-duration" class="pd-serv-header ">
                                                                         <div id="max-capacity-show" class="bookingor-d-flex bookingor-gap-10 align-items-center bookingor-col-12">
                                                                             <div id="bookingor-bring-people-all">
-                                                                                <label class="form-label" id="bring-with-text" for="people-with-you"><?php esc_html_e(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
+                                                                                <label class="form-label" id="bring-with-text" for="people-with-you"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
                                                                             </div>
                                                                             <div class="bookingor-col-5">
                                                                                 <select class="form-select" id="people-with-you">
-                                                                                    <option value="">1 <?php esc_html_e(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                                                    <option value="">2 <?php esc_html_e(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                                                    <option value="">3 <?php esc_html_e(get_option('bookingor_settings_capacity_people_text')); ?></option>
+                                                                                    <option value="">1 <?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
+                                                                                    <option value="">2 <?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
+                                                                                    <option value="">3 <?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
@@ -1874,7 +1874,7 @@ if (!defined('ABSPATH')) {
                                                                                             <?php esc_html_e('Must Select a Time', 'bookingor'); ?>
                                                                                         </div>
                                                                                         <div class="respon-padd bookingor-flex align-items-center justify-content-between">
-                                                                                            <div id="pick-time-editing" class="full-head-1"><?php esc_html_e(get_option('bookingor_settings_time_name')); ?></div>
+                                                                                            <div id="pick-time-editing" class="full-head-1"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></div>
                                                                                         </div>
                                                                                         <div id="selectPickTime-1" class="select-list-1">
                                                                                             <ul class="bookingor-flex flex-wrap all-pick-time select-four max-h-156">
@@ -2052,23 +2052,23 @@ if (!defined('ABSPATH')) {
                                                                     <div class="mb-5 low-mb">
                                                                         <div class="row">
                                                                             <div id="customer-edit-first-name" class="bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-xl-6 bookingor-col-12 mb-3 customer-edit-first-name">
-                                                                                <label id="customer-label-edit-first-name" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_first_name_label')); ?></label>
+                                                                                <label id="customer-label-edit-first-name" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_first_name_label')); ?></label>
                                                                                 <input type="text" class="form-control" name="customer_first_name" id="customer-first-name" placeholder="First Name" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-last-name" class="bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-xl-6 bookingor-col-12 mb-3 customer-edit-last-name">
-                                                                                <label id="customer-label-edit-last-name" for="customer-last-name" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_last_name_label')); ?></label>
+                                                                                <label id="customer-label-edit-last-name" for="customer-last-name" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_last_name_label')); ?></label>
                                                                                 <input type="text" class="form-control" name="customer_last_name" id="customer-last-name" placeholder="Last Name" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-email" class="bookingor-col-12 mb-3 customer-edit-email">
-                                                                                <label id="customer-label-edit-email" for="customer-email-address" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_email_label')); ?></label>
+                                                                                <label id="customer-label-edit-email" for="customer-email-address" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_email_label')); ?></label>
                                                                                 <input type="email" class="form-control" name="customer_email_address" id="customer-email-address" placeholder="you@your.com" value="" />
                                                                                 <span class="cs-vali"></span>
                                                                             </div>
                                                                             <div id="customer-edit-phone" class="bookingor-col-12 customer-edit-phone">
                                                                                 <div>
-                                                                                    <label id="customer-label-edit-phone" class="form-label bk-front-lbl bookingor-f-14"><?php esc_html_e(get_option('bookingor_settings_customer_phone_label')); ?></label>
+                                                                                    <label id="customer-label-edit-phone" class="form-label bk-front-lbl bookingor-f-14"><?php echo esc_html(get_option('bookingor_settings_customer_phone_label')); ?></label>
                                                                                 </div>
                                                                                 <input type="tel" name="customer_phone" class="form-control" id="customer-phone" placeholder="000 000 000" value="" />
                                                                                 <span class="cs-vali"></span>
@@ -2292,7 +2292,7 @@ if (!defined('ABSPATH')) {
                                                                             </div>
                                                                             <div class="t-ic">
                                                                                 <div class="d-c-icon"><img src="<?php echo esc_attr(plugin_dir_url(dirname(dirname(__FILE__))) . '/assets/images/icons8-wallet-32.png'); ?>" alt="" /></div>
-                                                                                <label id="on-visit-name"><?php esc_html_e(get_option('bookingor_settings_pay_on_visit_name')); ?></label>
+                                                                                <label id="on-visit-name"><?php echo esc_html(get_option('bookingor_settings_pay_on_visit_name')); ?></label>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -2499,8 +2499,8 @@ if (!defined('ABSPATH')) {
                                                                     </svg>
                                                                 </div>
                                                                 <div class="t-cnter mt-4">
-                                                                    <div id="bookingor-thank-you-text"><?php esc_html_e(get_option('bookingor_settings_booking_thank_you_text')); ?></div>
-                                                                    <h2 id="bookingor-front-confirm-text"><?php esc_html_e(get_option('bookingor_settings_booking_confirm_text')); ?></h2>
+                                                                    <div id="bookingor-thank-you-text"><?php echo esc_html(get_option('bookingor_settings_booking_thank_you_text')); ?></div>
+                                                                    <h2 id="bookingor-front-confirm-text"><?php echo esc_html(get_option('bookingor_settings_booking_confirm_text')); ?></h2>
                                                                 </div>
                                                                 <div class="bookingor-final-calendars-all">
                                                                     <div class="t-cnter bookingor-final-calendars-show">

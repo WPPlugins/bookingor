@@ -166,7 +166,7 @@ class BK_NGOR_templatesController
                 'status' => htmlspecialchars('success'),
                 'message' => htmlspecialchars('Settings updated successfully'),
             ];
-            echo json_encode($response);
+            echo wp_json_encode($response);
             exit;
         }
     }
@@ -247,8 +247,8 @@ class BK_NGOR_templatesController
                     'clr' => get_option(self::$name_prefix . '_settings_color_back_button_text'),
                 ],
             ];
-            // echo json_encode($font_family);
-            echo json_encode($stripe_data);
+            // echo wp_json_encode($font_family);
+            echo wp_json_encode($stripe_data);
             die();
         }
     }

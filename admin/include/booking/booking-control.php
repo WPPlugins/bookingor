@@ -1,4 +1,5 @@
 <?php
+if (! defined('ABSPATH')) exit;
 include plugin_dir_path(__FILE__) . '../../../includes/integrations/email/email-notification.php';
 /**
  * Class representing a booking controller for managing booking-related operations.

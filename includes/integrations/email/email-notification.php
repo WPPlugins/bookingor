@@ -6,8 +6,10 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 
+// Exit if accessed directly
+if (! defined('ABSPATH')) exit;
 //Load Composer's autoloader
-include plugin_dir_path(__FILE__)  . './../../../vendor/autoload.php';
+include plugin_dir_path(__FILE__) . './../../../vendor/autoload.php';
 
 class BK_NGOR_emailNotification
 {
@@ -35,7 +37,7 @@ class BK_NGOR_emailNotification
 
 
 
-    public static function string_Placeholder_variable($categoryString = [], $serviceString = [], $staffString = [], $customerString = [], $bookedString = [], $locationString = [],  $businessString = [], $text = null)
+    public static function string_Placeholder_variable($categoryString = [], $serviceString = [], $staffString = [], $customerString = [], $bookedString = [], $locationString = [], $businessString = [], $text = null)
     {
 
         $all_string_variables = [

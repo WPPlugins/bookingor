@@ -111,7 +111,7 @@ if (! defined('ABSPATH')) exit; ?>
                     <div id="customer-email-text-<?php echo esc_attr($value->id); ?>">
                       <div id="<?php echo esc_attr($value->name_action); ?>_text" data-text="">
                         <div class="ql-editor" data-gramm="false" contenteditable="true" spellcheck="false">
-                          <?php echo html_entity_decode($value->text, ENT_QUOTES); ?></div>
+                          <?php echo wp_kses_decode_entities($value->text); ?></div>
                       </div>
                     </div>
                   </div>

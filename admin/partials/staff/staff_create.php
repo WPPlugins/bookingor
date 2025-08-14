@@ -112,7 +112,7 @@ if (! defined('ABSPATH')) exit; ?>
                       </div>
                       <div class="form-group row align-items-center mb-4 bookingor-required-license">
                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-4 pd-1">
-                          <label class="h-l-n"><?php esc_html_e("Wordpress Login:", "bookingor"); ?></label>
+                          <label class="h-l-n"><?php esc_html_e("WordPress Login:", "bookingor"); ?></label>
                         </div>
                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-7 bookingor-flex align-items-center">
                           <div>

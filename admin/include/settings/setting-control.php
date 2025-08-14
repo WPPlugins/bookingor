@@ -4,6 +4,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 //Load Composer"s autoloader
+if (! defined('ABSPATH')) exit;
 include plugin_dir_path(__FILE__)  . "./../../../vendor/autoload.php";
 class settingsController
 {

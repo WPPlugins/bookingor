@@ -958,7 +958,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                             <div class="pd-1">
                                                                 <div class="form-group row align-items-top mb-4 bookingor-flex">
                                                                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-4  bookingor-col-lg-4 bookingor-col-xl-5 pd-1">
-                                                                        <label class="h-l-n"><?php esc_html_e("Create an Wordpress Bookingor Account when Customer booking", "bookingor"); ?></label>
+                                                                        <label class="h-l-n"><?php esc_html_e("Create an WordPress Bookingor Account when Customer booking", "bookingor"); ?></label>
                                                                     </div>
                                                                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-4">
                                                                         <div class="service-tier-toggle">
@@ -987,7 +987,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                             <div class="pd-1">
                                                                 <div class="form-group row align-items-top mb-4 bookingor-flex">
                                                                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-4  bookingor-col-lg-4 bookingor-col-xl-5 pd-1">
-                                                                        <label class="h-l-n"><?php esc_html_e("Allow Staff to create an Wordpress Bookingor Account", "bookingor"); ?></label>
+                                                                        <label class="h-l-n"><?php esc_html_e("Allow Staff to create an WordPress Bookingor Account", "bookingor"); ?></label>
                                                                     </div>
                                                                     <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-4">
                                                                         <div class="service-tier-toggle">
