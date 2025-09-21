@@ -282,7 +282,7 @@ if (!defined('ABSPATH')) {
                                                                                         <div class="bookingor-d-flex">
                                                                                             <span class="bookingor-flex align-items-center justify-content-center">!</span>
                                                                                             <div>
-                                                                                                <?php esc_html_e('Must Select a ', 'bookingor'); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
+                                                                                                <?php esc_html_e('Must Select a', 'bookingor'); ?> <?php echo  esc_html(get_option('bookingor_settings_category_name')); ?>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -402,8 +402,8 @@ if (!defined('ABSPATH')) {
                                                                                     <div class="full-head-1 pd-l-o live-service"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                                                                     <div id="serviceWarning" class="align-items-center justify-content-center">
                                                                                         <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                                                                            <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                                                        <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
+                                                                                            <?php esc_html_e('Select a', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                                                        <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div id="selectService-2" class="select-list-1">
@@ -855,7 +855,7 @@ if (!defined('ABSPATH')) {
                                                                                     <div class="bookingor-d-flex">
                                                                                         <span class="bookingor-flex align-items-center justify-content-center">!</span>
                                                                                         <div>
-                                                                                            <?php esc_html_e('Must Select a ', 'bookingor'); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
+                                                                                            <?php esc_html_e('Must Select a', 'bookingor'); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
@@ -973,8 +973,8 @@ if (!defined('ABSPATH')) {
                                                                                 <div class="full-head-1 pd-l-o live-service"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                                                                 <div id="serviceWarning" class="align-items-center justify-content-center">
                                                                                     <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                                                                        <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
+                                                                                        <?php esc_html_e('Select a', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
                                                                                 </div>
                                                                             </div>
                                                                             <div id="selectService-2" class="select-list-1">
@@ -1247,7 +1247,7 @@ if (!defined('ABSPATH')) {
                                                                                         <div class="bookingor-d-flex">
                                                                                             <span class="bookingor-flex align-items-center justify-content-center">!</span>
                                                                                             <div>
-                                                                                                <?php esc_html_e('Must Select a ', 'bookingor'); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
+                                                                                                <?php esc_html_e('Must Select a', 'bookingor'); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -1371,8 +1371,8 @@ if (!defined('ABSPATH')) {
                                                                                     <div class="full-head-1 pd-l-o live-service"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                                                                     <div id="serviceWarning" class="align-items-center justify-content-center">
                                                                                         <span class="select_warning bookingor-serv-waring align-items-center bookingor-d-none justify-content-center">
-                                                                                            <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                                                        <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
+                                                                                            <?php esc_html_e('Select a', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                                                        <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor'); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div id="selectService-2" class="select-list-1">
@@ -1615,7 +1615,7 @@ if (!defined('ABSPATH')) {
                                                                                 <div class="main_container-extra">
                                                                                     <div>
                                                                                         <div class="bookingor-flex align-items-center justify-content-between">
-                                                                                            <div id="extra-editing" class="full-head-1"><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_extra_name')); ?></div>
+                                                                                            <div id="extra-editing" class="full-head-1"><?php esc_html_e('Select', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_extra_name')); ?></div>
                                                                                             <div id="extraWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                                                                 <span class="bookingor-flex align-items-center justify-content-center">!</span>
                                                                                                 <?php esc_html_e('Must Select a Extra Item', 'bookingor'); ?>
@@ -2458,7 +2458,7 @@ if (!defined('ABSPATH')) {
                                                 <div class="sub-main-data">
                                                     <div class="form-group row align-items-center mb-2 mt-2">
                                                         <div class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-10 bookingor-col-lg-10 bookingor-col-xl-5 pd-1">
-                                                            <label class="h-l-n bookingor-f-13"><?php esc_html_e('show Cart', 'bookingor'); ?></label>
+                                                            <label class="h-l-n bookingor-f-13"><?php esc_html_e('Show Cart', 'bookingor'); ?></label>
                                                         </div>
                                                         <div class="bookingor-col-12 bookingor-col-sm-2 bookingor-col-md-2 bookingor-col-lg-2 bookingor-col-xl-7">
                                                             <input type="checkbox" class="form-check-input" class="form-check-input" name="settings_final_page_cart_required" tabindex="0" id="setting-fina-page-cart-required" value="<?php echo esc_attr(get_option('bookingor_settings_final_page_cart_required')); ?>">

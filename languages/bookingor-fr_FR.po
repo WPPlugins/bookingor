@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Bookingor\n"
-"POT-Creation-Date: 2025-08-15 02:50+0500\n"
-"PO-Revision-Date: 2025-08-15 02:55+0500\n"
+"POT-Creation-Date: 2025-08-31 14:25+0500\n"
+"PO-Revision-Date: 2025-08-31 14:26+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -10,20 +10,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: bookingor.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2;bookingor__trans\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2;bookingor__trans\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: admin/include/booking/booking-control.php:136
-#, fuzzy
-#| msgid "Booking Status"
-msgid "Booking Status "
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
 msgstr "Statut de réservation"
 
 #: admin/include/booking/booking-control.php:136
@@ -86,10 +86,6 @@ msgstr "Durée"
 #: admin/partials/settings/bp_settings.php:151
 msgid "Payment"
 msgstr "Paiement"
-
-#: admin/partials/booking/booking_view.php:28
-msgid "Booking Status"
-msgstr "Statut de réservation"
 
 #: admin/partials/booking/booking_view.php:88
 #: admin/partials/payment/payment_view.php:119
@@ -334,6 +330,7 @@ msgid "Save Category"
 msgstr "Enregistrer la catégorie"
 
 #: admin/partials/category/category_edit.php:10
+#: admin/partials/category/category_edit.php:53
 msgid "Update Category"
 msgstr "Mettre à jour la catégorie"
 
@@ -343,12 +340,9 @@ msgstr "Mettre à jour les détails et informations de la catégorie."
 
 #: admin/partials/category/category_edit.php:32
 #: admin/partials/category/category_view.php:30
+#: admin/partials/services/service_view.php:28
 msgid "Category Name"
 msgstr "Nom de la catégorie"
-
-#: admin/partials/category/category_edit.php:53
-msgid "update Category"
-msgstr "Mettre à jour la catégorie"
 
 #: admin/partials/category/category_view.php:9
 #: admin/partials/notification/notification.php:133
@@ -401,7 +395,8 @@ msgid "Remove"
 msgstr "Supprimer"
 
 #: admin/partials/customer/customer_view.php:26
-msgid "total Bookings"
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
 msgstr "Nombre total de réservations"
 
 #: admin/partials/customer/customer_view.php:27
@@ -437,10 +432,6 @@ msgstr "Nom :"
 #: admin/partials/dashboard/dashboard_view.php:6
 msgid "Dashboard"
 msgstr "Tableau de bord"
-
-#: admin/partials/dashboard/dashboard_view.php:24
-msgid "Total Bookings"
-msgstr "Nombre total de réservations"
 
 #: admin/partials/dashboard/dashboard_view.php:42
 msgid "Revenue"
@@ -878,7 +869,9 @@ msgstr "Sélectionner une catégorie"
 
 #: admin/partials/services/service_create.php:86
 #: admin/partials/services/service_edit.php:93
-msgid " Price & Duration"
+#, fuzzy
+#| msgid " Price & Duration"
+msgid "Price & Duration"
 msgstr "Prix et durée"
 
 #: admin/partials/services/service_create.php:91
@@ -1055,7 +1048,8 @@ msgid "Total Service Duration"
 msgstr "Durée totale du service"
 
 #: admin/partials/services/service_create.php:326
-msgid " Add time in minutes or hours"
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
 msgstr "Ajouter du temps en minutes ou en heures"
 
 #: admin/partials/services/service_create.php:333
@@ -1130,7 +1124,9 @@ msgstr "Paramètres avancés du service"
 
 #: admin/partials/services/service_create.php:490
 #: admin/partials/services/service_edit.php:443
-msgid "wooCommerce Product Name "
+#, fuzzy
+#| msgid "wooCommerce Product Name "
+msgid "WooCommerce Product Name"
 msgstr "Nom du produit WooCommerce"
 
 #: admin/partials/services/service_create.php:491
@@ -1187,10 +1183,6 @@ msgstr "Espace minimum"
 msgid "Maximum Space"
 msgstr "Espace maximum"
 
-#: admin/partials/services/service_edit.php:323
-msgid "Add time in minutes or hours"
-msgstr "Ajouter du temps en minutes ou en heures"
-
 #: admin/partials/services/service_edit.php:479
 msgid "Cancel Booking"
 msgstr "Annuler la réservation"
@@ -1202,10 +1194,6 @@ msgstr ""
 #: admin/partials/services/service_view.php:27
 msgid "Services Name"
 msgstr "Nom des services"
-
-#: admin/partials/services/service_view.php:28
-msgid "category Name"
-msgstr "Nom de la catégorie"
 
 #: admin/partials/services/service_view.php:29
 #: admin/partials/templates/settings-design-2.php:370
@@ -1354,8 +1342,9 @@ msgid "Google Maps"
 msgstr "Google Maps"
 
 #: admin/partials/settings/bp_settings.php:312
-msgid "woocommerce"
-msgstr "woocommerce"
+#| msgid "woocommerce"
+msgid "WooCommerce"
+msgstr "WooCommerce"
 
 #: admin/partials/settings/bp_settings.php:323
 msgid "Paypal Stand box API"
@@ -1522,7 +1511,9 @@ msgid "API Key"
 msgstr "Clé API"
 
 #: admin/partials/settings/bp_settings.php:745
-msgid "woocommerce Payment"
+#, fuzzy
+#| msgid "woocommerce Payment"
+msgid "WooCommerce Payment"
 msgstr "Paiement WooCommerce"
 
 #: admin/partials/settings/bp_settings.php:759
@@ -1700,12 +1691,12 @@ msgstr "Modèles de conception"
 
 #: admin/partials/templates/design-templates.php:18
 msgid "Template 1"
-msgstr "Modèle 1"
+msgstr "Template 1"
 
 #: admin/partials/templates/design-templates.php:19
 msgid ""
-" This Template has a Location, Services and Staff booking a landing page, "
-"you can turn off location or staff base on your needs"
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:20
@@ -1725,11 +1716,11 @@ msgstr "Client"
 
 #: admin/partials/templates/design-templates.php:29
 msgid "Template 2"
-msgstr "Modèle 2"
+msgstr "Template 2"
 
 #: admin/partials/templates/design-templates.php:30
 msgid ""
-" This Template has category services and location on a landing page. You can "
+"This Template has category services and location on a landing page. You can "
 "turn off category or location base on your needs."
 msgstr ""
 
@@ -1739,11 +1730,11 @@ msgstr "[BOOKINGOR_DESIGN_2]"
 
 #: admin/partials/templates/design-templates.php:43
 msgid "Template 3"
-msgstr "Modèle 3"
+msgstr "Template 3"
 
 #: admin/partials/templates/design-templates.php:44
 msgid ""
-" This Template has a step by step booking allow to make booking in process "
+"This Template has a step by step booking allow to make booking in process "
 "way. you can turn off any step base on your needs"
 msgstr ""
 
@@ -1753,7 +1744,7 @@ msgstr "[BOOKINGOR_DESIGN_3]"
 
 #: admin/partials/templates/design-templates.php:54
 msgid "Template 4"
-msgstr "Modèle 4"
+msgstr "Template 4"
 
 #: admin/partials/templates/design-templates.php:55
 msgid ""
@@ -1767,7 +1758,7 @@ msgstr "[BOOKINGOR_DESIGN_4]"
 
 #: admin/partials/templates/design-templates.php:65
 msgid "Template 5"
-msgstr "Modèle 5"
+msgstr "Template 5"
 
 #: admin/partials/templates/design-templates.php:66
 msgid ""
@@ -1782,7 +1773,7 @@ msgstr "[BOOKINGOR_DESIGN_5]"
 
 #: admin/partials/templates/design-templates.php:76
 msgid "Template 6"
-msgstr "Modèle 6"
+msgstr "Template 6"
 
 #: admin/partials/templates/design-templates.php:77
 msgid ""
@@ -1795,10 +1786,9 @@ msgid "[BOOKINGOR_DESIGN_6]"
 msgstr "[BOOKINGOR_DESIGN_6]"
 
 #: admin/partials/templates/settings-design-2.php:15
-#, fuzzy
 #| msgid "Template 2"
 msgid "Edit Template 2"
-msgstr "Modèle 2"
+msgstr "Edit Template 2"
 
 #: admin/partials/templates/settings-design-2.php:36
 #: admin/partials/templates/settings-design-6.php:35
@@ -2023,7 +2013,9 @@ msgstr "Couleur du texte du bouton Retour :"
 #: admin/partials/templates/settings-design-2.php:1250
 #: public/partials/bookingor-design-2.php:27
 #: public/partials/bookingor-design-3.php:255
-msgid "Must Select a "
+#, fuzzy
+#| msgid "Must Select a "
+msgid "Must Select a"
 msgstr "Vous devez sélectionner un "
 
 #: admin/partials/templates/settings-design-2.php:375
@@ -2074,10 +2066,13 @@ msgstr "appliquer"
 #: public/partials/bookingor-design-2.php:155
 #: public/partials/bookingor-design-3.php:185
 #: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-4.php:120
 #: public/partials/bookingor-design-6.php:104
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:83
 #: public/partials/service/bookingor-woocommerce-service.php:79
-msgid "Select a "
+#, fuzzy
+#| msgid "Select a "
+msgid "Select a"
 msgstr "Sélectionnez un "
 
 #: admin/partials/templates/settings-design-2.php:406
@@ -2093,15 +2088,21 @@ msgstr "Sélectionnez un "
 #: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
-msgid "No "
+#, fuzzy
+#| msgid "No "
+msgid "No"
 msgstr "Non "
 
 #: admin/partials/templates/settings-design-2.php:406
 #: admin/partials/templates/settings-design-2.php:977
 #: admin/partials/templates/settings-design-2.php:1375
+#: admin/partials/templates/settings-design-6.php:341
+#: admin/partials/templates/settings-design-6.php:712
+#: admin/partials/templates/settings-design-6.php:1011
 #: public/partials/bookingor-design-1.php:155
 #: public/partials/bookingor-design-2.php:156
 #: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
 msgid "Try another"
@@ -2197,7 +2198,9 @@ msgstr "Étiquette supplémentaire"
 #: public/partials/bookingor-design-5.php:80
 #: public/partials/bookingor-design-5.php:94
 #: public/partials/bookingor-design-5.php:114
-msgid "Select "
+#, fuzzy
+#| msgid "Select "
+msgid "Select"
 msgstr "Sélectionnez "
 
 #: admin/partials/templates/settings-design-2.php:1621
@@ -2432,7 +2435,7 @@ msgstr "Nom de famille"
 #: admin/partials/templates/settings-design-6.php:1626
 #, fuzzy
 #| msgid "Cart"
-msgid "show Cart"
+msgid "Show Cart"
 msgstr "Panier"
 
 #: admin/partials/templates/settings-design-2.php:2469
@@ -2474,17 +2477,9 @@ msgid "Add to iCal"
 msgstr "Ajouter à iCal"
 
 #: admin/partials/templates/settings-design-6.php:14
-#, fuzzy
 #| msgid "Template 6"
 msgid "Edit Template 6"
-msgstr "Modèle 6"
-
-#: admin/partials/templates/settings-design-6.php:341
-#: admin/partials/templates/settings-design-6.php:712
-#: admin/partials/templates/settings-design-6.php:1011
-#: public/partials/bookingor-design-6.php:105
-msgid " Try another"
-msgstr " Essayez un autre"
+msgstr "Edit Template 6"
 
 #: admin/partials/templates/settings-design-6.php:894
 msgid "Show Business Logo"
@@ -2545,15 +2540,15 @@ msgstr "Retour"
 
 #: public/partials/bookingor-design-3.php:317
 #: public/partials/bookingor-design-4.php:270
-msgid "Search "
+#, fuzzy
+#| msgid "Search "
+msgid "Search"
 msgstr "Rechercher "
 
-#: public/partials/bookingor-design-4.php:120
-msgid " Select a "
-msgstr " Sélectionner un"
-
 #: public/partials/bookingor-design-4.php:205
-msgid "Please Select a "
+#, fuzzy
+#| msgid "Please Select a "
+msgid "Please Select a"
 msgstr "Veuillez sélectionner un "
 
 #: public/partials/bookingor-design-5.php:71
@@ -2561,7 +2556,9 @@ msgstr "Veuillez sélectionner un "
 #: public/partials/bookingor-design-5.php:106
 #: public/partials/bookingor-design-5.php:119
 #: public/partials/bookingor-design-5.php:127
-msgid "Must Select "
+#, fuzzy
+#| msgid "Must Select "
+msgid "Must Select"
 msgstr "Vous devez sélectionner "
 
 #: public/partials/include/customer-book.php:67
@@ -2606,9 +2603,15 @@ msgstr ""
 "réunions et réservations WooCommerce - Bookingor"
 
 #. Description of the plugin/theme
+#, fuzzy
+#| msgid ""
+#| "Bookingor is an all-in-one appointment and booking management system. "
+#| "Streamline scheduling processes for  any business or individuals. "
+#| "Bookingor helps you efficiently handle bookings, save time, and enhance "
+#| "the customer experience."
 msgid ""
 "Bookingor is an all-in-one appointment and booking management system. "
-"Streamline scheduling processes for  any business or individuals. Bookingor "
+"Streamline scheduling processes for any business or individuals. Bookingor "
 "helps you efficiently handle bookings, save time, and enhance the customer "
 "experience."
 msgstr ""
@@ -2626,6 +2629,29 @@ msgstr "Réservation"
 #. Author URI of the plugin/theme
 msgid "https://bookingor.com"
 msgstr "https://bookingor.com"
+
+#, fuzzy
+#~| msgid "Booking Status"
+#~ msgid "Booking Status "
+#~ msgstr "Statut de réservation"
+
+#~ msgid "update Category"
+#~ msgstr "Mettre à jour la catégorie"
+
+#~ msgid "total Bookings"
+#~ msgstr "Nombre total de réservations"
+
+#~ msgid " Add time in minutes or hours"
+#~ msgstr "Ajouter du temps en minutes ou en heures"
+
+#~ msgid "category Name"
+#~ msgstr "Nom de la catégorie"
+
+#~ msgid " Try another"
+#~ msgstr " Essayez un autre"
+
+#~ msgid " Select a "
+#~ msgstr " Sélectionner un"
 
 #~ msgid "UI Design Settings"
 #~ msgstr "Paramètres de conception de l'interface utilisateur"

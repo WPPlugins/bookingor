@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Bookingor\n"
-"POT-Creation-Date: 2025-08-15 02:55+0500\n"
-"PO-Revision-Date: 2025-08-15 02:59+0500\n"
+"POT-Creation-Date: 2025-08-31 14:10+0500\n"
+"PO-Revision-Date: 2025-08-31 14:12+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -10,27 +10,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: bookingor.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2;bookingor__trans\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2;bookingor__trans\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: admin/include/booking/booking-control.php:136
-#, fuzzy
-#| msgid "Booking Status"
-msgid "Booking Status "
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
 msgstr "予約ステータス"
 
 #: admin/include/booking/booking-control.php:136
-#, fuzzy
-#| msgid "Update"
 msgid " Updated"
-msgstr "更新"
+msgstr "更新された"
 
 #: admin/include/booking/booking-control.php:180
 msgid "Error occurred while saving record"
@@ -86,10 +84,6 @@ msgstr "期間"
 #: admin/partials/settings/bp_settings.php:151
 msgid "Payment"
 msgstr "支払い"
-
-#: admin/partials/booking/booking_view.php:28
-msgid "Booking Status"
-msgstr "予約ステータス"
 
 #: admin/partials/booking/booking_view.php:88
 #: admin/partials/payment/payment_view.php:119
@@ -333,6 +327,7 @@ msgid "Save Category"
 msgstr "カテゴリを保存"
 
 #: admin/partials/category/category_edit.php:10
+#: admin/partials/category/category_edit.php:53
 msgid "Update Category"
 msgstr "カテゴリを更新"
 
@@ -342,12 +337,9 @@ msgstr "カテゴリの詳細と情報を更新します。"
 
 #: admin/partials/category/category_edit.php:32
 #: admin/partials/category/category_view.php:30
+#: admin/partials/services/service_view.php:28
 msgid "Category Name"
 msgstr "カテゴリ名"
-
-#: admin/partials/category/category_edit.php:53
-msgid "update Category"
-msgstr "カテゴリを更新"
 
 #: admin/partials/category/category_view.php:9
 #: admin/partials/notification/notification.php:133
@@ -400,7 +392,8 @@ msgid "Remove"
 msgstr "削除"
 
 #: admin/partials/customer/customer_view.php:26
-msgid "total Bookings"
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
 msgstr "予約合計"
 
 #: admin/partials/customer/customer_view.php:27
@@ -436,10 +429,6 @@ msgstr "姓:"
 #: admin/partials/dashboard/dashboard_view.php:6
 msgid "Dashboard"
 msgstr "ダッシュボード"
-
-#: admin/partials/dashboard/dashboard_view.php:24
-msgid "Total Bookings"
-msgstr "予約合計"
 
 #: admin/partials/dashboard/dashboard_view.php:42
 msgid "Revenue"
@@ -540,10 +529,8 @@ msgid "Activated"
 msgstr "有効"
 
 #: admin/partials/notification/notification.php:10
-#, fuzzy
-#| msgid "Employee Notifications"
 msgid "Email Notifications"
-msgstr "従業員通知"
+msgstr "メール通知"
 
 #: admin/partials/notification/notification.php:22
 #, fuzzy
@@ -585,10 +572,8 @@ msgid "Services"
 msgstr "サービス"
 
 #: admin/partials/notification/notification.php:156
-#, fuzzy
-#| msgid "Currency Symbol"
 msgid "[#currency_symbol]"
-msgstr "通貨記号"
+msgstr "[#currency_symbol]"
 
 #: admin/partials/notification/notification.php:157
 msgid "[#service_name]"
@@ -628,7 +613,7 @@ msgstr "[#extra_name]"
 #: admin/partials/settings/bp_settings.php:625
 #: admin/partials/settings/bp_settings.php:837
 msgid "[#extra_cost]"
-msgstr "[#ext ra_cost]"
+msgstr "[#extra_cost]"
 
 #: admin/partials/notification/notification.php:178
 #: admin/partials/settings/bp_settings.php:626
@@ -875,7 +860,9 @@ msgstr "カテゴリを選択"
 
 #: admin/partials/services/service_create.php:86
 #: admin/partials/services/service_edit.php:93
-msgid " Price & Duration"
+#, fuzzy
+#| msgid " Price & Duration"
+msgid "Price & Duration"
 msgstr "価格と期間"
 
 #: admin/partials/services/service_create.php:91
@@ -1050,8 +1037,9 @@ msgid "Total Service Duration"
 msgstr "サービスの合計期間"
 
 #: admin/partials/services/service_create.php:326
-msgid " Add time in minutes or hours"
-msgstr "時間を分または時間単位で追加します"
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
+msgstr "分または時間単位で時間を追加"
 
 #: admin/partials/services/service_create.php:333
 msgid "Pick Service Duration"
@@ -1125,8 +1113,8 @@ msgstr "高度なサービス設定"
 
 #: admin/partials/services/service_create.php:490
 #: admin/partials/services/service_edit.php:443
-msgid "wooCommerce Product Name "
-msgstr "wooCommerce 製品名"
+msgid "WooCommerce Product Name"
+msgstr "WooCommerce 製品名"
 
 #: admin/partials/services/service_create.php:491
 #: admin/partials/services/service_edit.php:444
@@ -1181,10 +1169,6 @@ msgstr "最小スペース"
 msgid "Maximum Space"
 msgstr "最大スペース"
 
-#: admin/partials/services/service_edit.php:323
-msgid "Add time in minutes or hours"
-msgstr "分または時間単位で時間を追加"
-
 #: admin/partials/services/service_edit.php:479
 msgid "Cancel Booking"
 msgstr "予約のキャンセル"
@@ -1196,10 +1180,6 @@ msgstr "予約開始前に顧客が予約をキャンセルできる時間を設
 #: admin/partials/services/service_view.php:27
 msgid "Services Name"
 msgstr "サービス名"
-
-#: admin/partials/services/service_view.php:28
-msgid "category Name"
-msgstr "カテゴリ名"
 
 #: admin/partials/services/service_view.php:29
 #: admin/partials/templates/settings-design-2.php:370
@@ -1348,8 +1328,8 @@ msgid "Google Maps"
 msgstr "Google マップ"
 
 #: admin/partials/settings/bp_settings.php:312
-msgid "woocommerce"
-msgstr "woocommerce"
+msgid "WooCommerce"
+msgstr "WooCommerce"
 
 #: admin/partials/settings/bp_settings.php:323
 msgid "Paypal Stand box API"
@@ -1513,11 +1493,11 @@ msgstr "Google Map API"
 
 #: admin/partials/settings/bp_settings.php:728
 msgid "API Key"
-msgstr "API キー"
+msgstr "API Key"
 
 #: admin/partials/settings/bp_settings.php:745
-msgid "woocommerce Payment"
-msgstr "woocommerce 支払い"
+msgid "WooCommerce Payment"
+msgstr "WooCommerce 支払い"
 
 #: admin/partials/settings/bp_settings.php:759
 msgid "Default Page"
@@ -1609,10 +1589,8 @@ msgstr "名"
 
 #: admin/partials/staff/staff_create.php:55
 #: admin/partials/staff/staff_edit.php:59
-#, fuzzy
-#| msgid "Last Name"
 msgid "Staff Last Name"
-msgstr "姓"
+msgstr "スタッフの姓"
 
 #: admin/partials/staff/staff_create.php:79
 #: admin/partials/staff/staff_edit.php:97
@@ -1669,10 +1647,8 @@ msgid "Edit Staff"
 msgstr "スタッフ"
 
 #: admin/partials/staff/staff_edit.php:44
-#, fuzzy
-#| msgid "Edit Location details"
 msgid "Edit Staff Details"
-msgstr "場所の詳細を編集"
+msgstr "スタッフの詳細を編集する"
 
 #: admin/partials/staff/staff_edit.php:175
 msgid "Signout from Google"
@@ -1698,8 +1674,8 @@ msgstr "テンプレート 1"
 
 #: admin/partials/templates/design-templates.php:19
 msgid ""
-" This Template has a Location, Services and Staff booking a landing page, "
-"you can turn off location or staff base on your needs"
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:20
@@ -1723,7 +1699,7 @@ msgstr "テンプレート 2"
 
 #: admin/partials/templates/design-templates.php:30
 msgid ""
-" This Template has category services and location on a landing page. You can "
+"This Template has category services and location on a landing page. You can "
 "turn off category or location base on your needs."
 msgstr ""
 
@@ -1737,7 +1713,7 @@ msgstr "テンプレート 3"
 
 #: admin/partials/templates/design-templates.php:44
 msgid ""
-" This Template has a step by step booking allow to make booking in process "
+"This Template has a step by step booking allow to make booking in process "
 "way. you can turn off any step base on your needs"
 msgstr ""
 
@@ -1789,10 +1765,8 @@ msgid "[BOOKINGOR_DESIGN_6]"
 msgstr "[BOOKINGOR_DESIGN_6]"
 
 #: admin/partials/templates/settings-design-2.php:15
-#, fuzzy
-#| msgid "Template 2"
 msgid "Edit Template 2"
-msgstr "テンプレート 2"
+msgstr "Edit Template 2"
 
 #: admin/partials/templates/settings-design-2.php:36
 #: admin/partials/templates/settings-design-6.php:35
@@ -1933,10 +1907,8 @@ msgstr "テキストフォントファミリー"
 
 #: admin/partials/templates/settings-design-2.php:152
 #: admin/partials/templates/settings-design-6.php:151
-#, fuzzy
-#| msgid "Back Button Background:"
 msgid "Background"
-msgstr "戻るボタンの背景:"
+msgstr "背景"
 
 #: admin/partials/templates/settings-design-2.php:156
 #: admin/partials/templates/settings-design-6.php:155
@@ -2017,7 +1989,9 @@ msgstr "戻るボタンのテキストの色:"
 #: admin/partials/templates/settings-design-2.php:1250
 #: public/partials/bookingor-design-2.php:27
 #: public/partials/bookingor-design-3.php:255
-msgid "Must Select a "
+#, fuzzy
+#| msgid "Must Select a "
+msgid "Must Select a"
 msgstr "選択する必要があります"
 
 #: admin/partials/templates/settings-design-2.php:375
@@ -2068,10 +2042,13 @@ msgstr "適用"
 #: public/partials/bookingor-design-2.php:155
 #: public/partials/bookingor-design-3.php:185
 #: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-4.php:120
 #: public/partials/bookingor-design-6.php:104
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:83
 #: public/partials/service/bookingor-woocommerce-service.php:79
-msgid "Select a "
+#, fuzzy
+#| msgid "Select a "
+msgid "Select a"
 msgstr "選択"
 
 #: admin/partials/templates/settings-design-2.php:406
@@ -2087,15 +2064,21 @@ msgstr "選択"
 #: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
-msgid "No "
+#, fuzzy
+#| msgid "No "
+msgid "No"
 msgstr "いいえ"
 
 #: admin/partials/templates/settings-design-2.php:406
 #: admin/partials/templates/settings-design-2.php:977
 #: admin/partials/templates/settings-design-2.php:1375
+#: admin/partials/templates/settings-design-6.php:341
+#: admin/partials/templates/settings-design-6.php:712
+#: admin/partials/templates/settings-design-6.php:1011
 #: public/partials/bookingor-design-1.php:155
 #: public/partials/bookingor-design-2.php:156
 #: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
 msgid "Try another"
@@ -2165,10 +2148,8 @@ msgstr "サービス画像/アイコンを表示"
 
 #: admin/partials/templates/settings-design-2.php:818
 #: admin/partials/templates/settings-design-6.php:582
-#, fuzzy
-#| msgid "[#location_address]"
 msgid "location Address"
-msgstr "[#location_address]"
+msgstr "location Address"
 
 #: admin/partials/templates/settings-design-2.php:826
 #: admin/partials/templates/settings-design-6.php:590
@@ -2191,7 +2172,9 @@ msgstr "追加ラベル"
 #: public/partials/bookingor-design-5.php:80
 #: public/partials/bookingor-design-5.php:94
 #: public/partials/bookingor-design-5.php:114
-msgid "Select "
+#, fuzzy
+#| msgid "Select "
+msgid "Select"
 msgstr "選択"
 
 #: admin/partials/templates/settings-design-2.php:1621
@@ -2281,10 +2264,8 @@ msgid "Customer Details Required"
 msgstr "必須の顧客の詳細"
 
 #: admin/partials/templates/settings-design-2.php:1960
-#, fuzzy
-#| msgid "Edit Location details"
 msgid "Hide Cart Details"
-msgstr "場所の詳細を編集"
+msgstr "カートの詳細を非表示にする"
 
 #: admin/partials/templates/settings-design-2.php:1968
 #: admin/partials/templates/settings-design-6.php:1171
@@ -2314,10 +2295,8 @@ msgstr "姓"
 
 #: admin/partials/templates/settings-design-2.php:2000
 #: admin/partials/templates/settings-design-6.php:1203
-#, fuzzy
-#| msgid "Last Name"
 msgid "Last Name Label"
-msgstr "姓"
+msgstr "姓ラベル"
 
 #: admin/partials/templates/settings-design-2.php:2016
 #: admin/partials/templates/settings-design-6.php:1219
@@ -2402,10 +2381,8 @@ msgid "Cart Details"
 msgstr "基本の詳細"
 
 #: admin/partials/templates/settings-design-2.php:2306
-#, fuzzy
-#| msgid "PayPal"
 msgid "payPal"
-msgstr "PayPal"
+msgstr "payPal"
 
 #: admin/partials/templates/settings-design-2.php:2434
 #: admin/partials/templates/settings-design-6.php:1599
@@ -2417,16 +2394,14 @@ msgstr "顧客の支払い"
 
 #: admin/partials/templates/settings-design-2.php:2453
 #: admin/partials/templates/settings-design-6.php:1618
-#, fuzzy
-#| msgid "Last Name"
 msgid "Last Step"
-msgstr "姓"
+msgstr "最後のステップ"
 
 #: admin/partials/templates/settings-design-2.php:2461
 #: admin/partials/templates/settings-design-6.php:1626
 #, fuzzy
 #| msgid "Cart"
-msgid "show Cart"
+msgid "Show Cart"
 msgstr "カート"
 
 #: admin/partials/templates/settings-design-2.php:2469
@@ -2465,20 +2440,11 @@ msgstr "Yahoo カレンダーに追加"
 #: admin/partials/templates/settings-design-6.php:1675
 #: public/partials/include/customer-thankyou.php:22
 msgid "Add to iCal"
-msgstr "iCal に追加"
+msgstr "iCalに追加する"
 
 #: admin/partials/templates/settings-design-6.php:14
-#, fuzzy
-#| msgid "Template 6"
 msgid "Edit Template 6"
-msgstr "テンプレート 6"
-
-#: admin/partials/templates/settings-design-6.php:341
-#: admin/partials/templates/settings-design-6.php:712
-#: admin/partials/templates/settings-design-6.php:1011
-#: public/partials/bookingor-design-6.php:105
-msgid " Try another"
-msgstr "別のサービスを試す"
+msgstr "Edit Template 6"
 
 #: admin/partials/templates/settings-design-6.php:894
 msgid "Show Business Logo"
@@ -2539,24 +2505,20 @@ msgstr "戻る"
 
 #: public/partials/bookingor-design-3.php:317
 #: public/partials/bookingor-design-4.php:270
-msgid "Search "
-msgstr "検索 "
-
-#: public/partials/bookingor-design-4.php:120
-msgid " Select a "
-msgstr " 選択してください "
+msgid "Search"
+msgstr "検索"
 
 #: public/partials/bookingor-design-4.php:205
-msgid "Please Select a "
-msgstr "選択してください "
+msgid "Please Select a"
+msgstr "選択してください"
 
 #: public/partials/bookingor-design-5.php:71
 #: public/partials/bookingor-design-5.php:86
 #: public/partials/bookingor-design-5.php:106
 #: public/partials/bookingor-design-5.php:119
 #: public/partials/bookingor-design-5.php:127
-msgid "Must Select "
-msgstr "選択する必要があります "
+msgid "Must Select"
+msgstr "必ず選択してください"
 
 #: public/partials/include/customer-book.php:67
 #: public/partials/include/customer-payment.php:52
@@ -2596,20 +2558,25 @@ msgid ""
 "Booking System for Appointment Calendar, Meeting Scheduler and WooCommerce "
 "Bookings - Bookingor"
 msgstr ""
-"予約カレンダー、会議スケジューラー、WooCommerce予約のための予約システム - "
-"Bookingor"
+"Booking System for Appointment Calendar, Meeting Scheduler and WooCommerce "
+"Bookings - Bookingor"
 
 #. Description of the plugin/theme
+#| msgid ""
+#| "Bookingor is an all-in-one appointment and booking management system. "
+#| "Streamline scheduling processes for  any business or individuals. "
+#| "Bookingor helps you efficiently handle bookings, save time, and enhance "
+#| "the customer experience."
 msgid ""
 "Bookingor is an all-in-one appointment and booking management system. "
-"Streamline scheduling processes for  any business or individuals. Bookingor "
+"Streamline scheduling processes for any business or individuals. Bookingor "
 "helps you efficiently handle bookings, save time, and enhance the customer "
 "experience."
 msgstr ""
-"Bookingorは、すべての機能を備えた予約およびスケジュール管理システムです。あら"
-"ゆるビジネスや個人のためのスケジュールプロセスを効率化します。Bookingorを使用"
-"すると、予約を効率的に管理し、時間を節約し、顧客体験を向上させることができま"
-"す。"
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
 
 #. Author of the plugin/theme
 #, fuzzy
@@ -2620,6 +2587,29 @@ msgstr "予約"
 #. Author URI of the plugin/theme
 msgid "https://bookingor.com"
 msgstr "https://bookingor.com"
+
+#~ msgid "update Category"
+#~ msgstr "カテゴリを更新"
+
+#~ msgid "total Bookings"
+#~ msgstr "予約合計"
+
+#~ msgid "category Name"
+#~ msgstr "カテゴリ名"
+
+#, fuzzy
+#~| msgid "Booking Status"
+#~ msgid "Booking Status "
+#~ msgstr "予約ステータス"
+
+#~ msgid " Add time in minutes or hours"
+#~ msgstr "時間を分または時間単位で追加します"
+
+#~ msgid " Try another"
+#~ msgstr "別のサービスを試す"
+
+#~ msgid " Select a "
+#~ msgstr " 選択してください "
 
 #~ msgid "UI Design Settings"
 #~ msgstr "UI デザイン設定"

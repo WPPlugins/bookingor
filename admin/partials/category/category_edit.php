@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         <input type="hidden" name="subcate_id[]" id="subcategory-id">
                         <input type="hidden" name="tcn_category_status">
                         <button type="submit" name="tcn_category_draft" id="bp-category-draft" class="bookingor-btn  bkinz-status"><?php esc_html_e("Draft", "bookingor"); ?></button>
-                        <button type="submit" class="bookingor-btn bookingor-btn-primary bkinz-status category-inserted"><?php esc_html_e("update Category", "bookingor"); ?></button>
+                        <button type="submit" class="bookingor-btn bookingor-btn-primary bkinz-status category-inserted"><?php esc_html_e("Update Category", "bookingor"); ?></button>
                     </div>
                 </form>
             </div>

@@ -582,6 +582,8 @@
               icon: 'success',
               position: 'top-right',
             });
+                        location.replace("./admin.php?page=bookingor-services");
+
           } else {
             toastr.error(res.message);
           }
@@ -770,7 +772,7 @@
               icon: 'success',
               position: 'top-right',
             });
-            // location.replace("./admin.php?page=bookingor-services");
+            location.replace("./admin.php?page=bookingor-services");
           } else {
             $.toast({
               text: res.message,

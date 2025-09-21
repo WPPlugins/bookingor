@@ -25,7 +25,7 @@ if (! defined('ABSPATH')) exit; ?>
               </div>
             </th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Services Name", "bookingor"); ?></th>
-            <th class="bookingor-t-h-f"><?php esc_html_e("category Name", "bookingor"); ?></th>
+            <th class="bookingor-t-h-f"><?php esc_html_e("Category Name", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Price", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Duration", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Status", "bookingor"); ?></th>

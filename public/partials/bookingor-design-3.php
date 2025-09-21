@@ -114,7 +114,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                         <?php if (get_option("bookingor_settings_category_active") === "on") { ?>
                                                             <div id="the-location-search">
                                                                 <select class="form-select" id="bookingor-6-category">
-                                                                    <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
+                                                                    <option value=""><?php esc_html_e("Select", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
                                                                     <?php foreach (BK_NGOR_CategoryController_front::bp_font_category_view() as $key => $value) {
                                                                     ?>
                                                                         <option data-category-id="<?php echo esc_attr($value->category_id); ?>" value="<?php echo esc_attr($value->category_name); ?>"><?php echo esc_html($value->category_name); ?></option>
@@ -182,8 +182,8 @@ if (! defined('ABSPATH')) exit; ?>
                                             <div class="bookingor-flex gap-5">
                                                 <div class="full-head-1 pd-l-o"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                                 <div id="serviceWarning" class="align-items-center justify-content-center">
-                                                    <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try Another. Services Not Found", "bookingor"); ?></span>
+                                                    <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try Another. Services Not Found", "bookingor"); ?></span>
                                                 </div>
                                             </div>
                                             <div id="selectService-2" class="select-list-1">
@@ -252,7 +252,7 @@ if (! defined('ABSPATH')) exit; ?>
                                     <div class="sidebar_container bookingor-flex flex-column pd-serv-header">
                                         <div class="select">
                                             <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
-                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e("Must Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
+                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e("Must Select a", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
                                             </div>
                                             <div class="bookingor-flex align-items-center justify-content-between">
                                                 <div class="full-head-1"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></div>
@@ -314,7 +314,7 @@ if (! defined('ABSPATH')) exit; ?>
                                 <div class="card-body">
                                     <div class="sidebar_container  bookingor-d-flex flex-column pd-serv-header">
                                         <div id="the-service-search">
-                                            <label for="searchLocation"><?php esc_html_e("Search ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></label>
+                                            <label for="searchLocation"><?php esc_html_e("Search", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></label>
                                             <input type="text" class="form-control bookingor-searchbar-location" autocomplete="off" id="searchLocation" placeholder="Search location" />
                                             <div class="bookingor-front-search-show pad-all-l flw-set bookingor-d-none">
                                                 <div id="sugg-show-all-location" class="search-show-all">

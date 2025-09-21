@@ -16,7 +16,7 @@ if (! defined('ABSPATH')) exit; ?>
                                     <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-1.jpg'); ?>" alt="">
                                     <div class="card-body">
                                         <h5 class="card-title"><?php esc_html_e("Template 1", "bookingor"); ?></h5>
-                                        <p class="card-text"><?php esc_html_e(" This Template has a Location, Services and Staff booking a landing page, you can turn off location or staff base on your needs", "bookingor"); ?></p>
+                                        <p class="card-text"><?php esc_html_e("This Template has a Location, Services and Staff booking a landing page, you can turn off location or staff base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_1]", "bookingor"); ?></span>
                                     </div>
                                     <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
@@ -27,7 +27,7 @@ if (! defined('ABSPATH')) exit; ?>
                                     <img class="card-img-top" src="<?php echo esc_url(plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-2.jpg'); ?>" alt="">
                                     <div class="card-body">
                                         <h5 class="card-title"><?php esc_html_e("Template 2", "bookingor"); ?></h5>
-                                        <p class="card-text"><?php esc_html_e(" This Template has category services and location on a landing page. You can turn off category or location base on your needs.", "bookingor"); ?></p>
+                                        <p class="card-text"><?php esc_html_e("This Template has category services and location on a landing page. You can turn off category or location base on your needs.", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_2]", "bookingor"); ?></span>
                                     </div>
 
@@ -41,7 +41,7 @@ if (! defined('ABSPATH')) exit; ?>
                                     <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(__FILE__)) . '../../admin/images/design-3.jpg'); ?>" alt="">
                                     <div class="card-body">
                                         <h5 class="card-title"><?php esc_html_e("Template 3", "bookingor"); ?></h5>
-                                        <p class="card-text"><?php esc_html_e(" This Template has a step by step booking allow to make booking in process way. you can turn off any step base on your needs", "bookingor"); ?></p>
+                                        <p class="card-text"><?php esc_html_e("This Template has a step by step booking allow to make booking in process way. you can turn off any step base on your needs", "bookingor"); ?></p>
                                         <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_DESIGN_3]", "bookingor"); ?></span>
                                     </div>
                                     <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=2'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>

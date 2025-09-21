@@ -172,7 +172,7 @@ class BK_NGOR_wooCommercePayment_Service
             $customer_last_name        = $last_name;
             $customer_email_address    = $email;
             $customer_phone            = $phone;
-            $customer_payment_design         = "woocommerce";
+            $customer_payment_design         = "WooCommerce";
             if (isset($js)) {
                 $customer_password = wp_generate_password(12, true);
                 if (is_user_logged_in() && in_array('bookingor_customer', wp_get_current_user()->roles) || in_array('administrator', wp_get_current_user()->roles)) {

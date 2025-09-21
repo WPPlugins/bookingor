@@ -90,7 +90,7 @@ if (! defined('ABSPATH')) exit; ?>
                                 <div class="adm-valid-tabs-txt"></div>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="nav-link" id="service-price-tab" data-bs-toggle="pill" href="#service-price" role="tab" aria-controls="service-price" aria-selected="false"><?php esc_html_e(" Price & Duration", "bookingor"); ?></a>
+                                <a class="nav-link" id="service-price-tab" data-bs-toggle="pill" href="#service-price" role="tab" aria-controls="service-price" aria-selected="false"><?php esc_html_e("Price & Duration", "bookingor"); ?></a>
                                 <div class="adm-valid-tabs-txt"></div>
                             </li>
                             <!-- tire tab here -->
@@ -440,7 +440,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                     <?php if (is_plugin_active('woocommerce/woocommerce.php') && get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
                                                         <div class="form-group bookingor-flex align-items-top">
                                                             <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-4 ">
-                                                                <label class="h-l-n lft"><?php esc_html_e("wooCommerce Product Name ", "bookingor"); ?></label>
+                                                                <label class="h-l-n lft"><?php esc_html_e("WooCommerce Product Name", "bookingor"); ?></label>
                                                                 <span class="info-detail pd-b-1"><?php esc_html_e("Add WooCommerce product name to use WooCommerce payment", "bookingor"); ?></span>
                                                             </div>
                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-4 bookingor-col-lg-8 bookingor-col-xl-8">

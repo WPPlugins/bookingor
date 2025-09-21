@@ -3,13 +3,13 @@
 /**
  *
  * @link              Bookingor
- * @since             1.0.8
+ * @since             1.0.9
  * @package           Bookingor
  *
  * @wordpress-plugin
  * Plugin Name:       Booking System for Appointment Calendar, Meeting Scheduler and WooCommerce Bookings - Bookingor
- * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for  any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
- * Version:           1.0.8
+ * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
+ * Version:           1.0.9
  * License:           GPL-2.0+
  * Tags:              booking, appointment, booking System, Schedule appointment, calendar, scheduling
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -31,7 +31,7 @@ if (! defined('WPINC')) {
 /**
  * Currently plugin version.
  */
-define('BOOKINGOR_VERSION', '1.0.8');
+define('BOOKINGOR_VERSION', '1.0.9');
 
 /**
  * The code that runs during plugin activation.
@@ -41,7 +41,23 @@ function allow_on_bookingor()
 {
 	ob_start();
 	require_once plugin_dir_path(__FILE__) . 'includes/class-bookingor-activator.php';
+	require_once plugin_dir_path(__FILE__) . 'includes/class-bookingor-seeder.php';
 	Bookingor_Activator::activate();
+
+
+	// if (empty(BookingorSeeder::category_seeder())) {
+	// 	BookingorSeeder::category_seeder();
+	// }
+	// if (empty(BookingorSeeder::services_seeder())) {
+	// 	BookingorSeeder::services_seeder();
+	// }
+
+	// if (empty(BookingorSeeder::staff_seeder())) {
+	// 	BookingorSeeder::staff_seeder();
+	// }
+	// if (empty(BookingorSeeder::location_seeder())) {
+	// 	BookingorSeeder::location_seeder();
+	// }
 
 	if (empty(Bookingor_Activator::email_data_insert())) {
 		Bookingor_Activator::email_data_insert();

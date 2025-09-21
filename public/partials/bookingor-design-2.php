@@ -24,7 +24,7 @@ if (! defined('ABSPATH')) exit; ?>
                                         <div class="bookingor-flex align-items-center justify-content-between">
                                             <div class="full-head-1 pd-l-o"><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></div>
                                             <div id="categoryWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
-                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e("Must Select a ", "bookingor"); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
+                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e("Must Select a", "bookingor"); ?> <?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
                                             </div>
                                         </div>
                                         <div id="selectListCategory-1" class="select-list-1">
@@ -152,8 +152,8 @@ if (! defined('ABSPATH')) exit; ?>
                                             <div class="full-head-1 pd-l-o"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                             <div id="serviceWarning" class="align-items-center justify-content-center">
                                                 <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                                    <?php esc_html_e("Select a ", "bookingor") ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No ", "bookingor"); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
+                                                    <?php esc_html_e("Select a", "bookingor") ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", "bookingor"); ?><?php echo esc_attr(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
                                             </div>
                                         </div>
                                         <div id="selectService-2" class="select-list-1">

@@ -309,7 +309,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                     <a class="ank-links" id="google-maps-tab" data-bs-toggle="pill" role="tab" aria-controls="google-maps" aria-selected="false" href="#google-maps" class="ank-links"><?php esc_html_e("Google Maps", "bookingor"); ?></a>
                                                 </li>
                                                 <li class="nav-item" role="presentation">
-                                                    <a class="ank-links" id="woocommerce-payment-tab" data-bs-toggle="pill" role="tab" aria-controls="woocommerce-payment" aria-selected="false" href="#woocommerce-payment" class="ank-links"><?php esc_html_e("woocommerce", "bookingor"); ?></a>
+                                                    <a class="ank-links" id="woocommerce-payment-tab" data-bs-toggle="pill" role="tab" aria-controls="woocommerce-payment" aria-selected="false" href="#woocommerce-payment" class="ank-links"><?php esc_html_e("WooCommerce", "bookingor"); ?></a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -742,7 +742,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                             <div class="h-ct">
                                                                 <div class="inte-inner-h">
                                                                     <div>
-                                                                        <h6><?php esc_html_e("woocommerce Payment", "bookingor"); ?></h6>
+                                                                        <h6><?php esc_html_e("WooCommerce Payment", "bookingor"); ?></h6>
                                                                     </div>
                                                                     <div class="service-tier-toggle">
                                                                         <label class="switch">

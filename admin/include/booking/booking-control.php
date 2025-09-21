@@ -133,7 +133,7 @@ class BK_NGOR_bookingController
                     ),
                     array('book_id' => $get_book_id)
                 );
-                $response->message = __("Booking Status ", "bookingor") . $get_book_status . __(" Updated", "bookingor");
+                $response->message = __("Booking Status", "bookingor") . $get_book_status . __(" Updated", "bookingor");
                 $where = strtolower("customer_email_{$get_book_status}");
                 $email_content = $wpdb->get_row($wpdb->prepare(
                     "SELECT 

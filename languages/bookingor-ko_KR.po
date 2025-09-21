@@ -1,0 +1,2488 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Booking System for Appointment Calendar, Meeting "
+"Scheduler and WooCommerce Bookings - Bookingor\n"
+"POT-Creation-Date: 2025-08-31 15:02+0500\n"
+"PO-Revision-Date: 2025-08-31 15:07+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bookingor.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/include/booking/booking-control.php:136
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
+msgstr "예약 상태"
+
+#: admin/include/booking/booking-control.php:136
+msgid " Updated"
+msgstr "업데이트"
+
+#: admin/include/booking/booking-control.php:180
+msgid "Error occurred while saving record"
+msgstr "레코드를 저장하는 동안 오류가 발생했습니다"
+
+#: admin/partials/booking/booking_view.php:9
+msgid "Booking"
+msgstr "예약"
+
+#: admin/partials/booking/booking_view.php:20
+#: admin/partials/payment/payment_view.php:30
+#: admin/partials/payment/payment_view.php:173
+msgid "Booking Date"
+msgstr "예약 날짜"
+
+#: admin/partials/booking/booking_view.php:21
+#: admin/partials/customer/customer_view.php:9
+#: admin/partials/customer/customer_view.php:25
+#: admin/partials/notification/notification.php:225
+#: admin/partials/payment/payment_view.php:27
+#: admin/partials/settings/bp_settings.php:940
+msgid "Customer"
+msgstr "고객"
+
+#: admin/partials/booking/booking_view.php:22
+msgid "Time Slots"
+msgstr "타임 슬롯"
+
+#: admin/partials/booking/booking_view.php:23
+#: admin/partials/services/service_create.php:55
+#: admin/partials/services/service_edit.php:64
+msgid "Assignee"
+msgstr "양수인"
+
+#: admin/partials/booking/booking_view.php:24
+#: public/partials/bookingor-design-1.php:297
+msgid "Time"
+msgstr "시간"
+
+#: admin/partials/booking/booking_view.php:25
+#: admin/partials/payment/payment_view.php:28
+msgid "Service"
+msgstr "서비스"
+
+#: admin/partials/booking/booking_view.php:26
+#: admin/partials/services/service_view.php:30
+msgid "Duration"
+msgstr "기간"
+
+#: admin/partials/booking/booking_view.php:27
+#: admin/partials/payment/payment_view.php:9
+#: admin/partials/settings/bp_settings.php:23
+#: admin/partials/settings/bp_settings.php:151
+msgid "Payment"
+msgstr "지불"
+
+#: admin/partials/booking/booking_view.php:88
+#: admin/partials/payment/payment_view.php:119
+msgid "Toggle Dropdown"
+msgstr "드롭 다운 토글"
+
+#: admin/partials/booking/booking_view.php:93
+#: admin/partials/payment/payment_view.php:125
+#: admin/partials/settings/bp_settings.php:75
+msgid "Pending"
+msgstr "보류 중"
+
+#: admin/partials/booking/booking_view.php:96
+msgid "In Process"
+msgstr "과정 중"
+
+#: admin/partials/booking/booking_view.php:99
+#: admin/partials/settings/bp_settings.php:74
+msgid "Approved"
+msgstr "승인"
+
+#: admin/partials/booking/booking_view.php:102
+#: admin/partials/payment/payment_view.php:128
+#: admin/partials/settings/bp_settings.php:77
+msgid "Rejected"
+msgstr "거부"
+
+#: admin/partials/booking/booking_view.php:105
+msgid "Canceled"
+msgstr "취소"
+
+#: admin/partials/business-details/business_details.php:9
+#: admin/partials/templates/settings-design-6.php:880
+msgid "Business Details"
+msgstr "비즈니스 세부 사항"
+
+#: admin/partials/business-details/business_details.php:18
+msgid "Business Name"
+msgstr "비즈니스 이름"
+
+#: admin/partials/business-details/business_details.php:30
+#: admin/partials/category/category_create.php:35
+#: admin/partials/category/category_edit.php:26
+#: admin/partials/location/location_create.php:47
+#: admin/partials/location/location_edit.php:47
+#: admin/partials/services/service_create.php:168
+#: admin/partials/services/service_edit.php:157
+#: admin/partials/staff/staff_create.php:143
+#: admin/partials/staff/staff_edit.php:157
+msgid "Upload"
+msgstr "업로드"
+
+#: admin/partials/business-details/business_details.php:39
+msgid "Business Description"
+msgstr "비즈니스 설명"
+
+#: admin/partials/business-details/business_details.php:40
+msgid "Add Business Description or Details about your Business"
+msgstr "비즈니스에 대한 비즈니스 설명 또는 세부 사항을 추가하십시오"
+
+#: admin/partials/business-details/business_details.php:52
+msgid "Business Website"
+msgstr "비즈니스 웹 사이트"
+
+#: admin/partials/business-details/business_details.php:53
+msgid "Enter Add Website URL"
+msgstr "웹 사이트 추가 URL을 입력하십시오"
+
+#: admin/partials/business-details/business_details.php:65
+#: admin/partials/customer/customer_view.php:91
+#: admin/partials/settings/bp_settings.php:231
+#: admin/partials/staff/staff_create.php:71
+#: admin/partials/staff/staff_edit.php:82
+#: admin/partials/staff/staff_view.php:28
+#: admin/partials/templates/settings-design-2.php:2024
+#: admin/partials/templates/settings-design-6.php:1227
+#: public/partials/include/customer-book.php:27
+#: public/partials/include/customer-book.php:35
+msgid "Email"
+msgstr "이메일"
+
+#: admin/partials/business-details/business_details.php:76
+#: admin/partials/customer/customer_view.php:95
+#: admin/partials/location/location_view.php:25
+#: admin/partials/staff/staff_create.php:63
+#: admin/partials/staff/staff_edit.php:74
+#: admin/partials/staff/staff_view.php:29
+#: admin/partials/templates/settings-design-2.php:2008
+#: admin/partials/templates/settings-design-6.php:1211
+#: public/partials/include/customer-book.php:42
+msgid "Phone"
+msgstr "전화"
+
+#: admin/partials/business-details/business_details.php:87
+#: admin/partials/location/location_create.php:67
+#: admin/partials/location/location_edit.php:67
+msgid "Country"
+msgstr "국가"
+
+#: admin/partials/business-details/business_details.php:99
+#: admin/partials/location/location_create.php:80
+#: admin/partials/location/location_edit.php:80
+msgid "City"
+msgstr "도시"
+
+#: admin/partials/business-details/business_details.php:110
+msgid "Your First Name"
+msgstr "당신의 이름"
+
+#: admin/partials/business-details/business_details.php:122
+msgid "Your Last Name"
+msgstr "성"
+
+#: admin/partials/business-details/business_details.php:135
+#: admin/partials/settings/bp_settings.php:90
+msgid "Business Hours"
+msgstr "비즈니스 시간"
+
+#: admin/partials/business-details/business_details.php:146
+#: admin/partials/staff/staff_create.php:180
+#: admin/partials/staff/staff_edit.php:220
+msgid "Monday"
+msgstr "월요일"
+
+#: admin/partials/business-details/business_details.php:158
+#: admin/partials/business-details/business_details.php:208
+#: admin/partials/business-details/business_details.php:258
+#: admin/partials/business-details/business_details.php:308
+#: admin/partials/business-details/business_details.php:358
+#: admin/partials/business-details/business_details.php:408
+#: admin/partials/business-details/business_details.php:452
+#: admin/partials/staff/staff_create.php:199
+#: admin/partials/staff/staff_create.php:244
+#: admin/partials/staff/staff_create.php:289
+#: admin/partials/staff/staff_create.php:334
+#: admin/partials/staff/staff_create.php:379
+#: admin/partials/staff/staff_create.php:424
+#: admin/partials/staff/staff_create.php:469
+#: admin/partials/staff/staff_edit.php:238
+#: admin/partials/staff/staff_edit.php:297
+#: admin/partials/staff/staff_edit.php:356
+#: admin/partials/staff/staff_edit.php:415
+#: admin/partials/staff/staff_edit.php:474
+#: admin/partials/staff/staff_edit.php:533
+#: admin/partials/staff/staff_edit.php:592
+msgid "Add Break Time"
+msgstr "휴식 시간을 추가하십시오"
+
+#: admin/partials/business-details/business_details.php:189
+#: admin/partials/business-details/business_details.php:239
+#: admin/partials/business-details/business_details.php:289
+#: admin/partials/business-details/business_details.php:339
+#: admin/partials/business-details/business_details.php:389
+#: admin/partials/business-details/business_details.php:433
+#: admin/partials/staff/staff_create.php:217
+#: admin/partials/staff/staff_create.php:262
+#: admin/partials/staff/staff_create.php:307
+#: admin/partials/staff/staff_create.php:352
+#: admin/partials/staff/staff_create.php:397
+#: admin/partials/staff/staff_create.php:442
+#: admin/partials/staff/staff_edit.php:271
+#: admin/partials/staff/staff_edit.php:330
+#: admin/partials/staff/staff_edit.php:389
+#: admin/partials/staff/staff_edit.php:448
+#: admin/partials/staff/staff_edit.php:507
+#: admin/partials/staff/staff_edit.php:566
+msgid "Available"
+msgstr "사용 가능"
+
+#: admin/partials/business-details/business_details.php:196
+#: admin/partials/staff/staff_create.php:225
+#: admin/partials/staff/staff_edit.php:279
+msgid "Tuesday"
+msgstr "화요일"
+
+#: admin/partials/business-details/business_details.php:246
+#: admin/partials/staff/staff_create.php:270
+#: admin/partials/staff/staff_edit.php:338
+msgid "Wednesday"
+msgstr "수요일"
+
+#: admin/partials/business-details/business_details.php:296
+#: admin/partials/staff/staff_create.php:315
+#: admin/partials/staff/staff_edit.php:397
+msgid "Thursday"
+msgstr "목요일"
+
+#: admin/partials/business-details/business_details.php:346
+#: admin/partials/staff/staff_create.php:360
+#: admin/partials/staff/staff_edit.php:456
+msgid "Friday"
+msgstr "금요일"
+
+#: admin/partials/business-details/business_details.php:396
+#: admin/partials/staff/staff_create.php:405
+#: admin/partials/staff/staff_edit.php:515
+msgid "Saturday"
+msgstr "토요일"
+
+#: admin/partials/business-details/business_details.php:440
+#: admin/partials/staff/staff_create.php:450
+#: admin/partials/staff/staff_edit.php:574
+msgid "Sunday"
+msgstr "일요일"
+
+#: admin/partials/business-details/business_details.php:483
+#: admin/partials/services/service_create.php:355
+#: admin/partials/services/service_edit.php:339
+#: admin/partials/staff/staff_create.php:125
+#: admin/partials/staff/staff_create.php:487
+#: admin/partials/staff/staff_edit.php:630
+msgid "OFF"
+msgstr "꺼짐"
+
+#: admin/partials/business-details/business_details.php:495
+#: admin/partials/notification/notification.php:124
+#: admin/partials/settings/bp_settings.php:11
+msgid "Save"
+msgstr "저장"
+
+#: admin/partials/calendar/calendar_event.php:6
+msgid "Calendar"
+msgstr "캘린더"
+
+#: admin/partials/category/category_create.php:13
+msgid "Add New category details and information."
+msgstr "새로운 카테고리 세부 사항 및 정보를 추가하십시오."
+
+#: admin/partials/category/category_create.php:63
+#: admin/partials/category/category_edit.php:52
+#: admin/partials/location/location_create.php:146
+#: admin/partials/location/location_edit.php:151
+#: admin/partials/services/service_create.php:16
+#: admin/partials/services/service_edit.php:18
+#: admin/partials/staff/staff_edit.php:14
+msgid "Draft"
+msgstr "초안"
+
+#: admin/partials/category/category_create.php:65
+msgid "Save Category"
+msgstr "카테고리 저장"
+
+#: admin/partials/category/category_edit.php:10
+#: admin/partials/category/category_edit.php:53
+msgid "Update Category"
+msgstr "업데이트 카테고리"
+
+#: admin/partials/category/category_edit.php:12
+msgid "Update category details and information."
+msgstr "카테고리 세부 정보 및 정보를 업데이트합니다."
+
+#: admin/partials/category/category_edit.php:32
+#: admin/partials/category/category_view.php:30
+#: admin/partials/services/service_view.php:28
+msgid "Category Name"
+msgstr "카테고리 이름"
+
+#: admin/partials/category/category_view.php:9
+#: admin/partials/notification/notification.php:133
+#: admin/partials/services/service_create.php:28
+#: admin/partials/services/service_edit.php:30
+#: admin/partials/templates/settings-design-2.php:668
+msgid "Category"
+msgstr "카테고리"
+
+#: admin/partials/category/category_view.php:11
+msgid "Add Category"
+msgstr "카테고리를 추가하십시오"
+
+#: admin/partials/category/category_view.php:29
+msgid "Category Icon"
+msgstr "카테고리 아이콘"
+
+#: admin/partials/category/category_view.php:33
+msgid "Subcategory"
+msgstr "하위 범주"
+
+#: admin/partials/category/category_view.php:35
+#: admin/partials/location/location_view.php:27
+#: admin/partials/services/service_view.php:31
+#: admin/partials/staff/staff_view.php:30
+msgid "Status"
+msgstr "상태"
+
+#: admin/partials/category/category_view.php:36
+#: admin/partials/customer/customer_view.php:30
+#: admin/partials/location/location_view.php:28
+#: admin/partials/payment/payment_view.php:35
+#: admin/partials/services/service_view.php:32
+#: admin/partials/staff/staff_view.php:31
+msgid "Action"
+msgstr "행동"
+
+#: admin/partials/category/category_view.php:69
+#: admin/partials/location/location_view.php:60
+#: admin/partials/services/service_view.php:84
+#: admin/partials/staff/staff_view.php:78
+msgid "Edit"
+msgstr "편집"
+
+#: admin/partials/category/category_view.php:70
+#: admin/partials/location/location_view.php:62
+#: admin/partials/services/service_view.php:87
+#: admin/partials/staff/staff_view.php:82
+msgid "Remove"
+msgstr "제거하십시오"
+
+#: admin/partials/customer/customer_view.php:26
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
+msgstr "총 예약"
+
+#: admin/partials/customer/customer_view.php:27
+msgid "Last Appointment"
+msgstr "마지막 약속"
+
+#: admin/partials/customer/customer_view.php:28
+msgid "Paid Amount"
+msgstr "유료 금액"
+
+#: admin/partials/customer/customer_view.php:29
+msgid "Bookingor Login"
+msgstr "예약자 로그인"
+
+#: admin/partials/customer/customer_view.php:67
+msgid "Details"
+msgstr "세부 사항"
+
+#: admin/partials/customer/customer_view.php:77
+msgid "Customer Info:"
+msgstr "고객 정보 :"
+
+#: admin/partials/customer/customer_view.php:82
+msgid "First Name:"
+msgstr "이름 :"
+
+#: admin/partials/customer/customer_view.php:86
+msgid "Last Name:"
+msgstr "성 :"
+
+#: admin/partials/dashboard/dashboard_view.php:6
+msgid "Dashboard"
+msgstr "대시 보드"
+
+#: admin/partials/dashboard/dashboard_view.php:42
+msgid "Revenue"
+msgstr "수익"
+
+#: admin/partials/dashboard/dashboard_view.php:65
+msgid "Customers"
+msgstr "고객"
+
+#: admin/partials/dashboard/dashboard_view.php:83
+msgid "Approved Appointment"
+msgstr "승인 된 약속"
+
+#: admin/partials/dashboard/dashboard_view.php:103
+msgid "Revenue Statistics"
+msgstr "수익 통계"
+
+#: admin/partials/location/location_create.php:14
+msgid "Add Location details"
+msgstr "위치 세부 사항을 추가하십시오"
+
+#: admin/partials/location/location_create.php:56
+#: admin/partials/location/location_edit.php:56
+msgid "Name"
+msgstr "이름"
+
+#: admin/partials/location/location_create.php:71
+#: admin/partials/location/location_edit.php:71
+msgid "Select Country"
+msgstr "국가를 선택하십시오"
+
+#: admin/partials/location/location_create.php:89
+#: admin/partials/location/location_edit.php:91
+msgid "Phone Number"
+msgstr "전화 번호"
+
+#: admin/partials/location/location_create.php:101
+#: admin/partials/location/location_edit.php:102
+#: admin/partials/location/location_view.php:26
+msgid "Address"
+msgstr "주소"
+
+#: admin/partials/location/location_create.php:119
+#: admin/partials/location/location_edit.php:119
+msgid "Latitude"
+msgstr "위도"
+
+#: admin/partials/location/location_create.php:127
+#: admin/partials/location/location_edit.php:129
+msgid "Longitude"
+msgstr "경도"
+
+#: admin/partials/location/location_create.php:147
+msgid "Save Location"
+msgstr "위치를 저장하십시오"
+
+#: admin/partials/location/location_edit.php:17
+msgid "Edit Location details"
+msgstr "위치 세부 정보 편집"
+
+#: admin/partials/location/location_edit.php:25
+#: admin/partials/services/service_create.php:82
+#: admin/partials/services/service_edit.php:89
+#: admin/partials/settings/bp_settings.php:20
+msgid "Basic"
+msgstr "기본"
+
+#: admin/partials/location/location_edit.php:152
+msgid "Update Location"
+msgstr "업데이트 위치"
+
+#: admin/partials/location/location_view.php:10
+#: admin/partials/notification/notification.php:186
+#: admin/partials/services/service_create.php:97
+#: admin/partials/services/service_create.php:557
+#: admin/partials/services/service_create.php:564
+#: admin/partials/services/service_edit.php:109
+#: admin/partials/services/service_edit.php:499
+#: admin/partials/services/service_edit.php:506
+#: admin/partials/staff/staff_create.php:97
+#: admin/partials/staff/staff_edit.php:117
+#: admin/partials/templates/settings-design-2.php:803
+#: admin/partials/templates/settings-design-6.php:567
+msgid "Location"
+msgstr "위치"
+
+#: admin/partials/location/location_view.php:12
+msgid "Add Location"
+msgstr "위치를 추가하십시오"
+
+#: admin/partials/location/location_view.php:24
+#: admin/partials/settings/bp_settings.php:564
+msgid "Title"
+msgstr "제목"
+
+#: admin/partials/location/location_view.php:41
+msgid "Activated"
+msgstr "활성화"
+
+#: admin/partials/notification/notification.php:10
+msgid "Email Notifications"
+msgstr "이메일 알림"
+
+#: admin/partials/notification/notification.php:22
+msgid "To Customer"
+msgstr "고객에게"
+
+#: admin/partials/notification/notification.php:26
+msgid "To Employee"
+msgstr "직원에게"
+
+#: admin/partials/notification/notification.php:33
+msgid "Customer Notifications"
+msgstr "고객 알림"
+
+#: admin/partials/notification/notification.php:61
+msgid "Employee Notifications"
+msgstr "직원 알림"
+
+#: admin/partials/notification/notification.php:107
+msgid "Subject"
+msgstr "주제"
+
+#: admin/partials/notification/notification.php:140
+#: admin/partials/settings/bp_settings.php:591
+#: admin/partials/settings/bp_settings.php:803
+msgid "[#category_name]"
+msgstr "[#category_name]"
+
+#: admin/partials/notification/notification.php:149
+#: admin/partials/payment/payment_view.php:215
+#: admin/partials/services/service_view.php:10
+#: admin/partials/templates/settings-design-2.php:721
+#: admin/partials/templates/settings-design-6.php:492
+#: public/partials/service/service-only.php:57
+msgid "Services"
+msgstr "서비스"
+
+#: admin/partials/notification/notification.php:156
+msgid "[#currency_symbol]"
+msgstr "[#currency_symbol]"
+
+#: admin/partials/notification/notification.php:157
+msgid "[#service_name]"
+msgstr "[#service_name]"
+
+#: admin/partials/notification/notification.php:158
+#: admin/partials/settings/bp_settings.php:607
+#: admin/partials/settings/bp_settings.php:819
+msgid "[#service_cost]"
+msgstr "[#service_cost]"
+
+#: admin/partials/notification/notification.php:159
+#: admin/partials/settings/bp_settings.php:608
+#: admin/partials/settings/bp_settings.php:820
+msgid "[#service_duration]"
+msgstr "[#service_duration]"
+
+#: admin/partials/notification/notification.php:160
+msgid "[#service_duration_type]"
+msgstr "[#service_duration_type]"
+
+#: admin/partials/notification/notification.php:161
+msgid "[#status]"
+msgstr "[#status]"
+
+#: admin/partials/notification/notification.php:170
+msgid "Extra"
+msgstr ""
+
+#: admin/partials/notification/notification.php:176
+#: admin/partials/settings/bp_settings.php:624
+#: admin/partials/settings/bp_settings.php:836
+msgid "[#extra_name]"
+msgstr "[#extra_name]"
+
+#: admin/partials/notification/notification.php:177
+#: admin/partials/settings/bp_settings.php:625
+#: admin/partials/settings/bp_settings.php:837
+msgid "[#extra_cost]"
+msgstr "[#extra_cost]"
+
+#: admin/partials/notification/notification.php:178
+#: admin/partials/settings/bp_settings.php:626
+#: admin/partials/settings/bp_settings.php:838
+msgid "[#extra_duration]"
+msgstr "[#extra_duration]"
+
+#: admin/partials/notification/notification.php:193
+msgid "[#location_name]"
+msgstr "[#location_name]"
+
+#: admin/partials/notification/notification.php:194
+msgid "[#location_country]"
+msgstr "[#location_country]"
+
+#: admin/partials/notification/notification.php:195
+#: admin/partials/settings/bp_settings.php:639
+#: admin/partials/settings/bp_settings.php:851
+msgid "[#location_city]"
+msgstr "[#location_city]"
+
+#: admin/partials/notification/notification.php:196
+#: admin/partials/settings/bp_settings.php:641
+#: admin/partials/settings/bp_settings.php:853
+msgid "[#location_address]"
+msgstr "[#location_address]"
+
+#: admin/partials/notification/notification.php:197
+#: admin/partials/settings/bp_settings.php:640
+#: admin/partials/settings/bp_settings.php:852
+msgid "[#location_phone]"
+msgstr "[#location_phone]"
+
+#: admin/partials/notification/notification.php:206
+#: admin/partials/payment/payment_view.php:29
+msgid "Employee"
+msgstr ""
+
+#: admin/partials/notification/notification.php:213
+#: admin/partials/settings/bp_settings.php:656
+#: admin/partials/settings/bp_settings.php:868
+msgid "[#staff_first_name]"
+msgstr "[#staff_first_name]"
+
+#: admin/partials/notification/notification.php:214
+#: admin/partials/settings/bp_settings.php:657
+#: admin/partials/settings/bp_settings.php:869
+msgid "[#staff_last_name]"
+msgstr "[#staff_last_name]"
+
+#: admin/partials/notification/notification.php:215
+#: admin/partials/settings/bp_settings.php:658
+#: admin/partials/settings/bp_settings.php:870
+msgid "[#staff_email]"
+msgstr "[#staff_email]"
+
+#: admin/partials/notification/notification.php:216
+#: admin/partials/settings/bp_settings.php:659
+#: admin/partials/settings/bp_settings.php:871
+msgid "[#staff_phone]"
+msgstr "[#staff_phone]"
+
+#: admin/partials/notification/notification.php:232
+#: admin/partials/settings/bp_settings.php:676
+#: admin/partials/settings/bp_settings.php:887
+msgid "[#customer_first_name]"
+msgstr "[#customer_first_name]"
+
+#: admin/partials/notification/notification.php:233
+#: admin/partials/settings/bp_settings.php:677
+#: admin/partials/settings/bp_settings.php:888
+msgid "[#customer_last_name]"
+msgstr "[#customer_last_name]"
+
+#: admin/partials/notification/notification.php:234
+#: admin/partials/settings/bp_settings.php:678
+#: admin/partials/settings/bp_settings.php:889
+msgid "[#customer_phone]"
+msgstr "[#customer_phone]"
+
+#: admin/partials/notification/notification.php:235
+#: admin/partials/settings/bp_settings.php:679
+#: admin/partials/settings/bp_settings.php:680
+#: admin/partials/settings/bp_settings.php:890
+msgid "[#customer_email]"
+msgstr "[#customer_email]"
+
+#: admin/partials/notification/notification.php:244
+msgid "Appointment"
+msgstr ""
+
+#: admin/partials/notification/notification.php:250
+msgid "[#book_start_time]"
+msgstr "[#book_start_time]"
+
+#: admin/partials/notification/notification.php:251
+msgid "[#book_end_time]"
+msgstr "[#book_end_time]"
+
+#: admin/partials/notification/notification.php:252
+msgid "[#book_date]"
+msgstr "[#book_date]"
+
+#: admin/partials/notification/notification.php:253
+msgid "[#book_payment_method]"
+msgstr "[#book_payment_method]"
+
+#: admin/partials/notification/notification.php:254
+msgid "[#book_paid_amount]"
+msgstr "[#book_paid_amount]"
+
+#: admin/partials/notification/notification.php:263
+msgid "Business"
+msgstr ""
+
+#: admin/partials/notification/notification.php:269
+msgid "[#business_name]"
+msgstr "[#business_name]"
+
+#: admin/partials/notification/notification.php:270
+msgid "[#business_email]"
+msgstr "[#business_email]"
+
+#: admin/partials/notification/notification.php:271
+msgid "[#business_phone]"
+msgstr "[#business_phone]"
+
+#: admin/partials/notification/notification.php:272
+msgid "[#business_website]"
+msgstr "[#business_website]"
+
+#: admin/partials/payment/payment_view.php:26
+msgid "Payment Date"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:31
+msgid "Amount"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:32
+#: admin/partials/payment/payment_view.php:270
+msgid "Due"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:33
+#: admin/partials/payment/payment_view.php:252
+msgid "Paid"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:34
+msgid "Payment Status"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:131
+msgid "Completed"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:166
+#: admin/partials/templates/settings-design-2.php:2100
+#: admin/partials/templates/settings-design-2.php:2340
+#: admin/partials/templates/settings-design-6.php:1305
+#: admin/partials/templates/settings-design-6.php:1518
+#: public/partials/include/customer-book.php:74
+#: public/partials/include/customer-payment.php:59
+msgid "New York"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:177
+msgid "Employee Name"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:185
+msgid "CUSTOMER"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:197
+msgid "PAYMENT"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:199
+#: admin/partials/templates/settings-design-2.php:2104
+#: admin/partials/templates/settings-design-2.php:2344
+#: admin/partials/templates/settings-design-6.php:1309
+#: admin/partials/templates/settings-design-6.php:1522
+#: public/partials/include/customer-book.php:78
+#: public/partials/include/customer-payment.php:63
+msgid "Date:"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:202
+msgid "Method:"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:211
+msgid "Order Summary"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:225
+#: admin/partials/templates/settings-design-2.php:2152
+#: admin/partials/templates/settings-design-2.php:2392
+#: admin/partials/templates/settings-design-6.php:1344
+#: admin/partials/templates/settings-design-6.php:1557
+msgid "Discount"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:234
+#: admin/partials/services/service_create.php:224
+#: admin/partials/services/service_edit.php:208
+msgid "Tax"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:243
+msgid "Subtotal"
+msgstr ""
+
+#: admin/partials/payment/payment_view.php:279
+#: admin/partials/templates/settings-design-2.php:2174
+#: admin/partials/templates/settings-design-2.php:2414
+#: admin/partials/templates/settings-design-6.php:1366
+#: admin/partials/templates/settings-design-6.php:1579
+#: public/partials/include/customer-book.php:126
+#: public/partials/include/customer-payment.php:111
+msgid "Total"
+msgstr ""
+
+#: admin/partials/services/service_create.php:10
+#: admin/partials/services/service_view.php:11
+msgid "Add Services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:17
+#: admin/partials/services/service_edit.php:19
+#: admin/partials/staff/staff_create.php:13
+#: admin/partials/staff/staff_edit.php:15
+msgid "Publish"
+msgstr ""
+
+#: admin/partials/services/service_create.php:33
+#: admin/partials/services/service_create.php:570
+#: admin/partials/services/service_edit.php:37
+#: admin/partials/services/service_edit.php:512
+msgid "Select Category"
+msgstr ""
+
+#: admin/partials/services/service_create.php:86
+#: admin/partials/services/service_edit.php:93
+msgid "Price & Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:91
+#: admin/partials/services/service_create.php:467
+#: admin/partials/services/service_edit.php:98
+#: admin/partials/services/service_edit.php:413
+msgid "Add Extra's"
+msgstr ""
+
+#: admin/partials/services/service_create.php:94
+#: admin/partials/services/service_edit.php:106
+msgid "Advance Settings"
+msgstr ""
+
+#: admin/partials/services/service_create.php:106
+msgid "ADD Service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:113
+#: admin/partials/services/service_edit.php:126
+msgid "Service Name"
+msgstr ""
+
+#: admin/partials/services/service_create.php:114
+#: admin/partials/services/service_edit.php:127
+msgid "Only add one Service Name"
+msgstr ""
+
+#: admin/partials/services/service_create.php:123
+msgid "Service Title"
+msgstr ""
+
+#: admin/partials/services/service_create.php:127
+msgid ""
+"Service Title display on the booking form where customer can able to book "
+"service"
+msgstr ""
+
+#: admin/partials/services/service_create.php:136
+#: admin/partials/services/service_create.php:145
+#: admin/partials/services/service_edit.php:136
+msgid "Service Description"
+msgstr ""
+
+#: admin/partials/services/service_create.php:140
+#: admin/partials/services/service_edit.php:140
+msgid "Write some info about Services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:149
+msgid ""
+"Service Description is a small text that display on blow in service Title."
+msgstr ""
+
+#: admin/partials/services/service_create.php:158
+#: admin/partials/services/service_edit.php:147
+msgid "Service Icon"
+msgstr ""
+
+#: admin/partials/services/service_create.php:181
+#: admin/partials/services/service_edit.php:170
+msgid "Price and Duration"
+msgstr ""
+
+#: admin/partials/services/service_create.php:188
+#: admin/partials/services/service_edit.php:177
+msgid "Cost"
+msgstr ""
+
+#: admin/partials/services/service_create.php:189
+#: admin/partials/services/service_edit.php:178
+msgid "cost of services"
+msgstr ""
+
+#: admin/partials/services/service_create.php:202
+#: admin/partials/services/service_edit.php:190
+msgid "Service Cost"
+msgstr ""
+
+#: admin/partials/services/service_create.php:207
+#: admin/partials/services/service_edit.php:194
+msgid ""
+"Fixed Cost of your service that you are offering.if you want to change the "
+"currency or symbol goto settings or link on blow"
+msgstr ""
+"제공하는 서비스의 고정 비용. 통화 또는 기호 Goto 설정 또는 블로우 링크를 변경"
+"하려는 경우"
+
+#: admin/partials/services/service_create.php:210
+#: admin/partials/services/service_edit.php:196
+msgid "Change Currency"
+msgstr "통화 변경"
+
+#: admin/partials/services/service_create.php:237
+#: admin/partials/services/service_edit.php:221
+msgid "Service Tax"
+msgstr "서비스 세"
+
+#: admin/partials/services/service_create.php:241
+#: admin/partials/services/service_edit.php:224
+msgid "Add taxes to your service By default tax is off"
+msgstr "기본 세금으로 서비스에 세금 추가"
+
+#: admin/partials/services/service_create.php:248
+msgid "Set Service Capacity Limit"
+msgstr "서비스 용량 제한을 설정하십시오"
+
+#: admin/partials/services/service_create.php:249
+msgid "Set a limit of space/size can book this service"
+msgstr "공간/크기 제한을 설정하면이 서비스를 예약 할 수 있습니다"
+
+#: admin/partials/services/service_create.php:258
+#: admin/partials/services/service_edit.php:241
+msgid "Single"
+msgstr "싱글"
+
+#: admin/partials/services/service_create.php:264
+msgid "Minimum Limit"
+msgstr "최소 제한"
+
+#: admin/partials/services/service_create.php:268
+msgid "Maximum Limit"
+msgstr "최대 한계"
+
+#: admin/partials/services/service_create.php:277
+#: admin/partials/services/service_edit.php:259
+msgid "Capacity Limit"
+msgstr "용량 제한"
+
+#: admin/partials/services/service_create.php:282
+#: admin/partials/services/service_edit.php:263
+msgid "Set How many people can book the same time"
+msgstr "동시에 얼마나 많은 사람들이 예약 할 수 있는지 설정하십시오"
+
+#: admin/partials/services/service_create.php:283
+#: admin/partials/services/service_edit.php:264
+msgid "Usage:"
+msgstr "사용 :"
+
+#: admin/partials/services/service_create.php:285
+#: admin/partials/services/service_edit.php:266
+msgid "Group Booking"
+msgstr "그룹 예약"
+
+#: admin/partials/services/service_create.php:286
+#: admin/partials/services/service_edit.php:267
+msgid "Session Group"
+msgstr "세션 그룹"
+
+#: admin/partials/services/service_create.php:287
+#: admin/partials/services/service_edit.php:268
+msgid "Seats Limit Booking"
+msgstr "좌석 제한 예약"
+
+#: admin/partials/services/service_create.php:289
+#: admin/partials/services/service_edit.php:270
+msgid "Note"
+msgstr "참고"
+
+#: admin/partials/services/service_create.php:290
+#: admin/partials/services/service_edit.php:271
+msgid ""
+"Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
+"customer can book max 2 slots"
+msgstr ""
+"하루에 시간 슬롯을 기준으로 그룹 용량 (예 : : 설정 2 12:00 PM 고객은 최대 2 "
+"슬롯을 예약 할 수 있습니다."
+
+#: admin/partials/services/service_create.php:300
+#: admin/partials/services/service_edit.php:281
+msgid "Total Service Duration"
+msgstr "총 서비스 기간"
+
+#: admin/partials/services/service_create.php:326
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
+msgstr "시간 또는 몇 시간 만에 시간을 추가하십시오"
+
+#: admin/partials/services/service_create.php:333
+msgid "Pick Service Duration"
+msgstr "서비스 지속 시간을 선택하십시오"
+
+#: admin/partials/services/service_create.php:337
+msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgstr "지속 시간을 몇 분, 몇 시간, 매일, 매주 설정합니다"
+
+#: admin/partials/services/service_create.php:344
+#: admin/partials/services/service_edit.php:328
+msgid "Start Time Slot Increments"
+msgstr "시작 시간 슬롯 증가"
+
+#: admin/partials/services/service_create.php:345
+#: admin/partials/services/service_edit.php:329
+msgid "Time slot space of service is total number of slots available"
+msgstr "시간 슬롯 서비스 공간은 사용 가능한 총 슬롯 수입니다."
+
+#: admin/partials/services/service_create.php:369
+#: admin/partials/services/service_edit.php:354
+msgid "Time Slot After Every"
+msgstr "모든 시간 슬롯"
+
+#: admin/partials/services/service_create.php:398
+msgid "Time Slot Increment"
+msgstr "시간 슬롯 증가"
+
+#: admin/partials/services/service_create.php:402
+msgid "Time Slot increment base on duration that you set in above"
+msgstr "위에서 설정 한 시간에 시간 슬롯 증분베이스"
+
+#: admin/partials/services/service_create.php:408
+#: admin/partials/services/service_edit.php:383
+msgid "Buffer Time"
+msgstr "버퍼 시간"
+
+#: admin/partials/services/service_create.php:409
+#: admin/partials/services/service_edit.php:384
+msgid ""
+"Service Duration time period between the start Service and the finished."
+msgstr "시작 서비스와 완료 사이의 서비스 지속 시간 기간."
+
+#: admin/partials/services/service_create.php:414
+#: admin/partials/services/service_edit.php:389
+msgid "Before Buffer Time"
+msgstr "버퍼 시간 전"
+
+#: admin/partials/services/service_create.php:430
+#: admin/partials/services/service_edit.php:395
+msgid "After Buffer Time"
+msgstr "버퍼 시간 후"
+
+#: admin/partials/services/service_create.php:451
+msgid "Service Buffer Time"
+msgstr "서비스 버퍼 시간"
+
+#: admin/partials/services/service_create.php:455
+msgid "Buffer is padding time allow user before and after service"
+msgstr "버퍼는 패딩 시간입니다. 서비스 전후에 사용자가 허용합니다."
+
+#: admin/partials/services/service_create.php:472
+#: admin/partials/services/service_edit.php:419
+msgid "Add Extra"
+msgstr "추가를 추가하십시오"
+
+#: admin/partials/services/service_create.php:482
+#: admin/partials/services/service_edit.php:434
+msgid "Advance Service Settings"
+msgstr "사전 서비스 설정"
+
+#: admin/partials/services/service_create.php:490
+#: admin/partials/services/service_edit.php:443
+msgid "WooCommerce Product Name"
+msgstr "WooCommerce 제품 이름"
+
+#: admin/partials/services/service_create.php:491
+#: admin/partials/services/service_edit.php:444
+msgid "Add WooCommerce product name to use WooCommerce payment"
+msgstr "WooCommerce 제품 이름을 추가하여 WooCommerce 지불을 사용하십시오"
+
+#: admin/partials/services/service_create.php:506
+#: admin/partials/services/service_edit.php:466
+msgid "Minimum Time Required Before Book"
+msgstr "책 전에 필요한 최소 시간"
+
+#: admin/partials/services/service_create.php:507
+#: admin/partials/services/service_edit.php:467
+msgid ""
+"Set Minimum time for customer to book before the booking time near to Start"
+msgstr "예약 시간이 가까워지기 전에 고객이 예약 할 최소 시간을 시작하십시오."
+
+#: admin/partials/services/service_create.php:528
+msgid "Minimum Time Required Before Cancel Booking"
+msgstr "취소 예약 전 최소 시간"
+
+#: admin/partials/services/service_create.php:529
+msgid "Set time for a Customer to cancel the booking before start"
+msgstr "고객이 시작하기 전에 예약을 취소하도록 시간을 설정합니다."
+
+#: admin/partials/services/service_create.php:565
+#: admin/partials/services/service_edit.php:507
+msgid "Add service location for service"
+msgstr "서비스 위치를 추가하십시오"
+
+#: admin/partials/services/service_edit.php:13
+msgid "Edit Services"
+msgstr "서비스 편집"
+
+#: admin/partials/services/service_edit.php:119
+msgid "Edit Service"
+msgstr "서비스 편집"
+
+#: admin/partials/services/service_edit.php:231
+msgid "Limit Booking"
+msgstr "제한 예약"
+
+#: admin/partials/services/service_edit.php:232
+msgid "Total number of space available can book this service"
+msgstr "사용 가능한 총 공간 수가이 서비스를 예약 할 수 있습니다"
+
+#: admin/partials/services/service_edit.php:247
+msgid "Minimum Space"
+msgstr "최소 공간"
+
+#: admin/partials/services/service_edit.php:251
+msgid "Maximum Space"
+msgstr "최대 공간"
+
+#: admin/partials/services/service_edit.php:479
+msgid "Cancel Booking"
+msgstr "예약 취소"
+
+#: admin/partials/services/service_edit.php:480
+msgid "Set the time to Customer can cancel booking the before booking start"
+msgstr "고객에게 시간을 설정하여 예약 전에 예약을 취소 할 수 있습니다."
+
+#: admin/partials/services/service_view.php:27
+msgid "Services Name"
+msgstr "서비스 이름"
+
+#: admin/partials/services/service_view.php:29
+#: admin/partials/templates/settings-design-2.php:370
+#: admin/partials/templates/settings-design-2.php:941
+#: admin/partials/templates/settings-design-2.php:1339
+#: public/partials/bookingor-design-2.php:120
+#: public/partials/service/bookingor-woocommerce-service.php:52
+msgid "Price"
+msgstr "가격"
+
+#: admin/partials/settings/bp_settings.php:8
+msgid "Settings"
+msgstr "설정"
+
+#: admin/partials/settings/bp_settings.php:26
+msgid "Email Settings"
+msgstr "이메일 설정"
+
+#: admin/partials/settings/bp_settings.php:29
+msgid "Integration"
+msgstr "통합"
+
+#: admin/partials/settings/bp_settings.php:32
+msgid "Role Settings"
+msgstr "역할 설정"
+
+#: admin/partials/settings/bp_settings.php:42
+msgid "Basic Settings"
+msgstr "기본 설정"
+
+#: admin/partials/settings/bp_settings.php:49
+msgid "Default Time Slot Increment Length"
+msgstr "기본 시간 슬롯 증분 길이"
+
+#: admin/partials/settings/bp_settings.php:69
+msgid "Default Appointment Status"
+msgstr "기본 약속 상태"
+
+#: admin/partials/settings/bp_settings.php:76
+msgid "Cancel"
+msgstr "취소"
+
+#: admin/partials/settings/bp_settings.php:78
+msgid "Terminate"
+msgstr "종료"
+
+#: admin/partials/settings/bp_settings.php:85
+msgid "Set Weekly Time Sheet"
+msgstr "주간 시간 시트를 설정하십시오"
+
+#: admin/partials/settings/bp_settings.php:100
+msgid "Duration Conversion"
+msgstr "지속 시간 변환"
+
+#: admin/partials/settings/bp_settings.php:105
+msgid "Convert Duration (eg. Minutes to Hours)"
+msgstr "지속 시간 변환 (예 : 몇 분에서 몇 시간)"
+
+#: admin/partials/settings/bp_settings.php:106
+msgid "Do not Convert Duration"
+msgstr "지속 시간을 변환하지 마십시오"
+
+#: admin/partials/settings/bp_settings.php:113
+msgid "Date Format"
+msgstr "날짜 형식"
+
+#: admin/partials/settings/bp_settings.php:124
+msgid "Mon, Date, Year (short Dae)"
+msgstr "월, 날짜, 연도 (짧은 DAE)"
+
+#: admin/partials/settings/bp_settings.php:125
+msgid "Week Month Date, Year (Long Date)"
+msgstr "주일, 연도 (긴 날짜)"
+
+#: admin/partials/settings/bp_settings.php:132
+msgid "Time Format"
+msgstr "시간 형식"
+
+#: admin/partials/settings/bp_settings.php:137
+#: admin/partials/settings/bp_settings.php:138
+msgid "Hour"
+msgstr "시간"
+
+#: admin/partials/settings/bp_settings.php:156
+msgid "Payment Settings"
+msgstr "지불 설정"
+
+#: admin/partials/settings/bp_settings.php:161
+msgid "Currency"
+msgstr "통화"
+
+#: admin/partials/settings/bp_settings.php:178
+msgid "Currency Symbol"
+msgstr "통화 기호"
+
+#: admin/partials/settings/bp_settings.php:192
+msgid "Currency Format"
+msgstr "통화 형식"
+
+#: admin/partials/settings/bp_settings.php:207
+msgid "Currency Decimal"
+msgstr "화폐 십진"
+
+#: admin/partials/settings/bp_settings.php:238
+msgid "Email Setup"
+msgstr "이메일 설정"
+
+#: admin/partials/settings/bp_settings.php:257
+msgid "Sender Email"
+msgstr "발신자 이메일"
+
+#: admin/partials/settings/bp_settings.php:269
+msgid "Sender Name"
+msgstr "발신자 이름"
+
+#: admin/partials/settings/bp_settings.php:279
+msgid "Test Email Wp Mail"
+msgstr "테스트 이메일 WP 메일"
+
+#: admin/partials/settings/bp_settings.php:289
+msgid "Integrations"
+msgstr "통합"
+
+#: admin/partials/settings/bp_settings.php:297
+msgid "PayPal"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:300
+msgid "Stripe"
+msgstr "스트라이프"
+
+#: admin/partials/settings/bp_settings.php:303
+msgid "Google Calender"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:306
+msgid "Zoom"
+msgstr "줌"
+
+#: admin/partials/settings/bp_settings.php:309
+msgid "Google Maps"
+msgstr "Google지도"
+
+#: admin/partials/settings/bp_settings.php:312
+msgid "WooCommerce"
+msgstr "Woocommerce"
+
+#: admin/partials/settings/bp_settings.php:323
+msgid "Paypal Stand box API"
+msgstr "PayPal 스탠드 박스 API"
+
+#: admin/partials/settings/bp_settings.php:330
+#: admin/partials/settings/bp_settings.php:366
+#: admin/partials/settings/bp_settings.php:404
+#: admin/partials/settings/bp_settings.php:440
+#: admin/partials/settings/bp_settings.php:479
+#: admin/partials/settings/bp_settings.php:518
+#: admin/partials/settings/bp_settings.php:532
+#: admin/partials/settings/bp_settings.php:546
+#: admin/partials/settings/bp_settings.php:752
+#: admin/partials/settings/bp_settings.php:969
+#: admin/partials/settings/bp_settings.php:998
+#: admin/partials/templates/settings-design-2.php:675
+#: admin/partials/templates/settings-design-2.php:810
+#: admin/partials/templates/settings-design-2.php:1700
+#: admin/partials/templates/settings-design-2.php:1765
+#: admin/partials/templates/settings-design-2.php:2223
+#: admin/partials/templates/settings-design-6.php:574
+#: admin/partials/templates/settings-design-6.php:612
+#: admin/partials/templates/settings-design-6.php:887
+#: admin/partials/templates/settings-design-6.php:1415
+msgid "Disabled"
+msgstr "비활성화"
+
+#: admin/partials/settings/bp_settings.php:337
+#: admin/partials/settings/bp_settings.php:373
+msgid "Paypal Public Key"
+msgstr "PayPal Public Key"
+
+#: admin/partials/settings/bp_settings.php:345
+#: admin/partials/settings/bp_settings.php:381
+msgid "Paypal Secret Key"
+msgstr "PayPal Secret Key"
+
+#: admin/partials/settings/bp_settings.php:359
+msgid "Paypal Live API"
+msgstr "PayPal Live API"
+
+#: admin/partials/settings/bp_settings.php:397
+msgid "Stripe Stand box API"
+msgstr "스트라이프 스탠드 박스 API"
+
+#: admin/partials/settings/bp_settings.php:411
+#: admin/partials/settings/bp_settings.php:447
+msgid "Stripe Public Key"
+msgstr "줄무늬 공개 키"
+
+#: admin/partials/settings/bp_settings.php:419
+#: admin/partials/settings/bp_settings.php:455
+msgid "Stripe Secret Key"
+msgstr "스트라이프 비밀 키"
+
+#: admin/partials/settings/bp_settings.php:433
+msgid "Stripe Live API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:472
+msgid "Google Calendar API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:486
+msgid "Client ID"
+msgstr "클라이언트 ID"
+
+#: admin/partials/settings/bp_settings.php:494
+msgid "Client Secret Key"
+msgstr "클라이언트 비밀 키"
+
+#: admin/partials/settings/bp_settings.php:502
+msgid "Redirect URI"
+msgstr "URI를 리디렉션합니다"
+
+#: admin/partials/settings/bp_settings.php:510
+msgid "Enable Google Meet"
+msgstr "Google 모임을 활성화합니다"
+
+#: admin/partials/settings/bp_settings.php:524
+msgid "Add Attendee to Google Calendar"
+msgstr "Google 캘린더에 참석자를 추가하십시오"
+
+#: admin/partials/settings/bp_settings.php:538
+msgid "Customer view other Attendees"
+msgstr "고객보기 다른 참석자"
+
+#: admin/partials/settings/bp_settings.php:555
+msgid "Google Calender Preview Setting"
+msgstr "Google Calender Preview 설정"
+
+#: admin/partials/settings/bp_settings.php:572
+msgid "Description"
+msgstr "설명"
+
+#: admin/partials/settings/bp_settings.php:592
+#: admin/partials/settings/bp_settings.php:804
+msgid "[#subcategory_name]"
+msgstr "[#subcategory_name]"
+
+#: admin/partials/settings/bp_settings.php:606
+#: admin/partials/settings/bp_settings.php:818
+msgid "[#Service_name]"
+msgstr "[#Service_name]"
+
+#: admin/partials/settings/bp_settings.php:609
+#: admin/partials/settings/bp_settings.php:821
+msgid "[#service_tax]"
+msgstr "[#service_tax]"
+
+#: admin/partials/settings/bp_settings.php:610
+#: admin/partials/settings/bp_settings.php:822
+msgid "[#service_discount]"
+msgstr "[#service_discount]"
+
+#: admin/partials/settings/bp_settings.php:611
+#: admin/partials/settings/bp_settings.php:823
+msgid "[#padding_start_time]"
+msgstr "[#padding_start_time]"
+
+#: admin/partials/settings/bp_settings.php:642
+#: admin/partials/settings/bp_settings.php:854
+msgid "[#zip_code]"
+msgstr "[#zip_code]"
+
+#: admin/partials/settings/bp_settings.php:660
+#: admin/partials/settings/bp_settings.php:872
+msgid "[#staff_about]"
+msgstr "[#staff_about]"
+
+#: admin/partials/settings/bp_settings.php:661
+#: admin/partials/settings/bp_settings.php:873
+msgid "[#staff_image]"
+msgstr "[#staff_image]"
+
+#: admin/partials/settings/bp_settings.php:675
+msgid "[#customer_name]"
+msgstr "[#customer_name]"
+
+#: admin/partials/settings/bp_settings.php:694
+#: admin/partials/settings/bp_settings.php:904
+msgid "[#appointment_name]"
+msgstr "[#appointment_name]"
+
+#: admin/partials/settings/bp_settings.php:695
+#: admin/partials/settings/bp_settings.php:905
+msgid "[#appointment_phone]"
+msgstr "[#appointment_phone]"
+
+#: admin/partials/settings/bp_settings.php:696
+#: admin/partials/settings/bp_settings.php:697
+#: admin/partials/settings/bp_settings.php:906
+#: admin/partials/settings/bp_settings.php:907
+msgid "[#appointment_email]"
+msgstr "[#appointment_email]"
+
+#: admin/partials/settings/bp_settings.php:721
+msgid "Google Map API"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:728
+msgid "API Key"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:745
+msgid "WooCommerce Payment"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:759
+msgid "Default Page"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:764
+#: admin/partials/templates/settings-design-2.php:2261
+#: admin/partials/templates/settings-design-6.php:1453
+msgid "Cart"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:765
+msgid "Checkout"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:775
+msgid "Woocommcerce Additional Data"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:784
+msgid "Meta Data"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:933
+msgid "User Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:943
+#: admin/partials/staff/staff_view.php:11
+#: admin/partials/templates/settings-design-2.php:1693
+#: admin/partials/templates/settings-design-6.php:605
+msgid "Staff"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:954
+msgid "Customer Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:961
+msgid "Create an WordPress Bookingor Account when Customer booking"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:983
+msgid "Staff Role Settings"
+msgstr ""
+
+#: admin/partials/settings/bp_settings.php:990
+msgid "Allow Staff to create an WordPress Bookingor Account"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:8
+#: admin/partials/staff/staff_create.php:40
+#: admin/partials/staff/staff_view.php:12
+msgid "Add Staff"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:22
+#: admin/partials/staff/staff_edit.php:24
+msgid "Basic Detail"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:25
+#: admin/partials/staff/staff_edit.php:27
+msgid "Working Hours"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:28
+#: admin/partials/staff/staff_edit.php:30
+msgid "Special Days"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:31
+#: admin/partials/staff/staff_edit.php:33
+msgid "Holidays"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:47
+#: admin/partials/staff/staff_edit.php:51
+msgid "Staff First Name"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:55
+#: admin/partials/staff/staff_edit.php:59
+msgid "Staff Last Name"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:79
+#: admin/partials/staff/staff_edit.php:97
+msgid "Assign Service"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:115
+msgid "WordPress Login:"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:134
+#: admin/partials/staff/staff_edit.php:141
+msgid "Add Staff Image"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:150
+#: admin/partials/staff/staff_edit.php:183
+msgid "Tag Line"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:158
+#: admin/partials/staff/staff_edit.php:197
+msgid "About"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:172
+#: admin/partials/staff/staff_edit.php:211
+msgid "Working Hour Schedule"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:500
+#: admin/partials/staff/staff_edit.php:643
+msgid "Special Day"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:505
+#: admin/partials/staff/staff_edit.php:650
+msgid "Add Special Days"
+msgstr ""
+
+#: admin/partials/staff/staff_create.php:513
+#: admin/partials/staff/staff_edit.php:658
+msgid "Holiday"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:8
+msgid "Edit Staff"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:44
+msgid "Edit Staff Details"
+msgstr ""
+
+#: admin/partials/staff/staff_edit.php:175
+msgid "Signout from Google"
+msgstr ""
+
+#: admin/partials/staff/staff_view.php:27
+msgid "Staff Profile"
+msgstr ""
+
+#: admin/partials/staff/staff_view.php:61
+msgid "activated"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:6
+msgid "Design Templates"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:18
+msgid "Template 1"
+msgstr "Template 1"
+
+#: admin/partials/templates/design-templates.php:19
+msgid ""
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:20
+msgid "[BOOKINGOR_DESIGN_1]"
+msgstr "[BOOKINGOR_DESIGN_1]"
+
+#: admin/partials/templates/design-templates.php:22
+#: admin/partials/templates/design-templates.php:34
+#: admin/partials/templates/design-templates.php:47
+#: admin/partials/templates/design-templates.php:58
+#: admin/partials/templates/design-templates.php:69
+#: admin/partials/templates/design-templates.php:80
+msgid "Customize"
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:29
+msgid "Template 2"
+msgstr "Template 2"
+
+#: admin/partials/templates/design-templates.php:30
+msgid ""
+"This Template has category services and location on a landing page. You can "
+"turn off category or location base on your needs."
+msgstr ""
+
+#: admin/partials/templates/design-templates.php:31
+msgid "[BOOKINGOR_DESIGN_2]"
+msgstr "[BOOKINGOR_DESIGN_2]"
+
+#: admin/partials/templates/design-templates.php:43
+msgid "Template 3"
+msgstr "Template 3"
+
+#: admin/partials/templates/design-templates.php:44
+msgid ""
+"This Template has a step by step booking allow to make booking in process "
+"way. you can turn off any step base on your needs"
+msgstr ""
+"이 템플릿에는 단계별 예약이있어 프로세스 방식으로 예약 할 수 있습니다. "
+
+#: admin/partials/templates/design-templates.php:45
+msgid "[BOOKINGOR_DESIGN_3]"
+msgstr "[Bookingor_Design_3]"
+
+#: admin/partials/templates/design-templates.php:54
+msgid "Template 4"
+msgstr "템플릿 4"
+
+#: admin/partials/templates/design-templates.php:55
+msgid ""
+"This Template has a a progress bar with step by step booking. you can turn "
+"off any step base on your needs"
+msgstr "이 템플릿에는 단계별 예약이있는 진행률 표시 줄이 있습니다. "
+
+#: admin/partials/templates/design-templates.php:56
+msgid "[BOOKINGOR_DESIGN_4]"
+msgstr "[Bookingor_Design_4]"
+
+#: admin/partials/templates/design-templates.php:65
+msgid "Template 5"
+msgstr "템플릿 5"
+
+#: admin/partials/templates/design-templates.php:66
+msgid ""
+"This Template has unique slider calendar with select option. if you don't "
+"have any images of services or category it best way to use it. you can turn "
+"off any step base on your needs"
+msgstr "이 템플릿에는 선택 옵션이있는 고유 한 슬라이더 캘린더가 있습니다. "
+
+#: admin/partials/templates/design-templates.php:67
+msgid "[BOOKINGOR_DESIGN_5]"
+msgstr "[Bookingor_Design_5]"
+
+#: admin/partials/templates/design-templates.php:76
+msgid "Template 6"
+msgstr "템플릿 6"
+
+#: admin/partials/templates/design-templates.php:77
+msgid ""
+"This Template has a single service  booking form with location. if you want "
+"to show only one services then youse services or category ID"
+msgstr "이 템플릿에는 위치가있는 단일 서비스 예약 양식이 있습니다. "
+
+#: admin/partials/templates/design-templates.php:78
+msgid "[BOOKINGOR_DESIGN_6]"
+msgstr "[Bookingor_Design_6]"
+
+#: admin/partials/templates/settings-design-2.php:15
+msgid "Edit Template 2"
+msgstr "템플릿 편집 2"
+
+#: admin/partials/templates/settings-design-2.php:36
+#: admin/partials/templates/settings-design-6.php:35
+msgid "Sidebar"
+msgstr "사이드 바"
+
+#: admin/partials/templates/settings-design-2.php:41
+#: admin/partials/templates/settings-design-6.php:40
+msgid "Sidebar Background Color"
+msgstr "사이드 바 배경색"
+
+#: admin/partials/templates/settings-design-2.php:55
+#: admin/partials/templates/settings-design-6.php:54
+msgid "Sidebar Text Color"
+msgstr "사이드 바 텍스트 색상"
+
+#: admin/partials/templates/settings-design-2.php:68
+#: admin/partials/templates/settings-design-6.php:67
+msgid "Service List Text Color"
+msgstr "서비스 목록 텍스트 색상"
+
+#: admin/partials/templates/settings-design-2.php:81
+#: admin/partials/templates/settings-design-6.php:80
+msgid "Fonts and Style"
+msgstr "글꼴과 스타일"
+
+#: admin/partials/templates/settings-design-2.php:85
+#: admin/partials/templates/settings-design-6.php:84
+msgid "Hover and Active Border Color"
+msgstr "호버 및 활성 테두리 색상"
+
+#: admin/partials/templates/settings-design-2.php:96
+#: admin/partials/templates/settings-design-6.php:95
+msgid "Heading Font Family"
+msgstr "글꼴 가족 제목"
+
+#: admin/partials/templates/settings-design-2.php:103
+#: admin/partials/templates/settings-design-2.php:130
+#: admin/partials/templates/settings-design-6.php:102
+#: admin/partials/templates/settings-design-6.php:129
+msgid "Lato"
+msgstr "Lato"
+
+#: admin/partials/templates/settings-design-2.php:104
+#: admin/partials/templates/settings-design-2.php:131
+#: admin/partials/templates/settings-design-6.php:103
+#: admin/partials/templates/settings-design-6.php:130
+msgid "Roboto"
+msgstr "로봇"
+
+#: admin/partials/templates/settings-design-2.php:105
+#: admin/partials/templates/settings-design-2.php:132
+#: admin/partials/templates/settings-design-6.php:104
+#: admin/partials/templates/settings-design-6.php:131
+msgid "Merriweather"
+msgstr "메리웨더"
+
+#: admin/partials/templates/settings-design-2.php:106
+#: admin/partials/templates/settings-design-2.php:133
+#: admin/partials/templates/settings-design-6.php:105
+#: admin/partials/templates/settings-design-6.php:132
+msgid "Montserrat"
+msgstr "Montserrat"
+
+#: admin/partials/templates/settings-design-2.php:107
+#: admin/partials/templates/settings-design-2.php:134
+#: admin/partials/templates/settings-design-6.php:106
+#: admin/partials/templates/settings-design-6.php:133
+msgid "Mulish"
+msgstr "Mulish"
+
+#: admin/partials/templates/settings-design-2.php:108
+#: admin/partials/templates/settings-design-2.php:135
+#: admin/partials/templates/settings-design-6.php:107
+#: admin/partials/templates/settings-design-6.php:134
+msgid "Nunito"
+msgstr "Nunito"
+
+#: admin/partials/templates/settings-design-2.php:109
+#: admin/partials/templates/settings-design-2.php:136
+#: admin/partials/templates/settings-design-6.php:108
+#: admin/partials/templates/settings-design-6.php:135
+msgid "Asap Condensed"
+msgstr "최대한 빨리 응축되었습니다"
+
+#: admin/partials/templates/settings-design-2.php:110
+#: admin/partials/templates/settings-design-2.php:137
+#: admin/partials/templates/settings-design-6.php:109
+#: admin/partials/templates/settings-design-6.php:136
+msgid "Open Sans"
+msgstr "Sans를 열었습니다"
+
+#: admin/partials/templates/settings-design-2.php:111
+#: admin/partials/templates/settings-design-2.php:138
+#: admin/partials/templates/settings-design-6.php:110
+#: admin/partials/templates/settings-design-6.php:137
+msgid "Barlow"
+msgstr "바로우"
+
+#: admin/partials/templates/settings-design-2.php:112
+#: admin/partials/templates/settings-design-2.php:139
+#: admin/partials/templates/settings-design-6.php:111
+#: admin/partials/templates/settings-design-6.php:138
+msgid "Oswald"
+msgstr "오스왈드"
+
+#: admin/partials/templates/settings-design-2.php:113
+#: admin/partials/templates/settings-design-2.php:140
+#: admin/partials/templates/settings-design-6.php:112
+#: admin/partials/templates/settings-design-6.php:139
+msgid "Bitter"
+msgstr "쓴 맛"
+
+#: admin/partials/templates/settings-design-2.php:114
+#: admin/partials/templates/settings-design-2.php:141
+#: admin/partials/templates/settings-design-6.php:113
+#: admin/partials/templates/settings-design-6.php:140
+msgid "Poppins"
+msgstr "팝핀"
+
+#: admin/partials/templates/settings-design-2.php:115
+#: admin/partials/templates/settings-design-2.php:142
+#: admin/partials/templates/settings-design-6.php:114
+#: admin/partials/templates/settings-design-6.php:141
+msgid "Carme"
+msgstr "Carme"
+
+#: admin/partials/templates/settings-design-2.php:123
+#: admin/partials/templates/settings-design-6.php:122
+msgid "Text Font Family"
+msgstr "텍스트 글꼴 가족"
+
+#: admin/partials/templates/settings-design-2.php:152
+#: admin/partials/templates/settings-design-6.php:151
+msgid "Background"
+msgstr "배경"
+
+#: admin/partials/templates/settings-design-2.php:156
+#: admin/partials/templates/settings-design-6.php:155
+msgid "Background Border Radius"
+msgstr "​​: 배경 경계 반경"
+
+#: admin/partials/templates/settings-design-2.php:161
+#: admin/partials/templates/settings-design-2.php:229
+#: admin/partials/templates/settings-design-6.php:160
+#: admin/partials/templates/settings-design-6.php:228
+msgid "px"
+msgstr "px"
+
+#: admin/partials/templates/settings-design-2.php:167
+#: admin/partials/templates/settings-design-6.php:166
+msgid "Background Border"
+msgstr "배경 경계"
+
+#: admin/partials/templates/settings-design-2.php:179
+#: admin/partials/templates/settings-design-6.php:178
+msgid "Buttons"
+msgstr "버튼"
+
+#: admin/partials/templates/settings-design-2.php:183
+#: admin/partials/templates/settings-design-6.php:182
+msgid "Book Button Text:"
+msgstr "책 버튼 텍스트 :"
+
+#: admin/partials/templates/settings-design-2.php:193
+#: admin/partials/templates/settings-design-6.php:192
+msgid "Book Button Background:"
+msgstr "책 버튼 배경 :"
+
+#: admin/partials/templates/settings-design-2.php:203
+#: admin/partials/templates/settings-design-6.php:202
+msgid "Book Button Text Color:"
+msgstr "예약 버튼 텍스트 색상 :"
+
+#: admin/partials/templates/settings-design-2.php:213
+#: admin/partials/templates/settings-design-6.php:212
+msgid "Button Border"
+msgstr "버튼 테두리"
+
+#: admin/partials/templates/settings-design-2.php:224
+#: admin/partials/templates/settings-design-6.php:223
+msgid "Button Border Radius"
+msgstr "버튼 테두리 반경"
+
+#: admin/partials/templates/settings-design-2.php:235
+#: admin/partials/templates/settings-design-6.php:234
+msgid "Back Button Text:"
+msgstr "뒤로 버튼 텍스트 :"
+
+#: admin/partials/templates/settings-design-2.php:245
+#: admin/partials/templates/settings-design-6.php:244
+msgid "Back Button Background Color:"
+msgstr "뒤로 버튼 배경색 :"
+
+#: admin/partials/templates/settings-design-2.php:255
+#: admin/partials/templates/settings-design-6.php:254
+msgid "Back Button Text Color:"
+msgstr "뒤로 버튼 텍스트 색상 :"
+
+#: admin/partials/templates/settings-design-2.php:285
+#: admin/partials/templates/settings-design-2.php:858
+#: admin/partials/templates/settings-design-2.php:1250
+#: public/partials/bookingor-design-2.php:27
+#: public/partials/bookingor-design-3.php:255
+msgid "Must Select a"
+msgstr "a를 선택해야합니다"
+
+#: admin/partials/templates/settings-design-2.php:375
+#: admin/partials/templates/settings-design-2.php:946
+#: admin/partials/templates/settings-design-2.php:1344
+#: public/partials/bookingor-design-1.php:132
+#: public/partials/bookingor-design-2.php:125
+#: public/partials/bookingor-design-3.php:156
+#: public/partials/bookingor-design-4.php:99
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:60
+#: public/partials/service/bookingor-woocommerce-service.php:57
+#: public/partials/service/service-only.php:38
+msgid "min"
+msgstr "Min"
+
+#: admin/partials/templates/settings-design-2.php:379
+#: admin/partials/templates/settings-design-2.php:950
+#: admin/partials/templates/settings-design-2.php:1348
+#: public/partials/bookingor-design-1.php:136
+#: public/partials/bookingor-design-2.php:129
+#: public/partials/bookingor-design-3.php:160
+#: public/partials/bookingor-design-4.php:103
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:64
+#: public/partials/service/bookingor-woocommerce-service.php:61
+#: public/partials/service/service-only.php:42
+msgid "max"
+msgstr "Max"
+
+#: admin/partials/templates/settings-design-2.php:383
+#: admin/partials/templates/settings-design-2.php:954
+#: admin/partials/templates/settings-design-2.php:1352
+#: public/partials/bookingor-design-1.php:140
+#: public/partials/bookingor-design-2.php:133
+#: public/partials/bookingor-design-4.php:107
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:68
+#: public/partials/service/bookingor-woocommerce-service.php:65
+#: public/partials/service/service-only.php:46
+msgid "apply"
+msgstr "신청"
+
+#: admin/partials/templates/settings-design-2.php:405
+#: admin/partials/templates/settings-design-2.php:976
+#: admin/partials/templates/settings-design-2.php:1374
+#: admin/partials/templates/settings-design-6.php:340
+#: admin/partials/templates/settings-design-6.php:711
+#: admin/partials/templates/settings-design-6.php:1010
+#: public/partials/bookingor-design-1.php:154
+#: public/partials/bookingor-design-2.php:155
+#: public/partials/bookingor-design-3.php:185
+#: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-4.php:120
+#: public/partials/bookingor-design-6.php:104
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:83
+#: public/partials/service/bookingor-woocommerce-service.php:79
+msgid "Select a"
+msgstr "선택 a"
+
+#: admin/partials/templates/settings-design-2.php:406
+#: admin/partials/templates/settings-design-2.php:977
+#: admin/partials/templates/settings-design-2.php:1375
+#: admin/partials/templates/settings-design-6.php:341
+#: admin/partials/templates/settings-design-6.php:712
+#: admin/partials/templates/settings-design-6.php:1011
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:156
+#: public/partials/bookingor-design-3.php:186
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:105
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:84
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "No"
+msgstr "아니요"
+
+#: admin/partials/templates/settings-design-2.php:406
+#: admin/partials/templates/settings-design-2.php:977
+#: admin/partials/templates/settings-design-2.php:1375
+#: admin/partials/templates/settings-design-6.php:341
+#: admin/partials/templates/settings-design-6.php:712
+#: admin/partials/templates/settings-design-6.php:1011
+#: public/partials/bookingor-design-1.php:155
+#: public/partials/bookingor-design-2.php:156
+#: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:105
+#: public/partials/service/bookingor-woocommerce-service-design-6.php:84
+#: public/partials/service/bookingor-woocommerce-service.php:80
+msgid "Try another"
+msgstr "다른 시도"
+
+#: admin/partials/templates/settings-design-2.php:682
+msgid "Category Required"
+msgstr "카테고리가 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:690
+msgid "Category Label"
+msgstr "카테고리 레이블"
+
+#: admin/partials/templates/settings-design-2.php:698
+msgid "Category Images/Icons"
+msgstr "카테고리 이미지/아이콘"
+
+#: admin/partials/templates/settings-design-2.php:704
+#: admin/partials/templates/settings-design-2.php:783
+#: admin/partials/templates/settings-design-6.php:547
+msgid "Images"
+msgstr "이미지"
+
+#: admin/partials/templates/settings-design-2.php:708
+#: admin/partials/templates/settings-design-2.php:787
+#: admin/partials/templates/settings-design-6.php:551
+msgid "Icons"
+msgstr "아이콘"
+
+#: admin/partials/templates/settings-design-2.php:729
+#: admin/partials/templates/settings-design-6.php:500
+msgid "Service Required"
+msgstr "서비스가 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:737
+#: admin/partials/templates/settings-design-6.php:508
+msgid "Show Service Description in Services"
+msgstr "서비스에 서비스 설명 표시"
+
+#: admin/partials/templates/settings-design-2.php:745
+#: admin/partials/templates/settings-design-6.php:516
+msgid "Show Service Price in Services"
+msgstr "서비스 가격 표시"
+
+#: admin/partials/templates/settings-design-2.php:753
+#: admin/partials/templates/settings-design-6.php:524
+msgid "Show Service Duration in Services"
+msgstr "서비스 기간 표시 서비스"
+
+#: admin/partials/templates/settings-design-2.php:761
+msgid "Show Service Capacity in Services"
+msgstr "서비스 용량 표시 서비스"
+
+#: admin/partials/templates/settings-design-2.php:769
+#: admin/partials/templates/settings-design-6.php:533
+msgid "Service Label"
+msgstr "서비스 레이블"
+
+#: admin/partials/templates/settings-design-2.php:777
+#: admin/partials/templates/settings-design-6.php:541
+msgid "Service Images/Icons"
+msgstr "서비스 이미지/아이콘"
+
+#: admin/partials/templates/settings-design-2.php:818
+#: admin/partials/templates/settings-design-6.php:582
+msgid "location Address"
+msgstr "위치 주소"
+
+#: admin/partials/templates/settings-design-2.php:826
+#: admin/partials/templates/settings-design-6.php:590
+msgid "Location City"
+msgstr "위치 도시"
+
+#: admin/partials/templates/settings-design-2.php:1217
+msgid "Extra Required"
+msgstr "추가로 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:1225
+msgid "Extra Label"
+msgstr "추가 레이블"
+
+#: admin/partials/templates/settings-design-2.php:1618
+#: public/partials/bookingor-design-3.php:117
+#: public/partials/bookingor-design-5.php:65
+#: public/partials/bookingor-design-5.php:80
+#: public/partials/bookingor-design-5.php:94
+#: public/partials/bookingor-design-5.php:114
+msgid "Select"
+msgstr "선택"
+
+#: admin/partials/templates/settings-design-2.php:1621
+msgid "Must Select a Extra Item"
+msgstr "추가 항목을 선택해야합니다"
+
+#: admin/partials/templates/settings-design-2.php:1668
+msgid "Skip"
+msgstr "건너 뛰기"
+
+#: admin/partials/templates/settings-design-2.php:1707
+#: admin/partials/templates/settings-design-6.php:619
+msgid "Staff Required"
+msgstr "직원이 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:1715
+#: admin/partials/templates/settings-design-6.php:627
+msgid "Staff Label"
+msgstr "직원 라벨"
+
+#: admin/partials/templates/settings-design-2.php:1729
+#: admin/partials/templates/settings-design-6.php:852
+msgid "Date and Time"
+msgstr "날짜와 시간"
+
+#: admin/partials/templates/settings-design-2.php:1736
+#: admin/partials/templates/settings-design-6.php:859
+msgid "Time Required"
+msgstr "시간이 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:1744
+#: admin/partials/templates/settings-design-6.php:867
+msgid "Time Label"
+msgstr "타임 레이블"
+
+#: admin/partials/templates/settings-design-2.php:1758
+msgid "Capacity"
+msgstr "용량"
+
+#: admin/partials/templates/settings-design-2.php:1772
+msgid "People Text"
+msgstr "사람들은 문자를 텍스트합니다"
+
+#: admin/partials/templates/settings-design-2.php:1803
+#: admin/partials/templates/settings-design-6.php:300
+#: admin/partials/templates/settings-design-6.php:671
+#: admin/partials/templates/settings-design-6.php:970
+#: public/partials/bookingor-design-1.php:226
+#: public/partials/bookingor-design-2.php:231
+#: public/partials/bookingor-design-6.php:55
+msgid "Must Select a employee"
+msgstr "직원을 선택해야합니다"
+
+#: admin/partials/templates/settings-design-2.php:1874
+#: admin/partials/templates/settings-design-6.php:425
+#: admin/partials/templates/settings-design-6.php:786
+#: admin/partials/templates/settings-design-6.php:1085
+#: public/partials/bookingor-design-1.php:294
+#: public/partials/bookingor-design-2.php:296
+#: public/partials/bookingor-design-3.php:411
+#: public/partials/bookingor-design-4.php:367
+#: public/partials/bookingor-design-6.php:182
+msgid "Must Select a Time"
+msgstr "시간을 선택해야합니다"
+
+#: admin/partials/templates/settings-design-2.php:1918
+#: public/partials/bookingor-design-1.php:314
+#: public/partials/bookingor-design-2.php:316
+#: public/partials/bookingor-design-3.php:430
+#: public/partials/bookingor-design-4.php:388
+#: public/partials/bookingor-design-5.php:138
+msgid "Book"
+msgstr "책"
+
+#: admin/partials/templates/settings-design-2.php:1945
+#: admin/partials/templates/settings-design-6.php:1148
+msgid "Customer Details"
+msgstr "고객 세부 사항"
+
+#: admin/partials/templates/settings-design-2.php:1952
+#: admin/partials/templates/settings-design-6.php:1155
+msgid "Customer Details Required"
+msgstr "고객 세부 정보가 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:1960
+msgid "Hide Cart Details"
+msgstr "카트 세부 사항을 숨기십시오"
+
+#: admin/partials/templates/settings-design-2.php:1968
+#: admin/partials/templates/settings-design-6.php:1171
+msgid "Customer Heading"
+msgstr "고객 제목"
+
+#: admin/partials/templates/settings-design-2.php:1976
+#: admin/partials/templates/settings-design-6.php:1179
+#: public/partials/include/customer-book.php:12
+msgid "First Name"
+msgstr "이름"
+
+#: admin/partials/templates/settings-design-2.php:1984
+#: admin/partials/templates/settings-design-6.php:1187
+msgid "First Name Label"
+msgstr "이름 레이블"
+
+#: admin/partials/templates/settings-design-2.php:1992
+#: admin/partials/templates/settings-design-6.php:1195
+#: public/partials/include/customer-book.php:19
+msgid "Last Name"
+msgstr "성"
+
+#: admin/partials/templates/settings-design-2.php:2000
+#: admin/partials/templates/settings-design-6.php:1203
+msgid "Last Name Label"
+msgstr "성 라벨"
+
+#: admin/partials/templates/settings-design-2.php:2016
+#: admin/partials/templates/settings-design-6.php:1219
+msgid "Phone Label"
+msgstr "전화 레이블"
+
+#: admin/partials/templates/settings-design-2.php:2032
+#: admin/partials/templates/settings-design-6.php:1235
+msgid "Email Label"
+msgstr "이메일 레이블"
+
+#: admin/partials/templates/settings-design-2.php:2094
+#: admin/partials/templates/settings-design-2.php:2334
+#: admin/partials/templates/settings-design-6.php:1299
+#: admin/partials/templates/settings-design-6.php:1512
+#: public/partials/include/customer-book.php:68
+#: public/partials/include/customer-payment.php:53
+msgid "Jhon Doe"
+msgstr "Jhon Doe"
+
+#: admin/partials/templates/settings-design-2.php:2138
+#: admin/partials/templates/settings-design-2.php:2378
+msgid "ADD"
+msgstr "추가"
+
+#: admin/partials/templates/settings-design-2.php:2141
+#: admin/partials/templates/settings-design-2.php:2381
+#: admin/partials/templates/settings-design-6.php:1333
+#: admin/partials/templates/settings-design-6.php:1546
+#: public/partials/include/customer-book.php:115
+#: public/partials/include/customer-payment.php:100
+msgid "SubTotal"
+msgstr "서브 토탈"
+
+#: admin/partials/templates/settings-design-2.php:2163
+#: admin/partials/templates/settings-design-2.php:2403
+#: admin/partials/templates/settings-design-6.php:1355
+#: admin/partials/templates/settings-design-6.php:1568
+msgid "VAT(TAX)"
+msgstr "부가가치세 (세금)"
+
+#: admin/partials/templates/settings-design-2.php:2197
+#: admin/partials/templates/settings-design-6.php:1389
+#: public/partials/include/customer-book.php:150
+msgid "Confirm Book"
+msgstr "책을 확인하십시오"
+
+#: admin/partials/templates/settings-design-2.php:2216
+#: admin/partials/templates/settings-design-6.php:1408
+msgid "Customer Payment"
+msgstr "고객 지불"
+
+#: admin/partials/templates/settings-design-2.php:2231
+#: admin/partials/templates/settings-design-6.php:1423
+msgid "Payment Required"
+msgstr "지불이 필요합니다"
+
+#: admin/partials/templates/settings-design-2.php:2239
+#: admin/partials/templates/settings-design-6.php:1431
+msgid "Payment Heading"
+msgstr "지불 제목"
+
+#: admin/partials/templates/settings-design-2.php:2248
+#: admin/partials/templates/settings-design-6.php:1440
+msgid "Pay On Visit Text"
+msgstr "방문 텍스트를 지불하십시오"
+
+#: admin/partials/templates/settings-design-2.php:2269
+#: admin/partials/templates/settings-design-6.php:1163
+#: admin/partials/templates/settings-design-6.php:1461
+msgid "Cart Details"
+msgstr "카트 세부 사항"
+
+#: admin/partials/templates/settings-design-2.php:2306
+msgid "payPal"
+msgstr "PayPal"
+
+#: admin/partials/templates/settings-design-2.php:2434
+#: admin/partials/templates/settings-design-6.php:1599
+#: public/partials/include/customer-payment.php:133
+msgid "Confirm Payment"
+msgstr "지불 확인"
+
+#: admin/partials/templates/settings-design-2.php:2453
+#: admin/partials/templates/settings-design-6.php:1618
+msgid "Last Step"
+msgstr "마지막 단계"
+
+#: admin/partials/templates/settings-design-2.php:2461
+#: admin/partials/templates/settings-design-6.php:1626
+msgid "Show Cart"
+msgstr "쇼 카트 쇼"
+
+#: admin/partials/templates/settings-design-2.php:2469
+#: admin/partials/templates/settings-design-6.php:1634
+msgid "Thank you Text"
+msgstr "감사합니다"
+
+#: admin/partials/templates/settings-design-2.php:2477
+#: admin/partials/templates/settings-design-6.php:1642
+msgid "Booking Confirm Text"
+msgstr "예약 텍스트 확인"
+
+#: admin/partials/templates/settings-design-2.php:2507
+#: admin/partials/templates/settings-design-6.php:1672
+#: public/partials/include/customer-thankyou.php:19
+msgid "Add to Google Calendar"
+msgstr "Google 캘린더에 추가하십시오"
+
+#: admin/partials/templates/settings-design-2.php:2508
+#: admin/partials/templates/settings-design-6.php:1673
+#: public/partials/include/customer-thankyou.php:20
+msgid "Add to Outlook Calendar"
+msgstr "Outlook Calendar에 추가하십시오"
+
+#: admin/partials/templates/settings-design-2.php:2509
+#: admin/partials/templates/settings-design-6.php:1674
+#: public/partials/include/customer-thankyou.php:21
+msgid "Add to Yahoo Calendar"
+msgstr "Yahoo Calendar에 추가하십시오"
+
+#: admin/partials/templates/settings-design-2.php:2510
+#: admin/partials/templates/settings-design-6.php:1675
+#: public/partials/include/customer-thankyou.php:22
+msgid "Add to iCal"
+msgstr "ical에 추가하십시오"
+
+#: admin/partials/templates/settings-design-6.php:14
+msgid "Edit Template 6"
+msgstr "템플릿 편집 6"
+
+#: admin/partials/templates/settings-design-6.php:894
+msgid "Show Business Logo"
+msgstr "비즈니스 로고 표시"
+
+#: admin/partials/templates/settings-design-6.php:902
+msgid "Show Business Description"
+msgstr "비즈니스 설명 표시"
+
+#: admin/partials/templates/settings-design-6.php:910
+msgid "Show Business Name"
+msgstr "비즈니스 이름 표시"
+
+#: admin/partials/templates/settings-design-6.php:918
+msgid "Show Business Phone Number"
+msgstr "비즈니스 전화 번호 표시"
+
+#: admin/partials/templates/settings-design-6.php:926
+msgid "Show Business Email"
+msgstr "비즈니스 이메일 표시"
+
+#: public/partials/bookingor-design-1.php:45
+msgid "Must Select a Location"
+msgstr "위치를 선택해야합니다"
+
+#: public/partials/bookingor-design-2.php:299
+#: public/partials/bookingor-design-3.php:414
+#: public/partials/bookingor-design-4.php:370
+#: public/partials/bookingor-design-6.php:185
+msgid "Pick Time"
+msgstr "시간을 선택하십시오"
+
+#: public/partials/bookingor-design-3.php:95
+msgid "Done"
+msgstr "완료"
+
+#: public/partials/bookingor-design-3.php:164
+msgid "Apply"
+msgstr "적용하십시오"
+
+#: public/partials/bookingor-design-3.php:186
+msgid "Try Another. Services Not Found"
+msgstr "다른 시도. "
+
+#: public/partials/bookingor-design-3.php:240
+#: public/partials/bookingor-design-3.php:303
+#: public/partials/bookingor-design-3.php:387
+msgid "Continue"
+msgstr "계속하십시오"
+
+#: public/partials/bookingor-design-3.php:300
+#: public/partials/bookingor-design-3.php:384
+#: public/partials/bookingor-design-3.php:426
+msgid "Back"
+msgstr "뒤로"
+
+#: public/partials/bookingor-design-3.php:317
+#: public/partials/bookingor-design-4.php:270
+msgid "Search"
+msgstr "검색"
+
+#: public/partials/bookingor-design-4.php:205
+msgid "Please Select a"
+msgstr "a"
+
+#: public/partials/bookingor-design-5.php:71
+#: public/partials/bookingor-design-5.php:86
+#: public/partials/bookingor-design-5.php:106
+#: public/partials/bookingor-design-5.php:119
+#: public/partials/bookingor-design-5.php:127
+msgid "Must Select"
+msgstr "선택해야합니다"
+
+#: public/partials/include/customer-book.php:67
+#: public/partials/include/customer-payment.php:52
+msgid "Employee:"
+msgstr "직원 :"
+
+#: public/partials/include/customer-book.php:73
+#: public/partials/include/customer-payment.php:58
+msgid "Location:"
+msgstr "위치 :"
+
+#: public/partials/include/customer-book.php:82
+#: public/partials/include/customer-payment.php:67
+msgid "Time:"
+msgstr "시간 :"
+
+#: public/partials/include/customer-book.php:88
+#: public/partials/include/customer-payment.php:74
+msgid "Service:"
+msgstr "서비스 :"
+
+#: public/partials/include/customer-book.php:102
+#: public/partials/include/customer-payment.php:88
+msgid "Extra:"
+msgstr "추가 :"
+
+#: public/partials/include/customer-payment.php:19
+msgid "Pay On visit"
+msgstr "방문에 대한 지불"
+
+#: public/partials/service/service-only.php:61
+msgid "No Services Try another"
+msgstr "다른 서비스는 다른 서비스를 시도하지 않습니다"
+
+#. Plugin Name of the plugin/theme
+msgid ""
+"Booking System for Appointment Calendar, Meeting Scheduler and WooCommerce "
+"Bookings - Bookingor"
+msgstr "약속 캘린더, 회의 스케줄러 및 WooCommerce 예약 예약 시스템 - 예약자"
+
+#. Description of the plugin/theme
+msgid ""
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
+msgstr "예약자는 올인원 약속 및 예약 관리 시스템입니다. "
+
+#. Author of the plugin/theme
+msgid "Bookingor.com"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://bookingor.com"
+msgstr "https : //bookingor.com"

@@ -1,29 +1,31 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Bookingor\n"
-"POT-Creation-Date: 2025-08-15 02:59+0500\n"
-"PO-Revision-Date: 2025-08-15 03:01+0500\n"
+"POT-Creation-Date: 2025-08-31 14:32+0500\n"
+"PO-Revision-Date: 2025-08-31 14:32+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
-"X-Generator: Poedit 3.6\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
+"n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: bookingor.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: admin/include/booking/booking-control.php:136
-msgid "Booking Status "
-msgstr "حالة الحجز "
+#: admin/partials/booking/booking_view.php:28
+msgid "Booking Status"
+msgstr "حالة الحجز"
 
 #: admin/include/booking/booking-control.php:136
 #, fuzzy
@@ -33,7 +35,7 @@ msgstr "تحديث"
 
 #: admin/include/booking/booking-control.php:180
 msgid "Error occurred while saving record"
-msgstr ""
+msgstr "Error occurred while saving record"
 
 #: admin/partials/booking/booking_view.php:9
 msgid "Booking"
@@ -85,10 +87,6 @@ msgstr "المدة"
 #: admin/partials/settings/bp_settings.php:151
 msgid "Payment"
 msgstr "الدفع"
-
-#: admin/partials/booking/booking_view.php:28
-msgid "Booking Status"
-msgstr "حالة الحجز"
 
 #: admin/partials/booking/booking_view.php:88
 #: admin/partials/payment/payment_view.php:119
@@ -161,8 +159,7 @@ msgstr "أدخل عنوان URL الخاص بإضافة موقع الويب"
 #: admin/partials/customer/customer_view.php:91
 #: admin/partials/settings/bp_settings.php:231
 #: admin/partials/staff/staff_create.php:71
-#: admin/partials/staff/staff_edit.php:82
-#: admin/partials/staff/staff_view.php:28
+#: admin/partials/staff/staff_edit.php:82 admin/partials/staff/staff_view.php:28
 #: admin/partials/templates/settings-design-2.php:2024
 #: admin/partials/templates/settings-design-6.php:1227
 #: public/partials/include/customer-book.php:27
@@ -174,8 +171,7 @@ msgstr "البريد الإلكتروني"
 #: admin/partials/customer/customer_view.php:95
 #: admin/partials/location/location_view.php:25
 #: admin/partials/staff/staff_create.php:63
-#: admin/partials/staff/staff_edit.php:74
-#: admin/partials/staff/staff_view.php:29
+#: admin/partials/staff/staff_edit.php:74 admin/partials/staff/staff_view.php:29
 #: admin/partials/templates/settings-design-2.php:2008
 #: admin/partials/templates/settings-design-6.php:1211
 #: public/partials/include/customer-book.php:42
@@ -332,6 +328,7 @@ msgid "Save Category"
 msgstr "حفظ الفئة"
 
 #: admin/partials/category/category_edit.php:10
+#: admin/partials/category/category_edit.php:53
 msgid "Update Category"
 msgstr "تحديث الفئة"
 
@@ -341,12 +338,9 @@ msgstr "تحديث تفاصيل الفئة والمعلومات."
 
 #: admin/partials/category/category_edit.php:32
 #: admin/partials/category/category_view.php:30
+#: admin/partials/services/service_view.php:28
 msgid "Category Name"
 msgstr "اسم الفئة"
-
-#: admin/partials/category/category_edit.php:53
-msgid "update Category"
-msgstr "تحديث الفئة"
 
 #: admin/partials/category/category_view.php:9
 #: admin/partials/notification/notification.php:133
@@ -399,7 +393,8 @@ msgid "Remove"
 msgstr "إزالة"
 
 #: admin/partials/customer/customer_view.php:26
-msgid "total Bookings"
+#: admin/partials/dashboard/dashboard_view.php:24
+msgid "Total Bookings"
 msgstr "إجمالي الحجوزات"
 
 #: admin/partials/customer/customer_view.php:27
@@ -435,10 +430,6 @@ msgstr "الاسم الأخير:"
 #: admin/partials/dashboard/dashboard_view.php:6
 msgid "Dashboard"
 msgstr "لوحة المعلومات"
-
-#: admin/partials/dashboard/dashboard_view.php:24
-msgid "Total Bookings"
-msgstr "إجمالي الحجوزات"
 
 #: admin/partials/dashboard/dashboard_view.php:42
 msgid "Revenue"
@@ -584,10 +575,8 @@ msgid "Services"
 msgstr "الخدمات"
 
 #: admin/partials/notification/notification.php:156
-#, fuzzy
-#| msgid "Currency Symbol"
 msgid "[#currency_symbol]"
-msgstr "رمز العملة"
+msgstr "[#currency_symbol]"
 
 #: admin/partials/notification/notification.php:157
 msgid "[#service_name]"
@@ -627,7 +616,7 @@ msgstr "[#extra_name]"
 #: admin/partials/settings/bp_settings.php:625
 #: admin/partials/settings/bp_settings.php:837
 msgid "[#extra_cost]"
-msgstr "[#ext ra_cost]"
+msgstr "[#extra_cost]"
 
 #: admin/partials/notification/notification.php:178
 #: admin/partials/settings/bp_settings.php:626
@@ -740,34 +729,24 @@ msgid "[#book_paid_amount]"
 msgstr "[#book_paid_amount]"
 
 #: admin/partials/notification/notification.php:263
-#, fuzzy
-#| msgid "Business Name"
 msgid "Business"
-msgstr "اسم العمل"
+msgstr "تجارت"
 
 #: admin/partials/notification/notification.php:269
-#, fuzzy
-#| msgid "[#service_name]"
 msgid "[#business_name]"
-msgstr "[#service_name]"
+msgstr "[#business_name]"
 
 #: admin/partials/notification/notification.php:270
-#, fuzzy
-#| msgid "[#customer_email]"
 msgid "[#business_email]"
-msgstr "[#customer_email]"
+msgstr "[#business_email]"
 
 #: admin/partials/notification/notification.php:271
-#, fuzzy
-#| msgid "[#customer_phone]"
 msgid "[#business_phone]"
-msgstr "[#customer_phone]"
+msgstr "[#business_phone]"
 
 #: admin/partials/notification/notification.php:272
-#, fuzzy
-#| msgid "Business Website"
 msgid "[#business_website]"
-msgstr "موقع الويب الخاص بالعمل"
+msgstr "[#business_website]"
 
 #: admin/partials/payment/payment_view.php:26
 msgid "Payment Date"
@@ -884,7 +863,9 @@ msgstr "تحديد الفئة"
 
 #: admin/partials/services/service_create.php:86
 #: admin/partials/services/service_edit.php:93
-msgid " Price & Duration"
+#, fuzzy
+#| msgid " Price & Duration"
+msgid "Price & Duration"
 msgstr "السعر والمدة"
 
 #: admin/partials/services/service_create.php:91
@@ -970,6 +951,8 @@ msgid ""
 "Fixed Cost of your service that you are offering.if you want to change the "
 "currency or symbol goto settings or link on blow"
 msgstr ""
+"هزینه ثابت خدماتی که ارائه می‌دهید. اگر می‌خواهید ارز یا نماد را تغییر دهید به "
+"تنظیمات یا لینک زیر بروید."
 
 #: admin/partials/services/service_create.php:210
 #: admin/partials/services/service_edit.php:196
@@ -984,7 +967,7 @@ msgstr "ضريبة الخدمة"
 #: admin/partials/services/service_create.php:241
 #: admin/partials/services/service_edit.php:224
 msgid "Add taxes to your service By default tax is off"
-msgstr "\\"
+msgstr "مالیات را به خدمات خود اضافه کنید. به طور پیش فرض مالیات غیر فعال است."
 
 #: admin/partials/services/service_create.php:248
 msgid "Set Service Capacity Limit"
@@ -1048,6 +1031,8 @@ msgid ""
 "Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
 "customer can book max 2 slots"
 msgstr ""
+"ظرفیت گروه براساس زمان‌های مشخص شده در روز، مثلاً: ظرفیت را در ساعت ۱۲:۰۰ بعد از "
+"ظهر بر روی ۲ تنظیم کنید، مشتری می‌تواند حداکثر ۲ زمان مشخص کند."
 
 #: admin/partials/services/service_create.php:300
 #: admin/partials/services/service_edit.php:281
@@ -1055,7 +1040,8 @@ msgid "Total Service Duration"
 msgstr "إجمالي مدة الخدمة"
 
 #: admin/partials/services/service_create.php:326
-msgid " Add time in minutes or hours"
+#: admin/partials/services/service_edit.php:323
+msgid "Add time in minutes or hours"
 msgstr "إضافة الوقت بالدقائق أو الساعات"
 
 #: admin/partials/services/service_create.php:333
@@ -1096,8 +1082,7 @@ msgstr "وقت التخزين المؤقت"
 
 #: admin/partials/services/service_create.php:409
 #: admin/partials/services/service_edit.php:384
-msgid ""
-"Service Duration time period between the start Service and the finished."
+msgid "Service Duration time period between the start Service and the finished."
 msgstr "مدة الخدمة الفترة الزمنية بين بدء الخدمة وانتهائها."
 
 #: admin/partials/services/service_create.php:414
@@ -1130,7 +1115,9 @@ msgstr "إعدادات الخدمة المتقدمة"
 
 #: admin/partials/services/service_create.php:490
 #: admin/partials/services/service_edit.php:443
-msgid "wooCommerce Product Name "
+#, fuzzy
+#| msgid "wooCommerce Product Name "
+msgid "WooCommerce Product Name"
 msgstr "اسم منتج WooCommerce"
 
 #: admin/partials/services/service_create.php:491
@@ -1186,10 +1173,6 @@ msgstr "الحد الأدنى للمساحة"
 msgid "Maximum Space"
 msgstr "الحد الأقصى للمساحة"
 
-#: admin/partials/services/service_edit.php:323
-msgid "Add time in minutes or hours"
-msgstr "إضافة الوقت بالدقائق أو الساعات"
-
 #: admin/partials/services/service_edit.php:479
 msgid "Cancel Booking"
 msgstr "إلغاء الحجز"
@@ -1201,10 +1184,6 @@ msgstr "تعيين الوقت الذي يمكن للعميل إلغاء الحج
 #: admin/partials/services/service_view.php:27
 msgid "Services Name"
 msgstr "اسم الخدمات"
-
-#: admin/partials/services/service_view.php:28
-msgid "category Name"
-msgstr "اسم الفئة"
 
 #: admin/partials/services/service_view.php:29
 #: admin/partials/templates/settings-design-2.php:370
@@ -1266,10 +1245,8 @@ msgid "Convert Duration (eg. Minutes to Hours)"
 msgstr "تعيين المدة بالدقائق أو الساعات أو يوميًا أو أسبوعيًا"
 
 #: admin/partials/settings/bp_settings.php:106
-#, fuzzy
-#| msgid "Total Service Duration"
 msgid "Do not Convert Duration"
-msgstr "إجمالي مدة الخدمة"
+msgstr "مدت را تبدیل نکنید"
 
 #: admin/partials/settings/bp_settings.php:113
 msgid "Date Format"
@@ -1277,11 +1254,11 @@ msgstr "تنسيق التاريخ"
 
 #: admin/partials/settings/bp_settings.php:124
 msgid "Mon, Date, Year (short Dae)"
-msgstr "\\"
+msgstr "Mon, Date, Year (short Dae)"
 
 #: admin/partials/settings/bp_settings.php:125
 msgid "Week Month Date, Year (Long Date)"
-msgstr "\\"
+msgstr "Week Month Date, Year (Long Date)"
 
 #: admin/partials/settings/bp_settings.php:132
 msgid "Time Format"
@@ -1353,7 +1330,9 @@ msgid "Google Maps"
 msgstr "خرائط Google"
 
 #: admin/partials/settings/bp_settings.php:312
-msgid "woocommerce"
+#, fuzzy
+#| msgid "woocommerce"
+msgid "WooCommerce"
 msgstr "woocommerce"
 
 #: admin/partials/settings/bp_settings.php:323
@@ -1425,7 +1404,7 @@ msgstr "معرف العميل"
 
 #: admin/partials/settings/bp_settings.php:494
 msgid "Client Secret Key"
-msgstr "مفتاح العميل السري"
+msgstr "Client Secret Key"
 
 #: admin/partials/settings/bp_settings.php:502
 msgid "Redirect URI"
@@ -1518,10 +1497,12 @@ msgstr "واجهة برمجة تطبيقات خرائط Google"
 
 #: admin/partials/settings/bp_settings.php:728
 msgid "API Key"
-msgstr "مفتاح واجهة برمجة التطبيقات"
+msgstr "API Key"
 
 #: admin/partials/settings/bp_settings.php:745
-msgid "woocommerce Payment"
+#, fuzzy
+#| msgid "woocommerce Payment"
+msgid "WooCommerce Payment"
 msgstr "الدفع في woocommerce"
 
 #: admin/partials/settings/bp_settings.php:759
@@ -1625,10 +1606,8 @@ msgid "Assign Service"
 msgstr "تعيين الخدمة"
 
 #: admin/partials/staff/staff_create.php:115
-#, fuzzy
-#| msgid "Wordpress Login:"
 msgid "WordPress Login:"
-msgstr "ووردبريس تسجيل الدخول:"
+msgstr "WordPress Login:"
 
 #: admin/partials/staff/staff_create.php:134
 #: admin/partials/staff/staff_edit.php:141
@@ -1699,12 +1678,12 @@ msgstr "قوالب التصميم"
 
 #: admin/partials/templates/design-templates.php:18
 msgid "Template 1"
-msgstr "القالب 1"
+msgstr "Template 1"
 
 #: admin/partials/templates/design-templates.php:19
 msgid ""
-" This Template has a Location, Services and Staff booking a landing page, "
-"you can turn off location or staff base on your needs"
+"This Template has a Location, Services and Staff booking a landing page, you "
+"can turn off location or staff base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:20
@@ -1723,14 +1702,12 @@ msgid "Customize"
 msgstr "العميل"
 
 #: admin/partials/templates/design-templates.php:29
-#, fuzzy
-#| msgid "Template 1"
 msgid "Template 2"
-msgstr "القالب 1"
+msgstr "Template 2"
 
 #: admin/partials/templates/design-templates.php:30
 msgid ""
-" This Template has category services and location on a landing page. You can "
+"This Template has category services and location on a landing page. You can "
 "turn off category or location base on your needs."
 msgstr ""
 
@@ -1739,15 +1716,13 @@ msgid "[BOOKINGOR_DESIGN_2]"
 msgstr "[BOOKINGOR_DESIGN_2]"
 
 #: admin/partials/templates/design-templates.php:43
-#, fuzzy
-#| msgid "Template 1"
 msgid "Template 3"
-msgstr "القالب 1"
+msgstr "Template 3"
 
 #: admin/partials/templates/design-templates.php:44
 msgid ""
-" This Template has a step by step booking allow to make booking in process "
-"way. you can turn off any step base on your needs"
+"This Template has a step by step booking allow to make booking in process way. "
+"you can turn off any step base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:45
@@ -1755,15 +1730,13 @@ msgid "[BOOKINGOR_DESIGN_3]"
 msgstr "[BOOKINGOR_DESIGN_3]"
 
 #: admin/partials/templates/design-templates.php:54
-#, fuzzy
-#| msgid "Template 1"
 msgid "Template 4"
-msgstr "القالب 1"
+msgstr "Template 4"
 
 #: admin/partials/templates/design-templates.php:55
 msgid ""
-"This Template has a a progress bar with step by step booking. you can turn "
-"off any step base on your needs"
+"This Template has a a progress bar with step by step booking. you can turn off "
+"any step base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:56
@@ -1771,16 +1744,14 @@ msgid "[BOOKINGOR_DESIGN_4]"
 msgstr "[BOOKINGOR_DESIGN_4]"
 
 #: admin/partials/templates/design-templates.php:65
-#, fuzzy
-#| msgid "Template 1"
 msgid "Template 5"
-msgstr "القالب 1"
+msgstr "Template 5"
 
 #: admin/partials/templates/design-templates.php:66
 msgid ""
-"This Template has unique slider calendar with select option. if you don't "
-"have any images of services or category it best way to use it. you can turn "
-"off any step base on your needs"
+"This Template has unique slider calendar with select option. if you don't have "
+"any images of services or category it best way to use it. you can turn off any "
+"step base on your needs"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:67
@@ -1788,15 +1759,13 @@ msgid "[BOOKINGOR_DESIGN_5]"
 msgstr "[BOOKINGOR_DESIGN_5]"
 
 #: admin/partials/templates/design-templates.php:76
-#, fuzzy
-#| msgid "Template 1"
 msgid "Template 6"
-msgstr "القالب 1"
+msgstr "Template 6"
 
 #: admin/partials/templates/design-templates.php:77
 msgid ""
-"This Template has a single service  booking form with location. if you want "
-"to show only one services then youse services or category ID"
+"This Template has a single service  booking form with location. if you want to "
+"show only one services then youse services or category ID"
 msgstr ""
 
 #: admin/partials/templates/design-templates.php:78
@@ -1804,10 +1773,8 @@ msgid "[BOOKINGOR_DESIGN_6]"
 msgstr "[BOOKINGOR_DESIGN_6]"
 
 #: admin/partials/templates/settings-design-2.php:15
-#, fuzzy
-#| msgid "Template 1"
 msgid "Edit Template 2"
-msgstr "القالب 1"
+msgstr "Edit Template 2"
 
 #: admin/partials/templates/settings-design-2.php:36
 #: admin/partials/templates/settings-design-6.php:35
@@ -1817,19 +1784,17 @@ msgstr ""
 #: admin/partials/templates/settings-design-2.php:41
 #: admin/partials/templates/settings-design-6.php:40
 msgid "Sidebar Background Color"
-msgstr "لون خلفية الشريط الجانبي"
+msgstr "Sidebar Background Color"
 
 #: admin/partials/templates/settings-design-2.php:55
 #: admin/partials/templates/settings-design-6.php:54
 msgid "Sidebar Text Color"
-msgstr "لون نص الشريط الجانبي"
+msgstr "Sidebar Text Color"
 
 #: admin/partials/templates/settings-design-2.php:68
 #: admin/partials/templates/settings-design-6.php:67
-#, fuzzy
-#| msgid "Sidebar Text Color"
 msgid "Service List Text Color"
-msgstr "لون نص الشريط الجانبي"
+msgstr "Service List Text Color"
 
 #: admin/partials/templates/settings-design-2.php:81
 #: admin/partials/templates/settings-design-6.php:80
@@ -1963,14 +1928,12 @@ msgstr ""
 #: admin/partials/templates/settings-design-6.php:160
 #: admin/partials/templates/settings-design-6.php:228
 msgid "px"
-msgstr ""
+msgstr "px"
 
 #: admin/partials/templates/settings-design-2.php:167
 #: admin/partials/templates/settings-design-6.php:166
-#, fuzzy
-#| msgid "Sidebar Background Color"
 msgid "Background Border"
-msgstr "لون خلفية الشريط الجانبي"
+msgstr "Background Border"
 
 #: admin/partials/templates/settings-design-2.php:179
 #: admin/partials/templates/settings-design-6.php:178
@@ -1979,10 +1942,8 @@ msgstr ""
 
 #: admin/partials/templates/settings-design-2.php:183
 #: admin/partials/templates/settings-design-6.php:182
-#, fuzzy
-#| msgid "Back Button Text Color:"
 msgid "Book Button Text:"
-msgstr "لون نص زر الرجوع:"
+msgstr "Book Button Text:"
 
 #: admin/partials/templates/settings-design-2.php:193
 #: admin/partials/templates/settings-design-6.php:192
@@ -1993,10 +1954,8 @@ msgstr "خلفية زر الرجوع:"
 
 #: admin/partials/templates/settings-design-2.php:203
 #: admin/partials/templates/settings-design-6.php:202
-#, fuzzy
-#| msgid "Back Button Text Color:"
 msgid "Book Button Text Color:"
-msgstr "لون نص زر الرجوع:"
+msgstr "Book Button Text Color:"
 
 #: admin/partials/templates/settings-design-2.php:213
 #: admin/partials/templates/settings-design-6.php:212
@@ -2010,10 +1969,8 @@ msgstr "نصف قطر حدود الزر"
 
 #: admin/partials/templates/settings-design-2.php:235
 #: admin/partials/templates/settings-design-6.php:234
-#, fuzzy
-#| msgid "Back Button Text Color:"
 msgid "Back Button Text:"
-msgstr "لون نص زر الرجوع:"
+msgstr "Back Button Text:"
 
 #: admin/partials/templates/settings-design-2.php:245
 #: admin/partials/templates/settings-design-6.php:244
@@ -2032,8 +1989,8 @@ msgstr "لون نص زر الرجوع:"
 #: admin/partials/templates/settings-design-2.php:1250
 #: public/partials/bookingor-design-2.php:27
 #: public/partials/bookingor-design-3.php:255
-msgid "Must Select a "
-msgstr "يجب تحديد"
+msgid "Must Select a"
+msgstr "Must Select a"
 
 #: admin/partials/templates/settings-design-2.php:375
 #: admin/partials/templates/settings-design-2.php:946
@@ -2083,10 +2040,13 @@ msgstr "تطبيق"
 #: public/partials/bookingor-design-2.php:155
 #: public/partials/bookingor-design-3.php:185
 #: public/partials/bookingor-design-4.php:27
+#: public/partials/bookingor-design-4.php:120
 #: public/partials/bookingor-design-6.php:104
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:83
 #: public/partials/service/bookingor-woocommerce-service.php:79
-msgid "Select a "
+#, fuzzy
+#| msgid "Select a "
+msgid "Select a"
 msgstr "حدد"
 
 #: admin/partials/templates/settings-design-2.php:406
@@ -2102,15 +2062,21 @@ msgstr "حدد"
 #: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
-msgid "No "
+#, fuzzy
+#| msgid "No "
+msgid "No"
 msgstr "لا"
 
 #: admin/partials/templates/settings-design-2.php:406
 #: admin/partials/templates/settings-design-2.php:977
 #: admin/partials/templates/settings-design-2.php:1375
+#: admin/partials/templates/settings-design-6.php:341
+#: admin/partials/templates/settings-design-6.php:712
+#: admin/partials/templates/settings-design-6.php:1011
 #: public/partials/bookingor-design-1.php:155
 #: public/partials/bookingor-design-2.php:156
 #: public/partials/bookingor-design-4.php:121
+#: public/partials/bookingor-design-6.php:105
 #: public/partials/service/bookingor-woocommerce-service-design-6.php:84
 #: public/partials/service/bookingor-woocommerce-service.php:80
 msgid "Try another"
@@ -2180,10 +2146,8 @@ msgstr "إظهار صور/أيقونات الخدمة"
 
 #: admin/partials/templates/settings-design-2.php:818
 #: admin/partials/templates/settings-design-6.php:582
-#, fuzzy
-#| msgid "[#location_address]"
 msgid "location Address"
-msgstr "[#location_address]"
+msgstr ""
 
 #: admin/partials/templates/settings-design-2.php:826
 #: admin/partials/templates/settings-design-6.php:590
@@ -2206,7 +2170,9 @@ msgstr "ملصق إضافي"
 #: public/partials/bookingor-design-5.php:80
 #: public/partials/bookingor-design-5.php:94
 #: public/partials/bookingor-design-5.php:114
-msgid "Select "
+#, fuzzy
+#| msgid "Select "
+msgid "Select"
 msgstr "حدد"
 
 #: admin/partials/templates/settings-design-2.php:1621
@@ -2239,10 +2205,8 @@ msgstr "مطلوب الوقت"
 
 #: admin/partials/templates/settings-design-2.php:1744
 #: admin/partials/templates/settings-design-6.php:867
-#, fuzzy
-#| msgid "Date Time Label"
 msgid "Time Label"
-msgstr "ملصق التاريخ والوقت"
+msgstr "لیبل زمانی"
 
 #: admin/partials/templates/settings-design-2.php:1758
 #, fuzzy
@@ -2343,10 +2307,8 @@ msgstr "رقم الهاتف"
 
 #: admin/partials/templates/settings-design-2.php:2032
 #: admin/partials/templates/settings-design-6.php:1235
-#, fuzzy
-#| msgid "Email Name"
 msgid "Email Label"
-msgstr "اسم البريد الإلكتروني"
+msgstr "لیبل ایمیل"
 
 #: admin/partials/templates/settings-design-2.php:2094
 #: admin/partials/templates/settings-design-2.php:2334
@@ -2391,10 +2353,8 @@ msgstr "سداد العميل"
 
 #: admin/partials/templates/settings-design-2.php:2231
 #: admin/partials/templates/settings-design-6.php:1423
-#, fuzzy
-#| msgid "Customer Payment Required"
 msgid "Payment Required"
-msgstr "مطلوب سداد العميل"
+msgstr "پرداخت لازم است"
 
 #: admin/partials/templates/settings-design-2.php:2239
 #: admin/partials/templates/settings-design-6.php:1431
@@ -2417,10 +2377,8 @@ msgid "Cart Details"
 msgstr "التفاصيل الأساسية"
 
 #: admin/partials/templates/settings-design-2.php:2306
-#, fuzzy
-#| msgid "PayPal"
 msgid "payPal"
-msgstr "PayPal"
+msgstr "payPal"
 
 #: admin/partials/templates/settings-design-2.php:2434
 #: admin/partials/templates/settings-design-6.php:1599
@@ -2441,7 +2399,7 @@ msgstr "الاسم الأخير"
 #: admin/partials/templates/settings-design-6.php:1626
 #, fuzzy
 #| msgid "Cart"
-msgid "show Cart"
+msgid "Show Cart"
 msgstr "عربة التسوق"
 
 #: admin/partials/templates/settings-design-2.php:2469
@@ -2489,27 +2447,16 @@ msgid "Add to iCal"
 msgstr "إضافة إلى تقويم Google"
 
 #: admin/partials/templates/settings-design-6.php:14
-#, fuzzy
-#| msgid "Template 1"
 msgid "Edit Template 6"
-msgstr "القالب 1"
-
-#: admin/partials/templates/settings-design-6.php:341
-#: admin/partials/templates/settings-design-6.php:712
-#: admin/partials/templates/settings-design-6.php:1011
-#: public/partials/bookingor-design-6.php:105
-msgid " Try another"
-msgstr "جرب آخر"
+msgstr "Edit Template 6"
 
 #: admin/partials/templates/settings-design-6.php:894
 msgid "Show Business Logo"
 msgstr "إظهار شعار الشركة"
 
 #: admin/partials/templates/settings-design-6.php:902
-#, fuzzy
-#| msgid "Business Description"
 msgid "Show Business Description"
-msgstr "وصف العمل"
+msgstr "شرح کسب و کار نمایش"
 
 #: admin/partials/templates/settings-design-6.php:910
 msgid "Show Business Name"
@@ -2560,24 +2507,22 @@ msgstr "رجوع"
 
 #: public/partials/bookingor-design-3.php:317
 #: public/partials/bookingor-design-4.php:270
-msgid "Search "
+#, fuzzy
+#| msgid "Search "
+msgid "Search"
 msgstr "بحث"
 
-#: public/partials/bookingor-design-4.php:120
-msgid " Select a "
-msgstr "تحديد"
-
 #: public/partials/bookingor-design-4.php:205
-msgid "Please Select a "
-msgstr "يرجى تحديد"
+msgid "Please Select a"
+msgstr "لطفاً یک گزینه را انتخاب کنید"
 
 #: public/partials/bookingor-design-5.php:71
 #: public/partials/bookingor-design-5.php:86
 #: public/partials/bookingor-design-5.php:106
 #: public/partials/bookingor-design-5.php:119
 #: public/partials/bookingor-design-5.php:127
-msgid "Must Select "
-msgstr "يجب تحديد"
+msgid "Must Select"
+msgstr "Must Select"
 
 #: public/partials/include/customer-book.php:67
 #: public/partials/include/customer-payment.php:52
@@ -2621,7 +2566,7 @@ msgstr ""
 #. Description of the plugin/theme
 msgid ""
 "Bookingor is an all-in-one appointment and booking management system. "
-"Streamline scheduling processes for  any business or individuals. Bookingor "
+"Streamline scheduling processes for any business or individuals. Bookingor "
 "helps you efficiently handle bookings, save time, and enhance the customer "
 "experience."
 msgstr ""
@@ -2635,6 +2580,27 @@ msgstr "الحجز"
 #. Author URI of the plugin/theme
 msgid "https://bookingor.com"
 msgstr "https://bookingor.com"
+
+#~ msgid "update Category"
+#~ msgstr "تحديث الفئة"
+
+#~ msgid "total Bookings"
+#~ msgstr "إجمالي الحجوزات"
+
+#~ msgid "category Name"
+#~ msgstr "اسم الفئة"
+
+#~ msgid "Booking Status "
+#~ msgstr "حالة الحجز "
+
+#~ msgid " Add time in minutes or hours"
+#~ msgstr "إضافة الوقت بالدقائق أو الساعات"
+
+#~ msgid " Try another"
+#~ msgstr "جرب آخر"
+
+#~ msgid " Select a "
+#~ msgstr "تحديد"
 
 #~ msgid "UI Design Settings"
 #~ msgstr "إعدادات تصميم واجهة المستخدم"
