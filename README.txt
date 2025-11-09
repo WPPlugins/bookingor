@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 6.8
 Donate link: https://bookingor.com
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -273,7 +273,7 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 * Initial release of Bookingor plugin.
 
 = 1.0.1 =
-* Fix woocommerce issue.
+* Fix WooCommerce issue.
 * Fix css and js issues.
 
 = 1.0.2 =
@@ -297,8 +297,25 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 *  updated plugin files
 
 = 1.0.7 =
-*  woocommerce issue fixed
+*  WooCommerce issue fixed
 *  updated plugin files
+
+= 1.0.8 =
+*  update language support
+*  updated plugin files
+
+= 1.0.9 =
+*  fix calendar
+*  updated plugin files
+
+= 1.0.11 =
+*  WooCommerce thank you page fixed
+*  updated plugin files
+
+= 1.0.11 =
+*  WooCommerce order issue fixed
+*  updated plugin files
+
 
 == Upgrade Notice ==
 

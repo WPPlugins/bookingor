@@ -280,7 +280,7 @@ class BK_NGOR_wooCommercePayment_Service
                                 array(
                                     'customer_get_id' =>  $customer_id,
                                     'service_get_id' => $js['get_service_id'],
-                                    'staff_get_id' => $js['get_staff_id'],
+                                    'staff_get_id' => isset($js['get_staff_id']) ? $js['get_staff_id'] : null,
                                     'category_get_id' => $js['category_id'],
                                     'location_get_id' => '',
                                     'people_count' => $js['selected_max_capacity'],
@@ -289,7 +289,6 @@ class BK_NGOR_wooCommercePayment_Service
                                     'duration_service' =>  $js['service_duration'],
                                     'picked_date' => $value['date'],
                                     'picked_date_end'    => $js['get_time_all'],
-                                    'discount_get_price' =>  '',
                                     'service_get_price' =>  $value['repeat_cost'],
                                     'payment_method' => $customer_payment_design,
                                     'appoint_status' => $default_booking_status
@@ -313,7 +312,7 @@ class BK_NGOR_wooCommercePayment_Service
                         array(
                             'customer_get_id' =>  $customer_id,
                             'service_get_id' => $js['get_service_id'],
-                            'staff_get_id' => $js['get_staff_id'],
+                            'staff_get_id' => isset($js['get_staff_id']) ? $js['get_staff_id'] : null,
                             'category_get_id' => $js['category_id'],
                             'location_get_id' => '',
                             'people_count' => $js['selected_max_capacity'],
@@ -323,7 +322,6 @@ class BK_NGOR_wooCommercePayment_Service
                             'service_get_price' =>  $js['service_price'],
                             'picked_date' => $js['get_full_date'],
                             'picked_date_end'    => $js['get_time_all'],
-                            'discount_get_price' =>  '',
                             'payment_method' => $customer_payment_design,
                             'appoint_status' => $default_booking_status
                         ),
@@ -391,7 +389,7 @@ class BK_NGOR_wooCommercePayment_Service
                                 array(
                                     'customer_get_id' =>  $customer_id,
                                     'service_get_id' => $js['get_service_id'],
-                                    'staff_get_id' => $js['get_staff_id'],
+                                    'staff_get_id' => isset($js['get_staff_id']) ? $js['get_staff_id'] : null,
                                     'category_get_id' => $js['category_id'],
                                     'location_get_id' => '',
                                     'people_count' => $js['selected_max_capacity'],
@@ -400,7 +398,6 @@ class BK_NGOR_wooCommercePayment_Service
                                     'duration_service' =>  $js['service_duration'],
                                     'picked_date' => $value['date'],
                                     'picked_date_end'    => $js['get_time_all'],
-                                    'discount_get_price' =>  '',
                                     'service_get_price' =>  $value['repeatPrice'],
                                     'tax_get_price' => $js['service_tax'],
                                     'payment_method' => $customer_payment_design,
@@ -414,7 +411,7 @@ class BK_NGOR_wooCommercePayment_Service
                             array(
                                 'customer_get_id' =>  $customer_id,
                                 'service_get_id' => $js['get_service_id'],
-                                'staff_get_id' => $js['get_staff_id'],
+                                'staff_get_id' => isset($js['get_staff_id']) ? $js['get_staff_id'] : null,
                                 'location_get_id' => '',
                                 'people_count' => $js['selected_max_capacity'],
                                 'start_time' => Glue_add_on::convert12To24($js['get_start_time']),
@@ -422,7 +419,6 @@ class BK_NGOR_wooCommercePayment_Service
                                 'duration_service' =>  $js['service_duration'],
                                 'picked_date' => $js['get_full_date'],
                                 'picked_date_end'    => $js['get_time_all'],
-                                'discount_get_price' =>  '',
                                 'service_get_price' =>  $js['service_price'],
                                 'tax_get_price' => $js['service_tax'],
                                 'payment_method' => $customer_payment_design,

@@ -84,7 +84,6 @@ class BK_NGOR_service_booking
 								'duration_service' =>  $js['service_duration'],
 								'picked_date' => $value['date'],
 								'picked_date_end' => date('Y-m-d', strtotime($value['date'] . ' ' . Glue_add_on::convert12To24($js['get_start_time']) . ' + ' . $js['service_duration'] . ' minutes')),
-								'discount_get_price' =>  '',
 								'service_get_price' =>  $value['repeat_cost'],
 								'payment_method' => $customer_payment_design,
 								'appoint_status' => $default_booking_status
