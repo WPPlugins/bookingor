@@ -4,6 +4,51 @@ class BK_NGOR_wooCommercePayment_Service
 {
     public static $dp_prefix = "bookingor_";
     public static $data;
+
+
+
+
+    public static function init()
+    {
+
+        add_filter('woocommerce_get_item_data', [__CLASS__,  'display_hello_world'], 10, 2);
+    }
+
+
+
+    public static function display_hello_world($item_data, $bookingData)
+    {
+        $design_final_booking = null;
+
+        // Try to get booking data from WC session first
+        if (function_exists('WC') && WC()->session) {
+            $design_final_booking = WC()->session->get('design_final_booking');
+        } else {
+            // Fallback to PHP session
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                @session_start();
+            }
+            if (isset($_SESSION['design_final_booking'])) {
+                $design_final_booking = $_SESSION['design_final_booking'];
+            }
+        }
+        // Parse booking data if exists
+        $design_final_booking_data = [];
+        if (!empty($design_final_booking)) {
+            if (is_array($design_final_booking)) {
+                $design_final_booking_data = $design_final_booking;
+            } else {
+                $decoded = json_decode($design_final_booking, true);
+                if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                    $design_final_booking_data = $decoded;
+                }
+            }
+        }
+
+        return $item_data;
+    }
+
+
     public static function get_wooCommerce_pages()
     {
         if (get_option("bookingor_settings_woocommcerce_payment_page") === "woocommerce-checkout") {
@@ -87,56 +132,63 @@ class BK_NGOR_wooCommercePayment_Service
     public static function bookingor_wc_checkout_page() {}
     public static function bookingor_wc_cart_page()
     {
-
-
-        // Start session
-        session_start();
-        // Check if WooCommerce is active
-        if (!function_exists('wc_get_cart_url')) {
+        // Ensure WooCommerce is available
+        if (!function_exists('wc_get_cart_url') || !function_exists('WC')) {
             echo wp_json_encode("WooCommerce is not active");
+            wp_die();
         }
 
+        // Ensure cart is loaded in AJAX context
+        if (function_exists('wc_load_cart')) {
+            wc_load_cart();
+        }
 
-        // exit;
         // Get product ID and quantity
         $wc_product_id = isset($_REQUEST['product_id']) ? intval($_REQUEST['product_id']) : 0;
-        $qty = isset($_REQUEST['quantity']) ? intval($_REQUEST['quantity']) : 0;
+        $qty = isset($_REQUEST['quantity']) ? max(1, intval($_REQUEST['quantity'])) : 1;
 
-        // Sanitize and validate data
-        $js = map_deep(wp_unslash($_POST['design_final_booking'] ?? ""), 'sanitize_text_field');
+        // Accept JSON string for design_final_booking and validate
+        $raw = isset($_POST['design_final_booking']) ? wp_unslash($_POST['design_final_booking']) : '';
+        $payload = null;
+        if (is_string($raw) && $raw !== '') {
+            $decoded = json_decode($raw, true);
+            if (json_last_error() === JSON_ERROR_NONE) {
+                $payload = $decoded; // store normalized array in session
+            } else {
+                // If it's not valid JSON, store the raw string (legacy)
+                $payload = $raw;
+            }
+        }
 
-        $_SESSION['design_final_booking'] = $js;
+        // Store in WooCommerce session (preferred)
+        if (WC()->session) {
+            WC()->session->set('design_final_booking', $payload);
+        } else {
+            // Fallback to PHP session only if WC session is unavailable
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                @session_start();
+            }
+            $_SESSION['design_final_booking'] = $payload;
+        }
 
         // Add product to cart
         try {
             WC()->cart->add_to_cart($wc_product_id, $qty);
-        } catch (Exception $e) {
-            echo wp_json_encode("WooCommerce is not active" . $e->getMessage());
-        }
-
-        // Get cart and checkout URLs
-        $cart_url = wc_get_cart_url();
-        $checkout_url = wc_get_checkout_url();
-
-        // Check if options are set
-        if (!get_option("bookingor_settings_woocommcerce_payment_page")) {
-            error_log('Option "bookingor_settings_woocommcerce_payment_page" is not set');
-            return;
+        } catch (\Exception $e) {
+            echo wp_json_encode("Failed to add to cart: " . $e->getMessage());
+            wp_die();
         }
 
         // Redirect to cart or checkout page
-        if (get_option("bookingor_settings_woocommcerce_payment_page") === "woocommerce-cart") {
-            echo wp_json_encode([
-                'redirect_url' => $cart_url,
-            ]);
-        } else {
-            echo wp_json_encode([
-                'redirect_url' => $checkout_url,
-            ]);
-        }
+        $target = get_option("bookingor_settings_woocommcerce_payment_page");
+        $redirect_url = ($target === "woocommerce-cart") ? wc_get_cart_url() : wc_get_checkout_url();
 
-        die();
+        echo wp_json_encode([
+            'redirect_url' => $redirect_url,
+        ]);
+        wp_die();
     }
+
     /**
      * bookingor_wc_created
      *
@@ -148,18 +200,31 @@ class BK_NGOR_wooCommercePayment_Service
      */
     public static function bookingor_wc_created($order_id)
     {
-        session_start();
         $order = wc_get_order($order_id);
-        $order_status = $order->get_status();
-        $billing_address = $order->get_address('billing');
-        $first_name = $billing_address['first_name'];
-        $last_name = $billing_address['last_name'];
-        $email = $order->get_billing_email();
-        $phone = $billing_address['phone'];
-        $js = array_map('sanitize_text_field', wp_unslash($_POST['design_final_booking'] ?? ""));
-        $sanitized_js = wp_kses($js, array());
-        $_SESSION['design_final_booking'] = $sanitized_js;
+        if (!$order) {
+            return;
+        }
+
+        $order_status   = $order->get_status();
+        $billing        = $order->get_address('billing');
+        $first_name     = $billing['first_name'] ?? '';
+        $last_name      = $billing['last_name'] ?? '';
+        $email          = $order->get_billing_email();
+        $phone          = $billing['phone'] ?? '';
+
+        // Read from Woo session first; fallback to PHP session
+        $design_final_booking_data = null;
+        if (function_exists('WC') && WC()->session) {
+            $design_final_booking_data = WC()->session->get('design_final_booking');
+        }
+        if (!$design_final_booking_data && isset($_SESSION['design_final_booking'])) {
+            $design_final_booking_data = $_SESSION['design_final_booking'];
+        }
+
+
         global $wpdb;
+
+
         $default_booking_status = get_option('bookingor_settings_default_booking_status');
         $email_check = 'customer_email_';
         $booked_customer = $wpdb->prefix .  self::$dp_prefix . 'booked_appointment';
@@ -167,14 +232,38 @@ class BK_NGOR_wooCommercePayment_Service
         $customer_details = $wpdb->prefix . self::$dp_prefix . 'customer_add';
         $customer_payment_data = $wpdb->prefix . self::$dp_prefix . 'customers_payment';
         $notifications = $wpdb->prefix . self::$dp_prefix . 'notifications';
+
+
+
         if (is_wc_endpoint_url('order-received')) {
-            $customer_first_name    = $first_name;
-            $customer_last_name        = $last_name;
-            $customer_email_address    = $email;
-            $customer_phone            = $phone;
+            $customer_first_name = $first_name;
+            $customer_last_name  = $last_name;
+            $customer_email_address = $email;
+            $customer_phone      = $phone;
             $customer_payment_design         = "WooCommerce";
-            if (isset($js)) {
+
+            if ($design_final_booking_data !== null) {
+                $js = is_array($design_final_booking_data)
+                    ? $design_final_booking_data
+                    : json_decode($design_final_booking_data, true);
+
+                if (!is_array($js)) {
+                    // If still invalid, stop here
+                    if (function_exists('WC') && WC()->session) {
+                        WC()->session->__unset('design_final_booking');
+                    }
+                    if (isset($_SESSION['design_final_booking'])) {
+                        unset($_SESSION['design_final_booking']);
+                    }
+                    return;
+                }
+
+                // print_r($js);
+                // exit;
+
+
                 $customer_password = wp_generate_password(12, true);
+
                 if (is_user_logged_in() && in_array('bookingor_customer', wp_get_current_user()->roles) || in_array('administrator', wp_get_current_user()->roles)) {
                     $current_user = wp_get_current_user();
                     $user_email = $current_user->user_email;
@@ -231,6 +320,7 @@ class BK_NGOR_wooCommercePayment_Service
                             'start_time' => Glue_add_on::convert12To24($js['get_start_time']),
                             'end_time' => Glue_add_on::convert12To24($js['get_end_time']),
                             'duration_service' =>  $js['service_duration'],
+                            'service_get_price' =>  $js['service_price'],
                             'picked_date' => $js['get_full_date'],
                             'picked_date_end'    => $js['get_time_all'],
                             'discount_get_price' =>  '',
@@ -380,10 +470,33 @@ class BK_NGOR_wooCommercePayment_Service
                     $body = BK_NGOR_emailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content->text);
                     BK_NGOR_emailNotification::sendEmail($customer_email_address, $subject, $body);
                 }
+            } else {
+                // No booking payload – verify nonce if present
+                if (isset($_POST['nonce'])) {
+                    if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                        $response = [
+                            'status' => 'error',
+                            'message' => 'Nonce verification failed.'
+                        ];
+                        // You might want to log or handle this response
+                    }
+                }
+                if (function_exists('WC') && WC()->session) {
+                    WC()->session->__unset('design_final_booking');
+                }
+                if (isset($_SESSION['design_final_booking'])) {
+                    unset($_SESSION['design_final_booking']);
+                }
             }
         }
-        session_destroy();
-        session_unset();
-        die;
+        // Final safety: clear session key
+        if (function_exists('WC') && WC()->session) {
+            WC()->session->__unset('design_final_booking');
+        }
+        if (isset($_SESSION['design_final_booking'])) {
+            unset($_SESSION['design_final_booking']);
+        }
     }
 }
+
+BK_NGOR_wooCommercePayment_Service::init();
