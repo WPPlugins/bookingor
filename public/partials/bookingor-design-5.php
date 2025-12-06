@@ -1,8 +1,8 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?><div class="bookingor" id="bookingor-design-5">
+if (! defined('ABSPATH')) exit; ?><div class="bookingor" id="bookingor-design-5">
 
-  <div id="bookingor-design-eight" >
+  <div id="bookingor-design-eight">
     <div class="bookingor-loader-container ">
       <div class="bookingor-d-flex align-items-center justify-content-center pt-3 pb-3">
         <div class="bookingor-loader">
@@ -12,6 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?><div class="bookingor" id="bookingor-desig
       </div>
     </div>
     <form id="bookingor-widget-design-8" class="bookingor-v-none">
+      <input type="hidden" id="get-design-type" name="get_design_type" value="5">
+
       <div class="ma-container">
         <?php if (get_option("bookingor_settings_business_details_active") === "on") { ?>
           <div class="bookingor-flex">
@@ -93,7 +95,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?><div class="bookingor" id="bookingor-desig
             <select name="select_service" class="bd form-control form-select" id="front-get-category-for-services">
               <option value=""><?php esc_html_e("Select", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
               <?php foreach (BK_NGOR_serviceController_front::bp_front_services_view() as $key => $value) { ?>
-                <option data-staff-get-id="<?php echo esc_attr($value->staff_get_id); ?>" data-location-get-id="<?php echo esc_attr($value->location_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-category-get-id="<?php echo esc_attr($value->category_get_id); ?>"  value="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
+                <option data-staff-get-id="<?php echo esc_attr($value->staff_get_id); ?>" data-location-get-id="<?php echo esc_attr($value->location_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-category-get-id="<?php echo esc_attr($value->category_get_id); ?>" value="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
                   ( <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
                   <?php echo esc_html(Glue_add_on::priceDecimal($value->service_cost)); ?> )
                 <?php } ?>

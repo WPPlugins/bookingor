@@ -14,6 +14,8 @@ if (! defined('ABSPATH')) exit; ?>
             </div>
         </div>
         <form id="bkinz-booking-design-2" class="bookingor-side-bar-status bookingor-d-none   h-100">
+            <input type="hidden" id="get-design-type" name="get_design_type" value="3">
+
             <div id="bookingor-all-status" class="sidebar-1 bookingor-flex flex-column j-width bookingor-g-0 bookingor-col-12 bookingor-sm-12 bookingor-md-12">
                 <div class="card-body flex-fill">
                     <div id="bookingor-sidebar-steps" class="sidebar-category-2 bookingor-flex  flex-fill">
@@ -102,12 +104,12 @@ if (! defined('ABSPATH')) exit; ?>
                 <div id="main-book" class="bookingor-ft flex-fill">
                     <div class="row bookingor-g-0 f-height">
                         <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
-                            <?php include_once plugin_dir_path(__FILE__) . 'service/bookingor-woocommerce-service.php'; ?>
+                            <?php include_once plugin_dir_path(__FILE__) . 'service/woocommerce-service.php'; ?>
                         <?php } else { ?>
                             <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 main bookingor-flex j-width flex-column bookingor-g-0">
                                 <div class="card-body">
                                     <div class="main-services">
-                                    <div class="main_top align-items-center justify-content-between pd-serv-header mb-2">
+                                        <div class="main_top align-items-center justify-content-between pd-serv-header mb-2">
                                             <div class="row bookingor-g-0 align-content-center">
                                                 <div class="bookingor-col-12 bookingor-col-sm-12 j-width bookingor-col-md-12 bookingor-col-lg-9 bookingor-col-xl-9">
                                                     <div class="bookingor-my-grid bookingor-grid-t-column bookingor-gap-5">
@@ -237,7 +239,7 @@ if (! defined('ABSPATH')) exit; ?>
                                 </div>
                                 <div class="main_footer main_botm bookingor-d-flex align-items-center justify-content-end">
                                     <div class="bookingor-flex justify-content-end">
-                                        <button type="button" id="ctBtn" class="btn_orange bookingor-button bookingor-cont-btn"><?php esc_html_e("Continue", "bookingor"); ?></button>
+                                        <button type="button" id="ctBtn-3" class="btn_orange bookingor-button bookingor-cont-btn"><?php esc_html_e("Continue", "bookingor"); ?></button>
                                     </div>
                                 </div>
                             </div>

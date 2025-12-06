@@ -1,22 +1,24 @@
-=== Booking System for Appointment Calendar, Meeting Scheduler, Online Appointment Booking and WooCommerce Bookings - Bookingor ===
+=== Bookingor - Booking System for Appointment Calendar, Meeting Scheduler & WooCommerce Bookings ===
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
-Tested up to: 6.8
+Tested up to: 6.9
 Donate link: https://bookingor.com
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bookingor is a Best Booking System for Appointment Booking Plugin. Schedule Booking Calendar events, meeting scheduler, Automated book appointment
+Bookingor is a Great Booking System for Appointment Booking Plugin. Schedule Booking Calendar events, meeting scheduler, Automated book appointment
 
 == Description ==
-[**Bookingor**](https://bookingor.com) is a free Wordpress Booking Plugin and Best **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+[**Bookingor**](https://bookingor.com) is a free Wordpress Booking Plugin and **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
 
-<iframe width="800" height="400" src="https://www.youtube.com/embed/-5gLDhSgy2k?si=jjk-Aoj-n5t8VTCw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-Its has modern six UI design Templates, responsive designs, and robust feature set ensure that managing bookings is intuitive and stress-free. Whether you need flexible service hours, buffer times, schedules a demo or advanced customization, Bookingor has the tools to fit your business perfectly.
+[youtube https://www.youtube.com/watch?v=-5gLDhSgy2k]
+
+
+Bookingor have modern six UI design Templates, responsive designs, and robust feature set ensure that managing bookings is intuitive and stress-free. Whether you need flexible service hours, buffer times, schedules a demo or advanced customization, Bookingor has the tools to fit your business perfectly.
 
 Bookingor goes beyond basic scheduling by integrating advanced tools like search services, search locations, price filters, and both grid and list view layouts, giving your clients the power to find and book what they need quickly. The plugin also automates scheduling, reminders, and notifications, ensuring you never miss an appointment or follow-up.
 
@@ -26,12 +28,12 @@ We’re committed to providing top-notch support to help you make the most of ou
 Elevate your appointment and reservation system with Bookingor all-in-one appointment plugin designed to simplify and automate scheduling for businesses across various industries.
 
 ==Bookingor Live Editor:==
-Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live eidtor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
+Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live editor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
 
 Checkout Live Editor playground: [Playground](https://bookingor.com/playground)
 
 ==Bookingor Useful For:==
-Best for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservation, One on One Meetings, Online Meetings**. Bookingor support Minutes, Hourly, Daily, Weekly Durations 
+Suitable for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservation, One on One Meetings, Online Meetings**. Bookingor support Minutes, Hourly, Daily, Weekly Durations 
 
 ==💇‍♀️ Beauty & Personal Care ==
 **Salon** professionals enjoy features like automated reminders, ensuring clients show up on time; payment integrations to secure timely payments; and location-based services for better customer convenience.
@@ -63,7 +65,7 @@ Best for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservatio
 
 - **HR and Recruitment Meetings:** HR Software Demos, Applicant Tracking System Demos, Employee Onboarding Platform Demos, Recruitment Management System Demos 
 
-- **Customer Support Meetings:** Helpdesk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
+- **Customer Support Meetings:** Help desk Software Demos, Customer Service Management Platform Demos, Ticketing System Demos, Live Chat Software Demos
 
 ==Consultants & Professionals==
 Coaches, Lawyers, Psychologists, Accountants
@@ -82,7 +84,7 @@ Coaches, Lawyers, Psychologists, Accountants
 - Yoga/Pilates Instructors
 
 ==Education & Coaching ==
-Teachers love Bookingors availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
+Teachers love Bookingor availability calendar for one-on-one or group classes. Features like customizable booking forms and package services streamline bookings for long-term courses.
 Tutors
 
 - Language Schools
@@ -122,7 +124,7 @@ Tutors
 - HVAC Technicians
 - Car Mechanics (Mobile or Workshop)
 
-==Booking | Appointment | Schedule | Resversions ==
+==Booking | Appointment | Schedule | Reservations ==
 Bookingor ensures your services are always available with 24/7 online booking forms. Use staff and location-based scheduling for greater flexibility.
 
 
@@ -252,7 +254,7 @@ Upgrade to Bookingor Pro to unlock advanced features:
 To add a new service, go to the **Services** section in the Bookingor dashboard, click on **Add New Service**, fill in the details (service name, duration, price, etc.), and save.
 
 = Can I book with payment WooCommerce? =
-Yes! Bookingor supports woocommcerce payment Checkout. Simply create a product and match it with your preferred service in the service section.
+Yes! Bookingor supports WooCommerce payment Checkout. Simply create a product and match it with your preferred service in the service section.
 
 
 
@@ -308,12 +310,17 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 *  fix calendar
 *  updated plugin files
 
-= 1.0.11 =
+= 1.0.10 =
 *  WooCommerce thank you page fixed
 *  updated plugin files
 
 = 1.0.11 =
 *  WooCommerce order issue fixed
+*  updated plugin files
+
+= 1.0.12 =
+*  Update Wordpress Comparability 
+*  Fix WooCommerce shortcode Issues
 *  updated plugin files
 
 

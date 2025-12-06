@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit; ?>
+if (! defined('ABSPATH')) exit; ?>
 <div class="bookingor design-1" id="bookingor-design-4">
 
     <div class="bookingor-container f-h bookingor-g-0 bookingor-flex flex-column">
@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
             </div>
         </div>
         <form id="bkinz-booking-design-2" class="bookingor-flex flex-column h-100">
+            <input type="hidden" id="get-design-type" name="get_design_type" value="4">
+
             <?php if (get_option("bookingor_settings_category_active") === "on") { ?>
                 <div id="main-book" class="bookingor-ft flex-fill g-0 f-height bookingor-d-none">
                     <div class="row bookingor-g-0 f-height">
@@ -57,81 +59,115 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                         </div>
                     </div>
                 </div>
-            <?php } ?>
-            <div id="bookingor-service-book" class="bookingor-ft flex-fill g-0 f-height bookingor-d-none" data-extra-show="0">
-                <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main bookingor-flex j-width flex-column bookingor-g-0">
-                    <div class="card-body">
-                        <div class="main-services bookingor-pd-all">
-                            <div class="main_top d-m bookingor-d-flex align-items-center justify-content-between pd-l-r  gap-3">
-                                <div class="to-searchs">
-                                    <div id="the-services-search">
-                                        <div class="bookingor-searchbar-show-now">
-                                            <input type="text" class="form-control bookingor-searchbar-2" autocomplete="off" id="searchService-1" placeholder="Search Service" />
-                                        </div>
-                                        <div class="bookingor-front-search-show pad-all-l flw-set bookingor-d-none">
-                                            <div id="sugg-show-all-service" class="search-show-all">
-                                                <div class="search-serv">
-                                                    <div class="sug-1">
-                                                        <?php
-                                                        if (is_array(BK_NGOR_serviceController_front::$f_service_all) || is_object(BK_NGOR_serviceController_front::$f_service_all)) {
-                                                            foreach (BK_NGOR_serviceController_front::$f_service_all as $key => $value) { ?>
-                                                                <div class="bookingor-search-all-service s-label widget-location" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-name="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?></div>
-                                                        <?php }
-                                                        } else {
-                                                            echo 'BK_NGOR_serviceController_front::$f_service_all is null';
-                                                        }
-                                                        ?>
+            <?php }
+            if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
+                <?php include_once plugin_dir_path(__FILE__) . 'service/woocommerce-service-4.php'; ?>
+            <?php } else { ?>
+                <div id="bookingor-service-book" class="bookingor-ft flex-fill g-0 f-height bookingor-d-none" data-extra-show="0">
+                    <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main bookingor-flex j-width flex-column bookingor-g-0">
+                        <div class="card-body">
+                            <div class="main-services bookingor-pd-all">
+                                <div class="main_top d-m bookingor-d-flex align-items-center justify-content-between pd-l-r  gap-3">
+                                    <div class="to-searchs">
+                                        <div id="the-services-search">
+                                            <div class="bookingor-searchbar-show-now">
+                                                <input type="text" class="form-control bookingor-searchbar-2" autocomplete="off" id="searchService-1" placeholder="Search Service" />
+                                            </div>
+                                            <div class="bookingor-front-search-show pad-all-l flw-set bookingor-d-none">
+                                                <div id="sugg-show-all-service" class="search-show-all">
+                                                    <div class="search-serv">
+                                                        <div class="sug-1">
+                                                            <?php
+                                                            if (is_array(BK_NGOR_serviceController_front::$f_service_all) || is_object(BK_NGOR_serviceController_front::$f_service_all)) {
+                                                                foreach (BK_NGOR_serviceController_front::$f_service_all as $key => $value) { ?>
+                                                                    <div class="bookingor-search-all-service s-label widget-location" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-name="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?></div>
+                                                            <?php }
+                                                            } else {
+                                                                echo 'BK_NGOR_serviceController_front::$f_service_all is null';
+                                                            }
+                                                            ?>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="left bookingor-flex align-items-center justify-content-end">
-                                    <div class="btn-group">
-                                        <div class="left bookingor-flex align-items-center dropdown btn dropdown-toggle" id="dropdownMenuClickableInside" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" role="button">
-                                            Price
-                                        </div>
-                                        <div class="price-abs-menu dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuClickableInside">
-                                            <div id="slider-range"></div>
-                                            <div class="price-inputs bookingor-flex align-items-center justify-content-between">
-                                                <div>
-                                                    <label><?php esc_html_e("min", "bookingor"); ?></label>
-                                                    <span><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span><input type="number" min="0" class="form-control" id="minPrice" />
-                                                </div>
-                                                <div>
-                                                    <label><?php esc_html_e("max", "bookingor"); ?></label>
-                                                    <span><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span><input type="number" min="0" class="form-control" id="maxPrice" />
-                                                </div>
+                                    <div class="left bookingor-flex align-items-center justify-content-end">
+                                        <div class="btn-group">
+                                            <div class="left bookingor-flex align-items-center dropdown btn dropdown-toggle" id="dropdownMenuClickableInside" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" role="button">
+                                                Price
                                             </div>
-                                            <div id="applyBtn"><?php esc_html_e("apply", "bookingor"); ?></div>
+                                            <div class="price-abs-menu dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuClickableInside">
+                                                <div id="slider-range"></div>
+                                                <div class="price-inputs bookingor-flex align-items-center justify-content-between">
+                                                    <div>
+                                                        <label><?php esc_html_e("min", "bookingor"); ?></label>
+                                                        <span><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span><input type="number" min="0" class="form-control" id="minPrice" />
+                                                    </div>
+                                                    <div>
+                                                        <label><?php esc_html_e("max", "bookingor"); ?></label>
+                                                        <span><?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?></span><input type="number" min="0" class="form-control" id="maxPrice" />
+                                                    </div>
+                                                </div>
+                                                <div id="applyBtn"><?php esc_html_e("apply", "bookingor"); ?></div>
+                                            </div>
+                                        </div>
+                                        <div class="view_icons bookingor-flex align-items-center">
+                                            <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(__DIR__) . 'images/design-1/grid-view.svg'); ?> " alt="" />
+                                            <img id="listView" src="<?php echo esc_attr(plugin_dir_url(__DIR__) . 'images/design-1/list-view.svg'); ?>" alt="" />
                                         </div>
                                     </div>
-                                    <div class="view_icons bookingor-flex align-items-center">
-                                        <img id="gridView" src="<?php echo esc_attr(plugin_dir_url(__DIR__) . 'images/design-1/grid-view.svg'); ?> " alt="" />
-                                        <img id="listView" src="<?php echo esc_attr(plugin_dir_url(__DIR__) . 'images/design-1/list-view.svg'); ?>" alt="" />
-                                    </div>
                                 </div>
-                            </div>
-                            <div class="select service-selecting">
-                                <div class="bookingor-flex gap-5 bookingor-heading-top">
-                                    <div class="full-head-1 "><?php echo esc_html(get_option('bookingor_settings_service_name'));; ?></div>
-                                    <div id="serviceWarning" class="align-items-center justify-content-center">
-                                        <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                        <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
+                                <div class="select service-selecting">
+                                    <div class="bookingor-flex gap-5 bookingor-heading-top">
+                                        <div class="full-head-1 "><?php echo esc_html(get_option('bookingor_settings_service_name'));; ?></div>
+                                        <div id="serviceWarning" class="align-items-center justify-content-center">
+                                            <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div id="selectService-2" class="select-list-1">
-                                    <ul class="main-carousel all-services-shw row">
-                                        <?php foreach (
-                                            BK_NGOR_serviceController_front::$f_service_all as $key =>
-                                            $value
-                                        ) {  ?>
-                                            <li data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" class="full-service-2 bookingor-full-services get_all_data select_list services-grid-view service-list-view">
-                                                <div class="list-f-srvs">
-                                                    <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
-                                                        <img class="serv-icon" src="<?php echo esc_attr($value->service_icon ?  wp_get_attachment_url($value->service_icon) : $this->f_image_default);  ?>" alt="" />
-                                                        <div class="grid-view-time-du">
+                                    <div id="selectService-2" class="select-list-1">
+                                        <ul class="main-carousel all-services-shw row">
+                                            <?php foreach (
+                                                BK_NGOR_serviceController_front::$f_service_all as $key =>
+                                                $value
+                                            ) {  ?>
+                                                <li data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" data-get-category-id="<?php echo esc_attr($value->category_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-get-service-price="<?php echo esc_attr($value->service_cost); ?>" data-get-duration="<?php echo esc_attr($value->service_duration); ?>" class="full-service-2 bookingor-full-services get_all_data select_list services-grid-view service-list-view">
+                                                    <div class="list-f-srvs">
+                                                        <div class="f-service-image <?php echo esc_attr(get_option("bookingor_settings_service_images_icons")); ?>">
+                                                            <img class="serv-icon" src="<?php echo esc_attr($value->service_icon ?  wp_get_attachment_url($value->service_icon) : $this->f_image_default);  ?>" alt="" />
+                                                            <div class="grid-view-time-du">
+                                                                <div class="service-duration">
+                                                                    <div class="bookingor-d-flex gap-1">
+                                                                        <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
+                                                                                <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
+                                                                            </svg></div>
+                                                                        <div><?php echo esc_html(Glue_add_on::convert_duration($value->service_duration)); ?></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="service-card-contents">
+                                                            <div class="service-heading-1"><?php echo esc_html($value->service_name); ?></div>
+                                                            <div class="service-price-grid">
+                                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
+                                                                    <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
+                                                                        <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?>
+                                                                    </div>
+                                                                    <div><?php echo esc_html(Glue_add_on::priceDecimal($value->service_cost)); ?></div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="price-duration-no-grid">
+                                                            <div class="service-price">
+                                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
+                                                                    <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
+                                                                        <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?>
+                                                                    </div>
+                                                                    <div><?php echo esc_html(Glue_add_on::priceDecimal($value->service_cost)); ?></div>
+                                                                </div>
+                                                            </div>
                                                             <div class="service-duration">
                                                                 <div class="bookingor-d-flex gap-1">
                                                                     <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
@@ -142,58 +178,28 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="service-card-contents">
-                                                        <div class="service-heading-1"><?php echo esc_html($value->service_name); ?></div>
-                                                        <div class="service-price-grid">
-                                                            <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
-                                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
-                                                                    <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?>
-                                                                </div>
-                                                                <div><?php echo esc_html(Glue_add_on::priceDecimal($value->service_cost)); ?></div>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                    </div>
-                                                    <div class="price-duration-no-grid">
-                                                        <div class="service-price">
-                                                            <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
-                                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
-                                                                    <?php echo esc_html(get_option("bookingor_settings_currency_symbol")); ?>
-                                                                </div>
-                                                                <div><?php echo esc_html(Glue_add_on::priceDecimal($value->service_cost)); ?></div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="service-duration">
-                                                            <div class="bookingor-d-flex gap-1">
-                                                                <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
-                                                                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
-                                                                    </svg></div>
-                                                                <div><?php echo esc_html(Glue_add_on::convert_duration($value->service_duration)); ?></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                        <?php } ?>
-                                    </ul>
+                                                </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="mb-3 bookingor-progress">
-                        <div class="bookingor-progress-bar-move bookingor-progress-bar"></div>
-                    </div>
-                    <div class="main_footer d-m bookingor-d-flex align-items-center justify-content-between main_botm" id="bookingor-back-cate">
-                        <div class="bookingor-flex justify-content-start">
-                            <button type="button" id="back-category" class="bookingor-d-none bookingor-btn_back bookingor-button"><?php echo esc_html(get_option("bookingor_settings_back_button_text")); ?></button>
+                        <div class="mb-3 bookingor-progress">
+                            <div class="bookingor-progress-bar-move bookingor-progress-bar"></div>
                         </div>
-                        <div class="bookingor-flex justify-content-end">
-                            <button type="button" id="ctBtn" class="btn_orange bookingor-button bookingor-cont-btn"><?php echo esc_html(get_option("bookingor_settings_continue_button_text")); ?></button>
+                        <div class="main_footer d-m bookingor-d-flex align-items-center justify-content-between main_botm" id="bookingor-back-cate">
+                            <div class="bookingor-flex justify-content-start">
+                                <button type="button" id="back-category" class="bookingor-d-none bookingor-btn_back bookingor-button"><?php echo esc_html(get_option("bookingor_settings_back_button_text")); ?></button>
+                            </div>
+                            <div class="bookingor-flex justify-content-end">
+                                <button type="button" id="ctBtn-4" class="btn_orange bookingor-button bookingor-cont-btn"><?php echo esc_html(get_option("bookingor_settings_continue_button_text")); ?></button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <?php if (get_option("bookingor_settings_staff_active") === "on") { ?>
+            <?php }
+            if (get_option("bookingor_settings_staff_active") === "on") { ?>
                 <div id="second-book" class="bookingor-ft flex-fill g-0 f-height bookingor-d-none">
                     <div class="row bookingor-g-0 f-height">
                         <div class="bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12  bookingor-flex j-width bookingor-g-0 bookingor-flex j-width flex-column ">
@@ -386,7 +392,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; ?>
                             </div>
                             <div class="bookingor-flex justify-content-end" id="check-repeat">
                                 <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn bookingor-cont-btn"><?php esc_html_e("Book", "bookingor"); ?></button>
-                           
+
                             </div>
                         </div>
                     </div>

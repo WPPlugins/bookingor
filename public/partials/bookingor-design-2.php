@@ -14,6 +14,8 @@ if (! defined('ABSPATH')) exit; ?>
             </div>
         </div>
         <form id="bkinz-booking-design-2" class="bookingor-v-none  bookingor-flex flex-column h-100">
+            <input type="hidden" id="get-design-type" name="get_design_type" value="2">
+
             <div id="main-book" class="bookingor-ft flex-fill bookingor-d-none">
                 <div class="row bookingor-g-0 f-height w-100">
                     <?php if (get_option("bookingor_settings_category_active") === "on") {  ?>
@@ -55,7 +57,7 @@ if (! defined('ABSPATH')) exit; ?>
                         </div>
                     <?php }
                     if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
-                        <?php include_once plugin_dir_path(__FILE__) . 'service/bookingor-woocommerce-service.php'; ?>
+                        <?php include_once plugin_dir_path(__FILE__) . 'service/woocommerce-service.php'; ?>
                     <?php } else { ?>
                         <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main bookingor-flex j-width flex-column bookingor-g-0">
                             <div class="card-body">
@@ -212,7 +214,7 @@ if (! defined('ABSPATH')) exit; ?>
                             </div>
                             <div class="main_footer main_botm bookingor-d-flex align-items-center justify-content-end">
                                 <div class="bookingor-flex justify-content-end">
-                                    <button type="button" id="ctBtn" class="btn_orange bookingor-button bookingor-cont-btn"><?php echo esc_html(get_option("bookingor_settings_continue_button_text")); ?></button>
+                                    <button type="button" id="ctBtn-2" class="btn_orange bookingor-button bookingor-cont-btn"><?php echo esc_html(get_option("bookingor_settings_continue_button_text")); ?></button>
                                 </div>
                             </div>
                         </div>

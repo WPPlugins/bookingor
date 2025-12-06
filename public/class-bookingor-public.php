@@ -317,7 +317,7 @@ class Bookingor_Public
 		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
 		$this->f_image_default = plugin_dir_url(__DIR__) . 'public/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(__DIR__) . 'public/images/staff-icon.jpg';
-
+$get_design_id = 1;
 		include_once 'partials/' . $this->plugin_name . '-design-1.php';
 		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
@@ -359,6 +359,7 @@ class Bookingor_Public
 		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
 		$this->f_image_default = plugin_dir_url(__DIR__) . 'public/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(__DIR__) . 'public/images/staff-icon.jpg';
+		$get_design_id = 2;
 		include_once 'partials/' . $this->plugin_name . '-design-2.php';
 		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
@@ -404,6 +405,7 @@ class Bookingor_Public
 		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
 		$this->f_image_default = plugin_dir_url(__DIR__) . 'public/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(__DIR__) . 'public/images/staff-icon.jpg';
+		$get_design_id = 6;
 		include_once 'partials/' . $this->plugin_name . '-design-6.php';
 		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
@@ -447,6 +449,7 @@ class Bookingor_Public
 		$this->f_image_default = plugin_dir_url(__DIR__) . 'public/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(__DIR__) . 'public/images/staff-icon.jpg';
 		ob_start();
+		$get_design_id = 3;
 		include_once 'partials/' . $this->plugin_name . '-design-3.php';
 		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
@@ -486,6 +489,7 @@ class Bookingor_Public
 		wp_enqueue_script('bookingor-ajax', plugin_dir_url(__FILE__) . 'js/design-ajax-load.js', ['jquery'], $this->version, true);
 		$this->f_image_default = plugin_dir_url(__DIR__) . 'public/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(__DIR__) . 'public/images/staff-icon.jpg';
+		$get_design_id = 4;
 		include_once 'partials/' . $this->plugin_name . '-design-4.php';
 		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php')]);
 		return ob_get_clean();
