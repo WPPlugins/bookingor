@@ -242,7 +242,8 @@ class Bookingor_Admin
 		wp_enqueue_script($this->plugin_name . '-full-calendar-list', plugins_url('js/full-calender/packages/list/index.global.js', __FILE__), array('jquery'), '6.10.0', true);
 		wp_enqueue_script($this->plugin_name . '-full-calendar-time-grid', plugins_url('js/full-calender/packages/timegrid/index.global.js', __FILE__), array('jquery'), '6.10.0', true);
 		wp_enqueue_script($this->plugin_name . '-full-calendar-interaction', plugins_url('js/full-calender/packages/interaction/index.global.js', __FILE__), array('jquery'), '6.10.0', true);
-		wp_localize_script('jquery', 'TCN_BIND', array('GET_URL' => admin_url('admin-ajax.php')));
+		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
+		wp_localize_script('jquery', 'TCN_BIND', array('GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce));
 		// tostr
 		wp_enqueue_script($this->plugin_name . '-toastr', plugin_dir_url(dirname(__FILE__)) . 'includes/toastr/js/jquery.toast.js', array(), '2.1.4', true);
 		// datepicker

@@ -571,6 +571,7 @@
       e.preventDefault();
       var data_id = $(this).attr('data-id');
       var delete_data = 'action=bp_delete_service&id=' + data_id;
+       delete_data += '&nonce=' +TCN_BIND.nonce;
       $.post({
         url: TCN_BIND.GET_URL,
         data: delete_data,
@@ -760,6 +761,7 @@
       } else {
         extra_duration = 0;
       }
+      post_data.nonce = TCN_BIND.nonce;
       cache: false
       $.post({
         url: TCN_BIND.GET_URL,
@@ -944,6 +946,8 @@
         extra_duration = 0;
       }
       cache: false
+            post_data.nonce = TCN_BIND.nonce;
+
       $.post({
         url: TCN_BIND.GET_URL,
         data: post_data,

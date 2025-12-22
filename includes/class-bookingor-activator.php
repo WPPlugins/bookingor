@@ -34,7 +34,14 @@ class Bookingor_Activator
     ob_flush();
     ob_start();
 
-
+    // Add custom capabilities
+    $role = get_role('administrator');
+    if ($role) {
+      $role->add_cap('bp_delete_category');
+      $role->add_cap('bp_add_category');
+      $role->add_cap('bp_update_category');
+      $role->add_cap('bp_get_category');
+    }
 
     //category
     global $wpdb;

@@ -118,6 +118,23 @@ class BK_NGOR_staffController
 		$staff_location_assign = $wpdb->prefix . self::$dp_prefix . 'location_assign_staff';
 		$staff_get_id =  isset($_REQUEST['get_staff_id']) ? intval($_REQUEST['get_staff_id']) : 0;
 		if (isset($_REQUEST['action'])) {
+
+			            if (isset($_POST['nonce'])) {
+                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                    $response = [
+                        'status' => htmlspecialchars('error'),
+                        'message' => htmlspecialchars('Nonce verification failed.')
+                    ];
+                }
+            }
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 			$staff_first_name = sanitize_text_field(isset($_POST['staff_first_name']) ? $_POST['staff_first_name'] : '');
 			$staff_last_name = sanitize_text_field(isset($_POST['staff_last_name']) ? $_POST['staff_last_name'] : '');
 			$staff_phone = sanitize_text_field(isset($_POST['staff_phone']) ? $_POST['staff_phone'] : '');
@@ -250,6 +267,22 @@ class BK_NGOR_staffController
 		$assign_staff_service = $wpdb->prefix . self::$dp_prefix . 'staff_assign_service';
 		$staff_location_assign = $wpdb->prefix . self::$dp_prefix . 'location_assign_staff';
 		if (isset($_REQUEST['action'])) {
+			            if (isset($_POST['nonce'])) {
+                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                    $response = [
+                        'status' => htmlspecialchars('error'),
+                        'message' => htmlspecialchars('Nonce verification failed.')
+                    ];
+                }
+            }
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 			$staff_first_name =  sanitize_text_field($_POST['staff_first_name'] ?? "");
 			$staff_last_name = sanitize_text_field($_POST['staff_last_name'] ?? "");
 			$staff_phone = sanitize_text_field($_POST['staff_phone'] ?? "");

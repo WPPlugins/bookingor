@@ -60,6 +60,8 @@
       e.preventDefault();
       var postData = $(this).serialize();
       postData += '&action=bp_add_category';
+     postData += '&nonce=' +TCN_BIND.nonce;
+
     
       $.post({
         url: TCN_BIND.GET_URL,
@@ -141,6 +143,7 @@
       e.preventDefault();
       var dataId = $(this).attr('data-id');
       var deleteData = 'action=bp_delete_category&id=' + dataId ;
+      deleteData += '&nonce=' + TCN_BIND.nonce;
     
       $.post({
         url: TCN_BIND.GET_URL,
@@ -172,6 +175,8 @@
       e.preventDefault();
       var postData = $(this).serialize();
       postData += '&action=bp_update_category';
+            postData += '&nonce=' +TCN_BIND.nonce;
+
     
       $.post({
         url: TCN_BIND.GET_URL,

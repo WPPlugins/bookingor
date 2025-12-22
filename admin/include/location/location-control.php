@@ -60,6 +60,22 @@ class BK_NGOR_locationController
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
         if (isset($_REQUEST['action'])) {
+                        if (isset($_POST['nonce'])) {
+                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                    $response = [
+                        'status' => htmlspecialchars('error'),
+                        'message' => htmlspecialchars('Nonce verification failed.')
+                    ];
+                }
+            }
+            if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
             $location_title = sanitize_text_field(wp_unslash($_POST['bookingor_location_title'] ?? ''));
             $location_icon = sanitize_text_field(wp_unslash($_POST['location_icon_id'] ?? ''));
             $location_phone   = sanitize_text_field(wp_unslash($_POST['bp_location_phone_number'] ?? ''));
@@ -137,6 +153,22 @@ class BK_NGOR_locationController
         global $wpdb;
         $update_location = $wpdb->prefix . self::$dp_prefix . 'location';
         if (isset($_REQUEST['action'])) {
+                        if (isset($_POST['nonce'])) {
+                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                    $response = [
+                        'status' => htmlspecialchars('error'),
+                        'message' => htmlspecialchars('Nonce verification failed.')
+                    ];
+                }
+            }
+            if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
             $location_title = sanitize_text_field(wp_unslash($_POST['bookingor_location_title'] ?? ""));
             $location_id   = sanitize_text_field(wp_unslash($_POST['location_id'] ?? ""));
             $location_icon = sanitize_text_field(wp_unslash($_POST['location_icon_id_update'] ?? ""));

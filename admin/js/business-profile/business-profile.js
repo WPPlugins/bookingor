@@ -157,6 +157,7 @@
       post_data.business_hours = JSON.stringify(business_work_hours);
       console.log(business_work_hours);
       post_data.action = "profile_update_Options";
+      post_data.nonce = TCN_BIND.nonce;
       $.post({
         url: TCN_BIND.GET_URL,
         data: post_data,

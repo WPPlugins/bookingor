@@ -270,6 +270,7 @@
       let post_data = Object.fromEntries(new FormData(e.target).entries());
       post_data.action = 'bp_add_location';
       post_data.location_work_day = JSON.stringify(location_work_days);
+      post_data.nonce = TCN_BIND.nonce;
       $.post({
         url: TCN_BIND.GET_URL,
         data: post_data,
@@ -340,6 +341,7 @@
       e.preventDefault();
       var data_id = $(this).attr('data-id');
       var delete_data = 'action=bp_delete_location&id=' + data_id;
+      delete_data += '&nonce=' +TCN_BIND.nonce;
       $.post(TCN_BIND.GET_URL, delete_data, function (res) {
         location.reload();
       });
@@ -388,6 +390,7 @@
       let post_data = Object.fromEntries(new FormData(e.target).entries());
       post_data.action = 'bp_update_location';
       post_data.location_timesheet_update = JSON.stringify(location_work_days_update);
+      post_data.nonce = TCN_BIND.nonce;
       $.post({
         url: TCN_BIND.GET_URL,
         data: post_data,

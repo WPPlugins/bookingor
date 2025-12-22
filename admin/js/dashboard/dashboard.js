@@ -7,6 +7,7 @@
   
     function bookingor_weekly_chart() {
       var post_data = 'action=bookingor_weekly_chart';
+      post_data += '&nonce=' +TCN_BIND.nonce;
       $.ajax({
         url: TCN_BIND.GET_URL,
         type: 'POST',

@@ -110,6 +110,14 @@ class BK_NGOR_bookingController
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
         if (isset($_REQUEST['action'])) {
+                        if (isset($_POST['nonce'])) {
+                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                    $response = [
+                        'status' => htmlspecialchars('error'),
+                        'message' => htmlspecialchars('Nonce verification failed.')
+                    ];
+                }
+            }
             $get_book_id = sanitize_text_field(wp_unslash($_REQUEST['booking_stats_id'] ?? ""));
             $get_book_status = sanitize_text_field(wp_unslash($_POST['book_status'] ?? ""));
             $bookings = $wpdb->get_row(

@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 6.9
 Donate link: https://bookingor.com
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -322,6 +322,9 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 *  Update Wordpress Comparability 
 *  Fix WooCommerce shortcode Issues
 *  updated plugin files
+
+= 1.0.13 =
+*  Updated Files
 
 
 == Upgrade Notice ==

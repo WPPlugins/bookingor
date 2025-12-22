@@ -13,6 +13,23 @@ class BK_NGOR_templatesController
     public function updates_design_templates()
     {
         if (isset($_REQUEST['action'])) {
+
+            			if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+            if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
             if (isset($_REQUEST['editingId']) && sanitize_text_field($_REQUEST['editingId']) === '1') {
                 update_option(self::$name_prefix . '_settings_background_border_active_design_1', sanitize_text_field($_POST['settings_background_border_active_design_1'] . 'px' ?? ''));
                 update_option(self::$name_prefix . '_settings_background_border_color_design_1', sanitize_text_field($_POST['settings_background_border_color_design_1'] ?? ''));
@@ -174,6 +191,22 @@ class BK_NGOR_templatesController
     public static function bp_settings_get_design_templates_data()
     {
         if (isset($_REQUEST['action'])) {
+            if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+            if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
             //stripe
             $dcimal_point = get_option(self::$name_prefix . '_currency_decimal_point');
             get_option(self::$name_prefix . '_settings_stripe_sandbox');

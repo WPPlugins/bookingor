@@ -21,6 +21,7 @@
       e.preventDefault();
       var data_id = $(this).attr('data-id');
       var delete_data = 'action=customer_delete&id=' + data_id;
+      delete_data += '&nonce=' +TCN_BIND.nonce;
       $.post({
         url: TCN_BIND.GET_URL,
         data: delete_data,

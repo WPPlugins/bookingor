@@ -56,6 +56,22 @@ class BK_NGOR_customerController
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 		$id = stripslashes(filter_var($_REQUEST["id"] ?? "", FILTER_SANITIZE_NUMBER_INT)); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 
+					if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 		$get_customer_in_booking = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT book_id, duration_service, start_time, end_time, picked_date_end, picked_date, service_get_price,  paid_amount, payment_method, customer_time_zone, token_code, appoint_status, category_get_id, service_get_id, staff_get_id, location_get_id, updated_at, created_at FROM {$wpdb->prefix}bookingor_booked_appointment  WHERE customer_get_id = %d",

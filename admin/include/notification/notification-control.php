@@ -47,6 +47,23 @@ class BK_NGOR_notificationController
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 		if (isset($_REQUEST['action'])) {
+
+						if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 			$email_get_id = sanitize_text_field(wp_unslash($_POST['email_id'] ?? ""));
 			$email_subject = sanitize_text_field(wp_unslash($_POST['subject'] ?? ""));
 			$email_content = wp_kses_post(wp_unslash($_POST['body'] ?? ""));

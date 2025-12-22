@@ -38,7 +38,25 @@ class BK_NGOR_categoryController
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Verified elsewhere.
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified elsewhere.
 		if (isset($_REQUEST["id"])) { 
-			$id = stripslashes(filter_var($_REQUEST["id"], FILTER_SANITIZE_NUMBER_INT)); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+			if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+			$id = stripslashes(filter_var($_REQUEST["id"], FILTER_SANITIZE_NUMBER_INT)); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.
+
+
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 
 			$get_category_in_booking = $wpdb->get_results(
 				$wpdb->prepare(
@@ -61,8 +79,8 @@ class BK_NGOR_categoryController
 					'status' => htmlspecialchars('error'),
 					'message' => htmlspecialchars('Category is already in use.')
 				];
-				echo wp_json_encode($response);;
-				exit;
+				echo wp_json_encode($response);
+				die();
 			}
 		}
 	}
@@ -96,8 +114,8 @@ class BK_NGOR_categoryController
 				'status' => htmlspecialchars('success'),
 				'message' => htmlspecialchars("Category Updated successfully")
 			];
-			echo wp_json_encode($response);;
-			exit;
+			echo wp_json_encode($response);
+			die();
 		}
 	}
 	/**
@@ -115,6 +133,22 @@ class BK_NGOR_categoryController
 		global $wpdb;
 		$category = $wpdb->prefix . self::$dp_prefix . 'categories';
 		if (isset($_REQUEST['action'])) {
+		if (isset($_POST['nonce'])) {
+				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+					$response = [
+						'status' => htmlspecialchars('error'),
+						'message' => htmlspecialchars('Nonce verification failed.')
+					];
+				}
+			}
+			if (!current_user_can('manage_options')) {
+				$response = [
+					'status' => htmlspecialchars('error'),
+					'message' => htmlspecialchars('You do not have permission.')
+				];
+				echo wp_json_encode($response);
+				die();
+			}
 			$category_name   = sanitize_text_field(wp_unslash($_POST['tcn_category_name'] ?? ""));
 			$category_icon   = absint(wp_unslash($_POST['tcn_category_icon_id'] ?? ""));
 			$category_status = sanitize_text_field(wp_unslash($_POST['tcn_category_status'] ?? "" ));
@@ -139,8 +173,8 @@ class BK_NGOR_categoryController
 				'status' => htmlspecialchars('success'),
 				'message' => htmlspecialchars('Category Added successfully.')
 			];
-			echo wp_json_encode($response);;
-			exit;
+			echo wp_json_encode($response);
+			die();
 		}
 	}
 	/**
@@ -193,7 +227,7 @@ class BK_NGOR_categoryController
 				)
 			);
 		
-		echo wp_json_encode($response);;
+		echo wp_json_encode($response);
 		die;
 	}
 }

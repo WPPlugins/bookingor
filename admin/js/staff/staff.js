@@ -76,6 +76,7 @@
             e.preventDefault();
             var data_id = $(this).attr("data-id");
             var delete_data = "action=bp_delete_staff&id=" + data_id;
+            delete_data += '&nonce=' +TCN_BIND.nonce;
 
             $.post(TCN_BIND.GET_URL, delete_data, function (res) {
                 location.reload();
@@ -119,6 +120,8 @@
             }
             staff_assign_location_update();
             post_data.staff_work_day = JSON.stringify(staff_work_days);
+                  post_data.nonce = TCN_BIND.nonce;
+
             $.post({
                 url: TCN_BIND.GET_URL,
                 data: post_data,
@@ -173,6 +176,7 @@
             staff_assign_locations();
             post_data.staff_work_day = JSON.stringify(staff_work_days);
             post_data.action = "bp_add_staff";
+            post_data.nonce = TCN_BIND.nonce;
             $.post({
                 url: TCN_BIND.GET_URL,
                 data: post_data,
