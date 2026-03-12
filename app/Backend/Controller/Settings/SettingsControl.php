@@ -54,90 +54,6 @@ class SettingsControl
         }
     }
 
-    public function secureBookingor()
-    {
-        if (isset($_REQUEST['action'])) {
-            if (isset($_POST['nonce'])) {
-                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                    $response = [
-                        'status' => htmlspecialchars('error'),
-                        'message' => htmlspecialchars('Nonce verification failed.')
-                    ];
-                    echo wp_json_encode($response);
-                }
-            }
-
-            update_option(self::$name_prefix . '_settings_p_ky_id', sanitize_text_field(wp_unslash($_POST['it_id'] ?? '')));
-            update_option(self::$name_prefix . '_settings_p_ky', sanitize_text_field(wp_unslash($_POST['lc_code'] ?? '')));
-            update_option(self::$name_prefix . '_settings_p_lc_name', sanitize_text_field(wp_unslash($_POST['lc_plan'] ?? '')));
-            update_option(self::$name_prefix . '_settings_p_lc_slug', sanitize_text_field(wp_unslash($_POST['lc_plan_slug'] ?? '')));
-
-
-
-            $get_p_k = sanitize_text_field(wp_unslash($_POST['lc_code']));
-            $get_p_k_id = sanitize_text_field(wp_unslash($_POST['it_id']));
-
-            $client = new Client();
-            $endpoint = 'https://bookingor.com/';
-
-            try {
-                // Send a GET request
-                $response = $client->get($endpoint, [
-                    'query' => [
-                        'edd_action' => 'check_license',
-                        'item_id' => $get_p_k_id,
-                        'license' => $get_p_k,
-                        'url' => home_url(),
-                    ],
-                ]);
-
-                // Get the response body
-                $body = $response->getBody();
-                $data = json_decode($body, true);
-
-                $json_Data = wp_json_encode($data);
-                // Output the response data
-
-                if ($data['success'] == true && $data['license'] == 'valid') {
-                    update_option(self::$name_prefix . '_settings_p_data', sanitize_text_field($json_Data ?? ''));
-                    $response = [
-                        'license' => $data['license'],
-                        'status' => htmlspecialchars('success'),
-                        'message' => htmlspecialchars('License key verified successfully'),
-                    ];
-                    update_option(self::$name_prefix . '_setup_completed', 'yes');
-                } elseif ($data['success'] == true && $data['license'] == 'site_inactive') {
-                    update_option(self::$name_prefix . '_settings_p_data', '');
-
-                    $response = [
-                        'license' => $data['license'],
-                        'status' => htmlspecialchars('error'),
-                        'message' => htmlspecialchars('Site Name not matched. Add Website on your bookingor Account'),
-                        'redirect_url' => admin_url('admin.php?page=bookingor-pro'),
-                    ];
-                } else {
-                    update_option(self::$name_prefix . '_settings_p_data', '');
-
-                    $response = [
-                        'license' => $data['license'],
-                        'status' => htmlspecialchars('error'),
-                        'message' => htmlspecialchars('License key not verified'),
-                        'redirect_url' => admin_url('admin.php?page=bookingor-pro'),
-                    ];
-                }
-
-                echo wp_json_encode($response);
-                die();
-            } catch (\Exception $e) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Server error: ' . $e->getMessage()),
-                ];
-                echo wp_json_encode($response);
-                die();
-            }
-        }
-    }
 
     /**
      * This function is used to add all the options used in the plugin.
@@ -208,12 +124,12 @@ class SettingsControl
         add_option(self::$name_prefix . '_settings_customer_payment_active', 'on');
         add_option(self::$name_prefix . '_settings_category_images_icons', 'show-icons');
         // business
-        add_option(self::$name_prefix . '_settings_business_details_active', 'off');
-        add_option(self::$name_prefix . '_settings_business_logo_required', 'off');
-        add_option(self::$name_prefix . '_settings_business_name_required', 'off');
-        add_option(self::$name_prefix . '_settings_business_phone_required', 'off');
-        add_option(self::$name_prefix . '_settings_business_description_required', 'off');
-        add_option(self::$name_prefix . '_settings_business_email_required', 'off');
+        add_option(self::$name_prefix . '_settings_business_details_active', 'on');
+        add_option(self::$name_prefix . '_settings_business_logo_required', 'on');
+        add_option(self::$name_prefix . '_settings_business_name_required', 'on');
+        add_option(self::$name_prefix . '_settings_business_phone_required', 'on');
+        add_option(self::$name_prefix . '_settings_business_description_required', 'on');
+        add_option(self::$name_prefix . '_settings_business_email_required', 'on');
         add_option(self::$name_prefix . '_settings_logo_required', 'off');
         add_option(self::$name_prefix . '_settings_category_required', 'on');
         add_option(self::$name_prefix . '_settings_service_required', 'on');
@@ -226,12 +142,6 @@ class SettingsControl
         add_option(self::$name_prefix . '_settings_date_time_name', 'Date & Time');
         add_option(self::$name_prefix . '_settings_customer_book_name', 'Cart');
         add_option(self::$name_prefix . '_settings_customer_payment_name', 'Payment');
-        // recurring Book
-        add_option(self::$name_prefix . '_settings_repeat_book_name', 'Recurring Booking');
-        add_option(self::$name_prefix . '_settings_repeat_upcoming_booking_text', 'Next upcoming bookings');
-        add_option(self::$name_prefix . '_settings_repeat_every_text', 'Repeat Every');
-        add_option(self::$name_prefix . '_settings_repeat_booking_end_text', 'Booking End on');
-        add_option(self::$name_prefix . '_settings_repeat_pick_date_text', 'Pick Date');
 
         // service show
         add_option(self::$name_prefix . '_settings_service_price_show', 'on');
@@ -326,8 +236,6 @@ class SettingsControl
 
         add_option(self::$name_prefix . '_settings_booking_thank_you_text', 'Thank you');
         add_option(self::$name_prefix . '_settings_booking_confirm_text', 'Booking Confirmed');
-        add_option(self::$name_prefix . '_settings_capacity_people_text', 'People');
-        add_option(self::$name_prefix . '_settings_capacity_with_you_text', 'Bring with you');
         add_option(self::$name_prefix . '_settings_capacity_required', 'on');
         add_option(self::$name_prefix . '_settings_location_city', 'on');
         add_option(self::$name_prefix . '_settings_location_address', 'on');
@@ -437,14 +345,6 @@ class SettingsControl
                     ];
                     echo wp_json_encode($response);
                 }
-            }
-            if (!current_user_can('manage_options')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('You do not have permission.')
-                ];
-                echo wp_json_encode($response);
-                die();
             }
 
             //stripe

@@ -8,13 +8,13 @@ include plugin_dir_path(__FILE__) . 'vendor/autoload.php';
 /**
  *
  * @link              Bookingor
- * @since             2.0.0
+ * @since             2.0.14
  * @package           Bookingor
  *
  * @wordpress-plugin
  * Plugin Name:       Bookingor - Booking System for Appointment Calendar, Meeting Scheduler & WooCommerce Bookings
  * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
- * Version:           2.0.0
+ * Version:           2.0.14
  * License:           GPL-2.0+
  * Tags:              booking, appointment, booking System, Schedule appointment, calendar, scheduling
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -36,7 +36,7 @@ if (! defined('WPINC')) {
 /**
  * Currently plugin version.
  */
-define('BOOKINGOR_VERSION', '2.0.0');
+define('BOOKINGOR_VERSION', '2.0.14');
 
 /**
  * The code that runs during plugin activation.
@@ -47,12 +47,13 @@ function activate_bookingor()
     ob_start();
     require_once plugin_dir_path(__FILE__) . 'includes/class-bookingor-activator.php';
     Bookingor_Activator::activate();
+    Bookingor_Activator::default_settings_insert();
 
     if (empty(Bookingor_Activator::email_data_insert())) {
         Bookingor_Activator::email_data_insert();
     }
 
-    Bookingor_Activator::default_settings_insert();
+    set_transient('bookingor_activation_redirect', true, 30);
     ob_get_clean();
 }
 
@@ -74,6 +75,30 @@ register_deactivation_hook(__FILE__, 'disallow_on_bookingor');
  * admin-specific hooks, and public-facing site hooks.
  */
 require plugin_dir_path(__FILE__) . 'includes/class-bookingor.php';
+
+/**
+ * Check for plugin updates and run necessary DB migrations.
+ */
+add_action('upgrader_process_complete', 'bookingor_update_db_check', 10, 2);
+function bookingor_update_db_check($upgrader_object, $options)
+{
+    if ($options['action'] == 'update' && $options['type'] == 'plugin') {
+        if (isset($options['plugins']) && in_array('bookingor/bookingor.php', $options['plugins'])) {
+            global $wpdb;
+            $prefix = $wpdb->prefix . "bookingor_";
+            $table_name = $prefix . 'services';
+
+            $table_exists = $wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name));
+            if ($table_exists) {
+                $column_exists = $wpdb->get_results("SHOW COLUMNS FROM `$table_name` LIKE 'service_duration_count'");
+                if (empty($column_exists)) {
+                    require_once plugin_dir_path(__FILE__) . 'includes/class-bookingor-activator.php';
+                    Bookingor_Activator::activate();
+                }
+            }
+        }
+    }
+}
 
 /**
  * Begins execution of the plugin.

@@ -66,8 +66,9 @@ if (! defined('ABSPATH')) exit; ?>
                 </div>
             <?php } ?>
             <div id="bookingor-service-book" class="bookingor-ft flex-fill g-0 f-height bookingor-d-none" data-extra-show="0">
-                <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
-                    <?php include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service-4.php'; ?>
+                <?php if (get_option('bookingor_settings_woocommcerce_payment_active') === 'on') {
+
+                    include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service-4.php'; ?>
                 <?php } else { ?>
 
                     <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-8 main bookingor-flex j-width flex-column bookingor-g-0">
@@ -364,17 +365,7 @@ if (! defined('ABSPATH')) exit; ?>
             <div class="row bookingor-g-0 f-height">
                 <div class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 t-b-set ">
                     <div class="card-body">
-                        <div id="people-n-custom-duration" class="pd-serv-header ">
-                            <div id="max-capacity-show" class="bookingor-d-flex bookingor-gap-10 align-items-center bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                <div>
-                                    <label class="form-label bookingor-people-with-label" for="people-with-you"><?php echo esc_html(get_option("bookingor_settings_capacity_with_you_text")); ?></label>
-                                </div>
-                                <div class="bookingor-col-5">
-                                    <select class="form-select" id="people-with-you">
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
+
                         <div class="row bookingor-g-0 f-height bk-pd-all">
                             <div class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-8 bookingor-flex flex-column">
                                 <div class="card-body">

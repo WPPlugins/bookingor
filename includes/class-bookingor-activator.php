@@ -74,6 +74,8 @@ class Bookingor_Activator
   `service_tax` FLOAT(10,2),
   `service_duration` INT(11) NOT NULL,
   `service_duration_type` VARCHAR(255) NOT NULL,
+  `service_duration_cuont` VARCHAR(255) NOT NULL,
+   `service_duration_count` INT(11) NOT NULL,
   `timeslot_length` INT(11),
   `service_slot_increment` INT(11),
   `padding_before` INT(11),
@@ -261,6 +263,14 @@ class Bookingor_Activator
   )" . $wpdb->get_charset_collate();
     require_once(ABSPATH . "wp-admin/includes/upgrade.php");
     dbDelta($bookedAppointmentsQuery);
+
+    // If the services table already exists but doesn't have the new column, alter the table to add it
+    $check_column = $wpdb->get_results("SHOW COLUMNS FROM `{$prefix}services` LIKE 'service_duration_count'");
+    if (empty($check_column)) {
+      $wpdb->query("ALTER TABLE `{$prefix}services` ADD `service_duration_count` INT(11) NOT NULL AFTER `service_duration_type`");
+    }
+
+    // If the google meet
 
 
     $customers = "CREATE TABLE IF NOT EXISTS `{$prefix}customer_add` ( 

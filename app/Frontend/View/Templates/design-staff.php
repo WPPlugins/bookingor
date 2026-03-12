@@ -307,17 +307,7 @@ if (! defined('ABSPATH')) exit; ?>
                 <div class="row bookingor-g-0 f-height">
                     <div class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 t-b-set ">
                         <div class="card-body">
-                            <div id="people-n-custom-duration" class="pd-serv-header ">
-                                <div id="max-capacity-show" class="bookingor-d-flex bookingor-gap-10 align-items-center bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
-                                    <div>
-                                        <label class="form-label bookingor-people-with-label" for="people-with-you"><?php echo esc_html(get_option("bookingor_settings_capacity_with_you_text")); ?></label>
-                                    </div>
-                                    <div class="bookingor-col-5">
-                                        <select class="form-select" id="people-with-you">
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
+                            
                             <div class="row bookingor-g-0 f-height bk-pd-all">
                                 <div class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-8 bookingor-flex flex-column">
                                     <div class="card-body">

@@ -95,7 +95,7 @@ class Bookingor
         if (defined('BOOKINGOR_VERSION')) {
             $this->version = BOOKINGOR_VERSION;
         } else {
-            $this->version = '2.0.0';
+            $this->version = '2.0.13';
         }
         $this->plugin_name = 'bookingor';
         $this->load_dependencies();
@@ -170,6 +170,7 @@ class Bookingor
             $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
             $this->loader->add_action('admin_menu', $plugin_admin, 'add_admin_pages');
             $this->loader->add_action('admin_init', $plugin_admin, 'default_image');
+            $this->loader->add_action('admin_init', $plugin_admin, 'check_activation_redirect');
 
             //category
             $this->loader->add_action('admin_init', $plugin_admin_category, 'bp_category_view');
@@ -286,8 +287,8 @@ class Bookingor
         }
 
         $plugin_public_settings = new SettingsControl();
-        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
-        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
+        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles', 1);
+        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts', 1);
         // shortcodes
         $this->loader->add_shortcode('BOOKINGOR_DESIGN_1', $plugin_public, 'bp_booking_design_one');
         $this->loader->add_shortcode('BOOKINGOR_DESIGN_2', $plugin_public, 'bp_booking_design_two');
@@ -324,15 +325,13 @@ class Bookingor
         $this->loader->add_action('wp_ajax_bp_front_get_subcategory_ajx', $plugin_public, 'bp_front_get_subcategory_ajx');
         $this->loader->add_action('wp_ajax_nopriv_bp_front_get_subcategory_ajx', $plugin_public, 'bp_front_get_subcategory_ajx');
         // staff
+
+
         $this->loader->add_action('init', $plugin_public_staff, 'bp_front_staff_view');
         $this->loader->add_action('wp_ajax_bp_front_staff_assigns', $plugin_public_staff, 'bp_front_staff_assigns');
         $this->loader->add_action('wp_ajax_nopriv_bp_front_staff_assigns', $plugin_public_staff, 'bp_front_staff_assigns');
-        $this->loader->add_action('wp_ajax_bp_front_get_staff_ajx', $plugin_public_staff, 'bp_front_get_staff_ajx');
-        $this->loader->add_action('wp_ajax_nopriv_bp_front_get_staff_ajx', $plugin_public_staff, 'bp_front_get_staff_ajx');
-        $this->loader->add_filter('show_admin_bar', $plugin_public_staff, 'hide_toolbar_for_bookingor_staff');
         $this->loader->add_action('wp_ajax_bp_get_staff_email', $plugin_public_staff, 'bp_get_staff_email');
         $this->loader->add_action('wp_ajax_nopriv_bp_get_staff_email', $plugin_public_staff, 'bp_get_staff_email');
-        $this->loader->add_action('init', $plugin_public_staff, 'get_staff_data_by_id');
 
 
         // location front_get_location

@@ -24,7 +24,7 @@ class LocationControlFront
         $location = $wpdb->prefix . self::$dp_prefix . 'location';
 
         if ($location_get_id != null) {
-            return  self::$f_location = self::$bookingorDb->get_results($wpdb->prepare("SELECT location_id, location_title, location_icon, location_country, location_city, location_address, location_phone, location_latitude, location_longitude, location_time_sheet, status FROM %1\$s WHERE location_id = %2\$d", $location_get_id));
+            return  self::$f_location = self::$bookingorDb->get_results($wpdb->prepare("SELECT location_id, location_title, location_icon, location_country, location_city, location_address, location_phone, location_latitude, location_longitude, location_time_sheet, status FROM %1\$s WHERE location_id = %2\$d", $location, $location_get_id));
         } else {
             return  self::$f_location = self::$bookingorDb->get_results($wpdb->prepare("SELECT location_id, location_title, location_icon, location_country, location_city, location_address, location_phone, location_latitude, location_longitude, location_time_sheet, status FROM %1\$s", $location));
         }

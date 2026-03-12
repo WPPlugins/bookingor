@@ -15,7 +15,16 @@ class HelperControl
   public static $view_image;
   public static $default_img;
   private static $text;
-  public static $service_duration_select = array('minute' => 'Minute', 'hour' => 'Hour', 'day' => 'Day', 'week' => 'Week', 'monthly' => 'Monthly');
+  public static $service_duration_select = array(
+    'minute' => 'Minute',
+    'hour' => 'Hour',
+    'day' => 'Day Full (Start Time and End Time)',
+    'day-slots' => 'Day with Time Slots',
+    'week' => 'Week Full (Start Time and End Time)',
+    'week-slots' => 'Week with Time Slots',
+    'monthly' => 'Monthly Full (Start Time and End Time)',
+    'monthly-slots' => 'Monthly with Time Slots'
+  );
   public static $service_extra_select = array('extra-minute' => 'Extra Minute', 'extra-hour' => 'Extra Hour', 'extra-day' => 'Extra Day', 'extra-week' => 'Extra Week');
   public static $service_recurring_select = array('day' => "Daily", 'week' => "Weekly", 'month' => "Monthly");
   public static $booking_satutus_type_customer = array('reschedule', 'completed', 'cancelled', 'rejected');

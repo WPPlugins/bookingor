@@ -62,11 +62,7 @@ class StarterController
     }
 
 
-    public static function run()
-    {
-        SettingsControl::Adds_Options();
-        // self::import_demo_seeder();
-    }
+ 
 
     /**
      * Imports demo data based on business type.

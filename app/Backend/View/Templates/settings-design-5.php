@@ -426,14 +426,7 @@ if (!defined('ABSPATH')) {
                                                             <input type="text" class="form-control form-control-sm" name="settings_capacity_people_text" tabindex="0" id="setting-capacity-people-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_people_text')); ?>">
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row align-items-center mb-2 mt-2">
-                                                        <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-5 pd-1">
-                                                            <label class="h-l-n bookingor-f-13"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
-                                                        </div>
-                                                        <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-7">
-                                                            <input type="text" class="form-control form-control-sm" name="settings_capacity_with_you_text" tabindex="0" id="setting-capacity-with-you-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_with_you_text')); ?>">
-                                                        </div>
-                                                    </div>
+                                                    
                                                 </div>
                                             </div>
                                             <div class="main-bd">
@@ -1310,20 +1303,7 @@ if (!defined('ABSPATH')) {
                                                 </div>
                                             </div>
 
-                                            <div id="people-n-custom-duration" class="pd-serv-header mt-3  bookingor-capacity-editing">
-                                                <div id="max-capacity-show" class=" bookingor-gap-10 align-items-center bookingor-col-12">
-                                                    <div id="bookingor-bring-people-all">
-                                                        <label class=" bookingor-f-14" id="bring-with-text" for="people-with-you"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
-                                                    </div>
-                                                    <div>
-                                                        <select class="form-select bd" id="people-with-you">
-                                                            <option value=""><?php echo esc_html("1 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                            <option value=""><?php echo esc_html("2 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                            <option value=""><?php echo esc_html("3 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            
                                             <div id="bookingor-time" class="b_kings_pro">
                                                 <div class="mt-3">
                                                     <div>

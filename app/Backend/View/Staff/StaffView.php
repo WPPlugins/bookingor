@@ -51,7 +51,8 @@ if (! defined('ABSPATH')) exit; ?>
                   </div>
                   <div class=""><?php esc_html_e("activated", "bookingor"); ?></div>
                   <div class="bookingor-backend-staff-dropdown">
-                    <div class="dropdown c-drop">
+                    <div class="bookignor-backend-staff-ids"><?php echo esc_html__('ID:', 'bookingor') . ' ' . esc_html($row->staff_id); ?> </div>
+                    <div class=" dropdown c-drop">
                       <a href="#" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="bkingor-svg">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -74,8 +75,10 @@ if (! defined('ABSPATH')) exit; ?>
                           </li>
                         </ul>
                       </div>
+
                     </div>
                   </div>
+
                 </div>
               </td>
             </tr>

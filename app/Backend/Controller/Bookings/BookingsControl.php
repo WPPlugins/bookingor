@@ -56,14 +56,7 @@ class BookingsControl
                 }
             }
         }
-        if (!current_user_can('manage_options')) {
-            $response = [
-                'status' => htmlspecialchars('error'),
-                'message' => htmlspecialchars('You do not have permission.')
-            ];
-            echo wp_json_encode($response);
-            die();
-        }
+
 
         if (!empty($customer_booked) && !empty($customer_detail) && !empty($staff_detail) && !empty($service_detail)) {
             self::$staff_order_booked = self::$bookingorDb->get_results($wpdb->prepare(

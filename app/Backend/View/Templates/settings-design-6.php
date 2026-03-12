@@ -568,14 +568,7 @@ if (!defined('ABSPATH')) {
                                                                 <input type="text" class="form-control form-control-sm" name="settings_capacity_people_text" tabindex="0" id="setting-capacity-people-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_people_text')); ?>">
                                                             </div>
                                                         </div>
-                                                        <div class="form-group row align-items-center mb-2 mt-2">
-                                                            <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-5 pd-1">
-                                                                <label class="h-l-n bookingor-f-13"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
-                                                            </div>
-                                                            <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-7">
-                                                                <input type="text" class="form-control form-control-sm" name="settings_capacity_with_you_text" tabindex="0" id="setting-capacity-with-you-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_with_you_text')); ?>">
-                                                            </div>
-                                                        </div>
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -1275,7 +1268,7 @@ if (!defined('ABSPATH')) {
                                                                                     </div>
                                                                                     <div class="bookingor-f-content bookingor-line-h"><?php echo esc_html("Service Dummy description here to show you how it works", "bookingor"); ?></div>
 
-                                                                                    <div class="service-duration mb-1">
+                                                                                    <div class="service-duration mb-1 align-items-center">
                                                                                         <div class="bookingor-d-flex gap-1 ">
                                                                                             <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
                                                                                                     <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
@@ -1285,7 +1278,7 @@ if (!defined('ABSPATH')) {
                                                                                     </div>
 
                                                                                     <div class="service-location mb-1">
-                                                                                        <div class="bookingor-d-flex gap-1 align-items-start">
+                                                                                        <div class="bookingor-d-flex gap-1 align-items-center">
                                                                                             <div class="bookingor-d-flex pt-1">
                                                                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="bookingor-icon-location" fill="currentColor">
                                                                                                     <path d="M12 20.8995L16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995ZM12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 15C9.79086 15 8 13.2091 8 11C8 8.79086 9.79086 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15Z"></path>

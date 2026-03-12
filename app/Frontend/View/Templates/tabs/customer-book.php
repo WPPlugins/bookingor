@@ -73,7 +73,7 @@ if (! defined('ABSPATH')) exit; ?>
                                     <label class="checkout-lbl-fw"><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></label>
                                     <div class="csd" id="customer-sel-location"><?php esc_html_e("New York", "bookingor"); ?></div>
                                 </div>
-                            <?php } ?>
+                            <?php }  ?>
                             <div class="c-h" id="cs-selected-date">
                                 <label class="checkout-lbl-fw"><?php esc_html_e("Date", "bookingor"); ?></label>
                                 <div id="customer-sel-date"></div>

@@ -23,6 +23,7 @@ if (! defined('ABSPATH')) exit; ?>
       <table id="example" class="table table-hover mb-0 table table-bordered">
         <thead class="bookingor-t-head bookingor-t-h-r">
           <tr>
+            <th class="bookingor-t-h-f"><?php esc_html_e("Location ID", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Location Title", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("City Name", "bookingor"); ?></th>
             <th class="bookingor-t-h-f"><?php esc_html_e("Phone", "bookingor"); ?></th>
@@ -37,6 +38,7 @@ if (! defined('ABSPATH')) exit; ?>
             $value
           ) { ?>
             <tr class="bookingor-t-row">
+              <td class="bookingor-t-f"><?php echo esc_html($value->location_id); ?></td>
               <td class="bookingor-t-f"><?php echo esc_html($value->location_title); ?></td>
               <td class="bookingor-t-f"><?php echo esc_html($value->location_city); ?></td>
               <td class="bookingor-t-f"><?php echo esc_html($value->location_phone); ?></td>

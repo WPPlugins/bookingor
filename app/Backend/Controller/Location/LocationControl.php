@@ -118,14 +118,7 @@ class LocationControl
                 ];
             }
         }
-        if (!current_user_can('manage_options')) {
-            $response = [
-                'status' => htmlspecialchars('error'),
-                'message' => htmlspecialchars('You do not have permission.')
-            ];
-            echo wp_json_encode($response);
-            die();
-        }
+
 
         $response = self::$bookingorDb->get_results($wpdb->prepare("SELECT location_id, location_title, location_icon, location_address, status FROM {$wpdb->prefix}bookingor_location WHERE location_id = %d", $location_id));
         echo wp_json_encode($response);

@@ -118,8 +118,9 @@ if (! defined('ABSPATH')) exit; ?>
             <div class="bookingor-grid-design-6 bookingor-col-12 bookingor-sm-12 bookingor-md-12">
                 <div id="main-book-3" class="bookingor-ft flex-fill">
                     <div class="row bookingor-g-0 f-height">
-                        <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
-                            <?php include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service.php'; ?>
+                        <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") {
+                         include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service.php'; ?>
+                           
                         <?php } else { ?>
                             <div id="bookingor-service" class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 main bookingor-flex j-width flex-column bookingor-g-0">
                                 <div class="card-body">
@@ -232,18 +233,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                                                 </div>
                                                                             </div>
                                                                         <?php } ?>
-                                                                        <?php if (get_option("bookingor_settings_service_capacity_show") === "on") { ?>
-                                                                            <div class="service-capacity bookingor-d-flex align-items-center">
-                                                                                <div class="bookingor-d-flex gap-1">
-                                                                                    <svg class="bookingor-icon-capacity" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8 9C8 6.79086 9.79086 5 12 5C14.2091 5 16 6.79086 16 9C16 11.2091 14.2091 13 12 13C9.79086 13 8 11.2091 8 9ZM15.8243 13.6235C17.1533 12.523 18 10.8604 18 9C18 5.68629 15.3137 3 12 3C8.68629 3 6 5.68629 6 9C6 10.8604 6.84668 12.523 8.17572 13.6235C4.98421 14.7459 3 17.2474 3 20C3 20.5523 3.44772 21 4 21C4.55228 21 5 20.5523 5 20C5 17.7306 7.3553 15 12 15C16.6447 15 19 17.7306 19 20C19 20.5523 19.4477 21 20 21C20.5523 21 21 20.5523 21 20C21 17.2474 19.0158 14.7459 15.8243 13.6235Z" fill="#000000" />
-                                                                                    </svg>
-                                                                                </div>
-                                                                                <div class="bookingor-f-14">
-                                                                                    <?php echo esc_html($value->service_capacity_max); ?>
-                                                                                </div>
-                                                                            </div>
-                                                                        <?php } ?>
+                                                                        
                                                                     </div>
                                                                     <?php if (get_option("bookingor_settings_service_price_show") === "on") { ?>
                                                                         <div class="service-price">
@@ -424,17 +414,7 @@ if (! defined('ABSPATH')) exit; ?>
                         <div class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 t-b-set ">
                             <div class="select bookingor-fiting">
                                 <div class="row bookingor-g-0 f-height ">
-                                    <div id="people-n-custom-duration" class="bk-cal-pd-time">
-                                        <div id="max-capacity-show" class="bookingor-d-flex bookingor-gap-10 align-items-center bookingor-col-3">
-                                            <div>
-                                                <label class="form-label bookingor-people-with-label" for="people-with-you"><?php echo esc_html(get_option("bookingor_settings_capacity_with_you_text")); ?></label>
-                                            </div>
-                                            <div class="bookingor-col-5">
-                                                <select class="form-select" id="people-with-you">
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                     <div class="bookingor-col-sm-12 bookingor-col-md-8 j-width bookingor-col-lg-8 bookingor-flex flex-column bk-pd-time">
                                         <div class="card-body">
                                             <div class="bookingor-flex flex-column">

@@ -164,9 +164,6 @@ class TemplatesControl
 
             update_option(self::$name_prefix . '_settings_booking_thank_you_text', sanitize_text_field(wp_unslash($_POST['settings_booking_thank_you_text'] ?? '')));
             update_option(self::$name_prefix . '_settings_booking_confirm_text', sanitize_text_field(wp_unslash($_POST['settings_booking_confirm_text'] ?? '')));
-            update_option(self::$name_prefix . '_settings_capacity_people_text', sanitize_text_field(wp_unslash($_POST['settings_capacity_people_text'] ?? '')));
-            update_option(self::$name_prefix . '_settings_capacity_with_you_text', sanitize_text_field(wp_unslash($_POST['settings_capacity_with_you_text'] ?? '')));
-            update_option(self::$name_prefix . '_settings_capacity_required', sanitize_text_field(wp_unslash($_POST['settings_capacity_required'] ?? '')));
 
             // repeat
             update_option(self::$name_prefix . '_settings_repeat_book_name', sanitize_text_field(wp_unslash($_POST['settings_repeat_book_name'] ?? 'Repeat')));

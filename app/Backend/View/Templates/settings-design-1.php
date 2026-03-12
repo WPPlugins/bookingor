@@ -538,14 +538,7 @@ if (!defined('ABSPATH')) {
                                                             <input type="text" class="form-control form-control-sm" name="settings_capacity_people_text" tabindex="0" id="setting-capacity-people-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_people_text')); ?>">
                                                         </div>
                                                     </div>
-                                                    <div class="form-group row align-items-center mb-2 mt-2">
-                                                        <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-5 pd-1">
-                                                            <label class="h-l-n bookingor-f-13"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
-                                                        </div>
-                                                        <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-7">
-                                                            <input type="text" class="form-control form-control-sm" name="settings_capacity_with_you_text" tabindex="0" id="setting-capacity-with-you-text" value="<?php echo esc_attr(get_option('bookingor_settings_capacity_with_you_text')); ?>">
-                                                        </div>
-                                                    </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
@@ -561,20 +554,7 @@ if (!defined('ABSPATH')) {
 
                                                             <div id="bookingor-date-time-1" class="bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12 bookingor-g-0 flex-column bookingor-d-flex j-width">
                                                                 <div class="card-body">
-                                                                    <div id="people-n-custom-duration" class="pd-serv-header ">
-                                                                        <div id="max-capacity-show" class="bookingor-d-flex bookingor-gap-10 align-items-center bookingor-col-12">
-                                                                            <div id="bookingor-bring-people-all">
-                                                                                <label class="form-label" id="bring-with-text" for="people-with-you"><?php echo esc_html(get_option('bookingor_settings_capacity_with_you_text')); ?></label>
-                                                                            </div>
-                                                                            <div class="bookingor-col-5">
-                                                                                <select class="form-select" id="people-with-you">
-                                                                                    <option value=""><?php echo esc_html("1 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                                                    <option value=""><?php echo esc_html("2 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                                                    <option value=""><?php echo esc_html("3 ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_capacity_people_text')); ?></option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
+                                                                    
                                                                     <div class="row bookingor-g-0  bookingor-g-0 tp-pd-oly">
                                                                         <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-flex flex-column lf-rt-pd">
                                                                             <div class="card-body">

@@ -186,6 +186,7 @@ class ServiceControl
             $service_padding_before = sanitize_text_field(wp_unslash($_POST['service_padding_before'] ?? ''));
             $service_padding_after = sanitize_text_field(wp_unslash($_POST['service_padding_after'] ?? ''));
             $service_duration_type = sanitize_text_field(wp_unslash($_POST['duration_type'] ?? ''));
+            $service_duration_count = sanitize_text_field(wp_unslash($_POST['service_duration_count'] ?? ''));
             $service_setting_cancel = sanitize_text_field(wp_unslash($_POST['service_advance']['cancel_booking'] ?? ''));
             $service_settings_zoom_allow = sanitize_text_field(wp_unslash($_POST['service_advance']['zoom_meeting'] ?? ''));
             $service_setting_before_book = sanitize_text_field(wp_unslash($_POST['service_advance']['min_book_time'] ?? ''));
@@ -232,6 +233,7 @@ class ServiceControl
                     'padding_after' => $service_padding_after,
                     'category_get_id' => $get_category_id,
                     'service_duration_type' => $service_duration_type,
+                    'service_duration_count' => $service_duration_count,
                     'service_slot_increment' => $service_slot_toggle,
                     'service_allow_booking_time' => $service_setting_before_book,
                     'service_allow_zoom_meeting' => $service_settings_zoom_allow,
@@ -397,6 +399,7 @@ class ServiceControl
 
             $service_padding_after = sanitize_text_field(wp_unslash($_POST['service_padding_after'] ?? ''));
             $service_duration_type = sanitize_text_field(wp_unslash($_POST['duration_type'] ?? ''));
+            $service_duration_count = sanitize_text_field(wp_unslash($_POST['service_duration_count'] ?? ''));
             $service_setting_cancel = sanitize_text_field(wp_unslash($_POST['service_advance']['cancel_booking'] ?? ''));
             $service_setting_before_book = sanitize_text_field(wp_unslash($_POST['service_advance']['min_book_time'] ?? ''));
             $service_assign = sanitize_text_field(isset($_POST['service_assign']) ? sanitize_text_field(wp_unslash($_POST['service_assign'])) : '');
@@ -429,6 +432,7 @@ class ServiceControl
                     'padding_after' => $service_padding_after,
                     'category_get_id' => $get_category_id,
                     'service_duration_type' => $service_duration_type,
+                    'service_duration_count' => $service_duration_count,
                     'service_slot_increment' => $service_slot_toggle,
                     'service_allow_booking_time' => $service_setting_before_book,
                     'service_cancel_booking_time' => $service_setting_cancel,
@@ -535,7 +539,7 @@ class ServiceControl
 
         return self::$service_view = self::$bookingorDb->get_results(
             $wpdb->prepare(
-                'SELECT t1.service_id, t1.service_icon, t1.service_name, t1.service_cost, t1.service_duration, t1.category_get_id, t1.status, t2.category_name 
+                'SELECT t1.service_id, t1.service_icon, t1.service_name, t1.service_cost, t1.service_duration, t1.service_duration_type, t1.service_duration_count, t1.category_get_id, t1.status, t2.category_name 
                 FROM %1$s AS t1 
                 INNER JOIN %2$s AS t2 ON t1.category_get_id = t2.category_id',
                 $services,
@@ -626,16 +630,9 @@ class ServiceControl
                 ];
             }
         }
-        if (!current_user_can('manage_options')) {
-            $response = [
-                'status' => htmlspecialchars('error'),
-                'message' => htmlspecialchars('You do not have permission.')
-            ];
-            echo wp_json_encode($response);
-            die();
-        }
+
         self::$get_service_data = self::$bookingorDb->get_results($wpdb->prepare(
-            "SELECT service_id, service_icon, service_name, service_description, category_get_id, service_cost, service_deposit, service_deposit_type, service_tax, service_duration, service_duration_type, timeslot_length, service_slot_increment, padding_before, padding_after, service_capacity_min, service_capacity_max, recurring_status, recurring_type, recurring_payment, service_cancel_booking_time, service_allow_booking_time, single_booking_only_slot, service_time_sheet, wc_id, status FROM {$wpdb->prefix}bookingor_services WHERE service_id = %d",
+            "SELECT service_id, service_icon, service_name, service_description, category_get_id, service_cost, service_deposit, service_deposit_type, service_tax, service_duration, service_duration_type, service_duration_count, timeslot_length, service_slot_increment, padding_before, padding_after, service_capacity_min, service_capacity_max, recurring_status, recurring_type, recurring_payment, service_cancel_booking_time, service_allow_booking_time, single_booking_only_slot, service_time_sheet, wc_id, status FROM {$wpdb->prefix}bookingor_services WHERE service_id = %d",
             $id,
         ));
 
@@ -670,99 +667,5 @@ class ServiceControl
         self::$bookingorDb = $wpdb;
 
         return self::$gets_category = self::$bookingorDb->get_results($wpdb->prepare("SELECT category_id, icon, category_name, status FROM {$wpdb->prefix}bookingor_categories WHERE status = %d", 1));
-    }
-
-    /**
-     * Retrieves a list of all subcategories from the database.
-     * This function is used to populate the subcategory dropdown in the service creation and editing forms.
-     * The function returns an array of subcategory details, including the subcategory ID, category ID, and subcategory name.
-     *
-     * @return array An array of subcategory details
-     */
-    public function bp_subcategory_for_services()
-    {
-        global $wpdb;
-        self::$bookingorDb = $wpdb;
-        self::$gets_subcategory_serv = self::$bookingorDb->get_results($wpdb->prepare("SELECT subcategory_id, category_get_id, subcategory_name FROM {$wpdb->prefix}bookingor_subcategory"));
-    }
-
-    /**
-     * Retrieves the selected subcategory for a given service ID.
-     *
-     * This function returns an array of subcategory details, including the subcategory ID, service ID, subcategory ID, category ID, and subcategory name.
-     *
-     * @return array An array of subcategory details
-     */
-    public function bp_get_selected_subcategory()
-    {
-        $response = new \stdclass();
-        $response->success = false;
-        global $wpdb;
-        self::$bookingorDb = $wpdb;
-        $get_service_subcategory = $wpdb->prefix . self::$dp_prefix . '';
-        $service_get_id = isset($_REQUEST['service_get_id']) ? intval($_REQUEST['service_get_id']) : 0;
-
-
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
-            }
-        }
-        if (!current_user_can('manage_options')) {
-            $response = [
-                'status' => htmlspecialchars('error'),
-                'message' => htmlspecialchars('You do not have permission.')
-            ];
-            echo wp_json_encode($response);
-            die();
-        }
-        $response_selected = self::$bookingorDb->get_results($wpdb->prepare("SELECT service_subcategory_id, service_get_id, subcategory_get_id, category_get_id, service_subcategory_name FROM {$wpdb->prefix}bookingor_service_subcategory WHERE service_get_id = %d", $service_get_id));
-        echo wp_json_encode($response_selected);
-        die();
-    }
-
-    /**
-     * Retrieves a list of subcategories for a given category ID and service ID.
-     *
-     * This function is used to populate the subcategory dropdown in the service creation and editing forms.
-     * The function returns an array of subcategory details, including the subcategory ID, service ID, subcategory ID, category ID, and subcategory name.
-     *
-     * @return array An array of subcategory details
-     */
-    public function bp_get_subcategory_for_services()
-    {
-        $response = new \stdclass();
-        $response->success = false;
-        global $wpdb;
-        self::$bookingorDb = $wpdb;
-        $category_get_id = isset($_REQUEST['category_get_id']) ? intval($_REQUEST['category_get_id']) : 0;
-        $service_get_id = isset($_REQUEST['service_get_id']) ? intval($_REQUEST['service_get_id']) : 0;
-        if (class_exists('Bookingor\Frontend\Controller\ServiceSubcategory\ServiceSubcategoryControl')) {
-
-
-            if (isset($_POST['nonce'])) {
-                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                    $response = [
-                        'status' => htmlspecialchars('error'),
-                        'message' => htmlspecialchars('Nonce verification failed.')
-                    ];
-                }
-            }
-            if (!current_user_can('manage_options')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('You do not have permission.')
-                ];
-                echo wp_json_encode($response);
-                die();
-            }
-            $response = self::$bookingorDb->get_results($wpdb->prepare("SELECT category_get_id, subcategory_id, subcategory_name FROM {$wpdb->prefix}bookingor_subcategory where category_get_id = %d", "$category_get_id"));
-            $response_selected = self::$bookingorDb->get_results($wpdb->prepare("SELECT service_subcategory_id, service_get_id, subcategory_get_id, category_get_id, service_subcategory_name  FROM {$wpdb->prefix}bookingor_service_subcategory WHERE service_get_id = %d", $service_get_id));
-            echo wp_json_encode([$response_selected, $response]);
-            die();
-        }
     }
 }

@@ -1594,6 +1594,11 @@ if (!defined('ABSPATH')) {
                                                 <div class="row">
                                                     <div class="bookingor-col-xl-12 bookingor-col-lg-12 bookingor-col-md-12 bookingor-col-sm-12 bookingor-col-12"
                                                         id="woocommerce-api">
+                                                        <div class="mt-2 bookingor-d-flex justify-content-end bookingor-g-5 bookingor-doc-help">
+                                                            <a href="https://bookingor.com/documentation/woocommerce-integration/" target="_blank" class=" bookingor-f-13">Documentation</a>
+                                                            <div> | </div>
+                                                            <a href="https://youtu.be/20S6_k1g_gA" target="_blank" class="bookingor-f-13">Video Tutorial</a>
+                                                        </div>
                                                         <div class="main-bd">
                                                             <div class="h-ct">
                                                                 <div class="inte-inner-h">
@@ -1601,6 +1606,7 @@ if (!defined('ABSPATH')) {
                                                                         <h6><?php esc_html_e('woocommerce Payment', 'bookingor'); ?>
                                                                         </h6>
                                                                     </div>
+
                                                                     <div class="service-tier-toggle">
                                                                         <label class="switch">
                                                                             <input type="checkbox"

@@ -66,12 +66,55 @@ if (!defined('ABSPATH')) {
                 </div>
                 <div id="selectService-4" class="select-list-1">
                     <ul class="main-carousel all-services-shw row">
-                        <?php foreach (ServiceControlFront::bp_front_services_view() as $key =>  $data) {  ?>
-                            <li data-get-location-id="<?php echo esc_attr($data['location_get_id']); ?>" data-get-category-id="<?php echo esc_attr($data['category_get_id']); ?>" <?php echo esc_attr(isset($data['subcategories']) ? 'data-subcategory-id="' . $data['subcategories'] . '"' : ''); ?> data-repeat-status="<?php echo esc_attr($data['recurring_status']); ?>" data-repeat-type="<?php echo esc_attr($data['recurring_type']); ?>" data-service-id="<?php echo esc_attr($data['service_id']); ?>" data-get-service-price="<?php echo esc_attr($data['service_cost']); ?>" data-get-duration="<?php echo esc_attr($data['service_duration']); ?>" class="full-service-2 bookingor-full-services-4 get_all_data select_list services-grid-view service-list-view">
-                                <div class="list-f-srvs">
-                                    <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
-                                        <img class="serv-icon" src="<?php echo esc_attr($data['service_icon'] ? wp_get_attachment_url($data['service_icon']) : $this->f_image_default); ?>" alt="" />
-                                        <div class="grid-view-time-du">
+                        <?php
+                        if (ServiceControlFront::check_wc_id_empty_db()) { ?>
+                            <div class="bookingor-alert-woocommerce">
+                                <div>
+                                    <?php esc_html_e('Connect WooCommerce to Bookingor Services', 'bookingor') ?>
+                                </div>
+                                <a href="https://youtu.be/20S6_k1g_gA" class="bookingor-btn" target="_blank">
+                                    <?php esc_html_e('checkout video', 'bookingor'); ?>
+                                </a>
+                            </div>
+                            <?php } else {
+                            foreach (ServiceControlFront::bp_front_services_view() as $key =>  $data) {  ?>
+                                <li data-get-location-id="<?php echo esc_attr($data['location_get_id']); ?>" data-get-category-id="<?php echo esc_attr($data['category_get_id']); ?>" <?php echo esc_attr(isset($data['subcategories']) ? 'data-subcategory-id="' . $data['subcategories'] . '"' : ''); ?> data-repeat-status="<?php echo esc_attr($data['recurring_status']); ?>" data-repeat-type="<?php echo esc_attr($data['recurring_type']); ?>" data-service-id="<?php echo esc_attr($data['service_id']); ?>" data-get-service-price="<?php echo esc_attr($data['service_cost']); ?>" data-get-duration="<?php echo esc_attr($data['service_duration']); ?>" class="full-service-2 bookingor-full-services-4 get_all_data select_list services-grid-view service-list-view">
+                                    <div class="list-f-srvs">
+                                        <div class="f-service-image <?php echo esc_attr(get_option('bookingor_settings_service_images_icons')); ?>">
+                                            <img class="serv-icon" src="<?php echo esc_attr($data['service_icon'] ? wp_get_attachment_url($data['service_icon']) : $this->f_image_default); ?>" alt="" />
+                                            <div class="grid-view-time-du">
+                                                <div class="service-duration">
+                                                    <div class="bookingor-d-flex gap-1">
+                                                        <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
+                                                                <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
+                                                            </svg></div>
+                                                        <div class="bookingor-f-14"><?php echo esc_html(HelperControl::convert_duration($data['service_duration'])); ?></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="service-card-contents">
+                                            <div class="service-heading-1"><?php echo esc_html($data['name']); ?></div>
+                                            <div class="service-price-grid">
+                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
+                                                    <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
+                                                        <?php echo esc_html($data['currency_symbol']); ?>
+                                                    </div>
+                                                    <div><?php echo esc_html(HelperControl::priceDecimal($data['price'])); ?></div>
+                                                </div>
+                                            </div>
+                                            <div class="bookingor-f-content"><?php echo esc_html($data['service_description']); ?>
+                                            </div>
+                                        </div>
+                                        <div class="price-duration-no-grid">
+                                            <div class="service-price">
+                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
+                                                    <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
+                                                        <?php echo esc_html($data['currency_symbol']); ?>
+                                                    </div>
+                                                    <div><?php echo esc_html(HelperControl::priceDecimal($data['price'])); ?></div>
+                                                </div>
+                                            </div>
                                             <div class="service-duration">
                                                 <div class="bookingor-d-flex gap-1">
                                                     <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
@@ -82,40 +125,9 @@ if (!defined('ABSPATH')) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="service-card-contents">
-                                        <div class="service-heading-1"><?php echo esc_html($data['name']); ?></div>
-                                        <div class="service-price-grid">
-                                            <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
-                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
-                                                    <?php echo esc_html($data['currency_symbol']); ?>
-                                                </div>
-                                                <div><?php echo esc_html(HelperControl::priceDecimal($data['price'])); ?></div>
-                                            </div>
-                                        </div>
-                                        <div class="bookingor-f-content"><?php echo esc_html($data['service_description']); ?>
-                                        </div>
-                                    </div>
-                                    <div class="price-duration-no-grid">
-                                        <div class="service-price">
-                                            <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
-                                                <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
-                                                    <?php echo esc_html($data['currency_symbol']); ?>
-                                                </div>
-                                                <div><?php echo esc_html(HelperControl::priceDecimal($data['price'])); ?></div>
-                                            </div>
-                                        </div>
-                                        <div class="service-duration">
-                                            <div class="bookingor-d-flex gap-1">
-                                                <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
-                                                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
-                                                    </svg></div>
-                                                <div class="bookingor-f-14"><?php echo esc_html(HelperControl::convert_duration($data['service_duration'])); ?></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        <?php } ?>
+                                </li>
+                        <?php }
+                        } ?>
                     </ul>
                 </div>
             </div>

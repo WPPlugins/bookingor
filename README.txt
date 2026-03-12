@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 6.9
 Donate link: https://bookingor.com
-Stable tag: 2.0.0
+Stable tag: 2.0.14
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -326,6 +326,23 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 = 2.0.0 =
 *  New Version release
 
+= 2.0.1 =
+*  Fix Service View issue
+
+= 2.0.2 =
+*  Updated plugin files
+
+= 2.0.3 =
+*  Updated plugin files
+
+= 2.0.4 =
+*  Fix js 
+
+= 2.0.5 =
+*  upated plugin files
+
+
+
 
 == Upgrade Notice ==
 
@@ -350,6 +367,34 @@ New Version of stable release of Bookingor. Ensure you back up your site before 
 = 1.0.6 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 = 1.0.7 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 1.0.8 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.9 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.10 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.11 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 1.0.12 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 2.0.0 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+
+= 2.0.1 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.2 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.3 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.5 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.6 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 == Useful Links ==

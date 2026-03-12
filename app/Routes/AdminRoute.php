@@ -516,7 +516,7 @@ class AdminRoute
 		if (!current_user_can('manage_options')) {
 			wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'bookingor'));
 		}
-		require_once plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Starter/starter-installer.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'Backend/View/starter/starter-installer.php';
 
 		// Enqueue Bootstrap (already loaded by enqueue_styles/scripts in many cases, but ensuring dependency)
 		// Note: AdminRoute::enqueue_styles/scripts are registered globally for admin pages effectively via loader usually, 
@@ -646,7 +646,7 @@ class AdminRoute
 
 	/**
 	 * Booking settings
-	 *
+	 *	
 	 * This function is used to create, edit and view settings
 	 *
 	 * @since 1.0.0
@@ -658,6 +658,7 @@ class AdminRoute
 		}
 		require_once plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Settings/Settings.php';
 		wp_enqueue_script($this->plugin_name . '-settings-back', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/settings/settings.js', array('jquery'), $this->version, true);
+		wp_enqueue_script($this->plugin_name . '-integration', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/settings/integration.js', array('jquery'), $this->version, true);
 	}
 	/**
 	 * Staff
@@ -786,6 +787,20 @@ class AdminRoute
 		foreach ($dataArray as $data) {
 			self::$bookedingorDb->insert($table_name, self::$bookedingorDb->prepare($data));
 			$my_id = $wpdb->insert_id;
+		}
+	}
+
+	/**
+	 * Check for activation redirect transient and redirect if exists.
+	 *
+	 * @since 1.0.0
+	 */
+	public function check_activation_redirect()
+	{
+		if (get_transient('bookingor_activation_redirect')) {
+			delete_transient('bookingor_activation_redirect');
+			wp_safe_redirect(admin_url('admin.php?page=bookingor-starter-installer'));
+			exit;
 		}
 	}
 }

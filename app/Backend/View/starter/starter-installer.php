@@ -84,25 +84,41 @@ if (!defined('ABSPATH')) {
                 $stored_hours = get_option('bookingor_business_hours');
                 $json = json_decode($stored_hours);
 
-                // Default structure if empty or invalid
-                if (empty($json) || !is_array($json)) {
-                    // keys: Monday, tuesday, wednesday, thursday, friday, saturday, sunday
-                    // Default: Mon-Fri 09:00-17:00, Sat-Sun Closed (0)
-                    $default_hours = [];
-                    $days = ['Monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                $days = ['Monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+                $default_hours = [];
 
-                    foreach ($days as $index => $day) {
-                        $obj = new stdClass();
-                        if ($day === 'saturday' || $day === 'sunday') {
-                            $obj->$day = 0; // Closed
-                        } else {
-                            $obj->$day = ["09:00", "17:00"]; // Open
-                            $obj->breaks = [];
-                        }
-                        $default_hours[] = $obj;
+                foreach ($days as $index => $day) {
+                    $obj = new stdClass();
+                    if ($day === 'saturday' || $day === 'sunday') {
+                        $obj->$day = 0; // Closed
+                    } else {
+                        $obj->$day = ["09:00", "17:00"]; // Open
+                        $obj->breaks = [];
                     }
-                    $json = $default_hours;
+                    $default_hours[] = $obj;
                 }
+
+                // Normalization to prevent fatal errors on missing keys or properties
+                $normalized_json = [];
+                if (empty($json) || !is_array($json)) {
+                    $normalized_json = $default_hours;
+                } else {
+                    foreach ($days as $index => $day) {
+                        $found_obj = null;
+                        foreach ($json as $stored_obj) {
+                            if (is_object($stored_obj) && property_exists($stored_obj, $day)) {
+                                $found_obj = clone $stored_obj;
+                                break;
+                            }
+                        }
+                        if ($found_obj) {
+                            $normalized_json[] = $found_obj;
+                        } else {
+                            $normalized_json[] = clone $default_hours[$index];
+                        }
+                    }
+                }
+                $json = $normalized_json;
                 ?>
 
                 <div class="working-hours-container bookingor">
@@ -307,7 +323,7 @@ if (!defined('ABSPATH')) {
                 <div class="row g-4 justify-content-center">
                     <!-- Spa Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="spa"
+                        <div class="card demo-card" data-demo="spa"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-buddicons-buddypress-logo mb-3"
@@ -329,7 +345,7 @@ if (!defined('ABSPATH')) {
 
                     <!-- Medical Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="medical"
+                        <div class="card demo-card" data-demo="medical"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-heart mb-3"
@@ -350,7 +366,7 @@ if (!defined('ABSPATH')) {
 
                     <!-- Salon Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="salon"
+                        <div class="card demo-card" data-demo="salon"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-admin-appearance mb-3"
@@ -370,7 +386,7 @@ if (!defined('ABSPATH')) {
 
                     <!-- Barber Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="barber"
+                        <div class="card demo-card" data-demo="barber"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-businessman mb-3"
@@ -390,7 +406,7 @@ if (!defined('ABSPATH')) {
 
                     <!-- Lawyer Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="lawyer"
+                        <div class="card demo-card" data-demo="lawyer"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-media-document mb-3"
@@ -410,7 +426,7 @@ if (!defined('ABSPATH')) {
 
                     <!-- Counseling Demo -->
                     <div class="bookingor-col-md-4">
-                        <div class="card h-100 demo-card" data-demo="counseling"
+                        <div class="card demo-card" data-demo="counseling"
                             style="cursor: pointer; transition: all 0.3s;">
                             <div class="card-body text-center p-4">
                                 <span class="dashicons dashicons-admin-users mb-3"

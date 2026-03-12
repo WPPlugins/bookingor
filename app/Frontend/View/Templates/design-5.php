@@ -95,16 +95,17 @@ if (! defined('ABSPATH')) exit; ?>
             </div>
           </div>
         <?php }
-        if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") {
-          include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service-5.php';
-        } else { ?>
+        if (get_option('bookingor_settings_woocommcerce_payment_active') === 'on') {
+
+          include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service-5.php'; ?>
+        <?php } else { ?>
           <div id="bookingor-service" class="b_kings_pro">
             <div class="mt-3">
               <label class="wid-lbl bookingor-f-14 bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></label>
               <select name="select_service" class="bd form-control form-select" id="front-get-category-for-services">
                 <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
                 <?php foreach (ServiceControlFront::bp_front_services_view() as $key => $value) { ?>
-                  <option data-staff-get-id="<?php echo esc_attr($value->staff_get_id); ?>" data-location-get-id="<?php echo esc_attr($value->location_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-category-get-id="<?php echo esc_attr($value->category_get_id); ?>" data-extra-get-id="<?php echo esc_attr($value->extra_id); ?>" data-repeat-status="<?php echo esc_attr($value->recurring_status); ?>" value="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
+                  <option data-staff-get-id="<?php echo esc_attr($value->staff_get_id); ?>" data-location-get-id="<?php echo esc_attr($value->location_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-category-get-id="<?php echo esc_attr($value->category_get_id); ?>" value="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
                     ( <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
                     <?php echo esc_html(HelperControl::priceDecimal($value->service_cost)); ?> )
                   <?php } ?>
@@ -156,9 +157,6 @@ if (! defined('ABSPATH')) exit; ?>
         <div class="custom-popup__holder js-custom-popup-holder bookingor-d-flex">
           <div class="bookingor-my-model">
             <div class="custom-popup__close js-close-popup mb-2 bookingor-d-none"></div>
-            <?php include_once plugin_dir_path(__FILE__) . 'tabs/extra-tab.php'; ?>
-            <?php is_plugin_active('bookingor-recurring-appointment/bookingor-recurring-appointment.php') ? require_once wp_normalize_path(WP_PLUGIN_DIR . '/bookingor-recurring-appointment/app/Frontend/View/Recurring/recurring.php') : ''; ?>
-            <?php include plugin_dir_path(__FILE__) . 'tabs/customer-book.php'; ?>
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-book.php'; ?>
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-payment.php'; ?>
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-thankyou.php'; ?>

@@ -109,7 +109,7 @@ if (! defined('ABSPATH')) exit; ?>
                                         <path fill="#000" d="M1792 993q60 41 107 93t81 114t50 131t18 141q0 119-45 224t-124 183t-183 123t-224 46q-91 0-176-27t-156-78t-126-122t-85-157H128V128h256V0h128v128h896V0h128v128h256zM256 256v256h1408V256h-128v128h-128V256H512v128H384V256zm643 1280q-3-31-3-64q0-86 24-167t73-153h-97v-128h128v86q41-51 91-90t108-67t121-42t128-15q100 0 192 33V640H256v896zm573 384q93 0 174-35t142-96t96-142t36-175q0-93-35-174t-96-142t-142-96t-175-36q-93 0-174 35t-142 96t-96 142t-36 175q0 93 35 174t96 142t142 96t175 36m64-512h192v128h-320v-384h128zM384 1024h128v128H384zm256 0h128v128H640zm0-256h128v128H640zm-256 512h128v128H384zm256 0h128v128H640zm384-384H896V768h128zm256 0h-128V768h128zm256 0h-128V768h128z" />
                                     </svg>
                                     <?php esc_html_e("Price & Duration", "bookingor"); ?></a>
-                                <div class="adm-valid-tabs-txt"></div>
+                                <div class="adm-valid-duration-tabs-txt"></div>
                             </li>
                             <!-- tire pricing -->
                             <li class="nav-item" role="presentation">
@@ -339,7 +339,24 @@ if (! defined('ABSPATH')) exit; ?>
                                                                             <?php
                                                                             }
                                                                             if ($value->service_duration_type === "day") { ?>
-                                                                                <input type="number" id="add-duration-days" class="get-duration days form-control" name="service_duration" placeholder="1-31" min="1" max="31" value="<?php echo esc_attr(HelperControl::convert_day($value->service_duration)); ?>">
+                                                                                <input type="number" id="add-duration-days" class="get-duration days form-control" name="service_duration_count" placeholder="1-31" min="1" max="31" value="<?php echo esc_attr($value->service_duration_count); ?>">
+                                                                            <?php
+                                                                            }
+                                                                            if ($value->service_duration_type === "week") { ?>
+                                                                                <input type="number" id="add-duration-week" class="get-duration week form-control add-weeks" name="service_duration_count" placeholder="1-4" min="1" max="4" value="<?php echo esc_attr($value->service_duration_count); ?>">
+                                                                            <?php
+                                                                            }
+                                                                            if ($value->service_duration_type === "monthly") { ?>
+                                                                                <input type="number" id="add-duration-week" class="get-duration week form-control add-weeks" name="service_duration_count" placeholder="1-12" min="1" max="12" value="<?php echo esc_attr($value->service_duration_count); ?>">
+                                                                            <?php
+                                                                            }
+                                                                            ?>
+                                                                        </div>
+                                                                        <div class="input-group add-duration-count">
+                                                                            <?php
+                                                                            if (in_array($value->service_duration_type, ['day-slots', 'week-slots', 'monthly-slots'])) {
+                                                                            ?>
+                                                                                <input type="number" id="add-duration-days" class="get-duration days form-control" name="service_duration_count" placeholder="1-31" min="1" max="31" value="<?php echo esc_attr($value->service_duration_count ?? ''); ?>">
                                                                             <?php
                                                                             }
                                                                             ?>
@@ -363,6 +380,15 @@ if (! defined('ABSPATH')) exit; ?>
                                                                         </select>
                                                                     </div>
                                                                 </div>
+                                                            </div>
+                                                            <div class="add-duration-type">
+                                                                <?php
+                                                                if (in_array($value->service_duration_type, ['day-slots', 'week-slots', 'monthly-slots'])) {
+                                                                ?>
+                                                                    <input class="get-duration just-duration precisionTime5 form-control align-self-start" id="new_Day add-duration-h-m" type="text" name="service_duration" value="<?php echo esc_attr(HelperControl::convert_hour($value->service_duration, '%02d:%02d')); ?>" placeholder="00:00">
+                                                                <?php
+                                                                }
+                                                                ?>
                                                             </div>
                                                             <span class="info-detail pd-b-1 price-tab-info"><?php esc_html_e("Add time in minutes or hours", "bookingor"); ?></span>
                                                         </div>
@@ -513,11 +539,11 @@ if (! defined('ABSPATH')) exit; ?>
                                                             <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-4 bookingor-col-lg-8 bookingor-col-xl-8">
                                                                 <div class="mb-3">
                                                                     <select class="form-select" name="bookingor_woocommerce_product" id="bookingor-woo-product">
-
+                                                                        <option value=""><?php esc_html_e("Select", "bookingor-pro"); ?></option>
                                                                         <?php foreach (WooCommercePaymentService::get_all_wooCommerce_products() as $key => $value_select) {
-                                                                            if ($value->wc_id === $value_select->id) {
+                                                                            if ($value->wc_id == $value_select->id) {
                                                                         ?>
-                                                                                <option selected="selected" value="<?php echo esc_attr($value->id); ?>"><?php echo esc_html($value->name); ?></option>
+                                                                                <option selected="selected" value="<?php echo esc_attr($value_select->id); ?>"><?php echo esc_html($value_select->name); ?></option>
                                                                             <?php
                                                                             } else {
                                                                             ?>

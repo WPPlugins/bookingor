@@ -545,14 +545,7 @@ class StaffControl
 				];
 			}
 		}
-		if (!current_user_can('manage_options')) {
-			$response = [
-				'status' => htmlspecialchars('error'),
-				'message' => htmlspecialchars('You do not have permission.')
-			];
-			echo wp_json_encode($response);
-			die();
-		}
+
 		self::$staff_data = self::$bookingorDb->get_results($wpdb->prepare("
 			SELECT 
 				staff_id, 

@@ -231,14 +231,7 @@ class CategoryControl
 		self::$bookingorDb = $wpdb;
 		$category     = $wpdb->prefix . self::$dp_prefix . 'categories';
 		$subcategory     = $wpdb->prefix . self::$dp_prefix . 'subcategory';
-		if (!current_user_can('manage_options')) {
-			$response = [
-				'status' => htmlspecialchars('error'),
-				'message' => htmlspecialchars('You do not have permission.')
-			];
-			echo wp_json_encode($response);
-			die();
-		}
+
 		if (class_exists('Bookingor\Backend\Controller\Subcategory\SubcategoryControl')) {
 			return self::$category_table = SubcategoryControl::bp_category_and_subcategory_view();
 		} else {
