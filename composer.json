@@ -1,3 +1,19 @@
 {
-  "name": "bookingor/bookingor"
+    "require": {
+        "guzzlehttp/guzzle": "^7.9",
+        "firebase/php-jwt": "^6.10",
+        "php-http/guzzle7-adapter": "^1.1",
+        "psr/http-factory": "^1.1",
+        "symfony/http-foundation": "^5.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bookingor\\": "app/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
 }

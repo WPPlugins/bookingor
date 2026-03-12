@@ -18,9 +18,10 @@
  * @since      1.0.0
  * @package    Bookingor
  * @subpackage Bookingor/includes
- * @author     Bookingor.com
+ * @author     The Creative Next <contact@thecreative-next.com>
  */
-class Bookingor_Deactivator {
+class Bookingor_Deactivator
+{
 
 	/**
 	 * Short Description. (use period)
@@ -29,10 +30,5 @@ class Bookingor_Deactivator {
 	 *
 	 * @since    1.0.0
 	 */
-	public static function deactivate() {
-
-		
-
-	}
-
+	public static function deactivate() {}
 }

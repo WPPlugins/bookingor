@@ -1,0 +1,1 @@
+(t=>{t(document).ready(function(){t(".btnNext").on("click",function(){var n=t(".nav-tabs .active").closest("li").next("li").find("a")[0];new bootstrap.Tab(n).show()}),t(".btnPrevious").on("click",function(){var n=t(".nav-tabs .active").closest("li").prev("li").find("a")[0];new bootstrap.Tab(n).show()})})})(jQuery);

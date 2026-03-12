@@ -1,0 +1,1 @@
+jQuery(document).ready(function(n){n=jQuery.noConflict(),window.addEventListener("load",function(){n.ajax({url:TCN_BIND_FRONT.GET_URL,type:"GET",data:{action:"bookingor_wc_created"},success:function(n){},complete:function(){}})})});

@@ -20,7 +20,6 @@ class Glue_add_on
   public static $service_deposit = array('fixed-price', 'percentage');
   public static $email_type = array(
     'wp_mail' => 'WordPress Mail',
-    'SMTP' => 'SMTP',
   );
 
 

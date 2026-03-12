@@ -1,0 +1,1 @@
+jQuery(document).ready(function(o){(o=jQuery.noConflict())(".bookingor-booking-status-front").text("Canceled"),"canceled"===o(".bookingor-booking-status-front").text()&&o(".cancel-booking").remove()});
