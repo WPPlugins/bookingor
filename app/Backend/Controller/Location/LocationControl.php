@@ -73,6 +73,21 @@ class LocationControl
             $location_title = sanitize_text_field(wp_unslash($_POST['bookingor_location_title'] ?? ''));
             $location_icon = sanitize_text_field(wp_unslash($_POST['location_icon_id'] ?? ''));
             $location_address = sanitize_text_field(wp_unslash($_POST['bp_location_streetAddress'] ?? ''));
+            
+            // Check location limit for free version
+            $locations = self::bp_get_location_view();
+            $location_count = is_array($locations) ? count($locations) : (is_object($locations) ? count((array)$locations) : 0);
+            $is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+            
+            if ($location_count >= 1 && !$is_pro) {
+                $response = [
+                    'status' => 'error',
+                    'message' => __('The free version allows only 1 location. Upgrade to our Pro plan to add unlimited locations.', 'bookingor')
+                ];
+                echo wp_json_encode($response);
+                exit;
+            }
+
             update_option("bookingor_settings_location_active", "on");
             self::$bookingorDb->insert(
                 $add_location,

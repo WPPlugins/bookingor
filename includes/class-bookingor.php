@@ -205,6 +205,8 @@ class Bookingor
             // starter
             $this->loader->add_action('wp_ajax_bookingor_create_booking_page', $plugin_admin_starter, 'create_booking_page');
             $this->loader->add_action('wp_ajax_bookingor_import_demo', $plugin_admin_starter, 'import_demo');
+            $this->loader->add_action('wp_ajax_bookingor_save_wizard_service', $plugin_admin_starter, 'save_wizard_service');
+            $this->loader->add_action('wp_ajax_bookingor_save_wizard_staff', $plugin_admin_starter, 'save_wizard_staff');
             $this->loader->add_action('wp_ajax_bookingor_mark_setup_complete', $plugin_admin_starter, 'mark_setup_complete');
             //staff======================================
             $this->loader->add_action('wp_ajax_bp_add_staff', $plugin_admin_staff, 'bp_add_staff');

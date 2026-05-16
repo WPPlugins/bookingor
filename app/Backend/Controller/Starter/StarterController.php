@@ -90,7 +90,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Classic Haircut', 'service_cost' => 30, 'service_duration' => 30, 'category_get_id' => 1],
                     ['service_name' => 'Hot Towel Shave', 'service_cost' => 25, 'service_duration' => 20, 'category_get_id' => 2],
-                    ['service_name' => 'Beard Sculpting', 'service_cost' => 20, 'service_duration' => 15, 'category_get_id' => 3],
                 ];
                 $staff = [
                     ['staff_first_name' => 'James', 'staff_last_name' => 'Barber', 'staff_email' => 'james@barber.com', 'staff_about' => 'Master Barber with 10 years experience'],
@@ -109,7 +108,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Cut & Blow Dry', 'service_cost' => 50, 'service_duration' => 60, 'category_get_id' => 1],
                     ['service_name' => 'Full Head Highlights', 'service_cost' => 120, 'service_duration' => 120, 'category_get_id' => 2],
-                    ['service_name' => 'Gel Manicure', 'service_cost' => 40, 'service_duration' => 45, 'category_get_id' => 3],
                 ];
                 $staff = [
                     ['staff_first_name' => 'Sarah', 'staff_last_name' => 'Stylist', 'staff_email' => 'sarah@salon.com', 'staff_about' => 'Specialist in creative coloring'],
@@ -128,7 +126,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Primary Care Visit', 'service_cost' => 100, 'service_duration' => 30, 'category_get_id' => 1],
                     ['service_name' => 'Cardiology Consult', 'service_cost' => 200, 'service_duration' => 45, 'category_get_id' => 2],
-                    ['service_name' => 'Blood Panel', 'service_cost' => 75, 'service_duration' => 15, 'category_get_id' => 3],
                 ];
                 $staff = [
                     ['staff_first_name' => 'Dr.', 'staff_last_name' => 'Smith', 'staff_email' => 'smith@medical.com', 'staff_about' => 'Board-certified General Physician'],
@@ -147,7 +144,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Initial Consultation', 'service_cost' => 200, 'service_duration' => 60, 'category_get_id' => 2],
                     ['service_name' => 'Contract Review', 'service_cost' => 300, 'service_duration' => 90, 'category_get_id' => 1],
-                    ['service_name' => 'Court Representation', 'service_cost' => 500, 'service_duration' => 120, 'category_get_id' => 3],
                 ];
                 $staff = [
                     ['staff_first_name' => 'Robert', 'staff_last_name' => 'Lawyer', 'staff_email' => 'robert@lawfirm.com', 'staff_about' => 'Senior Attorney'],
@@ -166,7 +162,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Individual Session', 'service_cost' => 100, 'service_duration' => 50, 'category_get_id' => 1],
                     ['service_name' => 'Couples Therapy', 'service_cost' => 150, 'service_duration' => 60, 'category_get_id' => 1],
-                    ['service_name' => 'Group Support', 'service_cost' => 50, 'service_duration' => 90, 'category_get_id' => 2],
                 ];
                 $staff = [
                     ['staff_first_name' => 'Alice', 'staff_last_name' => 'Counselor', 'staff_email' => 'alice@counseling.com', 'staff_about' => 'Licensed Therapist'],
@@ -186,7 +181,6 @@ class StarterController
                 $services = [
                     ['service_name' => 'Swedish Massage', 'service_cost' => 80, 'service_duration' => 60, 'category_get_id' => 1],
                     ['service_name' => 'Bridal Makeup', 'service_cost' => 150, 'service_duration' => 90, 'category_get_id' => 2],
-                    ['service_name' => 'Deep Cleansing Facial', 'service_cost' => 95, 'service_duration' => 60, 'category_get_id' => 3],
                 ];
                 $staff = [
                     ['staff_first_name' => 'John', 'staff_last_name' => 'Doe', 'staff_email' => 'contact@bookingo.com', 'staff_about' => 'Experienced massage therapist'],
@@ -418,6 +412,7 @@ class StarterController
             'service_deposit_type' => '',
             'service_tax' => 0,
             'service_duration_type' => $svc_dur_type,
+            'service_duration_count' => 1,
             'timeslot_length' => $svc_dur,
             'service_slot_increment' => 0,
             'padding_before' => 0,
@@ -457,6 +452,11 @@ class StarterController
             'location_get_id' => $loc_id,
             'service_get_id' => $svc_id,
         ]);
+
+        if ($wpdb->last_error) {
+            error_log('Bookingor Wizard Save Service Error: ' . $wpdb->last_error);
+            wp_send_json_error(['message' => 'Database error: ' . $wpdb->last_error]);
+        }
 
         wp_send_json_success(['message' => 'Service and Location saved successfully.', 'svc_id' => $svc_id, 'location_id' => $loc_id]);
     }
@@ -524,6 +524,11 @@ class StarterController
                 'location_get_id' => $loc->location_id,
                 'staff_get_id' => $staff_id,
             ]);
+        }
+
+        if ($wpdb->last_error) {
+            error_log('Bookingor Wizard Save Staff Error: ' . $wpdb->last_error);
+            wp_send_json_error(['message' => 'Database error: ' . $wpdb->last_error]);
         }
 
         wp_send_json_success(['message' => 'Staff member saved and assigned to all services and locations.', 'staff_id' => $staff_id]);

@@ -11,7 +11,17 @@ if (! defined('ABSPATH')) exit; ?>
       <div class="bookingor-flex bookingor-justify-b bookingor-width bookingor-align-items-c p-0-1">
         <div class="bookingor-flex bookingor-align-items-c">
           <div class="bookingor-m-0 p-r up-heading"><?php esc_html_e("Services", "bookingor"); ?></div>
-          <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=add-service#basic'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex"><span><?php esc_html_e("Add Services", "bookingor"); ?></span></a>
+          <?php
+          $services = ServiceControl::bp_view_service();
+          $service_count = is_array($services) ? count($services) : (is_object($services) ? count((array)$services) : 0);
+          $is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+          $add_service_url = sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=add-service#basic'))) : '';
+          ?>
+          <a href="<?php echo esc_url($add_service_url); ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex" id="bk_add_service_btn"
+            data-count="<?php echo esc_attr(intval($service_count)); ?>"
+            data-is-pro="<?php echo esc_attr($is_pro ? 'true' : 'false'); ?>">
+            <span><?php esc_html_e("Add Services", "bookingor"); ?></span>
+          </a>
         </div>
       </div>
     </div>
@@ -101,5 +111,35 @@ if (! defined('ABSPATH')) exit; ?>
     <div> | </div>
     <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
+  <!-- Pro Plan Modal -->
+  <div class="modal fade" id="proServiceModal" tabindex="-1" aria-labelledby="proServiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bkings_pro-model">
+        <div class="modal-header flex-column">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="boookingor-popup-text text-center w-100">
+            <box-icon name="crown" type="solid" color="#ffb800" size="lg"></box-icon>
+            <h3 class="modal-title mt-2" id="proServiceModalLabel"><?php esc_html_e("Upgrade to Pro", "bookingor"); ?></h3>
+            <p class="mb-0"><?php esc_html_e("The free version allows only 4 services.", "bookingor"); ?></p>
+          </div>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <p class="text-center mb-4"><?php esc_html_e("Upgrade to our Pro plan to add unlimited services and unlock powerful features.", "bookingor"); ?></p>
+          <ul class="list-group list-group-flush mb-4 bookingor-pro-list">
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Unlimited Services", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Advance Diposit (Parital Payment upFront)", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Service Specific Hours", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Service Tax", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Recurring Bookings", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Premium Support", "bookingor"); ?></li>
+          </ul>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 <div class="clear"></div>

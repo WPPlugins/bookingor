@@ -298,6 +298,7 @@ class AdminRoute
 		add_submenu_page($this->plugin_name, 'Payment', 'Payment', 'manage_options', 'bookingor-payment', array($this, 'admin_booking_payment'));
 		add_submenu_page($this->plugin_name, 'Notifications', 'Notifications', 'manage_options', 'bookingor-notification', array($this, 'admin_booking_notification'));
 		add_submenu_page($this->plugin_name, 'Settings', 'Settings', 'manage_options', 'bookingor-settings', array($this, 'admin_booking_settings'));
+		add_submenu_page($this->plugin_name, 'Custom Fields', 'Custom Fields', 'manage_options', 'bookingor-custom-fields', array($this, 'admin_booking_custom_fields'));
 		add_submenu_page($this->plugin_name, 'Design', 'Style Templates', 'manage_options', 'bookingor-design', array($this, 'admin_booking_design'));
 	}
 	/**
@@ -776,6 +777,19 @@ class AdminRoute
 	{
 		wp_enqueue_script($this->plugin_name . '-booking', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/booking/booking.js', array('jquery'), $this->version, true);
 		include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Bookings/BookingsView.php';
+	}
+
+	/**
+	 * Renders the Custom Fields promotional page.
+	 *
+	 * @since 1.0.0
+	 */
+	public function admin_booking_custom_fields()
+	{
+		if (!current_user_can('manage_options')) {
+			wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'bookingor'));
+		}
+		include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/CustomFields/CustomFields.php';
 	}
 	public function email_data_insert()
 	{

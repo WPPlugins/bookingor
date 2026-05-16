@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 6.9
 Donate link: https://bookingor.com
-Stable tag: 2.0.14
+Stable tag: 2.0.16
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -341,6 +341,51 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 = 2.0.5 =
 *  upated plugin files
 
+= 2.0.6 =
+* Improved general functionality and fixed minor issues.
+
+= 2.0.7 =
+* Added data validation and speed improvements.
+
+= 2.0.8 =
+* Fixed design issues and cleaned up Design 6 template.
+
+= 2.0.9 =
+* Added new booking designs (1-6).
+* Improved WooCommerce checkout process.
+
+= 2.0.10 =
+* Improved plugin structure and performance.
+
+= 2.0.11 =
+* Fixed Live Editor and design compatibility issues.
+
+= 2.0.12 =
+* Added new service management and improved booking interface.
+
+= 2.0.13 =
+* Added new routing logic and general stability fixes.
+
+= 2.0.14 =
+* Added custom booking fields.
+* Improved design loading for faster performance.
+* Added bulk saving for custom fields.
+
+= 2.0.15 =
+* Fixed staff data visibility issues.
+* Added Custom Fields page
+* Improved staff data management for better speed.
+* Updated plugin files.
+
+
+= 2.0.16 =
+* Fixed some issues
+* Updated plugin files.
+
+= 2.0.17 =
+* Added Live Customizer
+* Fixed Live Editor issues
+* Updated plugin files.
 
 
 
@@ -396,6 +441,28 @@ New Version of stable release of Bookingor. Ensure you back up your site before 
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 = 2.0.6 =
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.7 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.8 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.9 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.10 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.11 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.12 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.13 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.14 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.15 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.16 =
+New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.17 =
+New Versiosn of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 
 == Useful Links ==
 ** Main Page: ** [Bookingor](https://bookingor.com/) || ** Live Editor: ** [Playground](https://bookingor.com/playground) || ** Documentation: ** [Documentation](https://bookingor.com/documentation/) || ** Support: ** [Contact Support](https://bookingor.com/contact-support) || ** Blog: ** [Blog](https://bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)

@@ -10,8 +10,15 @@ if (! defined('ABSPATH')) exit; ?>
       <div class="bookingor-flex bookingor-justify-b bookingor-width bookingor-align-items-c p-0-1">
         <div class="bookingor-flex bookingor-align-items-c">
           <div class="bookingor-m-0 p-r up-heading"><?php esc_html_e("Location", "bookingor"); ?></div>
-          <a href="#" class="bookingor-btn bookingor-btn-primary bookingor-flex shw-bkdrp" data-bs-toggle="modal"
-            data-bs-target="#locationModal">
+
+          <?php
+          $locations = Bookingor\Backend\Controller\Location\LocationControl::bp_get_location_view();
+          $location_count = is_array($locations) ? count($locations) : (is_object($locations) ? count((array)$locations) : 0);
+          $is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+          ?>
+          <a href="#" class="bookingor-btn bookingor-btn-primary bookingor-flex shw-bkdrp" id="bk_add_location_btn"
+            data-count="<?php echo esc_attr(intval($location_count)); ?>"
+            data-is-pro="<?php echo esc_attr($is_pro ? 'true' : 'false'); ?>">
             <box-icon name="plus"></box-icon><span><?php esc_html_e("Add Location", "bookingor"); ?></span>
           </a>
         </div>
@@ -80,4 +87,32 @@ if (! defined('ABSPATH')) exit; ?>
     <div> | </div>
     <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
-</div>
+
+  <!-- Pro Plan Modal -->
+  <div class="modal fade" id="proLocationModal" tabindex="-1" aria-labelledby="proLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bkings_pro-model">
+        <div class="modal-header flex-column">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="boookingor-popup-text text-center w-100">
+            <box-icon name="crown" type="solid" color="#ffb800" size="lg"></box-icon>
+            <h3 class="modal-title mt-2" id="proLocationModalLabel"><?php esc_html_e("Upgrade to Pro", "bookingor"); ?></h3>
+            <p class="mb-0"><?php esc_html_e("The free version allows only 1 location.", "bookingor"); ?></p>
+          </div>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <p class="text-center mb-4"><?php esc_html_e("Upgrade to our Pro plan to add unlimited locations and unlock powerful features.", "bookingor"); ?></p>
+          <ul class="list-group list-group-flush mb-4 bookingor-pro-list">
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Unlimited Locations", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Location Base Time sheets", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Each Location have Own Working Hours", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Extraordinary Features", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Premium Support", "bookingor"); ?></li>
+          </ul>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+        </div>
+      </div>
+    </div>
+  </div>

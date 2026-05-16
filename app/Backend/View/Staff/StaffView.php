@@ -11,7 +11,17 @@ if (! defined('ABSPATH')) exit; ?>
       <div class="bookingor-flex bookingor-justify-b bookingor-width bookingor-align-items-c p-0-1">
         <div class="bookingor-flex bookingor-align-items-c">
           <div class="bookingor-m-0 p-r up-heading"><?php esc_html_e("Staff", "bookingor"); ?></div>
-          <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=add-team'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex"><span><?php esc_html_e("Add Staff", "bookingor"); ?></span></a>
+          <?php
+          $staff = StaffControl::bp_view_staff();
+          $staff_count = is_array($staff) ? count($staff) : (is_object($staff) ? count((array)$staff) : 0);
+          $is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+          $add_staff_url = sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=add-team'))) : '';
+          ?>
+          <a href="<?php echo esc_url($add_staff_url); ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex" id="bk_add_staff_btn"
+            data-count="<?php echo esc_attr(intval($staff_count)); ?>"
+            data-is-pro="<?php echo esc_attr($is_pro ? 'true' : 'false'); ?>">
+            <span><?php esc_html_e("Add Staff", "bookingor"); ?></span>
+          </a>
         </div>
       </div>
     </div>
@@ -91,5 +101,35 @@ if (! defined('ABSPATH')) exit; ?>
     <a href="https://bookingor.com/documentation/add-staff" target="_blank" class=" bookingor-f-13">Documentation</a>
     <div> | </div>
     <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+  </div>
+
+  <!-- Pro Plan Modal -->
+  <div class="modal fade" id="proStaffModal" tabindex="-1" aria-labelledby="proStaffModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bkings_pro-model">
+        <div class="modal-header flex-column">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="boookingor-popup-text text-center w-100">
+            <box-icon name="crown" type="solid" color="#ffb800" size="lg"></box-icon>
+            <h3 class="modal-title mt-2" id="proStaffModalLabel"><?php esc_html_e("Upgrade to Pro", "bookingor"); ?></h3>
+            <p class="mb-0"><?php esc_html_e("The free version allows only 2 staff members.", "bookingor"); ?></p>
+          </div>
+        </div>
+        <div class="modal-body px-4 py-4">
+          <p class="text-center mb-4"><?php esc_html_e("Upgrade to our Pro plan to add unlimited staff members and unlock powerful features.", "bookingor"); ?></p>
+          <ul class="list-group list-group-flush mb-4 bookingor-pro-list">
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Unlimited Staff Members", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Unlmited Staff Asigned", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Each Staff have Own Working Hours", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Staff Signup/login", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Staff Dashboard & Management", "bookingor"); ?></li>
+            <li class="list-group-item d-flex align-items-center bookingor-pro-list-item"><?php esc_html_e("Premium Support", "bookingor"); ?></li>
+          </ul>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

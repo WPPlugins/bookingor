@@ -383,6 +383,21 @@ class ServiceControl
                 echo wp_json_encode($response);
                 die();
             }
+
+            // Check service limit for free version
+            $services = self::bp_view_service();
+            $service_count = is_array($services) ? count($services) : (is_object($services) ? count((array)$services) : 0);
+            $is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+            
+            if ($service_count >= 4 && !$is_pro) {
+                $response = [
+                    'status' => 'error',
+                    'message' => __('The free version allows only 4 services. Upgrade to our Pro plan to add unlimited services.', 'bookingor')
+                ];
+                echo wp_json_encode($response);
+                exit;
+            }
+
             $service_name = sanitize_text_field(wp_unslash($_POST['service_name'] ?? ''));
             $service_description = sanitize_textarea_field(wp_unslash($_POST['service_description'] ?? ''));
             $service_icon = sanitize_text_field(wp_unslash($_POST['service_icon_id'] ?? ''));

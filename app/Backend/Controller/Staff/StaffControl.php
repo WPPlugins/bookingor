@@ -336,6 +336,21 @@ class StaffControl
 			$role = "staff";
 			$staff_tag_line = sanitize_text_field(wp_unslash($_POST['staff_tag_line'] ?? ""));
 			$staff_about = sanitize_text_field(wp_unslash($_POST['bookingor_staff_about'] ?? ""));
+
+			// Check staff limit for free version
+			$staff = self::bp_view_staff();
+			$staff_count = is_array($staff) ? count($staff) : (is_object($staff) ? count((array)$staff) : 0);
+			$is_pro = class_exists('Bookingor\Backend\Controller\LocationTimeSheet\LocationTimeSheetControl');
+			
+			if ($staff_count >= 2 && !$is_pro) {
+				$response = [
+					'status' => 'error',
+					'message' => __('The free version allows only 2 staff members. Upgrade to our Pro plan to add unlimited staff members.', 'bookingor')
+				];
+				echo wp_json_encode($response);
+				exit;
+			}
+
 			update_option("bookingor_settings_staff_active", "on");
 			$staff_new_user = isset($_POST['bp_new_user_create']) ? $_POST['bp_new_user_create'] : '';
 

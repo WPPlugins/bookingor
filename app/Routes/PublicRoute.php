@@ -233,13 +233,6 @@ class PublicRoute
 			wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(__FILE__)) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
 			// wp_enqueue_style($this->plugin_name . '-design-start-staff', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/design-start/design-staff.css', [], $this->version, "all");
 		}
-
-		if (has_shortcode(get_the_content(), 'BOOKINGOR_STAFF_ADMIN_DASHBOARD') || has_shortcode(get_the_content(), 'BOOKINGOR_CUSTOMER_ADMIN_DASHBOARD')) {
-
-			wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-			wp_enqueue_style($this->plugin_name . '-custom-datatable', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/data-table.css', [], $this->version, 'all');
-			wp_enqueue_style($this->plugin_name . '-style', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/design-dashboard/dashboard.css', [], $this->version, 'all');
-		}
 	}
 	/**
 	 * Register the JavaScript for the public-facing side of the site.
@@ -309,10 +302,7 @@ class PublicRoute
 			wp_localize_script($this->plugin_name . '-design-start-staff', 'TCN_BIND_FRONT', array('GET_URL' => admin_url('admin-ajax.php')));
 			wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
 		}
-		if (has_shortcode(get_the_content(), 'BOOKINGOR_STAFF_ADMIN_DASHBOARD') || has_shortcode(get_the_content(), 'BOOKINGOR_CUSTOMER_ADMIN_DASHBOARD')) {
 
-			wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
-		}
 
 		if (has_shortcode(get_the_content(), '')) {
 
@@ -422,7 +412,7 @@ class PublicRoute
 		ob_start();
 		$atts = shortcode_atts(array(
 			'service' => '',
-			'staff' => 15,
+			'staff' => '',
 			'category' => '',
 			'location' => '',
 		), $atts);
