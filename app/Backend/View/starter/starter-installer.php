@@ -443,6 +443,186 @@ if (!defined('ABSPATH')) {
                             </div>
                         </div>
                     </div>
+
+                    <!-- Tour & Travels Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="tour"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-palmtree mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #20c997;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Tour & Travels', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('City tours, adventure trips, and local guides.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="tour"
+                                        id="demo_tour">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gym & Fitness Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="gym"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-heart mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #ffc107;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Gym & Fitness', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Yoga, personal training, and fitness classes.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="gym"
+                                        id="demo_gym">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cleaning Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="cleaning"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-admin-home mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #007bff;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Cleaning Services', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Residential, commercial, and deep cleaning.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="cleaning"
+                                        id="demo_cleaning">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yoga Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="yoga"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-universal-access-alt mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #6f42c1;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Yoga & Mindfulness', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Hatha yoga, vinyasa flow, and meditation.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="yoga"
+                                        id="demo_yoga">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pet Grooming Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="pet"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-pets mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #8d6e63;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Pet Grooming', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Dog and cat grooming, baths, and styling.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="pet"
+                                        id="demo_pet">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photography Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="photography"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-camera mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #343a40;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Photography', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Portraits, events, and commercial photography.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="photography"
+                                        id="demo_photography">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto Service Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="auto"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-performance mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #e74c3c;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Auto Service', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Maintenance, repairs, and full car detailing.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="auto"
+                                        id="demo_auto">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="education"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-welcome-learn-more mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #2980b9;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Education', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Private tutoring, workshops, and art classes.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="education"
+                                        id="demo_education">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consulting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="consulting"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-chart-bar mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #2c3e50;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Consulting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Business strategy, financial planning, and IT support.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="consulting"
+                                        id="demo_consulting">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

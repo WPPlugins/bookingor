@@ -171,6 +171,168 @@ class StarterController
                 ];
                 break;
 
+            case 'tour':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'City Tours', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Adventure Tours', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Cultural Tours', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Full Day City Tour', 'service_cost' => 150, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 1],
+                    ['service_name' => 'Mountain Hiking', 'service_cost' => 100, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Marco', 'staff_last_name' => 'Guide', 'staff_email' => 'marco@tourguide.com', 'staff_about' => 'Expert local tour guide'],
+                ];
+                $locations = [
+                    ['location_title' => 'Visitor Center', 'location_address' => '500 Tourism Way'],
+                ];
+                break;
+
+            case 'gym':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Yoga', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Crossfit', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Personal Training', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Morning Yoga Class', 'service_cost' => 20, 'service_duration' => 60, 'category_get_id' => 1],
+                    ['service_name' => 'Personal Training Session', 'service_cost' => 50, 'service_duration' => 60, 'category_get_id' => 3],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Alex', 'staff_last_name' => 'Trainer', 'staff_email' => 'alex@gym.com', 'staff_about' => 'Certified Fitness Instructor'],
+                ];
+                $locations = [
+                    ['location_title' => 'City Gym', 'location_address' => '789 Fitness St'],
+                ];
+                break;
+
+            case 'cleaning':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Residential Cleaning', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Commercial Cleaning', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Deep Cleaning', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Standard House Cleaning', 'service_cost' => 80, 'service_duration' => 120, 'category_get_id' => 1],
+                    ['service_name' => 'Office Maintenance', 'service_cost' => 150, 'service_duration' => 180, 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Maria', 'staff_last_name' => 'Cleaner', 'staff_email' => 'maria@cleaning.com', 'staff_about' => 'Professional cleaner with 5 years experience'],
+                ];
+                $locations = [
+                    ['location_title' => 'Cleaning HQ', 'location_address' => '123 Service Road'],
+                ];
+                break;
+
+            case 'yoga':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Hatha Yoga', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Vinyasa Flow', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Meditation', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Morning Yoga Session', 'service_cost' => 25, 'service_duration' => 60, 'category_get_id' => 1],
+                    ['service_name' => 'Private Meditation', 'service_cost' => 40, 'service_duration' => 45, 'category_get_id' => 3],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Emma', 'staff_last_name' => 'Zen', 'staff_email' => 'emma@yoga.com', 'staff_about' => 'Certified Yoga & Meditation Instructor'],
+                ];
+                $locations = [
+                    ['location_title' => 'Zen Yoga Studio', 'location_address' => '456 Tranquil Way'],
+                ];
+                break;
+
+            case 'pet':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Dog Grooming', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Cat Grooming', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Special Treatments', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Full Grooming', 'service_cost' => 60, 'service_duration' => 90, 'category_get_id' => 1],
+                    ['service_name' => 'Bath & Brush', 'service_cost' => 35, 'service_duration' => 45, 'category_get_id' => 1],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Bella', 'staff_last_name' => 'Groomer', 'staff_email' => 'bella@petgrooming.com', 'staff_about' => 'Certified pet stylist'],
+                ];
+                $locations = [
+                    ['location_title' => 'Happy Paws Grooming', 'location_address' => '789 Pet Lane'],
+                ];
+                break;
+
+            case 'photography':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Portrait', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Event', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Studio', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Family Portrait', 'service_cost' => 150, 'service_duration' => 60, 'category_get_id' => 1],
+                    ['service_name' => 'Commercial Shoot', 'service_cost' => 300, 'service_duration' => 120, 'category_get_id' => 3],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'David', 'staff_last_name' => 'Lens', 'staff_email' => 'david@photo.com', 'staff_about' => 'Professional Photographer'],
+                ];
+                $locations = [
+                    ['location_title' => 'City Photo Studio', 'location_address' => '101 Camera St'],
+                ];
+                break;
+
+            case 'auto':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Maintenance', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Repair', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Detailing', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Oil Change', 'service_cost' => 50, 'service_duration' => 45, 'category_get_id' => 1],
+                    ['service_name' => 'Full Detailing', 'service_cost' => 200, 'service_duration' => 180, 'category_get_id' => 3],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Mike', 'staff_last_name' => 'Mechanic', 'staff_email' => 'mike@auto.com', 'staff_about' => 'Expert Auto Technician'],
+                ];
+                $locations = [
+                    ['location_title' => 'Elite Auto Care', 'location_address' => '555 Garage Rd'],
+                ];
+                break;
+
+            case 'education':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Mathematics', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Languages', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Arts', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Private Tutoring', 'service_cost' => 40, 'service_duration' => 60, 'category_get_id' => 1],
+                    ['service_name' => 'Group Workshop', 'service_cost' => 25, 'service_duration' => 90, 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Sophie', 'staff_last_name' => 'Tutor', 'staff_email' => 'sophie@edu.com', 'staff_about' => 'Professional Educator'],
+                ];
+                $locations = [
+                    ['location_title' => 'Learning Center', 'location_address' => '222 Study Ave'],
+                ];
+                break;
+
+            case 'consulting':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Business', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Financial', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Technical', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Strategy Session', 'service_cost' => 100, 'service_duration' => 60, 'category_get_id' => 1],
+                    ['service_name' => 'Project Review', 'service_cost' => 150, 'service_duration' => 90, 'category_get_id' => 3],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'James', 'staff_last_name' => 'Consultant', 'staff_email' => 'james@consult.com', 'staff_about' => 'Senior Business Advisor'],
+                ];
+                $locations = [
+                    ['location_title' => 'Corporate Hub', 'location_address' => '999 Executive Plaza'],
+                ];
+                break;
+
             case 'spa':
             default:
                 $categories = [
@@ -189,6 +351,7 @@ class StarterController
                     ['location_title' => 'Main Spa Location', 'location_address' => '123 Spa Street, Wellness City'],
                 ];
                 break;
+                
         }
 
         // Insert Categories
@@ -212,6 +375,7 @@ class StarterController
                 'service_deposit_type' => '',
                 'service_tax' => 0,
                 'service_duration_type' => 'minute',
+                'service_duration_count' => 1,
                 'timeslot_length' => $svc['service_duration'],
                 'service_slot_increment' => 0,
                 'padding_before' => 0,
