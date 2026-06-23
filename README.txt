@@ -4,12 +4,12 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 7.0
 Donate link: https://bookingor.com
-Stable tag: 2.0.18
+Stable tag: 2.0.19
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bookingor is a Great Booking System for Appointment Booking Plugin. Schedule Booking Calendar events, meeting scheduler, Automated book appointment
+Bookingor is a Free Booking System for Appointment Booking Plugin. Scheduling Booking Calendar events, meeting scheduler, Automated book appointment
 
 == Description ==
 [**Bookingor**](https://bookingor.com) is a free Wordpress Booking Plugin and **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.

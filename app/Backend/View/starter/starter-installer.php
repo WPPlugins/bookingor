@@ -623,6 +623,46 @@ if (!defined('ABSPATH')) {
                             </div>
                         </div>
                     </div>
+
+                    <!-- 1:1 Meeting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="meeting"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-groups mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #9c27b0;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('1:1 Meeting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Personal consultations, one-on-one sessions, and private interviews.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="meeting"
+                                        id="demo_meeting">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Meeting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="product_meeting"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-cart mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #20c997;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Product Meeting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Product demos, onboarding sessions, and client walkthroughs.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="product_meeting"
+                                        id="demo_product_meeting">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

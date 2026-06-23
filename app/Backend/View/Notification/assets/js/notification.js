@@ -40,25 +40,36 @@
             var smsId = $(this).data('sms-id');
             var whatsappId = $(this).data('whatsapp-id');
             $('.bookingor-ac-email').removeClass('active show');
-            $('.tab-pane[data-email-id="' + emailId + '"]').addClass('active show');
+            var $activePane = $('.tab-pane[data-email-id="' + emailId + '"]');
+            $activePane.addClass('active show');
             $('.tab-pane[data-sms-id="' + smsId + '"]').addClass('active show');
             $('.tab-pane[data-whatsapp-id="' + whatsappId + '"]').addClass('active show');
 
-
+            if ($activePane.hasClass('bookingor-required-license')) {
+                $('.st-btns').hide();
+            } else {
+                $('.st-btns').show();
+            }
         });
 
         function customer_email_notification(e) {
             e.preventDefault();
             var email_id = $("#get-email-id").val();
             var subject = $("#cs-email-subject-" + email_id).val();
-            var body = $("#customer-email-text-" + email_id).children(".ql-snow").children(".ql-editor").html();
+            var body = $("#customer-email-text-" + email_id).find(".ql-editor").html();
+            var status = $("#cs-email-status-" + email_id).val();
+            var send_on_time = $("#send-on-time-" + email_id).val();
             var post_data = {
                 subject: subject,
                 body: body,
                 email_id: email_id,
+                status: status,
                 action: 'bp_notification_email_update',
                 nonce: TCN_BIND.nonce
             };
+            if (send_on_time !== undefined) {
+                post_data.send_on_time = send_on_time;
+            }
             $.post({
                 url: TCN_BIND.GET_URL,
                 data: post_data,
@@ -75,65 +86,6 @@
             });
         }
 
-
-
-        function customer_sms_notification(e) {
-            e.preventDefault();
-            var sms_id = $("#get-sms-id").val();
-            var subject = $("#cs-sms-subject-" + sms_id).val();
-            var body = $("#customer-sms-text-" + sms_id).children().children().val();
-            var post_data = {
-                subject: subject,
-                body: body,
-                sms_id: sms_id,
-                action: 'bp_notification_sms_update',
-                nonce : TCN_BIND.nonce
-
-            };
-            $.post({
-                url: TCN_BIND.GET_URL,
-                data: post_data,
-                dataType: 'json',
-                success: function (res) {
-                    if (res.status === 'success') {
-                        $.toast({
-                            text: res.message,
-                            icon: 'success',
-                            position: 'bottom-right',
-                          });
-                    } else {}
-                },
-            });
-        }
-
-        function customer_whatsapp_notification(e) {
-            e.preventDefault();
-            var whatsapp_id = $("#get-whatsapp-id").val();
-            var subject = $("#whatsapp-message-template-name-"+whatsapp_id+" option:selected").text();
-            // console.log(subject);
-            var body = $("#customer-whatsapp-text-" + whatsapp_id).children().children().val();
-            var post_data = {
-                whatsapp_subject: subject,
-                body_whatsapp: body,
-                whatsapp_id: whatsapp_id,
-                action: 'bp_notification_whatsapp_update',
-                nonce: TCN_BIND.nonce
-            };
-            $.post({
-                url: TCN_BIND.GET_URL,
-                data: post_data,
-                dataType: 'json',
-                success: function (res) {
-                    if (res.status === 'success') {
-                        $.toast({
-                            text: res.message,
-                            icon: 'success',
-                            position: 'bottom-right',
-                          });
-                    } else {}
-                },
-            });
-        }
 
 
         function showEmail() {
@@ -146,8 +98,62 @@
             }
         }
         showEmail();
+
+        // Dynamic Cron Job logic
+        function updateCronCommand(emailId) {
+            var sendOnTimeSelect = $('#send-on-time-' + emailId);
+            if (!sendOnTimeSelect.length) return;
+            
+            var timeVal = sendOnTimeSelect.val() || '09:00';
+            var timeParts = timeVal.split(':');
+            var min = parseInt(timeParts[1] || 0, 10);
+            var hour = parseInt(timeParts[0] || 9, 10);
+            
+            var cronExpr = min + ' ' + hour + ' * * *';
+            var baseUrl = $('#cron-command-' + emailId).data('base-url');
+            var command = cronExpr + ' curl -s "' + baseUrl + '" > /dev/null 2>&1';
+            
+            $('#cron-command-' + emailId).text(command);
+        }
+
+        // Initialize cron commands for all templates
+        $('.bookingor-ac-email').each(function() {
+            var emailId = $(this).data('email-id');
+            updateCronCommand(emailId);
+        });
+
+        // Event listener on time select change
+        $(document).on('change', '[id^="send-on-time-"]', function() {
+            var emailId = $(this).attr('id').replace('send-on-time-', '');
+            updateCronCommand(emailId);
+        });
+
+        // Clipboard Copy Action
+        $(document).on('click', '.btn-copy-cron', function() {
+            var targetId = $(this).data('target');
+            var text = $('#' + targetId).text().trim();
+            var $btn = $(this);
+            
+            navigator.clipboard.writeText(text).then(function() {
+                var originalHtml = $btn.html();
+                $btn.html('<i class="fa fa-check" style="color: #34d399;"></i>');
+                $.toast({
+                    text: 'Copied to clipboard!',
+                    icon: 'success',
+                    position: 'bottom-right'
+                });
+                setTimeout(function() {
+                    $btn.html(originalHtml);
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy: ', err);
+            });
+        });
+
         $("#email-notification-all").on("submit", customer_email_notification);
-        $("#sms-notification-all").on("submit", customer_sms_notification);
-        $("#whatsapp-notification-all").on("submit", customer_whatsapp_notification);
+
+
+        // Initialize default active notification tab inputs
+        $("#pills-customer .nt-emails").first().click();
     });
 })(jQuery);

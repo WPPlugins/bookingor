@@ -437,7 +437,7 @@ if (!defined('ABSPATH')) {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <button class="bookingor-btn bookingor-btn-primary test-setting-emails"
+                                            <button type="button" class="bookingor-btn bookingor-btn-primary test-setting-emails"
                                                 data-email="test-wp-mail"><?php esc_html_e('Test Email Wp Mail', 'bookingor'); ?></button>
                                         </div>
 

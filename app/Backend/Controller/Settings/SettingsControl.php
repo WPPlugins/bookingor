@@ -38,17 +38,51 @@ class SettingsControl
                         'message' => htmlspecialchars('Nonce verification failed.')
                     ];
                     echo wp_json_encode($response);
+                    die;
                 }
             }
 
-            $mail_type = get_option(self::$name_prefix . '_settings_email_type');
-            $senderName = get_option(self::$name_prefix . '_settings_wp_sender_name');
-            $to = get_option(self::$name_prefix . '_settings_wp_email_sender');
+            $mail_type = get_option(self::$name_prefix . '_settings_email_type') ?: 'wp_mail';
+            $to = isset($_POST['wp_sender_email']) ? sanitize_email(wp_unslash($_POST['wp_sender_email'])) : get_option(self::$name_prefix . '_settings_wp_email_sender');
+            if (empty($to)) {
+                $to = get_option('admin_email');
+            }
+            
             // fix test sending email issue
             if ($mail_type === 'wp_mail') {
                 $subject = 'Test Email';
                 $body = 'Test Email Via WP Mail';
-                EmailNotification::sendEmail($to, $subject, $body);
+                
+                $mail_error = null;
+                $catch_mail_error = function($error) use (&$mail_error) {
+                    if (is_wp_error($error)) {
+                        $mail_error = $error->get_error_message();
+                    }
+                };
+                add_action('wp_mail_failed', $catch_mail_error);
+                
+                $mailed = EmailNotification::sendEmail($to, $subject, $body);
+                
+                remove_action('wp_mail_failed', $catch_mail_error);
+                
+                if ($mailed) {
+                    $response = [
+                        'status' => 'success',
+                        'message' => __('Test email sent successfully via WP Mail.', 'bookingor'),
+                    ];
+                } else {
+                    $error_message = __('Failed to send test email via WP Mail.', 'bookingor');
+                    if (!empty($mail_error)) {
+                        $error_message .= ' Reason: ' . $mail_error;
+                    } else {
+                        $error_message .= ' ' . __('Please check your server mail configuration.', 'bookingor');
+                    }
+                    $response = [
+                        'status' => 'error',
+                        'message' => $error_message,
+                    ];
+                }
+                echo wp_json_encode($response);
             }
             die;
         }

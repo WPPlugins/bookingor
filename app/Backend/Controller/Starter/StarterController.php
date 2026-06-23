@@ -333,6 +333,40 @@ class StarterController
                 ];
                 break;
 
+            case 'meeting':
+                $categories = [
+                    ['icon' => '', 'category_name' => '1:1 Meeting', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Consultation', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Introductory Call', 'service_cost' => 0, 'service_duration' => 30, 'category_get_id' => 1],
+                    ['service_name' => 'Strategy Session', 'service_cost' => 100, 'service_duration' => 60, 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'John', 'staff_last_name' => 'Advisor', 'staff_email' => 'john.advisor@example.com', 'staff_about' => 'Specialist in strategic consulting and personal sessions.'],
+                ];
+                $locations = [
+                    ['location_title' => 'Online Meeting', 'location_address' => 'Zoom or Google Meet'],
+                ];
+                break;
+
+            case 'product_meeting':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Product Demo', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Onboarding', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Product Walkthrough', 'service_cost' => 0, 'service_duration' => 45, 'category_get_id' => 1],
+                    ['service_name' => 'Onboarding & Setup', 'service_cost' => 50, 'service_duration' => 60, 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Sarah', 'staff_last_name' => 'Success', 'staff_email' => 'sarah.success@example.com', 'staff_about' => 'Customer success manager helping you get the best value.'],
+                ];
+                $locations = [
+                    ['location_title' => 'Online Video Call', 'location_address' => 'Zoom or Microsoft Teams'],
+                ];
+                break;
+
             case 'spa':
             default:
                 $categories = [

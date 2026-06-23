@@ -153,6 +153,7 @@ class Bookingor_Activator
   `coupon_id` INT(11),
   `book_date` DATE,
   `book_time` TIME,
+  `send_on_time` TIME NULL DEFAULT NULL,
   `status` tinyint(10) NOT NULL,
   `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -268,6 +269,11 @@ class Bookingor_Activator
     $check_column = $wpdb->get_results("SHOW COLUMNS FROM `{$prefix}services` LIKE 'service_duration_count'");
     if (empty($check_column)) {
       $wpdb->query("ALTER TABLE `{$prefix}services` ADD `service_duration_count` INT(11) NOT NULL AFTER `service_duration_type`");
+    }
+
+    $check_notification_column = $wpdb->get_results("SHOW COLUMNS FROM `{$prefix}notifications` LIKE 'send_on_time'");
+    if (empty($check_notification_column)) {
+      $wpdb->query("ALTER TABLE `{$prefix}notifications` ADD `send_on_time` TIME NULL DEFAULT NULL AFTER `book_time`");
     }
 
     // If the google meet

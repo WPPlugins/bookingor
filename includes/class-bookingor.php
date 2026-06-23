@@ -362,6 +362,13 @@ class Bookingor
         $this->loader->add_action('wp_ajax_bookingor_wc_created', $plugin_public_woo_commerce, 'bookingor_wc_created');
         $this->loader->add_action('wp_ajax_nopriv_bookingor_wc_created', $plugin_public_woo_commerce, 'bookingor_wc_created');
         $this->loader->add_action('woocommerce_thankyou', $plugin_public_woo_commerce, 'bookingor_wc_created', 10, 1);
+
+        // Cron hooks for Next Day Reminders
+        $plugin_public_notification = new NotificationControl();
+        $this->loader->add_action('init', $plugin_public_notification, 'bookingor_schedule_reminder_cron');
+        $this->loader->add_action('bookingor_send_reminders_cron_hook', $plugin_public_notification, 'bookingor_send_reminders_callback');
+        $this->loader->add_action('wp_ajax_bookingor_api', $plugin_public_notification, 'bookingor_api_handler');
+        $this->loader->add_action('wp_ajax_nopriv_bookingor_api', $plugin_public_notification, 'bookingor_api_handler');
     }
 
     /**

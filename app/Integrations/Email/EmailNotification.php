@@ -23,23 +23,10 @@ class EmailNotification
 
        if ($mail_type === 'wp_mail') {
             $headers = array('Content-Type: text/html');
-            $mailed = wp_mail($to, $subject, $body, $headers);
             try {
-                wp_mail($to, $subject, $body, $headers);
-                $response = [
-                    'status' => 'success',
-                    'message' => 'Email sent successfully!',
-                ];
-                // echo wp_json_encode($response);
-                // exit;
-            } catch (Exception $e) {
-                $response = [
-                    'status' => 'error',
-                    'message' => 'Error sending email: ' . $e->getMessage(),
-                ];
-                // echo wp_json_encode($response);
-                // exit;
-                // You can also log the error or perform other error handling tasks here
+                $mailed = wp_mail($to, $subject, $body, $headers);
+            } catch (\Exception $e) {
+                $mailed = false;
             }
             return $mailed;
         }
