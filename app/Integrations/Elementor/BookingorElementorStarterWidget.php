@@ -57,7 +57,7 @@ class BookingorElementorStarterWidget extends Widget_Base
                     'design_staff' => __('Staff', 'bookingor'),
                     'design_category' => __('Category', 'bookingor'),
                 ],
-                'default' => 'design_service',
+                'default' => 'design_service'
             ]
         );
 
@@ -69,88 +69,98 @@ class BookingorElementorStarterWidget extends Widget_Base
 
     protected function render()
     {
-
         $settings = $this->get_settings_for_display();
+        $ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
+        $base_url = plugin_dir_url(dirname(dirname(__FILE__)));
+?>
+        <script type="text/javascript">
+            window.TCN_BIND_FRONT = {
+                GET_URL: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
+                nonce: '<?php echo esc_js($ajax_nonce); ?>'
+            };
+        </script>
+        <?php
 
-        if (!\Elementor\Plugin::$instance->editor->is_edit_mode()) {
-
-            // Switch case for modal body content
+        if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+            wp_enqueue_script('jquery-ui-slider');
+            $shortcode = '';
             switch ($settings['bookingor_starter_bookings']) {
                 case 'design_service':
-                    wp_enqueue_style($this->plugin_name . '-design-service', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-start/design-service.css', [], $this->version, "all");
-                    wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-                    wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
-                    wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
-                    wp_enqueue_script($this->plugin_name . 'starter-design', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-service/design-service-homepage.js', ['jquery'], $this->version, true);
-
-                    echo do_shortcode('[BOOKINGOR_STARTER view="service" ]');
+                    $shortcode = '[BOOKINGOR_START_SERVICE]';
                     break;
                 case 'design_staff':
-                    wp_enqueue_style($this->plugin_name . '-design-staff', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-start/design-staff.css', [], $this->version, "all");
-                    wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-                    wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
-                    wp_enqueue_script($this->plugin_name . 'starter-design-js', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-4/design-4.js', ['jquery'], $this->version, true);
-
-                    wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
-
-                    echo do_shortcode('[BOOKINGOR_STARTER view="staff" ]');
+                    $shortcode = '[BOOKINGOR_START_STAFF]';
                     break;
                 case 'design_category':
-                    wp_enqueue_style($this->plugin_name . '-design-3', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-3/design-3.css', [], $this->version, "all");
-                    wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-                    wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
-                    wp_enqueue_script($this->plugin_name . '-design-3', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-3/design-3.js', ['jquery'], $this->version, true);
-
-                    wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
-
-                    echo do_shortcode('[BOOKINGOR_STARTER view="category" ]');
+                    $shortcode = '[BOOKINGOR_START_CATEGORY]';
                     break;
                 case 'design_6':
-                    wp_enqueue_style($this->plugin_name . '-design-6', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-6/design-6.css', [], $this->version, "all");
-                    wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-                    wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
-                    wp_enqueue_script($this->plugin_name . '-design-6', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-6/design-6.js', ['jquery'], $this->version, true);
-
-                    wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
-
-                    echo do_shortcode('[BOOKINGOR_DESIGN_6]');
+                    $shortcode = '[BOOKINGOR_DESIGN_6]';
                     break;
                 default:
-                    echo 'Default modal content';
+                    $shortcode = 'Default modal content';
                     break;
             }
+        ?>
+
+            <div class="bookingor-starter-preview-card" style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 20px;
+                background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+                border: 2px dashed #a0aec0;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+                text-align: center;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                max-width: 500px;
+                margin: 30px auto;
+            ">
+                <p style="
+                    margin: 0 0 20px 0;
+                    color: #718096;
+                    font-size: 13px;
+                    line-height: 1.5;
+                ">
+                    You are in the Elementor Editor. Preview is displayed in actual page and load on published page.
+                </p>
+                <div style="
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 8px;
+                    padding: 12px 24px;
+                    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+                    font-size: 14px;
+                    color: #2b6cb0;
+                    font-weight: 600;
+                    letter-spacing: 0.05em;
+                    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+                ">
+                    <?php echo esc_html($shortcode); ?>
+                </div>
+            </div>
+<?php
+            return;
         }
-    }
 
-    protected function _content_template()
-    {
-
-?>
-        <#
-
-            if (typeof settings==='undefined' || !settings) {
-            var settings={};
-            }
-
-            var designs=settings.bookingor_starter_bookings || 'design_service' ;
-            var shortcodeText='Select Shortcode from Menu' ;
-
-            switch (designs) {
-            case 'design_service' :
-            shortcodeText='[BOOKINGOR_STARTER view="service" ]' ;
-            break;
-            case 'design_staff' :
-            shortcodeText='[BOOKINGOR_STARTER view="staff" ]' ;
-            break;
-            case 'design_category' :
-            shortcodeText='[BOOKINGOR_STARTER view="category" ]' ;
-            break;
+        switch ($settings['bookingor_starter_bookings']) {
+            case 'design_service':
+                echo do_shortcode('[BOOKINGOR_START_SERVICE]');
+                break;
+            case 'design_staff':
+                echo do_shortcode('[BOOKINGOR_START_STAFF]');
+                break;
+            case 'design_category':
+                echo do_shortcode('[BOOKINGOR_START_CATEGORY]');
+                break;
+            case 'design_6':
+                echo do_shortcode('[BOOKINGOR_DESIGN_6]');
+                break;
             default:
-            shortcodeText='[BOOKINGOR_STARTER view="service" ]' ;
-            break;
-            }
-            #>
-            <div class="bookingor-shortcode-preview">{{{ shortcodeText }}}</div>
-    <?php
+                echo 'Default modal content';
+                break;
+        }
     }
 }

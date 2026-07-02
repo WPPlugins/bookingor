@@ -90,6 +90,7 @@ class StaffControlFront
 			s.staff_tag_line,
 			s.staff_about, 
 			s.staff_phone,
+			s.staff_location,
 			s.staff_sheet_weekly, 
 			GROUP_CONCAT(DISTINCT sl.location_get_id) AS location_get_id 
 		FROM 
@@ -120,6 +121,7 @@ class StaffControlFront
 				s.staff_tag_line,
 				s.staff_about, 
 				s.staff_phone,
+				s.staff_location,
 				s.staff_sheet_weekly, 
 				GROUP_CONCAT(DISTINCT sl.location_get_id) AS location_get_id 
 			FROM 

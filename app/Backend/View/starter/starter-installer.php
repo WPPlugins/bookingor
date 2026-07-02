@@ -663,6 +663,86 @@ if (!defined('ABSPATH')) {
                             </div>
                         </div>
                     </div>
+
+                    <!-- Car Rental Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="car_rental"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-car mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #17a2b8;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Car Rental', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Renting cars, SUVs, and luxury vehicles by the day.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="car_rental"
+                                        id="demo_car_rental">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hotel & Stays Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="hotel"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-building mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #fd7e14;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Hotel & Stays', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Room, cabin, and campsite bookings by the day/night.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="hotel"
+                                        id="demo_hotel">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Home Rental Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="home_rental"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-admin-home mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #28a745;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Home Rental', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Apartments, villas, and vacation rentals by the day/night.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="home_rental"
+                                        id="demo_home_rental">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equipment Rental Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="equipment_rental"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-admin-tools mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #6f42c1;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Equipment Rental', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Camera gear, party items, and power tool rentals by the day.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="equipment_rental"
+                                        id="demo_equipment_rental">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

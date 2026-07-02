@@ -8,7 +8,7 @@ use Bookingor\Helper\HelperControl;
 if (!defined('ABSPATH')) {
     exit;
 } ?>
-<div class="bookingor design-1">
+<div class="bookingor design-1" data-design-id="<?php echo isset($get_design_id) ? esc_attr($get_design_id) : ''; ?>">
     <input type="hidden" id="get-time-format" name="get_time_format" value="<?php echo esc_attr(get_option('bookingor_time_format')); ?>">
     <div class="bookingor-container w-100 f-h bookingor-g-0 bookingor-flex flex-column">
         <div class="bookingor-loader-container bookingor-d-flex align-items-center justify-content-center pt-3 pb-3">
@@ -59,7 +59,7 @@ if (!defined('ABSPATH')) {
                                     <div class="select">
                                         <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                             <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                            <?php esc_html_e('Must Select a employee', 'bookingor'); ?>
+                                            <?php esc_html_e('Must Select a employee', 'bookingor-pro'); ?>
                                         </div>
                                         <div class="bookingor-flex align-items-center justify-content-between">
                                             <div class="full-head-1 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></div>
@@ -104,14 +104,13 @@ if (!defined('ABSPATH')) {
                                         <div class="full-head-1 bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                         <div id="serviceWarning" class="align-items-center justify-content-center">
                                             <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                                <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e(' Try another', 'bookingor'); ?></span>
+                                                <?php esc_html_e('Select a ', 'bookingor-pro'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor-pro'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e(' Try another', 'bookingor-pro'); ?></span>
                                         </div>
                                     </div>
-                                    <?php if (get_option('bookingor_settings_woocommcerce_payment_active') === 'on') {
-                                         include_once plugin_dir_path(__FILE__) . 'Services/woocommerce-service-6.php'; ?>
-                                        <?php 
-                                    } else { ?>
+                                    <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
+                                        <?php include plugin_dir_path(__FILE__) . 'Services/woocommerce-service-6.php'; ?>
+                                    <?php } else { ?>
                                         <div id="selectService-6" class="select-list-1">
                                             <ul class="main-carousel all-services-shw row">
                                                 <?php foreach (
@@ -128,14 +127,16 @@ if (!defined('ABSPATH')) {
                                                             </div>
                                                             <div class="list-f-srvs w-100">
                                                                 <div class="serv-detal  w-100">
-                                                                    <div class="service-duration mb-1">
-                                                                        <div class="bookingor-d-flex gap-1 align-items-center">
-                                                                            <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
-                                                                                    <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
-                                                                                </svg></div>
-                                                                            <div class="bookingor-f-15"><?php echo  esc_attr(HelperControl::convert_duration($value->service_duration)); ?></div>
+                                                                    <?php if ($value->service_duration_type !== 'hour-period') { ?>
+                                                                        <div class="service-duration mb-1">
+                                                                            <div class="bookingor-d-flex gap-1 ">
+                                                                                <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
+                                                                                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
+                                                                                    </svg></div>
+                                                                                <div class="bookingor-f-15"><?php echo  esc_attr(HelperControl::convert_duration($value->service_duration)); ?></div>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
+                                                                    <?php } ?>
                                                                     <?php if (get_option('bookingor_settings_location_active') === 'on') { ?>
                                                                         <div class="service-location mb-1">
                                                                             <div class="bookingor-d-flex gap-1 align-items-start">
@@ -147,13 +148,49 @@ if (!defined('ABSPATH')) {
                                                                                 <div class="bookingor-f-12 bookingor-f-location-address"><?php echo esc_html($value->location_address); ?></div>
                                                                             </div>
                                                                         </div>
-                                                                    <?php } ?>
+                                                                        <?php }
+                                                                    // Check if Google Meet is enabled globally
+                                                                    $google_meet_enabled = get_option('bookingor_settings_google_meet_active');
+                                                                    if ($google_meet_enabled === 'on') {
+                                                                        $has_google_meet_staff = false;
+
+                                                                        // Check if any staff assigned to this service has Google Calendar connected
+                                                                        if (!empty(StaffControlFront::$f_staff) && is_array(StaffControlFront::$f_staff)) {
+                                                                            foreach (StaffControlFront::$f_staff as $staff) {
+                                                                                // Get services assigned to this staff
+                                                                                $staff_assigned_services = explode(',', $staff->service_get_id);
+
+                                                                                // Check if current service is assigned to this staff AND staff has Google Calendar ID
+                                                                                if (in_array($value->service_id, $staff_assigned_services)) {
+                                                                                    if (!empty($staff->google_calendar_id)) {
+                                                                                        $has_google_meet_staff = true;
+                                                                                        break;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        // print_r($has_google_meet_staff);
+                                                                        // exit;
+                                                                        if ($has_google_meet_staff) {
+                                                                        ?>
+                                                                            <div class="service-google-meet mb-1">
+                                                                                <div class="bookingor-d-flex gap-1 align-items-center">
+                                                                                    <div class="bookingor-d-flex">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-camera-video" viewBox="0 0 16 16">
+                                                                                            <path fill-rule="evenodd" d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.461a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5zm11.5 5.175 3.5 1.556V4.269l-3.5 1.556v4.35zM2 4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H2z" />
+                                                                                        </svg>
+                                                                                    </div>
+                                                                                    <div class="bookingor-f-12"><?php esc_html_e('Google Meet', 'bookingor-pro'); ?></div>
+                                                                                </div>
+                                                                            </div>
+                                                                    <?php }
+                                                                    } ?>
                                                                     <div class="service-price">
                                                                         <div class="bokingor-f-cost <?php echo esc_attr(get_option('bookingor_currency_position_change')); ?> bookingor-flex">
                                                                             <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
                                                                                 <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
                                                                             </div>
-                                                                            <div><?php echo esc_html(HelperControl::priceDecimal($value->service_cost)); ?></div>
+                                                                            <div><?php echo esc_html(HelperControl::priceDecimal($value->service_cost)) . ($value->service_duration_type === 'hour-period' ? ' /hr' : ''); ?></div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -172,14 +209,16 @@ if (!defined('ABSPATH')) {
                                                                             <div class="bookingor-f-content bookingor-line-h"><?php echo esc_html($value->service_description); ?></div>
                                                                         <?php } ?>
                                                                     </div>
-                                                                    <div class="service-duration mb-1">
-                                                                        <div class="bookingor-d-flex gap-1 align-items-center">
-                                                                            <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
-                                                                                    <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
-                                                                                </svg></div>
-                                                                            <div class="bookingor-f-15"><?php echo  esc_attr(HelperControl::convert_duration($value->service_duration)); ?></div>
+                                                                    <?php if ($value->service_duration_type !== 'hour-period') { ?>
+                                                                        <div class="service-duration mb-1">
+                                                                            <div class="bookingor-d-flex gap-1 ">
+                                                                                <div class="bookingor-d-flex"><svg xmlns="http://www.w3.org/2000/svg" class="bookingor-icon-duration" viewBox="0 0 24 24" fill="currentColor">
+                                                                                        <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM13 12H17V14H11V7H13V12Z"></path>
+                                                                                    </svg></div>
+                                                                                <div class="bookingor-f-15"><?php echo  esc_attr(HelperControl::convert_duration($value->service_duration)); ?></div>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
+                                                                    <?php } ?>
                                                                     <?php if (get_option('bookingor_settings_location_active') === 'on') { ?>
                                                                         <div class="service-location mb-1">
                                                                             <div class="bookingor-d-flex gap-1 align-items-start">
@@ -197,7 +236,7 @@ if (!defined('ABSPATH')) {
                                                                             <div class="<?php echo esc_attr(get_option('bookingor_currency_position_change')); ?>">
                                                                                 <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
                                                                             </div>
-                                                                            <div><?php echo esc_html(HelperControl::priceDecimal($value->service_cost)); ?></div>
+                                                                            <div><?php echo esc_html(HelperControl::priceDecimal($value->service_cost)) . ($value->service_duration_type === 'hour-period' ? ' /hr' : ''); ?></div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -217,7 +256,7 @@ if (!defined('ABSPATH')) {
                     </div>
                     <div id="bookingor-ser" class="bookingor-col-sm-12 bookingor-col-md-12 j-width bookingor-col-lg-12 bookingor-col-xl-7 bookingor-g-0 flex-column bookingor-d-flex">
                         <div class="card-body">
-                            
+                          
                             <div class="row bookingor-g-0  bookingor-g-0 tp-pd-oly">
                                 <div class="bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-flex flex-column lf-rt-pd">
                                     <div class="card-body">
@@ -234,7 +273,7 @@ if (!defined('ABSPATH')) {
                                             <div class="select">
                                                 <div id="picktimeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                     <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                                    <?php esc_html_e('Must Select a Time', 'bookingor'); ?>
+                                                    <?php esc_html_e('Must Select a Time', 'bookingor-pro'); ?>
                                                 </div>
                                                 <div class="bookingor-flex align-items-center justify-content-between">
                                                     <div class="full-head-1 lf-pd-time bookingor-time-heading"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></div>
@@ -253,7 +292,7 @@ if (!defined('ABSPATH')) {
                             <div class="bookingor-flex justify-content-start">
                             </div>
                             <div class="bookingor-flex justify-content-end" id="check-repeat">
-                                <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn"><?php esc_html_e('Book', 'bookingor'); ?></button>
+                                <button type="button" id="book-ready-design-2" class="btn_orange bookingor-button ready-b bookingor-cont-btn"><?php esc_html_e('Book', 'bookingor-pro'); ?></button>
                             </div>
                         </div>
                     </div>

@@ -477,6 +477,72 @@ class AdminRoute
 				// calendar
 				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
 				include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Templates/settings-design-6.php';
+			} else if ($_GET['id'] === '8') {
+				if (isset($_POST['nonce'])) {
+					if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+						$response = [
+							'status' => htmlspecialchars('error'),
+							'message' => htmlspecialchars('Nonce verification failed.')
+						];
+					}
+				}
+				wp_enqueue_style($this->plugin_name . '-design-category', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/design-start/design-category.css', [], $this->version, "all");
+				wp_enqueue_style($this->plugin_name . '-design-fonts', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/font.css', [], $this->version, "all");
+
+				wp_enqueue_script('jquery');
+
+				// datepicker
+				wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', ['jquery'], '1.0.0', true);
+
+				// letter avatar
+				wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', false);
+				// calendar
+				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+				include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Templates/settings-design-category.php';
+			} else if ($_GET['id'] === '9') {
+				if (isset($_POST['nonce'])) {
+					if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+						$response = [
+							'status' => htmlspecialchars('error'),
+							'message' => htmlspecialchars('Nonce verification failed.')
+						];
+					}
+				}
+				wp_enqueue_style($this->plugin_name . '-design-service', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/design-start/design-service.css', [], $this->version, "all");
+				wp_enqueue_style($this->plugin_name . '-design-fonts', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/font.css', [], $this->version, "all");
+
+				wp_enqueue_script('jquery');
+
+				// datepicker
+				wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', ['jquery'], '1.0.0', true);
+
+				// letter avatar
+				wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', false);
+				// calendar
+				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+				include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Templates/settings-design-services.php';
+			} else if ($_GET['id'] === '10') {
+				if (isset($_POST['nonce'])) {
+					if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+						$response = [
+							'status' => htmlspecialchars('error'),
+							'message' => htmlspecialchars('Nonce verification failed.')
+						];
+					}
+				}
+				wp_enqueue_style($this->plugin_name . '-design-staff', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/design-start/design-staff.css', [], $this->version, "all");
+				wp_enqueue_style($this->plugin_name . '-design-fonts', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/css/font.css', [], $this->version, "all");
+
+				wp_enqueue_script('jquery');
+
+				// datepicker
+				wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', ['jquery'], '1.0.0', true);
+
+				// letter avatar
+				wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', false);
+				// calendar
+				wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+				include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Templates/settings-design-staff.php';
 			}
 		} else {
 			include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Templates/Templates.php';

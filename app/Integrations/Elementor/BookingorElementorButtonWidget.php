@@ -132,7 +132,7 @@ class BookingorElementorButtonWidget extends Widget_Base
                 'selector' => '{{WRAPPER}} .elementor-button',
                 'default' => [
                     'background_type' => 'classic',
-                    'color' => $this->get_settings_for_display('primary_color'),
+                    'color' => '#3182ce',
                 ],
             ]
         );
@@ -179,12 +179,85 @@ class BookingorElementorButtonWidget extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $text_color = $settings['text_color'] ?? ''; // provide a default value if not defined
+        $ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
+        $base_url = plugin_dir_url(dirname(dirname(__FILE__)));
+        ?>
+        <script type="text/javascript">
+            if (typeof TCN_BIND_FRONT === 'undefined') {
+                var TCN_BIND_FRONT = {
+                    GET_URL: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
+                    nonce: '<?php echo esc_js($ajax_nonce); ?>'
+                };
+            }
+        </script>
+        <?php
 
+        if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+            wp_enqueue_script('jquery-ui-slider');
+            $widget_js_url = '';
+            $widget_css_urls = [];
+            if (isset($settings['button_bookingor_design'])) {
+                switch ($settings['button_bookingor_design']) {
+                    case 'design_one':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-1/design-1.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-1/design-1.css';
+                        break;
+                    case 'design_two':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-2/design-2.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-2/design-2.css';
+                        break;
+                    case 'design_three':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-3/design-3.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-3/design-3.css';
+                        break;
+                    case 'design_four':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-4/design-4.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-4/design-4.css';
+                        break;
+                    case 'design_five':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-5/design-5.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-5/design-5.css';
+                        break;
+                    case 'design_six':
+                        $widget_js_url = $base_url . 'Frontend/assets/js/design-6/design-6.js';
+                        $widget_css_urls[] = $base_url . 'Frontend/assets/css/design-6/design-6.css';
+                        break;
+                }
+            }
 
+            $js_ver = time();
+            $ajax_load_url = $base_url . 'Frontend/assets/js/design-ajax-load.js?ver=' . $js_ver;
+            $widget_js_url_ver = !empty($widget_js_url) ? $widget_js_url . '?ver=' . $js_ver : '';
+            ?>
+            <script type="text/javascript">
+                (function($) {
+                    <?php foreach ($widget_css_urls as $css_url) : ?>
+                        if ($('link[href^="<?php echo esc_url($css_url); ?>"]').length === 0) {
+                            $('<link rel="stylesheet" type="text/css" href="<?php echo esc_url($css_url); ?>?ver=<?php echo $js_ver; ?>">').appendTo('head');
+                        }
+                    <?php endforeach; ?>
+
+                    function loadScript(src, callback) {
+                        var script = document.createElement('script');
+                        script.type = 'text/javascript';
+                        script.src = src;
+                        script.onload = callback;
+                        document.body.appendChild(script);
+                    }
+                    
+                    loadScript('<?php echo esc_url($ajax_load_url); ?>', function() {
+                        <?php if (!empty($widget_js_url_ver)) : ?>
+                            loadScript('<?php echo esc_url($widget_js_url_ver); ?>');
+                        <?php endif; ?>
+                    });
+                })(jQuery);
+            </script>
+            <?php
+        }
 
         echo '<div type="button" class="elementor-button bookingor-shw-backdrop" data-bs-toggle="modal" data-bs-target="#bookingorModal" style=" cursor: pointer;">' . esc_html($settings['button_text']) . '</div>';        // if (!\Elementor\Plugin::$instance->editor->is_edit_mode()) {
 
-        echo '<div class="bookingor bookingor-d-none">
+        echo '<div class="bookingor">
         <div class="modal fade" id="bookingorModal" tabindex="-1" aria-labelledby="bookingorModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content">';

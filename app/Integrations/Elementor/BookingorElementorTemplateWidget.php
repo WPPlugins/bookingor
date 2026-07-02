@@ -73,17 +73,115 @@ class BookingorElementorTemplateWidget extends Widget_Base
     protected function render()
     {
         $settings = $this->get_settings_for_display();
-
         $settings['content'] = '[BOOKINGOR_DESIGN_2]'; // Set the content property
+        $ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
+        $base_url = plugin_dir_url(dirname(dirname(__FILE__)));
+?>
+        <script type="text/javascript">
+            if (typeof TCN_BIND_FRONT === 'undefined') {
+                window.TCN_BIND_FRONT = {
+                    GET_URL: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
+                    nonce: '<?php echo esc_js($ajax_nonce); ?>'
+                };
+            }
+        </script>
+        <?php
 
-
-
-        if (!\Elementor\Plugin::$instance->editor->is_edit_mode()) {
-            wp_enqueue_style($this->plugin_name . '-design-2', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-2/design-2.css', [], $this->version, "all");
-            wp_enqueue_style($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.min.css', [], '5.3.3', 'all');
-            wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
-            wp_enqueue_script($this->plugin_name . '-design-2-js', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-2/design-2.js', ['jquery'], $this->version, true);
+        if (\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+            wp_enqueue_script('jquery-ui-slider');
+            $shortcode = '';
+            switch ($settings['bookingor_design_bookings']) {
+                case 'design_one':
+                    $shortcode = '[BOOKINGOR_DESIGN_1]';
+                    break;
+                case 'design_two':
+                    $shortcode = '[BOOKINGOR_DESIGN_2]';
+                    break;
+                case 'design_three':
+                    $shortcode = '[BOOKINGOR_DESIGN_3]';
+                    break;
+                case 'design_four':
+                    $shortcode = '[BOOKINGOR_DESIGN_4]';
+                    break;
+                case 'design_five':
+                    $shortcode = '[BOOKINGOR_DESIGN_5]';
+                    break;
+                case 'design_six':
+                    $shortcode = '[BOOKINGOR_DESIGN_6]';
+                    break;
+                default:
+                    $shortcode = 'Default modal content';
+                    break;
+            }
+        ?>
+            <script type="text/javascript">
+                (function($) {
+                    if (typeof $.fn.calendar === 'undefined') {
+                        $.fn.calendar = function() {
+                            this.getSelectedDate = function() {
+                                return new Date();
+                            };
+                            this.getTimezone = function() {
+                                return '';
+                            };
+                            return this;
+                        };
+                    }
+                    if (typeof $.fn.slider === 'undefined') {
+                        $.fn.slider = function(action, index) {
+                            if (action === 'values') {
+                                if (typeof index === 'number') {
+                                    return index === 0 ? 0 : 500;
+                                }
+                                return [0, 500];
+                            }
+                            return this;
+                        };
+                    }
+                })(jQuery);
+            </script>
+            <div class="bookingor-template-preview-card" style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 20px;
+                background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+                border: 2px dashed #a0aec0;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+                text-align: center;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                max-width: 500px;
+                margin: 30px auto;
+            ">
+                <p style="
+                    margin: 0 0 20px 0;
+                    color: #718096;
+                    font-size: 13px;
+                    line-height: 1.5;
+                ">
+                    Your are in the Elementor Editor. Booking will load on published page or in a preview page
+                </p>
+                <div style="
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 8px;
+                    padding: 12px 24px;
+                    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+                    font-size: 14px;
+                    color: #2b6cb0;
+                    font-weight: 600;
+                    letter-spacing: 0.05em;
+                    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+                ">
+                    <?php echo esc_html($shortcode); ?>
+                </div>
+            </div>
+<?php
+            return;
         }
+
         // Switch case for modal body content
         switch ($settings['bookingor_design_bookings']) {
             case 'design_one':
@@ -148,45 +246,5 @@ class BookingorElementorTemplateWidget extends Widget_Base
                 echo 'Default modal content';
                 break;
         }
-
-        // }
-    }
-
-    protected function _content_template()
-    {
-
-?>
-        <#
-            // Guard against `settings` being undefined in some editor contexts.
-            if (typeof settings==='undefined' || !settings) {
-            var settings={};
-            }
-
-            var design=settings.bookingor_design_bookings || 'design_two' ;
-            var shortcodeText='Select Shortcode from Menu' ;
-
-            switch (design) {
-            case 'design_one' :
-            shortcodeText='[BOOKINGOR_DESIGN_1]' ;
-            break;
-            case 'design_two' :
-            shortcodeText='[BOOKINGOR_DESIGN_2]' ;
-            break;
-            case 'design_three' :
-            shortcodeText='[BOOKINGOR_DESIGN_3]' ;
-            break;
-            case 'design_four' :
-            shortcodeText='[BOOKINGOR_DESIGN_4]' ;
-            break;
-            case 'design_five' :
-            shortcodeText='[BOOKINGOR_DESIGN_5]' ;
-            break;
-            case 'design_six' :
-            shortcodeText='[BOOKINGOR_DESIGN_6]' ;
-            break;
-            }
-            #>
-            <div class="bookingor-shortcode-preview">{{{ shortcodeText }}}</div>
-    <?php
     }
 }

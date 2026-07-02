@@ -367,6 +367,78 @@ class StarterController
                 ];
                 break;
 
+            case 'car_rental':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Sedan', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'SUV', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Convertible', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Tesla Model 3', 'service_cost' => 80, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 1],
+                    ['service_name' => 'Jeep Wrangler SUV', 'service_cost' => 120, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Robert', 'staff_last_name' => 'Agent', 'staff_email' => 'robert@carrental.com', 'staff_about' => 'Rental Fleet Specialist'],
+                ];
+                $locations = [
+                    ['location_title' => 'Airport Pickup Station', 'location_address' => 'Terminal 1 Arrivals, Airport Blvd'],
+                ];
+                break;
+
+            case 'hotel':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Suites', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Rooms', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Campsites', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Deluxe Queen Suite', 'service_cost' => 150, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 1],
+                    ['service_name' => 'Standard Twin Room', 'service_cost' => 90, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Alice', 'staff_last_name' => 'Host', 'staff_email' => 'alice@hotelstays.com', 'staff_about' => 'Resort Guest Coordinator'],
+                ];
+                $locations = [
+                    ['location_title' => 'Grand Hotel & Resort', 'location_address' => '777 Shoreline Dr, Oceanview City'],
+                ];
+                break;
+
+            case 'home_rental':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Apartments', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Villas', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Guest Houses', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'City Center Apartment', 'service_cost' => 110, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 1],
+                    ['service_name' => 'Luxury Beachfront Villa', 'service_cost' => 320, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Emma', 'staff_last_name' => 'Host', 'staff_email' => 'emma@homerentals.com', 'staff_about' => 'Vacation Property Manager'],
+                ];
+                $locations = [
+                    ['location_title' => 'Vacation Rental Office', 'location_address' => '100 Beachfront Blvd, Palm City'],
+                ];
+                break;
+
+            case 'equipment_rental':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Camera Gear', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Power Tools', 'status' => 1],
+                    ['icon' => '', 'category_name' => 'Party Supplies', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => '4K Camera Rig', 'service_cost' => 75, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 1],
+                    ['service_name' => 'Heavy Duty Jackhammer', 'service_cost' => 50, 'service_duration' => 1440, 'service_duration_type' => 'day', 'category_get_id' => 2],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'David', 'staff_last_name' => 'Manager', 'staff_email' => 'david@equipmentrental.com', 'staff_about' => 'Equipment Inventory Coordinator'],
+                ];
+                $locations = [
+                    ['location_title' => 'Main Distribution Center', 'location_address' => '250 Industrial Way, Factory Zone'],
+                ];
+                break;
+
             case 'spa':
             default:
                 $categories = [

@@ -1,0 +1,1 @@
+jQuery(document).ready(function(o){o("#bookingor-design-category").data("allow-to-book")});

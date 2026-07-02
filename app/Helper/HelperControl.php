@@ -1383,9 +1383,7 @@ Best regards,
       date(get_option('bookingor_time_format'), strtotime($get_all_booked_appoint['start_time'])),
       date(get_option('bookingor_time_format'), strtotime($get_all_booked_appoint['end_time'])),
       $get_all_booked_appoint['picked_date'],
-      $get_all_booked_appoint['discount_get_price'],
       $get_all_booked_appoint['appoint_status'],
-      $get_all_booked_appoint['tax_get_price'],
       $get_all_booked_appoint['payment_method'],
       $get_all_booked_appoint['paid_amount']
     ];

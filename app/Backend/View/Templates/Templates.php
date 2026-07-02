@@ -80,6 +80,39 @@ if (! defined('ABSPATH')) exit; ?>
                                     <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=6'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
                                 </div>
                             </div>
+                            <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
+                                <div class="card">
+                                    <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(dirname(__FILE__))) . 'assets/images/design-category.jpg'); ?>" alt="">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><?php esc_html_e("Category Starter", "bookingor"); ?></h5>
+                                        <p class="card-text"><?php esc_html_e("This template is focused on categories, allowing users to browse and select categories in a sleek interface.", "bookingor"); ?></p>
+                                        <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_START_CATEGORY]", "bookingor"); ?></span>
+                                    </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=8'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
+                                </div>
+                            </div>
+                            <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
+                                <div class="card">
+                                    <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(dirname(__FILE__))) . 'assets/images/design-service.jpg'); ?>" alt="">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><?php esc_html_e("Services Starter", "bookingor"); ?></h5>
+                                        <p class="card-text"><?php esc_html_e("This template is focused on services, allowing users to browse and select services in a sleek interface.", "bookingor"); ?></p>
+                                        <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_START_SERVICE]", "bookingor"); ?></span>
+                                    </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=9'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
+                                </div>
+                            </div>
+                            <div class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-6 bookingor-col-lg-4 bookingor-col-xl-3 bookingor-col-xxl-3">
+                                <div class="card">
+                                    <img class="card-img-top" src="<?php echo  esc_url(plugin_dir_url(dirname(dirname(__FILE__))) . 'assets/images/design-staff.jpg'); ?>" alt="">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><?php esc_html_e("Staff Starter", "bookingor"); ?></h5>
+                                        <p class="card-text"><?php esc_html_e("This template is focused on staff, allowing users to browse and select staff members in a sleek interface.", "bookingor"); ?></p>
+                                        <span class="btn btn-primary"><?php esc_html_e("[BOOKINGOR_START_STAFF]", "bookingor"); ?></span>
+                                    </div>
+                                    <a href="<?php echo sanitize_text_field(isset($_SERVER['REQUEST_URI'])) ? esc_url(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'] . '&type=edit-template&id=10'))) : ''; ?>" class="bookingor-btn bookingor-btn-primary bookingor-flex justify-content-center"><span><?php esc_html_e("Customize", "bookingor"); ?></span></a>
+                                </div>
+                            </div>
 
                         </div>
                     </div>

@@ -300,6 +300,7 @@ class Bookingor
         $this->loader->add_shortcode('BOOKINGOR_DESIGN_6', $plugin_public, 'bp_booking_design_four');
         $this->loader->add_shortcode('BOOKINGOR_START_CATEGORY', $plugin_public, 'bookingor_start_category_booking');
         $this->loader->add_shortcode('BOOKINGOR_STARTER', $plugin_public, 'bookingor_starter');
+        $this->loader->add_shortcode('BOOKINGOR_START_SERVICE', $plugin_public, 'bookingor_starter');
         $this->loader->add_shortcode('BOOKINGOR_START_STAFF', $plugin_public, 'bookingor_start_staff_booking');
 
         // timesheet

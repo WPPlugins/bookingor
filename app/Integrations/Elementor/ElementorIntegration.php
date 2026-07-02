@@ -34,16 +34,12 @@ class ElementorIntegration
 
     public function __construct()
     {
-        // add_action('elementor/init', [$this, 'init']);
-        // add_action('elementor/widgets/register', [$this, 'register_widgets']);
-        add_action('elementor/controls/register', [$this, 'register_controls']);
-        // add_action('elementor/forms/actions/register', [$this, 'register_form_actions']);
+        add_action('elementor/widgets/register', [$this, 'register_widgets']);
     }
 
     public function init()
     {
         // Initialize Elementor
-        // \Elementor\Plugin::instance()->modules_manager->get_modules('dev-tools')->dequeue_style('elementor-icons');
     }
 
     public function includes()
@@ -51,24 +47,17 @@ class ElementorIntegration
         require_once(plugin_dir_path(__FILE__) . 'BookingorElementorWidget.php');
     }
 
-    public function register_widgets()
+    public function register_widgets($widgets_manager)
     {
-        // Register custom widgets
-        // print_r($this->includes());
-        // $this->includes();
-        Plugin::instance()->widgets_manager->register_widget_type(new BookingorElementorWidget());
-    }
-
-    public function register_controls()
-    {
-        // Register custom controls
-        Plugin::instance()->widgets_manager->register_widget_type(new BookingorElementorButtonWidget());
-        Plugin::instance()->widgets_manager->register_widget_type(new BookingorElementorTemplateWidget());
-        Plugin::instance()->widgets_manager->register_widget_type(new BookingorElementorStarterWidget());
-
-
-
-        // Plugin::instance()->controls_manager->register_control(new BookingorElementorControl());
+        if (method_exists($widgets_manager, 'register')) {
+            $widgets_manager->register(new BookingorElementorButtonWidget());
+            $widgets_manager->register(new BookingorElementorTemplateWidget());
+            $widgets_manager->register(new BookingorElementorStarterWidget());
+        } else {
+            $widgets_manager->register_widget_type(new BookingorElementorButtonWidget());
+            $widgets_manager->register_widget_type(new BookingorElementorTemplateWidget());
+            $widgets_manager->register_widget_type(new BookingorElementorStarterWidget());
+        }
     }
 
     public function register_form_actions()

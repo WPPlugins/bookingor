@@ -4,12 +4,12 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 7.0
 Donate link: https://bookingor.com
-Stable tag: 2.0.19
+Stable tag: 2.1.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Bookingor is a Free Booking System for Appointment Booking Plugin. Scheduling Booking Calendar events, meeting scheduler, Automated book appointment
+Bookingor is a wp Booking plugin for Appointment Booking system. Scheduling Booking Calendar events, meeting scheduler, Automated book appointment
 
 == Description ==
 [**Bookingor**](https://bookingor.com) is a free Wordpress Booking Plugin and **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
@@ -387,6 +387,22 @@ This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to a
 * Fixed Live Editor issues
 * Updated plugin files.
 
+= 2.0.18 =
+* Added onboarding wizard and setup controller.
+* Added frontend design templates and AJAX widget components.
+* Updated WordPress compatibility to version 7.0.
+
+= 2.0.19 =
+* Implemented StarterController for page creation and demo data seeding.
+* Added ajax-based configuration loader for booking design settings.
+* Added customer form validation logic for frontend and modal widgets.
+* Added multiple new frontend design templates (1-6) and corresponding JavaScript widgets.
+
+= 2.1.0 =
+* Added Elementor integration for starters and template designs.
+* Added Elementor widgets for Bookingor buttons, starters, and design templates.
+* Added support for design template selection directly within Elementor.
+
 
 
 == Upgrade Notice ==
@@ -463,6 +479,12 @@ New Version of stable release of Bookingor. Ensure you back up your site before 
 New Version of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
 = 2.0.17 =
 New Versiosn of stable release of Bookingor. Ensure you back up your site before upgrading to future versions.
+= 2.0.18 =
+New stable release of Bookingor. Adds onboarding wizard and new frontend design templates.
+= 2.0.19 =
+New stable release of Bookingor. Adds demo data seeding and improved frontend booking templates.
+= 2.1.0 =
+New stable release of Bookingor. Adds Elementor integration and custom widgets support.
 
 == Useful Links ==
 ** Main Page: ** [Bookingor](https://bookingor.com/) || ** Live Editor: ** [Playground](https://bookingor.com/playground) || ** Documentation: ** [Documentation](https://bookingor.com/documentation/) || ** Support: ** [Contact Support](https://bookingor.com/contact-support) || ** Blog: ** [Blog](https://bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)
