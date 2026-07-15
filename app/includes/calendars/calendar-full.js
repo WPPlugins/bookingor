@@ -55,7 +55,6 @@
     7: "sunday",
   };
 
-  // These are the defaults.
   var defaults = {
     date: null,
     weekDayLength: 1,
@@ -101,21 +100,86 @@
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
 
-  var el,
-    selectedDate,
-    yearView = false;
+  function CalendarInstance(element, options) {
+    this.el = element;
+    this.settings = $.extend({}, defaults, options);
+    this.yearView = false;
+    this.selectedDate = null;
+    this.todayDate = new Date();
+    this.todayDate.setHours(0, 0, 0, 0);
 
-  function getFirstDayOfMonth(currentDate) {
+    if (this.settings.startOnMonday) {
+      this.settings.dayMap = this.settings.alternateDayMap;
+    }
+    if (this.settings.min) {
+      this.settings.min = new Date(this.settings.min);
+      this.settings.min.setHours(0, 0, 0, 0);
+    }
+    if (this.settings.max) {
+      this.settings.max = new Date(this.settings.max);
+      this.settings.max.setHours(0, 0, 0, 0);
+    }
+
+    if (this.settings.date) {
+      if (typeof this.settings.date === "string") {
+        this.selectedDate = new Date(this.settings.date);
+      } else {
+        this.selectedDate = this.settings.date;
+      }
+      this.selectedDate.setHours(0, 0, 0, 0);
+      this.currentDate = this.selectedDate;
+    } else {
+      if (this.settings.enableTimezone) {
+        this.currentDate = getShiftedDate(new Date(), this.settings.timezone);
+        this.todayDate = this.currentDate;
+        this.todayDate.setHours(0, 0, 0, 0);
+        this.settings.min = this.todayDate;
+      } else {
+        this.currentDate = this.todayDate;
+      }
+    }
+
+    this.initEvents();
+    this.render();
+  }
+
+  CalendarInstance.prototype.update = function (options) {
+    this.settings = $.extend(this.settings, options);
+    if (options.date) {
+      if (typeof options.date === "string") {
+        this.selectedDate = new Date(options.date);
+      } else {
+        this.selectedDate = options.date;
+      }
+      this.selectedDate.setHours(0, 0, 0, 0);
+      this.currentDate = this.selectedDate;
+    }
+    this.render();
+  };
+
+  CalendarInstance.prototype.render = function () {
+    var monthData = this.generateMonthData(this.currentDate);
+    this.el.html(this.generateDomString(monthData, this.currentDate));
+
+    if (this.settings.highlightSelectedWeekday) {
+      this.highlightDays();
+    }
+    if (this.settings.highlightSelectedWeek) {
+      this.highlightWeek();
+    }
+  };
+
+  CalendarInstance.prototype.getFirstDayOfMonth = function (currentDate) {
     var thisDate =
       currentDate.getMonth() + 1 + "/1/" + currentDate.getFullYear();
     return new Date(thisDate);
-  }
+  };
 
-  function getLastDayOfMonth(currentDate) {
+  CalendarInstance.prototype.getLastDayOfMonth = function (currentDate) {
     return new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-  }
+  };
 
-  function getLastMonthLastDay(currentDate) {
+  CalendarInstance.prototype.getLastMonthLastDay = function (currentDate) {
     var month = currentDate.getMonth();
     var year = currentDate.getFullYear();
     if (month === 0) {
@@ -123,17 +187,17 @@
       month = 12;
     }
     return new Date(year, month, 0);
-  }
+  };
 
-  function generateWeekData(currentDate, weekNo) {
-    var firstDay = getFirstDayOfMonth(currentDate);
+  CalendarInstance.prototype.generateWeekData = function (currentDate, weekNo) {
+    var firstDay = this.getFirstDayOfMonth(currentDate);
     var firstDayDate = firstDay.getDate();
-    var lastDay = getLastDayOfMonth(currentDate);
-    var lastDayFromLastMonth = getLastMonthLastDay(currentDate).getDate();
+    var lastDay = this.getLastDayOfMonth(currentDate);
+    var lastDayFromLastMonth = this.getLastMonthLastDay(currentDate).getDate();
     var days = [];
 
     var daysFromLastMonth = firstDay.getDay();
-    if (settings.startOnMonday) {
+    if (this.settings.startOnMonday) {
       daysFromLastMonth = daysFromLastMonth - 1;
     }
     var daysFromNextMonth = 1;
@@ -185,16 +249,16 @@
       }
     }
     return days;
-  }
+  };
 
-  function generateMonthData(currentDate) {
-    var lastMonthLast = getLastDayOfMonth(currentDate).getDate();
-    var lastDayFromMonth = getLastDayOfMonth(currentDate).getDate();
+  CalendarInstance.prototype.generateMonthData = function (currentDate) {
+    var lastMonthLast = this.getLastDayOfMonth(currentDate).getDate();
+    var lastDayFromMonth = this.getLastDayOfMonth(currentDate).getDate();
     var weeks = parseInt(lastMonthLast / 7) + 1;
 
     var monthData = [];
     for (var weekNo = 1; weekNo <= weeks; weekNo++) {
-      monthData.push(generateWeekData(currentDate, weekNo));
+      monthData.push(this.generateWeekData(currentDate, weekNo));
     }
     var lastBlock = monthData[monthData.length - 1];
     var lastDayInBlock = lastBlock[lastBlock.length - 1].getDate();
@@ -203,31 +267,31 @@
       lastDayInBlock < lastDayFromMonth &&
       lastDayFromMonth - lastDayInBlock < 7
     ) {
-      monthData.push(generateWeekData(currentDate, weekNo));
+      monthData.push(this.generateWeekData(currentDate, weekNo));
     }
     return monthData;
-  }
+  };
 
-  function generateTodayButton() {
+  CalendarInstance.prototype.generateTodayButton = function () {
     return (
       "" +
       '<div class="special-buttons">' +
       '<button class="today-button">' +
-      settings.todayButtonContent +
+      this.settings.todayButtonContent +
       "</button>" +
       "</div>"
     );
-  }
+  };
 
-  function generateYearHeaderDOM(currentDate) {
+  CalendarInstance.prototype.generateYearHeaderDOM = function (currentDate) {
     var str =
       "" +
       '<div class="buttons-container">' +
-      (settings.enableMonthChange && settings.enableYearView
-        ? '<button class="prev-button">' + settings.prevButton + "</button>"
+      (this.settings.enableMonthChange && this.settings.enableYearView
+        ? '<button class="prev-button">' + this.settings.prevButton + "</button>"
         : "") +
       '<span class="label-container year-label">';
-    if (settings.showYearDropdown) {
+    if (this.settings.showYearDropdown) {
       str += "" + '<select class="year-dropdown">';
       for (var i = 1970; i < 2117; i++) {
         if (i === currentDate.getFullYear()) {
@@ -243,17 +307,17 @@
     }
     str +=
       "</span>" +
-      (settings.enableMonthChange && settings.enableYearView
-        ? '<button class="next-button">' + settings.nextButton + "</button>"
+      (this.settings.enableMonthChange && this.settings.enableYearView
+        ? '<button class="next-button">' + this.settings.nextButton + "</button>"
         : "") +
       "</div>";
 
-    if (settings.enableTimezone) {
+    if (this.settings.enableTimezone) {
       str += '<div class="timezone-container">';
       str += '<select class="form-select timezone-dropdown">';
       const timezones = Intl.supportedValuesOf("timeZone");
       timezones.forEach((tz) => {
-        if (tz === settings.timezone) {
+        if (tz === this.settings.timezone) {
           str += `<option value="${tz}" selected>${tz}</option>`;
         } else {
           str += `<option value="${tz}">${tz}</option>`;
@@ -264,16 +328,16 @@
     }
 
     return str;
-  }
+  };
 
-  function generateMonthDOM(currentDate) {
+  CalendarInstance.prototype.generateMonthDOM = function (currentDate) {
     var str = "";
     str += '<div class="months-wrapper">';
 
-    for (var month in settings.monthMap) {
-      if (settings.monthMap.hasOwnProperty(month)) {
+    for (var month in this.settings.monthMap) {
+      if (this.settings.monthMap.hasOwnProperty(month)) {
         var showThreeMonthsInARow = "";
-        showThreeMonthsInARow = settings.showThreeMonthsInARow
+        showThreeMonthsInARow = this.settings.showThreeMonthsInARow
           ? " one-third"
           : "";
         str +=
@@ -284,25 +348,25 @@
           '" data-year="' +
           currentDate.getFullYear() +
           '"><span>' +
-          settings.monthMap[month] +
+          this.settings.monthMap[month] +
           "</span></span>";
       }
     }
 
     str += "</div>";
     return str;
-  }
+  };
 
-  function generateMonthHeaderDOM(currentDate) {
+  CalendarInstance.prototype.generateMonthHeaderDOM = function (currentDate) {
     let monthYearLabels = [];
     let monthYearLabel = '';
 
-    for (i of settings.monthYearOrder.toLowerCase()) {
+    for (var i of this.settings.monthYearOrder.toLowerCase()) {
       switch (i) {
         case 'm':
           monthYearLabels.push(
             '<span class="month-label full-head-1">' +
-            settings.monthMap[currentDate.getMonth() + 1] +
+            this.settings.monthMap[currentDate.getMonth() + 1] +
             "</span>"
           );
           break;
@@ -317,15 +381,15 @@
       }
     }
 
-    monthYearLabel = monthYearLabels.join(settings.monthYearSeparator);
+    monthYearLabel = monthYearLabels.join(this.settings.monthYearSeparator);
 
     let timezoneSelect = "";
-    if (settings.enableTimezone && !yearView) {
+    if (this.settings.enableTimezone && !this.yearView) {
       timezoneSelect += '<div class="timezone-container" style="margin-bottom: 10px;">';
       timezoneSelect += '<select class="form-select timezone-dropdown">';
       const timezones = Intl.supportedValuesOf("timeZone");
       timezones.forEach((tz) => {
-        if (tz === settings.timezone) {
+        if (tz === this.settings.timezone) {
           timezoneSelect += `<option value="${tz}" selected>${tz}</option>`;
         } else {
           timezoneSelect += `<option value="${tz}">${tz}</option>`;
@@ -339,22 +403,22 @@
       "" +
       timezoneSelect +
       '<div class="buttons-container">' +
-      (settings.enableMonthChange
-        ? '<button class="prev-button">' + settings.prevButton + "</button>"
+      (this.settings.enableMonthChange
+        ? '<button class="prev-button">' + this.settings.prevButton + "</button>"
         : "") +
       '<span class="label-container month-container">' +
       monthYearLabel +
       "</span>" +
-      (settings.enableMonthChange
-        ? '<button class="next-button">' + settings.nextButton + "</button>"
+      (this.settings.enableMonthChange
+        ? '<button class="next-button">' + this.settings.nextButton + "</button>"
         : "") +
       "</div>"
     );
-  }
+  };
 
-  function generateWeekHeaderDOM(currentDate) {
+  CalendarInstance.prototype.generateWeekHeaderDOM = function (currentDate) {
     const { classes: weekClasses, data: weekData } =
-      settings.customWeekProps(0);
+      this.settings.customWeekProps(0);
     let dataStr = "";
     if (Object.keys(weekData)) {
       Object.keys(weekData).forEach((item) => {
@@ -366,7 +430,7 @@
     str += '<div class="bkinz-weeks-wrapper header">';
     str +=
       '<div class="bkinz-week' +
-      (settings.startOnMonday ? " start-on-monday" : "") +
+      (this.settings.startOnMonday ? " start-on-monday" : "") +
       (weekClasses ? " " + weekClasses : "") +
       '" data-week-no="' +
       0 +
@@ -374,9 +438,9 @@
       dataStr +
       ">";
 
-    for (var weekDay in settings.dayMap) {
-      if (settings.dayMap.hasOwnProperty(weekDay)) {
-        const { classes, data } = settings.customDateHeaderProps(weekDay);
+    for (var weekDay in this.settings.dayMap) {
+      if (this.settings.dayMap.hasOwnProperty(weekDay)) {
+        const { classes, data } = this.settings.customDateHeaderProps(weekDay);
         let dataStr = "";
         if (Object.keys(data)) {
           Object.keys(data).forEach((item) => {
@@ -391,9 +455,9 @@
           '"' +
           dataStr +
           "  >" +
-          (typeof settings.formatWeekDay === "function"
-            ? settings.formatWeekDay(weekDay)
-            : settings.dayMap[weekDay].substring(0, settings.weekDayLength)) +
+          (typeof this.settings.formatWeekDay === "function"
+            ? this.settings.formatWeekDay(weekDay)
+            : this.settings.dayMap[weekDay].substring(0, this.settings.weekDayLength)) +
           "</div>";
       }
     }
@@ -401,14 +465,15 @@
     str += "</div>";
     str += "</div>";
     return str;
-  }
+  };
 
-  function generateWeekDOM(monthData, currentDate) {
+  CalendarInstance.prototype.generateWeekDOM = function (monthData, currentDate) {
     var str = "";
+    var self = this;
     str += '<div class="bkinz-weeks-wrapper">';
 
     monthData.forEach(function (week, weekNo) {
-      const { classes, data } = settings.customWeekProps(weekNo);
+      const { classes, data } = self.settings.customWeekProps(weekNo);
       let dataStr = "";
       if (Object.keys(data)) {
         Object.keys(data).forEach((item) => {
@@ -417,7 +482,7 @@
       }
       str +=
         '<div class="bkinz-week' +
-        (settings.startOnMonday ? " start-on-monday" : "") +
+        (self.settings.startOnMonday ? " start-on-monday" : "") +
         (classes ? " " + classes : "") +
         '" data-week-no="' +
         (weekNo + 1) +
@@ -431,8 +496,8 @@
         disabled = disabled ? " disabled" : "";
 
         var selected = false;
-        if (selectedDate) {
-          if (day == selectedDate.toString()) selected = true;
+        if (self.selectedDate) {
+          if (day == self.selectedDate.toString()) selected = true;
           selected = selected ? " selected" : "";
         } else {
           selected = "";
@@ -440,21 +505,21 @@
 
         var today = false;
 
-        if (day == todayDate.toString()) today = true;
+        if (day == self.todayDate.toString()) today = true;
         today = today ? " today" : "";
 
         var dateDisabled = "data-ola";
         if (
-          (settings.min && settings.min > day) ||
-          (settings.max && settings.max < day) ||
-          (settings.disable &&
-            typeof settings.disable === "function" &&
-            settings.disable(day))
+          (self.settings.min && self.settings.min > day) ||
+          (self.settings.max && self.settings.max < day) ||
+          (self.settings.disable &&
+            typeof self.settings.disable === "function" &&
+            self.settings.disable(day))
         ) {
           dateDisabled = 'data-disabled="disabled" ';
         }
 
-        const { classes, data } = settings.customDateProps(day);
+        const { classes, data } = self.settings.customDateProps(day);
         let dataStr = "";
         if (Object.keys(data)) {
           Object.keys(data).forEach((item) => {
@@ -469,13 +534,13 @@
           today +
           (classes ? " " + classes : "") +
           '" data-date="' +
-          day +
+          day.getTime() +
           '" ' +
           dataStr +
           dateDisabled +
           " ><span>" +
-          (typeof settings.formatDate === "function"
-            ? settings.formatDate(day)
+          (typeof self.settings.formatDate === "function"
+            ? self.settings.formatDate(day)
             : day.getDate()) +
           "</span></div>";
       });
@@ -484,201 +549,141 @@
     });
     str += "</div>";
     return str;
-  }
+  };
 
-  function generateDomString(monthData, currentDate) {
+  CalendarInstance.prototype.generateDomString = function (monthData, currentDate) {
     var calendarDump = "";
 
     calendarDump += '<div class="calendar-box">';
 
-    if (yearView) {
+    if (this.yearView) {
       calendarDump += '<div class="months-container">';
 
-      calendarDump += generateYearHeaderDOM(currentDate);
+      calendarDump += this.generateYearHeaderDOM(currentDate);
 
-      calendarDump += generateMonthDOM(currentDate);
+      calendarDump += this.generateMonthDOM(currentDate);
 
       calendarDump += "</div>";
     } else {
       calendarDump += '<div class="weeks-container">';
 
-      calendarDump += generateMonthHeaderDOM(currentDate);
+      calendarDump += this.generateMonthHeaderDOM(currentDate);
 
-      calendarDump += generateWeekHeaderDOM(currentDate);
+      calendarDump += this.generateWeekHeaderDOM(currentDate);
 
-      calendarDump += generateWeekDOM(monthData, currentDate);
+      calendarDump += this.generateWeekDOM(monthData, currentDate);
 
       calendarDump += "</div>";
     }
 
-    if (settings.showTodayButton) {
-      calendarDump += generateTodayButton();
+    if (this.settings.showTodayButton) {
+      calendarDump += this.generateTodayButton();
     }
 
     calendarDump += "</div>";
 
     return calendarDump;
-  }
+  };
 
-  function highlightDays() {
-    var selectedElement = el.find(".selected");
+  CalendarInstance.prototype.highlightDays = function () {
+    var selectedElement = this.el.find(".selected");
+    var self = this;
 
     if (selectedElement.length > 0) {
       var date = new Date(selectedElement.data("date"));
       var weekDayNo = date.getDay();
 
-      el.find(".bkinz-week").each(function (i, elm) {
+      this.el.find(".bkinz-week").each(function (i, elm) {
         $(elm)
           .find(
-            ".bkinz-day-full:eq(" + (weekDayNo - (settings.startOnMonday ? 1 : 0)) + ")"
+            ".bkinz-day-full:eq(" + (weekDayNo - (self.settings.startOnMonday ? 1 : 0)) + ")"
           )
           .addClass("highlight");
       });
     }
-  }
-
-  function highlightWeek() {
-    el.find(".selected").parents(".bkinz-week").addClass("highlight");
-  }
-
-  function renderToDom(currentDate) {
-    var monthData = generateMonthData(currentDate);
-
-    el.html(generateDomString(monthData, currentDate));
-
-    if (settings.highlightSelectedWeekday) {
-      highlightDays();
-    }
-    if (settings.highlightSelectedWeek) {
-      highlightWeek();
-    }
-  }
-
-  $.fn.updateCalendarOptions = function (options) {
-    var updatedOptions = $.extend(settings, options);
-    var calendarInitFn = $.fn.calendar.bind(this);
-    calendarInitFn(updatedOptions);
   };
 
-  $.fn.calendar = function (options) {
-    settings = $.extend(defaults, options);
-    if (settings.startOnMonday) {
-      settings.dayMap = settings.alternateDayMap;
-    }
-    if (settings.min) {
-      settings.min = new Date(settings.min);
-      settings.min.setHours(0);
-      settings.min.setMinutes(0);
-      settings.min.setSeconds(0);
-    }
-    if (settings.max) {
-      settings.max = new Date(settings.max);
-      settings.max.setHours(0);
-      settings.max.setMinutes(0);
-      settings.max.setSeconds(0);
-    }
+  CalendarInstance.prototype.highlightWeek = function () {
+    this.el.find(".selected").parents(".bkinz-week").addClass("highlight");
+  };
 
-    el = $(this);
-    var currentDate;
+  CalendarInstance.prototype.initEvents = function () {
+    var self = this;
 
-    if (settings.date) {
-      if (typeof settings.date === "string") {
-        selectedDate = new Date(settings.date);
-      } else {
-        selectedDate = settings.date;
-      }
-      selectedDate.setHours(0, 0, 0, 0);
-      currentDate = selectedDate;
-    } else {
-      if (settings.enableTimezone) {
-        currentDate = getShiftedDate(new Date(), settings.timezone);
-        todayDate = currentDate;
-        todayDate.setHours(0, 0, 0, 0);
-        settings.min = todayDate;
-      } else {
-        currentDate = todayDate;
-      }
-    }
-
-    window.currentDate = currentDate;
-    renderToDom(currentDate);
-
-    if (settings.enableTimezone) {
-      el.off("change", ".timezone-dropdown").on(
+    if (this.settings.enableTimezone) {
+      this.el.off("change", ".timezone-dropdown").on(
         "change",
         ".timezone-dropdown",
         function (e) {
-          settings.timezone = $(this).val();
+          self.settings.timezone = $(this).val();
           var now = new Date();
-          var shifted = getShiftedDate(now, settings.timezone);
-          todayDate = shifted;
-          todayDate.setHours(0, 0, 0, 0);
-          settings.min = todayDate;
+          var shifted = getShiftedDate(now, self.settings.timezone);
+          self.todayDate = shifted;
+          self.todayDate.setHours(0, 0, 0, 0);
+          self.settings.min = self.todayDate;
 
-          selectedDate = todayDate;
-          currentDate = todayDate;
+          self.selectedDate = self.todayDate;
+          self.currentDate = self.todayDate;
 
-          window.currentDate = currentDate;
+          self.render();
 
-          renderToDom(currentDate);
-
-          if (settings.onTimezoneChange) {
-            settings.onTimezoneChange(settings.timezone, currentDate);
+          if (self.settings.onTimezoneChange) {
+            self.settings.onTimezoneChange.call(this, self.settings.timezone, self.currentDate);
           }
         }
       );
     }
 
-    if (settings.enableMonthChange) {
-      el.off("click", ".weeks-container .prev-button").on(
+    if (this.settings.enableMonthChange) {
+      this.el.off("click", ".weeks-container .prev-button").on(
         "click",
         ".weeks-container .prev-button",
         function (e) {
-          currentDate = new Date(
-            currentDate.getFullYear(),
-            currentDate.getMonth() - 1,
+          self.currentDate = new Date(
+            self.currentDate.getFullYear(),
+            self.currentDate.getMonth() - 1,
             1
           );
-          settings.onClickMonthPrev(currentDate);
-          renderToDom(currentDate);
+          self.settings.onClickMonthPrev(self.currentDate);
+          self.render();
         }
       );
 
-      el.off("click", ".weeks-container .next-button").on(
+      this.el.off("click", ".weeks-container .next-button").on(
         "click",
         ".weeks-container .next-button",
         function (e) {
-          currentDate = new Date(
-            currentDate.getFullYear(),
-            currentDate.getMonth() + 1,
+          self.currentDate = new Date(
+            self.currentDate.getFullYear(),
+            self.currentDate.getMonth() + 1,
             1
           );
-          settings.onClickMonthNext(currentDate);
-          renderToDom(currentDate);
+          self.settings.onClickMonthNext(self.currentDate);
+          self.render();
         }
       );
     }
 
-    el.off("click", ".bkinz-day-full").on("click", ".bkinz-day-full", function (e) {
-      var date = $(this).data("date");
+    this.el.off("click", ".bkinz-day-full").on("click", ".bkinz-day-full", function (e) {
+      var date = new Date($(this).data("date"));
       var isDisabled = $(this).attr("data-disabled") === "disabled";
       if (isDisabled) return;
-      settings.onClickDate(date);
+      self.settings.onClickDate.call(this, date);
     });
 
-    if (settings.enableMonthChange && settings.enableYearView) {
-      el.off("click", ".month-container").on(
+    if (this.settings.enableMonthChange && this.settings.enableYearView) {
+      this.el.off("click", ".month-container").on(
         "click",
         ".month-container",
         function (e) {
-          yearView = true;
-          currentDate = new Date(currentDate.getFullYear(), 0, 1);
-          settings.onShowYearView(currentDate);
-          renderToDom(currentDate);
+          self.yearView = true;
+          self.currentDate = new Date(self.currentDate.getFullYear(), 0, 1);
+          self.settings.onShowYearView(self.currentDate);
+          self.render();
         }
       );
 
-      el.off("click", ".months-container .month").on(
+      this.el.off("click", ".months-container .month").on(
         "click",
         ".months-container .month",
         function (e) {
@@ -686,70 +691,96 @@
           var month = monthEl.data("month");
           var year = monthEl.data("year");
           var selectedMonth = new Date(year, month - 1, 1);
-          settings.onChangeMonth(selectedMonth);
+          self.settings.onChangeMonth(selectedMonth);
 
-          currentDate = selectedMonth;
-          yearView = false;
+          self.currentDate = selectedMonth;
+          self.yearView = false;
 
-          renderToDom(currentDate);
+          self.render();
         }
       );
 
-      el.off("click", ".months-container .prev-button").on(
+      this.el.off("click", ".months-container .prev-button").on(
         "click",
         ".months-container .prev-button",
         function (e) {
-          currentDate = new Date(currentDate.getFullYear() - 1, 0, 1);
-          settings.onClickYearPrev(currentDate);
-          settings.onSelectYear(currentDate);
-          renderToDom(currentDate);
+          self.currentDate = new Date(self.currentDate.getFullYear() - 1, 0, 1);
+          self.settings.onClickYearPrev(self.currentDate);
+          self.settings.onSelectYear(self.currentDate);
+          self.render();
         }
       );
 
-      el.off("click", ".months-container .next-button").on(
+      this.el.off("click", ".months-container .next-button").on(
         "click",
         ".months-container .next-button",
         function (e) {
-          currentDate = new Date(currentDate.getFullYear() + 1, 0, 1);
-          settings.onClickMonthNext(currentDate);
-          settings.onSelectYear(currentDate);
-          renderToDom(currentDate);
+          self.currentDate = new Date(self.currentDate.getFullYear() + 1, 0, 1);
+          self.settings.onClickMonthNext(self.currentDate);
+          self.settings.onSelectYear(self.currentDate);
+          self.render();
         }
       );
 
-      el.off("change", ".months-container .year-dropdown").on(
+      this.el.off("change", ".months-container .year-dropdown").on(
         "change",
         ".months-container .year-dropdown",
         function (e) {
           var year = $(this).val();
-          currentDate = new Date(year, 0, 1);
-          settings.onSelectYear(currentDate);
-          renderToDom(currentDate);
+          self.currentDate = new Date(year, 0, 1);
+          self.settings.onSelectYear(self.currentDate);
+          self.render();
         }
       );
     }
 
-    if (settings.showTodayButton) {
-      el.off("click", ".today-button").on(
+    if (this.settings.showTodayButton) {
+      this.el.off("click", ".today-button").on(
         "click",
         ".today-button",
         function (e) {
-          currentDate = todayDate;
-          selectedDate = todayDate;
-          settings.onClickToday(todayDate);
-          settings.onClickDate(todayDate);
-          yearView = false;
-          renderToDom(currentDate);
+          self.currentDate = self.todayDate;
+          self.selectedDate = self.todayDate;
+          self.settings.onClickToday(self.todayDate);
+          self.settings.onClickDate.call(this, self.todayDate);
+          self.yearView = false;
+          self.render();
         }
       );
     }
+  };
+
+  $.fn.updateCalendarOptions = function (options) {
+    this.each(function () {
+      var instance = $(this).data("calendar-instance");
+      if (instance) {
+        instance.update(options);
+      }
+    });
+  };
+
+  $.fn.calendar = function (options) {
+    var firstInstance;
+    this.each(function () {
+      var $el = $(this);
+      var instance = $el.data("calendar-instance");
+      if (!instance) {
+        instance = new CalendarInstance($el, options);
+        $el.data("calendar-instance", instance);
+      } else if (options) {
+        instance.update(options);
+      }
+      if (!firstInstance) {
+        firstInstance = instance;
+      }
+    });
 
     this.getSelectedDate = function () {
-      return selectedDate;
+      return firstInstance ? firstInstance.selectedDate : null;
     };
 
     this.getTimezone = function () {
-      return settings.timezone;
+      return firstInstance ? firstInstance.settings.timezone : null;
     };
 
     return this;

@@ -77,8 +77,8 @@ class EmailNotification
 
             '[#customer_first_name]',
             '[#customer_last_name]',
-            '[#customer_email]',
             '[#customer_phone]',
+            '[#customer_email]',
 
 
             '[#book_start_time]',

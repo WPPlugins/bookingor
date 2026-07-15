@@ -1,10 +1,10 @@
-=== Bookingor - Booking System for Appointment Calendar, Meeting Scheduler & WooCommerce Bookings ===
+=== Bookingor - Booking System for Appointment Booking Calendar, Meeting Scheduling & WooCommerce ===
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 7.0
 Donate link: https://bookingor.com
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

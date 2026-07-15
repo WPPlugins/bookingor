@@ -15,8 +15,30 @@ class WooCommercePaymentService
 
     public static function init()
     {
+        add_action('woocommerce_checkout_order_created', [__CLASS__, 'save_booking_payload_to_order'], 10, 1);
+    }
 
-
+    public static function save_booking_payload_to_order($order)
+    {
+        $payload = null;
+        if (function_exists('WC') && WC()->session) {
+            $payload = WC()->session->get('design_final_booking');
+        }
+        if (!$payload && isset($_SESSION['design_final_booking'])) {
+            $payload = $_SESSION['design_final_booking'];
+        }
+        if (!$payload && function_exists('WC') && WC()->cart) {
+            foreach (WC()->cart->get_cart() as $cart_item) {
+                if (isset($cart_item['design_final_booking'])) {
+                    $payload = $cart_item['design_final_booking'];
+                    break;
+                }
+            }
+        }
+        if ($payload) {
+            $order->update_meta_data('_bookingor_temp_payload', $payload);
+            $order->save();
+        }
     }
 
 
@@ -186,26 +208,36 @@ class WooCommercePaymentService
         $email          = $order->get_billing_email();
         $phone          = $billing['phone'] ?? '';
 
-        // Read from Woo session first; fallback to PHP session
-        $design_final_booking_data = null;
-        if (function_exists('WC') && WC()->session) {
-            $design_final_booking_data = WC()->session->get('design_final_booking');
-        }
-        if (!$design_final_booking_data && isset($_SESSION['design_final_booking'])) {
-            $design_final_booking_data = $_SESSION['design_final_booking'];
+        // Read from order meta first (safest for guests), fallback to sessions
+        $design_final_booking_data = $order->get_meta('_bookingor_temp_payload');
+        if (empty($design_final_booking_data)) {
+            if (function_exists('WC') && WC()->session) {
+                $design_final_booking_data = WC()->session->get('design_final_booking');
+            }
+            if (!$design_final_booking_data && isset($_SESSION['design_final_booking'])) {
+                $design_final_booking_data = $_SESSION['design_final_booking'];
+            }
         }
 
         global $wpdb;
         self::$bookingorDb = $wpdb;
         $default_booking_status = get_option('bookingor_settings_default_booking_status');
-        $email_check = 'customer_email_';
+        $email_check = 'customer_email_' . $default_booking_status;
+        $staff_email_check = 'employee_email_' . $default_booking_status;
         $booked_customer       = $wpdb->prefix . self::$dp_prefix . 'booked_appointment';
         $book_appointment      = $wpdb->prefix . self::$dp_prefix . 'confirm_booking_details';
         $customer_details      = $wpdb->prefix . self::$dp_prefix . 'customer_add';
         $customer_payment_data = $wpdb->prefix . self::$dp_prefix . 'customers_payment';
         $notifications         = $wpdb->prefix . self::$dp_prefix . 'notifications';
 
-        if (is_wc_endpoint_url('order-received')) {
+        $booking_ids = [];
+
+        $existing_booking_ids = $order->get_meta('_bookingor_booking_ids');
+        if (!empty($existing_booking_ids)) {
+            return;
+        }
+
+        if (true) {
             $customer_first_name = $first_name;
             $customer_last_name  = $last_name;
             $customer_email_address = $email;
@@ -241,6 +273,19 @@ class WooCommercePaymentService
                         )
                     );
 
+                    if (empty($customer_id)) {
+                        self::$bookingorDb->insert(
+                            $customer_details,
+                            array(
+                                'customer_first_name' => $customer_first_name,
+                                'customer_last_name'  => $customer_last_name,
+                                'customer_email'      => $customer_email_address,
+                                'customer_phone'      => $customer_phone,
+                            )
+                        );
+                        $customer_id = $wpdb->insert_id;
+                    }
+
                     if (isset($js['repeat_details']) && !empty($js['repeat_details'])) {
                         foreach ($js['repeat_details'] as $value) {
                             self::$bookingorDb->insert(
@@ -266,6 +311,7 @@ class WooCommercePaymentService
                                 )
                             );
                             $booked_id = $wpdb->insert_id;
+                            $booking_ids[] = $booked_id;
                             self::$bookingorDb->insert(
                                 $customer_payment_data,
                                 array(
@@ -303,6 +349,7 @@ class WooCommercePaymentService
                         )
                     );
                     $booked_id = $wpdb->insert_id;
+                    $booking_ids[] = $booked_id;
 
                     self::$bookingorDb->insert(
                         $customer_payment_data,
@@ -312,16 +359,6 @@ class WooCommercePaymentService
                             'payment_method'  => $customer_payment_design,
                             'payment_status'  => $order_status,
                             'paid_amount'     => '',
-                        )
-                    );
-
-                    self::$bookingorDb->insert(
-                        $customer_details,
-                        array(
-                            'customer_first_name' => $customer_first_name,
-                            'customer_last_name'  => $customer_last_name,
-                            'customer_email'      => $customer_email_address,
-                            'customer_phone'      => $customer_phone,
                         )
                     );
                 } else {
@@ -387,6 +424,18 @@ class WooCommercePaymentService
                                     'appoint_status'     => $default_booking_status
                                 )
                             );
+                            $booked_id = $wpdb->insert_id;
+                            $booking_ids[] = $booked_id;
+                            self::$bookingorDb->insert(
+                                $customer_payment_data,
+                                array(
+                                    'customer_get_id' => $customer_id,
+                                    'book_get_id'     => $booked_id,
+                                    'payment_method'  => $customer_payment_design,
+                                    'payment_status'  => $order_status,
+                                    'paid_amount'     => '',
+                                )
+                            );
                         }
                     } else {
                         self::$bookingorDb->insert(
@@ -395,6 +444,7 @@ class WooCommercePaymentService
                                 'customer_get_id'    => $customer_id,
                                 'service_get_id'     => $js['get_service_id'],
                                 'staff_get_id'       => $js['get_staff_id'],
+                                'category_get_id'    => $js['category_id'] ?? '',
                                 'location_get_id'    => '',
                                 'people_count'       => $js['selected_max_capacity'],
                                 'start_time'         => HelperControl::convert12To24($js['get_start_time']),
@@ -410,30 +460,59 @@ class WooCommercePaymentService
                                 'appoint_status'     => $default_booking_status
                             )
                         );
+                        $booked_id = $wpdb->insert_id;
+                        $booking_ids[] = $booked_id;
+                        self::$bookingorDb->insert(
+                            $customer_payment_data,
+                            array(
+                                'customer_get_id' => $customer_id,
+                                'book_get_id'     => $booked_id,
+                                'payment_method'  => $customer_payment_design,
+                                'payment_status'  => $order_status,
+                                'paid_amount'     => '',
+                            )
+                        );
                     }
+                }
 
-                    $booked_id = $wpdb->insert_id;
-
-                    // FIX: Do not use prepare for table names. Only prepare values.
-                    $woo_content = self::$bookingorDb->get_row(
-                        $wpdb->prepare(
-                            "SELECT id, name_action, name, subject, text, send_to, type, paid_amount, tax_charges, coupon_id, book_date, book_time, status
-                             FROM {$notifications}
-                             WHERE name_action = %s",
-                            $email_check
-                        )
+                if ($booked_id && $customer_id) {
+                    self::$bookingorDb->update(
+                        $customer_details,
+                        array('book_get_id' => $booked_id),
+                        array('customer_id' => $customer_id)
                     );
+                }
+
+                // FIX: Do not use prepare for table names. Only prepare values.
+                $woo_content = self::$bookingorDb->get_row(
+                    $wpdb->prepare(
+                        "SELECT id, name_action, name, subject, text, send_to, type, paid_amount, tax_charges, coupon_id, book_date, book_time, status
+                         FROM {$notifications}
+                         WHERE name_action = %s",
+                        $email_check
+                    )
+                );
+
+                $staff_content = self::$bookingorDb->get_row(
+                    $wpdb->prepare(
+                        "SELECT id, name_action, name, subject, text, send_to, type, paid_amount, tax_charges, coupon_id, book_date, book_time, status
+                         FROM {$notifications}
+                         WHERE name_action = %s",
+                        $staff_email_check
+                    )
+                );
+
+                if ($booked_id && ($woo_content || $staff_content)) {
+                    $bookingData     = HelperControl::get_last_booking_data($booked_id);
+                    $categoryString  = $bookingData['categoryString'] ?? [];
+                    $serviceString   = $bookingData['serviceString'] ?? [];
+                    $staffString     = $bookingData['staffString'] ?? [];
+                    $customerString  = $bookingData['customerString'] ?? [];
+                    $bookedString    = $bookingData['bookedString'] ?? [];
+                    $locationString  = $bookingData['locationString'] ?? [];
+                    $businessString  = $bookingData['businessString'] ?? [];
 
                     if ($woo_content) {
-                        $bookingData     = HelperControl::get_last_booking_data($booked_id);
-                        $categoryString  = $bookingData['categoryString'];
-                        $serviceString   = $bookingData['serviceString'];
-                        $staffString     = $bookingData['staffString'];
-                        $customerString  = $bookingData['customerString'];
-                        $bookedString    = $bookingData['bookedString'];
-                        $locationString  = $bookingData['locationString'];
-                        $businessString  = $bookingData['businessString'];
-
                         $subject = EmailNotification::string_Placeholder_variable(
                             $categoryString,
                             $serviceString,
@@ -456,6 +535,34 @@ class WooCommercePaymentService
                         );
 
                         EmailNotification::sendEmail($customer_email_address, $subject, $body);
+                    }
+
+                    if ($staff_content) {
+                        $staff_email = $bookingData['staffString'][2] ?? $js['get_staff_email'] ?? '';
+                        if (!empty($staff_email)) {
+                            $subject_staff = EmailNotification::string_Placeholder_variable(
+                                $categoryString,
+                                $serviceString,
+                                $staffString,
+                                $customerString,
+                                $bookedString,
+                                $locationString,
+                                $businessString,
+                                $staff_content->subject
+                            );
+                            $body_staff = EmailNotification::string_Placeholder_variable(
+                                $categoryString,
+                                $serviceString,
+                                $staffString,
+                                $customerString,
+                                $bookedString,
+                                $locationString,
+                                $businessString,
+                                $staff_content->text
+                            );
+
+                            EmailNotification::sendEmail($staff_email, $subject_staff, $body_staff);
+                        }
                     }
                 }
 
@@ -486,6 +593,11 @@ class WooCommercePaymentService
             }
         }
 
+        if (!empty($booking_ids)) {
+            $order->update_meta_data('_bookingor_booking_ids', $booking_ids);
+            $order->save();
+        }
+
         // Final safety: clear session key
         if (function_exists('WC') && WC()->session) {
             WC()->session->__unset('design_final_booking');
@@ -494,7 +606,5 @@ class WooCommercePaymentService
             unset($_SESSION['design_final_booking']);
         }
     }
-
-
 }
 WooCommercePaymentService::init();
