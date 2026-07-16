@@ -43,7 +43,8 @@ if (! defined('ABSPATH')) exit; ?>
           </tr>
         </thead>
         <tbody>
-          <?php foreach (
+          <?php global $wpdb;
+          foreach (
             ServiceControl::bp_view_service() as $key =>
             $row
           ) { ?>
@@ -97,7 +98,26 @@ if (! defined('ABSPATH')) exit; ?>
                   </div>
                 </div>
               </td>
-              <td><?php echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ']'); ?></td>
+              <td>
+                <?php
+                echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ']');
+                // Query assigned staff for this service
+                $assigned_staff = $wpdb->get_results($wpdb->prepare(
+                  "SELECT sa.staff_get_id, st.staff_first_name, st.staff_last_name
+                     FROM {$wpdb->prefix}bookingor_staff_assign_service sa
+                     INNER JOIN {$wpdb->prefix}bookingor_staff_add st ON sa.staff_get_id = st.staff_id
+                     WHERE sa.service_get_id = %d",
+                  $row->service_id
+                ));
+                if (!empty($assigned_staff)) {
+                  foreach ($assigned_staff as $staff) {
+                    echo '<br>';
+                    echo '<small>' . esc_html($staff->staff_first_name . ' ' . $staff->staff_last_name) . " shortcoode" . ': </small>';
+                    echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ' staff=' . $staff->staff_get_id . ']');
+                  }
+                }
+                ?>
+              </td>
             </tr>
           <?php } ?>
         </tbody>

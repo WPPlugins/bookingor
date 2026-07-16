@@ -4,7 +4,7 @@ Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 7.0
 Donate link: https://bookingor.com
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -483,8 +483,18 @@ New Versiosn of stable release of Bookingor. Ensure you back up your site before
 New stable release of Bookingor. Adds onboarding wizard and new frontend design templates.
 = 2.0.19 =
 New stable release of Bookingor. Adds demo data seeding and improved frontend booking templates.
+
 = 2.1.0 =
 New stable release of Bookingor. Adds Elementor integration and custom widgets support.
+New stable Added more shorcode of service, staff, category
+
+= 2.1.1 =
+Fix design 6 booking design and some bug fix
+
+= 2.1.2 =
+New stable release of Bookingor. Adds Custom field shortcode and Custom field bulk save.
+
+
 
 == Useful Links ==
 ** Main Page: ** [Bookingor](https://bookingor.com/) || ** Live Editor: ** [Playground](https://bookingor.com/playground) || ** Documentation: ** [Documentation](https://bookingor.com/documentation/) || ** Support: ** [Contact Support](https://bookingor.com/contact-support) || ** Blog: ** [Blog](https://bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)
