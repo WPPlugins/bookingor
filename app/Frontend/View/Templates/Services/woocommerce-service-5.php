@@ -31,7 +31,7 @@ if (! defined('ABSPATH')) exit; ?>
             <?php echo esc_html(HelperControl::priceDecimal($data['price'])); ?> )
           <?php } ?>
           <?php if (get_option('bookingor_settings_service_duration_show') === 'on') { ?>
-            ( <?php echo esc_html(HelperControl::convert_duration($data['service_duration'])); ?> )
+            ( <?php echo esc_html(HelperControl::convert_duration($data['service_duration'], '%d %s', $data['service_duration_type'])); ?> )
           <?php } ?>
           </option>
         <?php }  ?>

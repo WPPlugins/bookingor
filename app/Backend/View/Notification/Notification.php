@@ -196,7 +196,7 @@ if (! defined('ABSPATH')) exit; ?>
                                 for ($h = 0; $h < 24; $h++) {
                                   for ($m = 0; $m < 60; $m += 30) {
                                     $time_val = sprintf('%02d:%02d', $h, $m);
-                                    $time_label = date("g:i a", strtotime($time_val));
+                                    $time_label = date_i18n(get_option('bookingor_time_format', 'g:i a'), strtotime($time_val));
                                     $selected = ($current_time === $time_val) ? 'selected' : '';
                                     echo '<option value="' . esc_attr($time_val) . '" ' . $selected . '>' . esc_html($time_label) . '</option>';
                                   }

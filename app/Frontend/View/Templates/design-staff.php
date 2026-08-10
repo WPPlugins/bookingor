@@ -90,7 +90,7 @@ $headings_font = get_option('bookingor_settings_fonts_headings');
                                     <div class="select">
                                         <!-- <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                             <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                            <!?php esc_html_e("Please Select a ", "bookingor-pro"); ?><!?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
+                                            <!?php esc_html_e("Please Select a ", "bookingor"); ?><!?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
                                         </div> -->
                                         <!-- <div class="bookingor-flex align-items-center justify-content-between bookingor-heading-top">
                                             <div class="full-head-1 bookingor-staff-heading"><!?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></div>

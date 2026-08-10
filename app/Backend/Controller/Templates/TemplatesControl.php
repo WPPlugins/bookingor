@@ -35,6 +35,12 @@ class TemplatesControl
                 echo wp_json_encode($response);
                 die();
             }
+            $editingId = isset($_REQUEST['editingId']) ? sanitize_text_field(wp_unslash($_REQUEST['editingId'])) : '';
+            if (in_array($editingId, ['1', '2', '3', '4', '5', '6'], true)) {
+                update_option(self::$name_prefix . '_settings_alignment_design_' . $editingId, sanitize_text_field(wp_unslash($_POST['settings_alignment_design_' . $editingId] ?? 'center')));
+                update_option(self::$name_prefix . '_settings_width_value_design_' . $editingId, sanitize_text_field(wp_unslash($_POST['settings_width_value_design_' . $editingId] ?? '')));
+                update_option(self::$name_prefix . '_settings_width_unit_design_' . $editingId, sanitize_text_field(wp_unslash($_POST['settings_width_unit_design_' . $editingId] ?? 'px')));
+            }
 
             if (sanitize_text_field(wp_unslash(isset($_REQUEST['editingId']))) && sanitize_text_field(wp_unslash($_REQUEST['editingId'])) === '1') {
                 update_option(self::$name_prefix . '_settings_background_border_active_design_1', sanitize_text_field(wp_unslash(isset($_POST['settings_background_border_active_design_1']) . 'px' ?? '')));

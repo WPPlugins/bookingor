@@ -184,6 +184,37 @@ if (!defined('ABSPATH')) {
                                             </div>
                                         </div>
                                         <div class="main-bd bookingor-g-0">
+                                            <h6 class="h-ct"><?php esc_html_e('Layout Settings', 'bookingor'); ?></h6>
+                                            <div class="row pt-2 pb-2">
+                                                <div class="row align-items-center mb-2 bdr-b pb-2">
+                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-7 bookingor-col-lg-8 bookingor-col-xl-8 pd-1 bookingor-g-0">
+                                                        <label class="h-l-n lft bookingor-f-13"><?php esc_html_e('Alignment', 'bookingor'); ?></label>
+                                                    </div>
+                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-5 bookingor-col-lg-4 bookingor-col-xl-4 bookingor-g-0">
+                                                        <select class="form-select form-select-sm" name="settings_alignment_design_1" id="setting-alignment-design-1">
+                                                            <option value="center" <?php echo get_option('bookingor_settings_alignment_design_1', 'center') === 'center' ? 'selected' : ''; ?>><?php esc_html_e('Center', 'bookingor'); ?></option>
+                                                            <option value="left" <?php echo get_option('bookingor_settings_alignment_design_1') === 'left' ? 'selected' : ''; ?>><?php esc_html_e('Left', 'bookingor'); ?></option>
+                                                            <option value="right" <?php echo get_option('bookingor_settings_alignment_design_1') === 'right' ? 'selected' : ''; ?>><?php esc_html_e('Right', 'bookingor'); ?></option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row align-items-center mb-1 pb-1">
+                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-6 bookingor-col-lg-7 bookingor-col-xl-7 pd-1 bookingor-g-0">
+                                                        <label class="h-l-n lft bookingor-f-13"><?php esc_html_e('Width', 'bookingor'); ?></label>
+                                                    </div>
+                                                    <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-6 bookingor-col-lg-5 bookingor-col-xl-5 bookingor-g-0">
+                                                        <div class="bookingor-d-flex align-items-center bookingor-gap-5">
+                                                            <input type="number" class="form-control form-control-sm" min="0" name="settings_width_value_design_1" value="<?php echo esc_attr(get_option('bookingor_settings_width_value_design_1', '900')); ?>">
+                                                            <select class="form-select form-select-sm" name="settings_width_unit_design_1" style="width: auto; min-width: 60px;">
+                                                                <option value="px" <?php echo get_option('bookingor_settings_width_unit_design_1', 'px') === 'px' ? 'selected' : ''; ?>><?php esc_html_e('px', 'bookingor'); ?></option>
+                                                                <option value="%" <?php echo get_option('bookingor_settings_width_unit_design_1') === '%' ? 'selected' : ''; ?>><?php esc_html_e('%', 'bookingor'); ?></option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="main-bd bookingor-g-0">
                                             <h6 class="h-ct"><?php esc_html_e('Buttons', 'bookingor'); ?></h6>
                                             <div class="row pt-2 pb-2">
                                                 <div class="form-group row align-items-top mb-1 bdr-b">

@@ -1,0 +1,4009 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookingor Pro\n"
+"POT-Creation-Date: 2025-04-01 20:46+0500\n"
+"PO-Revision-Date: 2025-04-01 20:47+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: bookingor-pro.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: app/Backend/Controller/Bookings/BookingsControl.php:142
+#, fuzzy
+#| msgid "Booking Status"
+msgid "Booking Status "
+msgstr "Buchungsstatus"
+
+#: app/Backend/Controller/Bookings/BookingsControl.php:142
+#, fuzzy
+#| msgid "Update"
+msgid " Updated"
+msgstr "Aktualisieren"
+
+#: app/Backend/Controller/Bookings/BookingsControl.php:186
+msgid "Error occurred while saving record"
+msgstr ""
+
+#: app/Backend/View/Bookings/BookingsView.php:13
+#: app/Frontend/View/Customer/CustomerDashboard.php:41
+#: app/Frontend/View/Customer/CustomerDashboard.php:72
+#: app/Frontend/View/Staff/StaffDashboard.php:52
+msgid "Booking"
+msgstr "Buchung"
+
+#: app/Backend/View/Bookings/BookingsView.php:24
+#: app/Backend/View/Payment/PaymentView.php:35
+#: app/Backend/View/Payment/PaymentView.php:179
+#: app/Frontend/View/Customer/CustomerDashboard.php:65
+#: app/Frontend/View/Staff/StaffDashboard.php:91
+msgid "Booking Date"
+msgstr "Buchungsdatum"
+
+#: app/Backend/View/Bookings/BookingsView.php:25
+#: app/Backend/View/Customer/Customer.php:12
+#: app/Backend/View/Customer/Customer.php:28
+#: app/Backend/View/Notification/Notification.php:255
+#: app/Backend/View/Payment/PaymentView.php:32
+#: app/Backend/View/Settings/Settings.php:1360
+#: app/Frontend/View/Staff/StaffDashboard.php:94
+msgid "Customer"
+msgstr "Kunde"
+
+#: app/Backend/View/Bookings/BookingsView.php:26
+msgid "Time Slots"
+msgstr "Zeitfenster"
+
+#: app/Backend/View/Bookings/BookingsView.php:27
+#: app/Backend/View/Services/ServiceCreate.php:152
+#: app/Backend/View/Services/ServiceEdit.php:166
+msgid "Assignee"
+msgstr "Zugewiesener"
+
+#: app/Backend/View/Bookings/BookingsView.php:28
+msgid "Time"
+msgstr "Zeit"
+
+#: app/Backend/View/Bookings/BookingsView.php:29
+#: app/Backend/View/Payment/PaymentView.php:33
+#: app/Frontend/View/Customer/CustomerDashboard.php:68
+#: app/Frontend/View/Staff/StaffDashboard.php:97
+msgid "Service"
+msgstr "Dienst"
+
+#: app/Backend/View/Bookings/BookingsView.php:30
+#: app/Backend/View/Services/ServiceCreate.php:69
+#: app/Backend/View/Services/ServiceEdit.php:74
+#: app/Backend/View/Services/ServiceView.php:32
+#: app/Frontend/View/Customer/CustomerDashboard.php:69
+#: app/Frontend/View/Staff/StaffDashboard.php:103
+msgid "Duration"
+msgstr "Dauer"
+
+#: app/Backend/View/Bookings/BookingsView.php:31
+#: app/Backend/View/Payment/PaymentView.php:14
+#: app/Backend/View/Settings/Settings.php:29
+#: app/Backend/View/Settings/Settings.php:165
+#: app/Frontend/View/Customer/CustomerDashboard.php:70
+#: app/Frontend/View/Staff/StaffDashboard.php:106
+msgid "Payment"
+msgstr "Zahlung"
+
+#: app/Backend/View/Bookings/BookingsView.php:32
+msgid "Booking Status"
+msgstr "Buchungsstatus"
+
+#: app/Backend/View/Bookings/BookingsView.php:92
+#: app/Backend/View/Payment/PaymentView.php:125
+#: app/Frontend/View/Customer/CustomerDashboard.php:118
+#: app/Frontend/View/Staff/StaffDashboard.php:178
+msgid "Toggle Dropdown"
+msgstr "Dropdown umschalten"
+
+#: app/Backend/View/Bookings/BookingsView.php:97
+#: app/Backend/View/Payment/PaymentView.php:131
+#: app/Backend/View/Settings/Settings.php:83
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: app/Backend/View/Bookings/BookingsView.php:100
+msgid "In Process"
+msgstr "In Bearbeitung"
+
+#: app/Backend/View/Bookings/BookingsView.php:103
+#: app/Backend/View/Settings/Settings.php:82
+msgid "Approved"
+msgstr "Genehmigt"
+
+#: app/Backend/View/Bookings/BookingsView.php:106
+#: app/Backend/View/Payment/PaymentView.php:134
+#: app/Backend/View/Settings/Settings.php:85
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: app/Backend/View/Bookings/BookingsView.php:109
+#: app/Frontend/View/Customer/CustomerDashboard.php:126
+#: app/Frontend/View/Staff/StaffDashboard.php:197
+msgid "Canceled"
+msgstr "Storniert"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:11
+#: app/Backend/View/Templates/settings-design-6.php:903
+msgid "Business Details"
+msgstr "Geschäftsdetails"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:20
+msgid "Business Name"
+msgstr "Firmenname"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:32
+#: app/Backend/View/Category/CategoryCreate.php:35
+#: app/Backend/View/Category/CategoryEdit.php:28
+#: app/Backend/View/Location/LocationCreate.php:52
+#: app/Backend/View/Location/LocationEdit.php:51
+#: app/Backend/View/Services/ServiceCreate.php:271
+#: app/Backend/View/Services/ServiceEdit.php:260
+#: app/Backend/View/Staff/StaffCreate.php:158
+#: app/Backend/View/Staff/StaffEdit.php:163
+#: app/Frontend/View/Staff/StaffDashboard.php:377
+msgid "Upload"
+msgstr "Hochladen"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:41
+msgid "Business Description"
+msgstr "Geschäftsbeschreibung"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:42
+msgid "Add Business Description or Details about your Business"
+msgstr ""
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:54
+msgid "Business Website"
+msgstr "Geschäftswebsite"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:55
+msgid "Enter Add Website URL"
+msgstr "Geben Sie die URL der hinzugefügten Website ein"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:67
+#: app/Backend/View/Customer/Customer.php:94
+#: app/Backend/View/Settings/Settings.php:245
+#: app/Backend/View/Settings/Settings.php:334
+#: app/Backend/View/Staff/StaffCreate.php:77
+#: app/Backend/View/Staff/StaffEdit.php:91
+#: app/Backend/View/Templates/settings-design-1.php:1614
+#: app/Backend/View/Templates/settings-design-2.php:2037
+#: app/Backend/View/Templates/settings-design-3.php:2503
+#: app/Backend/View/Templates/settings-design-4.php:1273
+#: app/Backend/View/Templates/settings-design-5.php:1246
+#: app/Backend/View/Templates/settings-design-6.php:1321
+#: app/Frontend/View/Customer/CustomerDashboard.php:208
+#: app/Frontend/View/Login/LoginCustomer.php:11
+#: app/Frontend/View/Login/LoginCustomer.php:35
+#: app/Frontend/View/Staff/StaffDashboard.php:291
+msgid "Email"
+msgstr "E-Mail"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:78
+#: app/Backend/View/Customer/Customer.php:98
+#: app/Backend/View/Location/LocationView.php:27
+#: app/Backend/View/Staff/StaffCreate.php:69
+#: app/Backend/View/Staff/StaffEdit.php:83
+#: app/Backend/View/Templates/settings-design-1.php:1598
+#: app/Backend/View/Templates/settings-design-2.php:2021
+#: app/Backend/View/Templates/settings-design-3.php:2487
+#: app/Backend/View/Templates/settings-design-4.php:1257
+#: app/Backend/View/Templates/settings-design-5.php:1230
+#: app/Backend/View/Templates/settings-design-6.php:1305
+#: app/Frontend/View/Customer/CustomerDashboard.php:200
+#: app/Frontend/View/Staff/StaffDashboard.php:278
+msgid "Phone"
+msgstr "Telefon"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:89
+#: app/Backend/View/Location/LocationCreate.php:72
+#: app/Backend/View/Location/LocationEdit.php:71
+msgid "Country"
+msgstr "Land"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:101
+#: app/Backend/View/Location/LocationCreate.php:93
+#: app/Backend/View/Location/LocationEdit.php:93
+msgid "City"
+msgstr "Stadt"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:112
+msgid "Your First Name"
+msgstr "Ihr Vorname"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:124
+msgid "Your Last Name"
+msgstr "Ihr Nachname"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:137
+#: app/Backend/View/Settings/Settings.php:98
+msgid "Business Hours"
+msgstr "Geschäftszeiten"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:148
+#: app/Backend/View/Staff/StaffCreate.php:195
+#: app/Backend/View/Staff/StaffEdit.php:256
+#: app/Frontend/View/Staff/StaffDashboard.php:424
+msgid "Monday"
+msgstr "Montag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:160
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:210
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:260
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:310
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:360
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:410
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:454
+#: app/Backend/View/Staff/StaffCreate.php:214
+#: app/Backend/View/Staff/StaffCreate.php:259
+#: app/Backend/View/Staff/StaffCreate.php:304
+#: app/Backend/View/Staff/StaffCreate.php:349
+#: app/Backend/View/Staff/StaffCreate.php:394
+#: app/Backend/View/Staff/StaffCreate.php:439
+#: app/Backend/View/Staff/StaffCreate.php:484
+#: app/Backend/View/Staff/StaffEdit.php:274
+#: app/Backend/View/Staff/StaffEdit.php:333
+#: app/Backend/View/Staff/StaffEdit.php:392
+#: app/Backend/View/Staff/StaffEdit.php:451
+#: app/Backend/View/Staff/StaffEdit.php:510
+#: app/Backend/View/Staff/StaffEdit.php:569
+#: app/Backend/View/Staff/StaffEdit.php:628
+#: app/Backend/View/Staff/StaffEdit.php:714
+msgid "Add Break Time"
+msgstr "Pausenzeit hinzufügen"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:191
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:241
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:291
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:341
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:391
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:435
+#: app/Backend/View/Staff/StaffCreate.php:232
+#: app/Backend/View/Staff/StaffCreate.php:277
+#: app/Backend/View/Staff/StaffCreate.php:322
+#: app/Backend/View/Staff/StaffCreate.php:367
+#: app/Backend/View/Staff/StaffCreate.php:412
+#: app/Backend/View/Staff/StaffCreate.php:457
+#: app/Backend/View/Staff/StaffEdit.php:307
+#: app/Backend/View/Staff/StaffEdit.php:366
+#: app/Backend/View/Staff/StaffEdit.php:425
+#: app/Backend/View/Staff/StaffEdit.php:484
+#: app/Backend/View/Staff/StaffEdit.php:543
+#: app/Backend/View/Staff/StaffEdit.php:602
+#: app/Frontend/View/Staff/StaffDashboard.php:505
+#: app/Frontend/View/Staff/StaffDashboard.php:597
+#: app/Frontend/View/Staff/StaffDashboard.php:689
+#: app/Frontend/View/Staff/StaffDashboard.php:782
+#: app/Frontend/View/Staff/StaffDashboard.php:874
+#: app/Frontend/View/Staff/StaffDashboard.php:966
+msgid "Available"
+msgstr "Verfügbar"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:198
+#: app/Backend/View/Staff/StaffCreate.php:240
+#: app/Backend/View/Staff/StaffEdit.php:315
+#: app/Frontend/View/Staff/StaffDashboard.php:516
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:248
+#: app/Backend/View/Staff/StaffCreate.php:285
+#: app/Backend/View/Staff/StaffEdit.php:374
+#: app/Frontend/View/Staff/StaffDashboard.php:608
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:298
+#: app/Backend/View/Staff/StaffCreate.php:330
+#: app/Backend/View/Staff/StaffEdit.php:433
+#: app/Frontend/View/Staff/StaffDashboard.php:700
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:348
+#: app/Backend/View/Staff/StaffCreate.php:375
+#: app/Backend/View/Staff/StaffEdit.php:492
+#: app/Frontend/View/Staff/StaffDashboard.php:793
+msgid "Friday"
+msgstr "Freitag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:398
+#: app/Backend/View/Staff/StaffCreate.php:420
+#: app/Backend/View/Staff/StaffEdit.php:551
+#: app/Frontend/View/Staff/StaffDashboard.php:885
+msgid "Saturday"
+msgstr "Samstag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:442
+#: app/Backend/View/Staff/StaffCreate.php:465
+#: app/Backend/View/Staff/StaffEdit.php:610
+#: app/Frontend/View/Staff/StaffDashboard.php:977
+msgid "Sunday"
+msgstr "Sonntag"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:485
+#: app/Backend/View/Services/ServiceCreate.php:462
+#: app/Backend/View/Services/ServiceEdit.php:447
+#: app/Backend/View/Staff/StaffCreate.php:131
+#: app/Backend/View/Staff/StaffCreate.php:502
+#: app/Backend/View/Staff/StaffEdit.php:666
+#: app/Frontend/View/Staff/StaffDashboard.php:1059
+msgid "OFF"
+msgstr "AUS"
+
+#: app/Backend/View/BusinessProfile/BusinessProfile.php:497
+#: app/Backend/View/Notification/Notification.php:139
+#: app/Backend/View/Settings/Settings.php:17
+msgid "Save"
+msgstr "Speichern"
+
+#: app/Backend/View/Calendar/FullCalendar.php:9
+msgid "Calendar"
+msgstr "Kalender"
+
+#: app/Backend/View/Category/CategoryCreate.php:18
+msgid "Add New category details and information."
+msgstr "Neue Kategoriedetails und -informationen hinzufügen."
+
+#: app/Backend/View/Category/CategoryCreate.php:62
+#: app/Backend/View/Category/CategoryEdit.php:54
+#: app/Backend/View/Location/LocationCreate.php:158
+#: app/Backend/View/Location/LocationEdit.php:163
+#: app/Backend/View/Services/ServiceCreate.php:114
+#: app/Backend/View/Services/ServiceEdit.php:121
+#: app/Backend/View/Staff/StaffEdit.php:23
+msgid "Draft"
+msgstr "Entwurf"
+
+#: app/Backend/View/Category/CategoryCreate.php:65
+msgid "Save Category"
+msgstr "Kategorie speichern"
+
+#: app/Backend/View/Category/CategoryEdit.php:12
+msgid "Update Category"
+msgstr "Kategorie aktualisieren"
+
+#: app/Backend/View/Category/CategoryEdit.php:14
+msgid "Update category details and information."
+msgstr "Kategoriedetails und -informationen aktualisieren."
+
+#: app/Backend/View/Category/CategoryEdit.php:34
+#: app/Backend/View/Category/CategoryView.php:41
+msgid "Category Name"
+msgstr "Kategoriename"
+
+#: app/Backend/View/Category/CategoryEdit.php:55
+msgid "update Category"
+msgstr "Kategorie aktualisieren"
+
+#: app/Backend/View/Category/CategoryView.php:15
+#: app/Backend/View/Notification/Notification.php:148
+#: app/Backend/View/Services/ServiceCreate.php:126
+#: app/Backend/View/Services/ServiceEdit.php:133
+#: app/Backend/View/Templates/settings-design-2.php:680
+#: app/Backend/View/Templates/settings-design-3.php:729
+#: app/Backend/View/Templates/settings-design-4.php:320
+#: app/Backend/View/Templates/settings-design-5.php:444
+msgid "Category"
+msgstr "Kategorie"
+
+#: app/Backend/View/Category/CategoryView.php:18
+msgid "Add Category"
+msgstr "Kategorie hinzufügen"
+
+#: app/Backend/View/Category/CategoryView.php:38
+msgid "Category Icon"
+msgstr "Kategoriesymbol"
+
+#: app/Backend/View/Category/CategoryView.php:46
+msgid "Subcategory"
+msgstr "Unterkategorie"
+
+#: app/Backend/View/Category/CategoryView.php:51
+#: app/Backend/View/Location/LocationView.php:29
+#: app/Backend/View/Services/ServiceView.php:33
+msgid "Status"
+msgstr "Status"
+
+#: app/Backend/View/Category/CategoryView.php:54
+#: app/Backend/View/Customer/Customer.php:33
+#: app/Backend/View/Location/LocationView.php:30
+#: app/Backend/View/Payment/PaymentView.php:40
+#: app/Backend/View/Services/ServiceView.php:34
+msgid "Action"
+msgstr "Aktion"
+
+#: app/Backend/View/Category/CategoryView.php:100
+#: app/Backend/View/Location/LocationView.php:62
+#: app/Backend/View/Services/ServiceView.php:86
+#: app/Backend/View/Staff/StaffView.php:69
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: app/Backend/View/Category/CategoryView.php:105
+#: app/Backend/View/Location/LocationView.php:64
+#: app/Backend/View/Services/ServiceView.php:89
+#: app/Backend/View/Staff/StaffView.php:73
+msgid "Remove"
+msgstr "Entfernen"
+
+#: app/Backend/View/Customer/Customer.php:29
+msgid "total Bookings"
+msgstr "Gesamtzahl der Buchungen"
+
+#: app/Backend/View/Customer/Customer.php:30
+msgid "Last Appointment"
+msgstr "Letzter Termin"
+
+#: app/Backend/View/Customer/Customer.php:31
+#: app/Frontend/View/Customer/CustomerDashboard.php:73
+msgid "Paid Amount"
+msgstr "Bezahlter Betrag"
+
+#: app/Backend/View/Customer/Customer.php:32
+msgid "Bookingor Login"
+msgstr "Buchung oder Anmeldung"
+
+#: app/Backend/View/Customer/Customer.php:70
+#, fuzzy
+#| msgid "Basic Detail"
+msgid "Details"
+msgstr "Grundlegende Details"
+
+#: app/Backend/View/Customer/Customer.php:80
+msgid "Customer Info:"
+msgstr "Kundeninformationen:"
+
+#: app/Backend/View/Customer/Customer.php:85
+msgid "First Name:"
+msgstr "Vorname:"
+
+#: app/Backend/View/Customer/Customer.php:89
+msgid "Last Name:"
+msgstr "Nachname:"
+
+#: app/Backend/View/Dashboard/DashboardView.php:18
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: app/Backend/View/Dashboard/DashboardView.php:36
+msgid "Total Bookings"
+msgstr "Gesamtzahl der Buchungen"
+
+#: app/Backend/View/Dashboard/DashboardView.php:54
+msgid "Revenue"
+msgstr "Umsatz"
+
+#: app/Backend/View/Dashboard/DashboardView.php:77
+msgid "Customers"
+msgstr "Kunden"
+
+#: app/Backend/View/Dashboard/DashboardView.php:95
+msgid "Approved Appointment"
+msgstr "Genehmigter Termin"
+
+#: app/Backend/View/Dashboard/DashboardView.php:115
+msgid "Revenue Statistics"
+msgstr "Umsatzstatistik"
+
+#: app/Backend/View/Dashboard/DashboardView.php:145
+msgid "Please activate your license to use"
+msgstr ""
+
+#: app/Backend/View/Dashboard/DashboardView.php:153
+#: app/Backend/View/Settings/Settings.php:1447
+#, fuzzy
+#| msgid "Select a "
+msgid "Select Plan"
+msgstr "Wählen Sie einen"
+
+#: app/Backend/View/Dashboard/DashboardView.php:174
+#: app/Backend/View/Settings/Settings.php:1468
+#, fuzzy
+#| msgid "Activated"
+msgid "Activation Code"
+msgstr "Aktiviert"
+
+#: app/Backend/View/Dashboard/DashboardView.php:184
+#: app/Backend/View/Settings/Settings.php:1478
+#, fuzzy
+#| msgid "Activated"
+msgid "Activate"
+msgstr "Aktiviert"
+
+#: app/Backend/View/Dashboard/DashboardView.php:191
+#, fuzzy
+#| msgid "Bookingor Customer"
+msgid "Why Bookingor is Best"
+msgstr "Buchung oder Kunde"
+
+#: app/Backend/View/Location/LocationCreate.php:19
+msgid "Add Location details"
+msgstr "Standortdetails hinzufügen"
+
+#: app/Backend/View/Location/LocationCreate.php:61
+#: app/Backend/View/Location/LocationEdit.php:60
+#: app/Backend/View/Services/ServiceCreate.php:27
+#: app/Backend/View/Services/ServiceEdit.php:28
+#: app/Backend/View/Services/ServiceEdit.php:559
+msgid "Name"
+msgstr "Name"
+
+#: app/Backend/View/Location/LocationCreate.php:76
+#: app/Backend/View/Location/LocationEdit.php:75
+msgid "Select Country"
+msgstr "Land auswählen"
+
+#: app/Backend/View/Location/LocationCreate.php:102
+#: app/Backend/View/Location/LocationEdit.php:104
+msgid "Phone Number"
+msgstr "Telefonnummer"
+
+#: app/Backend/View/Location/LocationCreate.php:114
+#: app/Backend/View/Location/LocationEdit.php:115
+#: app/Backend/View/Location/LocationView.php:28
+msgid "Address"
+msgstr "Adresse"
+
+#: app/Backend/View/Location/LocationCreate.php:132
+#: app/Backend/View/Location/LocationEdit.php:132
+msgid "Latitude"
+msgstr "Breitengrad"
+
+#: app/Backend/View/Location/LocationCreate.php:140
+#: app/Backend/View/Location/LocationEdit.php:142
+msgid "Longitude"
+msgstr "Längengrad"
+
+#: app/Backend/View/Location/LocationCreate.php:159
+msgid "Save Location"
+msgstr "Standort speichern"
+
+#: app/Backend/View/Location/LocationEdit.php:22
+msgid "Edit Location details"
+msgstr "Standortdetails bearbeiten"
+
+#: app/Backend/View/Location/LocationEdit.php:30
+#: app/Backend/View/Services/ServiceCreate.php:179
+#: app/Backend/View/Services/ServiceEdit.php:191
+#: app/Backend/View/Settings/Settings.php:26
+msgid "Basic"
+msgstr "Grundlegend"
+
+#: app/Backend/View/Location/LocationEdit.php:164
+msgid "Update Location"
+msgstr "Standort aktualisieren"
+
+#: app/Backend/View/Location/LocationView.php:11
+#: app/Backend/View/Notification/Notification.php:216
+#: app/Backend/View/Services/ServiceCreate.php:200
+#: app/Backend/View/Services/ServiceCreate.php:676
+#: app/Backend/View/Services/ServiceCreate.php:683
+#: app/Backend/View/Services/ServiceEdit.php:212
+#: app/Backend/View/Services/ServiceEdit.php:770
+#: app/Backend/View/Services/ServiceEdit.php:777
+#: app/Backend/View/Staff/StaffCreate.php:103
+#: app/Backend/View/Staff/StaffEdit.php:124
+#: app/Backend/View/Templates/settings-design-1.php:377
+#: app/Backend/View/Templates/settings-design-2.php:824
+#: app/Backend/View/Templates/settings-design-3.php:1956
+#: app/Backend/View/Templates/settings-design-4.php:931
+#: app/Backend/View/Templates/settings-design-5.php:539
+#: app/Backend/View/Templates/settings-design-6.php:590
+#: app/Frontend/View/Customer/CustomerDashboard.php:216
+#: app/Frontend/View/Staff/StaffDashboard.php:327
+msgid "Location"
+msgstr "Standort"
+
+#: app/Backend/View/Location/LocationView.php:13
+msgid "Add Location"
+msgstr "Standort hinzufügen"
+
+#: app/Backend/View/Location/LocationView.php:25
+#, fuzzy
+#| msgid "Location"
+msgid "Location Title"
+msgstr "Standort"
+
+#: app/Backend/View/Location/LocationView.php:26
+msgid "City Name"
+msgstr "Städtename"
+
+#: app/Backend/View/Location/LocationView.php:43
+msgid "Activated"
+msgstr "Aktiviert"
+
+#: app/Backend/View/Notification/Notification.php:12
+#, fuzzy
+#| msgid "Employee Notifications"
+msgid "Email Notifications"
+msgstr "Mitarbeiterbenachrichtigungen"
+
+#: app/Backend/View/Notification/Notification.php:15
+#, fuzzy
+#| msgid "Employee Notifications"
+msgid "SMS Notifications"
+msgstr "Mitarbeiterbenachrichtigungen"
+
+#: app/Backend/View/Notification/Notification.php:18
+#, fuzzy
+#| msgid "Employee Notifications"
+msgid "Whatsapp Notifications"
+msgstr "Mitarbeiterbenachrichtigungen"
+
+#: app/Backend/View/Notification/Notification.php:37
+#, fuzzy
+#| msgid "Customer"
+msgid "To Customer"
+msgstr "Kunde"
+
+#: app/Backend/View/Notification/Notification.php:41
+#, fuzzy
+#| msgid "Employee"
+msgid "To Employee"
+msgstr "Mitarbeiter"
+
+#: app/Backend/View/Notification/Notification.php:48
+msgid "Customer Notifications"
+msgstr "Kundenbenachrichtigungen"
+
+#: app/Backend/View/Notification/Notification.php:76
+msgid "Employee Notifications"
+msgstr "Mitarbeiterbenachrichtigungen"
+
+#: app/Backend/View/Notification/Notification.php:122
+msgid "Subject"
+msgstr "Betreff"
+
+#: app/Backend/View/Notification/Notification.php:155
+#: app/Backend/View/Settings/Settings.php:686
+#: app/Backend/View/Settings/Settings.php:913
+#: app/Backend/View/Settings/Settings.php:1119
+msgid "[#category_name]"
+msgstr "[#Kategoriename]"
+
+#: app/Backend/View/Notification/Notification.php:164
+#: app/Backend/View/Payment/PaymentView.php:221
+#: app/Backend/View/Services/ServiceView.php:13
+#: app/Backend/View/Templates/settings-design-1.php:290
+#: app/Backend/View/Templates/settings-design-2.php:738
+#: app/Backend/View/Templates/settings-design-3.php:787
+#: app/Backend/View/Templates/settings-design-4.php:440
+#: app/Backend/View/Templates/settings-design-5.php:481
+#: app/Backend/View/Templates/settings-design-6.php:503
+#: app/Frontend/View/Templates/Services/service-only.php:59
+msgid "Services"
+msgstr "Dienste"
+
+#: app/Backend/View/Notification/Notification.php:171
+msgid "[#currency_symbol]"
+msgstr "[#currency_symbol]"
+
+#: app/Backend/View/Notification/Notification.php:172
+#: app/Backend/View/Settings/Settings.php:701
+#: app/Backend/View/Settings/Settings.php:928
+#: app/Backend/View/Settings/Settings.php:1134
+msgid "[#service_name]"
+msgstr "[#Servicename]"
+
+#: app/Backend/View/Notification/Notification.php:173
+msgid "[#service_description]"
+msgstr "[#Servicebeschreibung]"
+
+#: app/Backend/View/Notification/Notification.php:174
+#: app/Backend/View/Settings/Settings.php:702
+#: app/Backend/View/Settings/Settings.php:929
+#: app/Backend/View/Settings/Settings.php:1135
+msgid "[#service_cost]"
+msgstr "[#Servicekosten]"
+
+#: app/Backend/View/Notification/Notification.php:175
+msgid "[#service_deposit]"
+msgstr "[#Serviceeinzahlung]"
+
+#: app/Backend/View/Notification/Notification.php:176
+msgid "[#service_deposit_type]"
+msgstr "[#Serviceeinzahlungstyp]"
+
+#: app/Backend/View/Notification/Notification.php:177
+#: app/Backend/View/Settings/Settings.php:704
+#: app/Backend/View/Settings/Settings.php:931
+#: app/Backend/View/Settings/Settings.php:1137
+msgid "[#service_tax]"
+msgstr "[#Servicesteuer]"
+
+#: app/Backend/View/Notification/Notification.php:178
+#: app/Backend/View/Settings/Settings.php:703
+#: app/Backend/View/Settings/Settings.php:930
+#: app/Backend/View/Settings/Settings.php:1136
+msgid "[#service_duration]"
+msgstr "[#Servicedauer]"
+
+#: app/Backend/View/Notification/Notification.php:179
+msgid "[#service_duration_type]"
+msgstr "[#Servicedauertyp]"
+
+#: app/Backend/View/Notification/Notification.php:180
+msgid "[#timeslot_length]"
+msgstr "[#Zeitfensterlänge]"
+
+#: app/Backend/View/Notification/Notification.php:181
+msgid "[#service_slot_increment]"
+msgstr "[#Servicefensterinkrement]"
+
+#: app/Backend/View/Notification/Notification.php:182
+msgid "[#padding_before]"
+msgstr "[#Padding_vorher]"
+
+#: app/Backend/View/Notification/Notification.php:183
+msgid "[#padding_after]"
+msgstr "[#Padding_nachher]"
+
+#: app/Backend/View/Notification/Notification.php:184
+msgid "[#service_capacity_min]"
+msgstr "[#Servicekapazität_min]"
+
+#: app/Backend/View/Notification/Notification.php:185
+msgid "[#service_capacity_max]"
+msgstr "[#Servicekapazität_max]"
+
+#: app/Backend/View/Notification/Notification.php:186
+msgid "[#recurring_status]"
+msgstr "[#Wiederkehrender_Status]"
+
+#: app/Backend/View/Notification/Notification.php:187
+msgid "[#recurring_type]"
+msgstr "[#Wiederkehrender_Typ]"
+
+#: app/Backend/View/Notification/Notification.php:188
+msgid "[#recurring_payment]"
+msgstr "[#Wiederkehrende_Zahlung]"
+
+#: app/Backend/View/Notification/Notification.php:189
+msgid "[#status]"
+msgstr "[#Status]"
+
+#: app/Backend/View/Notification/Notification.php:190
+msgid "[#zoom_meeting_url]"
+msgstr ""
+
+#: app/Backend/View/Notification/Notification.php:191
+msgid "[#zoom_join_url]"
+msgstr ""
+
+#: app/Backend/View/Notification/Notification.php:200
+#: app/Backend/View/Payment/PaymentView.php:230
+msgid "Extra"
+msgstr "Extra"
+
+#: app/Backend/View/Notification/Notification.php:206
+#: app/Backend/View/Settings/Settings.php:719
+#: app/Backend/View/Settings/Settings.php:946
+#: app/Backend/View/Settings/Settings.php:1152
+msgid "[#extra_name]"
+msgstr "[#Zusatzname]"
+
+#: app/Backend/View/Notification/Notification.php:207
+#: app/Backend/View/Settings/Settings.php:720
+#: app/Backend/View/Settings/Settings.php:947
+#: app/Backend/View/Settings/Settings.php:1153
+msgid "[#extra_cost]"
+msgstr "[#Erweitert ra_cost]"
+
+#: app/Backend/View/Notification/Notification.php:208
+#: app/Backend/View/Settings/Settings.php:721
+#: app/Backend/View/Settings/Settings.php:948
+#: app/Backend/View/Settings/Settings.php:1154
+msgid "[#extra_duration]"
+msgstr "[#extra_duration]"
+
+#: app/Backend/View/Notification/Notification.php:223
+msgid "[#location_name]"
+msgstr "[#location_name]"
+
+#: app/Backend/View/Notification/Notification.php:224
+msgid "[#location_country]"
+msgstr "[#location_country]"
+
+#: app/Backend/View/Notification/Notification.php:225
+#: app/Backend/View/Settings/Settings.php:734
+#: app/Backend/View/Settings/Settings.php:961
+#: app/Backend/View/Settings/Settings.php:1167
+msgid "[#location_city]"
+msgstr "[#location_city]"
+
+#: app/Backend/View/Notification/Notification.php:226
+#: app/Backend/View/Settings/Settings.php:736
+#: app/Backend/View/Settings/Settings.php:963
+#: app/Backend/View/Settings/Settings.php:1169
+msgid "[#location_address]"
+msgstr "[#location_address]"
+
+#: app/Backend/View/Notification/Notification.php:227
+#: app/Backend/View/Settings/Settings.php:735
+#: app/Backend/View/Settings/Settings.php:962
+#: app/Backend/View/Settings/Settings.php:1168
+msgid "[#location_phone]"
+msgstr "[#location_phone]"
+
+#: app/Backend/View/Notification/Notification.php:236
+#: app/Backend/View/Payment/PaymentView.php:34
+msgid "Employee"
+msgstr "Mitarbeiter"
+
+#: app/Backend/View/Notification/Notification.php:243
+#: app/Backend/View/Settings/Settings.php:751
+#: app/Backend/View/Settings/Settings.php:978
+#: app/Backend/View/Settings/Settings.php:1184
+msgid "[#staff_first_name]"
+msgstr "[#staff_first_name]"
+
+#: app/Backend/View/Notification/Notification.php:244
+#: app/Backend/View/Settings/Settings.php:752
+#: app/Backend/View/Settings/Settings.php:979
+#: app/Backend/View/Settings/Settings.php:1185
+msgid "[#staff_last_name]"
+msgstr "[#staff_last_name]"
+
+#: app/Backend/View/Notification/Notification.php:245
+#: app/Backend/View/Settings/Settings.php:753
+#: app/Backend/View/Settings/Settings.php:980
+#: app/Backend/View/Settings/Settings.php:1186
+msgid "[#staff_email]"
+msgstr "[#staff_email]"
+
+#: app/Backend/View/Notification/Notification.php:246
+#: app/Backend/View/Settings/Settings.php:754
+#: app/Backend/View/Settings/Settings.php:981
+#: app/Backend/View/Settings/Settings.php:1187
+msgid "[#staff_phone]"
+msgstr "[#staff_phone]"
+
+#: app/Backend/View/Notification/Notification.php:262
+#: app/Backend/View/Settings/Settings.php:771
+#: app/Backend/View/Settings/Settings.php:998
+#: app/Backend/View/Settings/Settings.php:1203
+msgid "[#customer_first_name]"
+msgstr "[#customer_first_name]"
+
+#: app/Backend/View/Notification/Notification.php:263
+#: app/Backend/View/Settings/Settings.php:772
+#: app/Backend/View/Settings/Settings.php:999
+#: app/Backend/View/Settings/Settings.php:1204
+msgid "[#customer_last_name]"
+msgstr "[#customer_last_name]"
+
+#: app/Backend/View/Notification/Notification.php:264
+#: app/Backend/View/Settings/Settings.php:773
+#: app/Backend/View/Settings/Settings.php:1000
+#: app/Backend/View/Settings/Settings.php:1205
+msgid "[#customer_phone]"
+msgstr "[#customer_phone]"
+
+#: app/Backend/View/Notification/Notification.php:265
+#: app/Backend/View/Settings/Settings.php:774
+#: app/Backend/View/Settings/Settings.php:775
+#: app/Backend/View/Settings/Settings.php:1001
+#: app/Backend/View/Settings/Settings.php:1002
+#: app/Backend/View/Settings/Settings.php:1206
+msgid "[#customer_email]"
+msgstr "[#customer_email]"
+
+#: app/Backend/View/Notification/Notification.php:274
+#: app/Backend/View/Settings/Settings.php:784
+#: app/Backend/View/Settings/Settings.php:1215
+msgid "Appointment"
+msgstr "Termin"
+
+#: app/Backend/View/Notification/Notification.php:280
+#: app/Backend/View/Settings/Settings.php:790
+#: app/Backend/View/Settings/Settings.php:1221
+msgid "[#book_start_time]"
+msgstr "[#book_start_time]"
+
+#: app/Backend/View/Notification/Notification.php:281
+#: app/Backend/View/Settings/Settings.php:791
+#: app/Backend/View/Settings/Settings.php:1222
+msgid "[#book_end_time]"
+msgstr "[#book_end_time]"
+
+#: app/Backend/View/Notification/Notification.php:282
+#: app/Backend/View/Settings/Settings.php:792
+#: app/Backend/View/Settings/Settings.php:1223
+msgid "[#book_date]"
+msgstr "[#book_date]"
+
+#: app/Backend/View/Notification/Notification.php:283
+#: app/Backend/View/Settings/Settings.php:793
+msgid "[#book_payment_method]"
+msgstr "[#book_payment_method]"
+
+#: app/Backend/View/Notification/Notification.php:284
+#: app/Backend/View/Settings/Settings.php:794
+msgid "[#book_paid_amount]"
+msgstr "[#book_paid_amount]"
+
+#: app/Backend/View/Notification/Notification.php:293
+#: app/Backend/View/Settings/Settings.php:803
+#: app/Backend/View/Settings/Settings.php:1232
+#, fuzzy
+#| msgid "Business Name"
+msgid "Business"
+msgstr "Firmenname"
+
+#: app/Backend/View/Notification/Notification.php:299
+#: app/Backend/View/Settings/Settings.php:809
+#: app/Backend/View/Settings/Settings.php:1238
+msgid "[#business_name]"
+msgstr "[#business_name]"
+
+#: app/Backend/View/Notification/Notification.php:300
+#: app/Backend/View/Settings/Settings.php:810
+#: app/Backend/View/Settings/Settings.php:1239
+msgid "[#business_email]"
+msgstr "[#business_email]"
+
+#: app/Backend/View/Notification/Notification.php:301
+#: app/Backend/View/Settings/Settings.php:811
+#: app/Backend/View/Settings/Settings.php:1240
+msgid "[#business_phone]"
+msgstr "[#business_phone]"
+
+#: app/Backend/View/Notification/Notification.php:302
+#: app/Backend/View/Settings/Settings.php:812
+#: app/Backend/View/Settings/Settings.php:1241
+msgid "[#business_website]"
+msgstr "[#business_website]"
+
+#: app/Backend/View/Payment/PaymentView.php:31
+msgid "Payment Date"
+msgstr "Zahlung Datum"
+
+#: app/Backend/View/Payment/PaymentView.php:36
+msgid "Amount"
+msgstr "Betrag"
+
+#: app/Backend/View/Payment/PaymentView.php:37
+#: app/Backend/View/Payment/PaymentView.php:283
+msgid "Due"
+msgstr "Fällig"
+
+#: app/Backend/View/Payment/PaymentView.php:38
+#: app/Backend/View/Payment/PaymentView.php:265
+msgid "Paid"
+msgstr "Bezahlt"
+
+#: app/Backend/View/Payment/PaymentView.php:39
+#: app/Frontend/View/Customer/CustomerDashboard.php:74
+msgid "Payment Status"
+msgstr "Zahlungsstatus"
+
+#: app/Backend/View/Payment/PaymentView.php:137
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: app/Backend/View/Payment/PaymentView.php:172
+#: app/Backend/View/Templates/settings-design-1.php:1690
+#: app/Backend/View/Templates/settings-design-1.php:1930
+#: app/Backend/View/Templates/settings-design-2.php:2113
+#: app/Backend/View/Templates/settings-design-2.php:2353
+#: app/Backend/View/Templates/settings-design-3.php:2696
+#: app/Backend/View/Templates/settings-design-3.php:3060
+#: app/Backend/View/Templates/settings-design-4.php:1349
+#: app/Backend/View/Templates/settings-design-4.php:1589
+#: app/Backend/View/Templates/settings-design-5.php:1510
+#: app/Backend/View/Templates/settings-design-5.php:1942
+#: app/Backend/View/Templates/settings-design-6.php:1397
+#: app/Backend/View/Templates/settings-design-6.php:1637
+#: app/Frontend/View/Templates/tabs/customer-book.php:74
+#: app/Frontend/View/Templates/tabs/customer-payment.php:73
+msgid "New York"
+msgstr "New York"
+
+#: app/Backend/View/Payment/PaymentView.php:183
+msgid "Employee Name"
+msgstr "Mitarbeitername"
+
+#: app/Backend/View/Payment/PaymentView.php:191
+msgid "CUSTOMER"
+msgstr "KUNDE"
+
+#: app/Backend/View/Payment/PaymentView.php:203
+msgid "PAYMENT"
+msgstr "ZAHLUNG"
+
+#: app/Backend/View/Payment/PaymentView.php:205
+#: app/Backend/View/Templates/settings-design-1.php:1694
+#: app/Backend/View/Templates/settings-design-1.php:1934
+#: app/Backend/View/Templates/settings-design-2.php:2117
+#: app/Backend/View/Templates/settings-design-2.php:2357
+#: app/Backend/View/Templates/settings-design-3.php:2700
+#: app/Backend/View/Templates/settings-design-3.php:3064
+#: app/Backend/View/Templates/settings-design-4.php:1353
+#: app/Backend/View/Templates/settings-design-4.php:1593
+#: app/Backend/View/Templates/settings-design-5.php:1514
+#: app/Backend/View/Templates/settings-design-5.php:1946
+#: app/Backend/View/Templates/settings-design-6.php:1401
+#: app/Backend/View/Templates/settings-design-6.php:1641
+#: app/Frontend/View/Templates/tabs/customer-payment.php:77
+msgid "Date:"
+msgstr "Datum:"
+
+#: app/Backend/View/Payment/PaymentView.php:208
+msgid "Method:"
+msgstr "Methode:"
+
+#: app/Backend/View/Payment/PaymentView.php:217
+msgid "Order Summary"
+msgstr "Bestellübersicht"
+
+#: app/Backend/View/Payment/PaymentView.php:238
+#: app/Backend/View/Templates/settings-design-1.php:1742
+#: app/Backend/View/Templates/settings-design-1.php:1982
+#: app/Backend/View/Templates/settings-design-2.php:2165
+#: app/Backend/View/Templates/settings-design-2.php:2405
+#: app/Backend/View/Templates/settings-design-3.php:2748
+#: app/Backend/View/Templates/settings-design-3.php:3112
+#: app/Backend/View/Templates/settings-design-4.php:1401
+#: app/Backend/View/Templates/settings-design-4.php:1641
+#: app/Backend/View/Templates/settings-design-5.php:1562
+#: app/Backend/View/Templates/settings-design-5.php:1994
+#: app/Backend/View/Templates/settings-design-6.php:1449
+#: app/Backend/View/Templates/settings-design-6.php:1689
+#: app/Frontend/View/Templates/tabs/customer-book.php:126
+msgid "Discount"
+msgstr "Rabatt"
+
+#: app/Backend/View/Payment/PaymentView.php:247
+#: app/Backend/View/Services/ServiceCreate.php:331
+#: app/Backend/View/Services/ServiceEdit.php:316
+msgid "Tax"
+msgstr "Steuer"
+
+#: app/Backend/View/Payment/PaymentView.php:256
+msgid "Subtotal"
+msgstr "Zwischensumme"
+
+#: app/Backend/View/Payment/PaymentView.php:292
+#: app/Backend/View/Templates/settings-design-1.php:1764
+#: app/Backend/View/Templates/settings-design-1.php:2004
+#: app/Backend/View/Templates/settings-design-2.php:2187
+#: app/Backend/View/Templates/settings-design-2.php:2427
+#: app/Backend/View/Templates/settings-design-3.php:2770
+#: app/Backend/View/Templates/settings-design-3.php:3134
+#: app/Backend/View/Templates/settings-design-4.php:1423
+#: app/Backend/View/Templates/settings-design-4.php:1663
+#: app/Backend/View/Templates/settings-design-5.php:1584
+#: app/Backend/View/Templates/settings-design-5.php:2016
+#: app/Backend/View/Templates/settings-design-6.php:1471
+#: app/Backend/View/Templates/settings-design-6.php:1711
+#: app/Frontend/View/Templates/tabs/customer-book.php:148
+#: app/Frontend/View/Templates/tabs/customer-payment.php:125
+msgid "Total"
+msgstr "Gesamt"
+
+#: app/Backend/View/Services/ServiceCreate.php:38
+#: app/Backend/View/Services/ServiceEdit.php:39
+#: app/Backend/View/Services/ServiceEdit.php:570
+#: app/Backend/View/Services/ServiceView.php:31
+#: app/Backend/View/Templates/settings-design-1.php:995
+#: app/Backend/View/Templates/settings-design-2.php:382
+#: app/Backend/View/Templates/settings-design-2.php:954
+#: app/Backend/View/Templates/settings-design-2.php:1352
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:57
+#: app/Frontend/View/Templates/design-2.php:126
+msgid "Price"
+msgstr "Preis"
+
+#: app/Backend/View/Services/ServiceCreate.php:54
+#: app/Backend/View/Services/ServiceEdit.php:58
+#: app/Backend/View/Services/ServiceEdit.php:589
+msgid "Max Quantity"
+msgstr "Maximale Menge"
+
+#: app/Backend/View/Services/ServiceCreate.php:94
+#: app/Backend/View/Services/ServiceEdit.php:431
+#: app/Backend/View/Services/ServiceEdit.php:648
+msgid "Add time in minutes or hours"
+msgstr "Zeit in Minuten oder Stunden hinzufügen"
+
+#: app/Backend/View/Services/ServiceCreate.php:108
+#: app/Backend/View/Services/ServiceView.php:14
+msgid "Add Services"
+msgstr "Dienste hinzufügen"
+
+#: app/Backend/View/Services/ServiceCreate.php:115
+#: app/Backend/View/Services/ServiceEdit.php:122
+#: app/Backend/View/Staff/StaffCreate.php:19
+#: app/Backend/View/Staff/StaffEdit.php:24
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+#: app/Backend/View/Services/ServiceCreate.php:131
+#: app/Backend/View/Services/ServiceCreate.php:689
+#: app/Backend/View/Services/ServiceEdit.php:140
+#: app/Backend/View/Services/ServiceEdit.php:783
+msgid "Select Category"
+msgstr "Kategorie auswählen"
+
+#: app/Backend/View/Services/ServiceCreate.php:183
+#: app/Backend/View/Services/ServiceEdit.php:195
+msgid " Price & Duration"
+msgstr "Preis & Dauer"
+
+#: app/Backend/View/Services/ServiceCreate.php:188
+#: app/Backend/View/Services/ServiceCreate.php:574
+#: app/Backend/View/Services/ServiceEdit.php:200
+#: app/Backend/View/Services/ServiceEdit.php:541
+msgid "Add Extra's"
+msgstr "Extras hinzufügen"
+
+#: app/Backend/View/Services/ServiceCreate.php:197
+#: app/Backend/View/Services/ServiceEdit.php:209
+msgid "Advance Settings"
+msgstr "Erweiterte Einstellungen"
+
+#: app/Backend/View/Services/ServiceCreate.php:209
+msgid "ADD Service"
+msgstr "Dienst HINZUFÜGEN"
+
+#: app/Backend/View/Services/ServiceCreate.php:216
+#: app/Backend/View/Services/ServiceEdit.php:229
+msgid "Service Name"
+msgstr "Dienstname"
+
+#: app/Backend/View/Services/ServiceCreate.php:217
+#: app/Backend/View/Services/ServiceEdit.php:230
+msgid "Only add one Service Name"
+msgstr "Fügen Sie nur einen Dienstnamen hinzu"
+
+#: app/Backend/View/Services/ServiceCreate.php:226
+msgid "Service Title"
+msgstr "Diensttitel"
+
+#: app/Backend/View/Services/ServiceCreate.php:230
+msgid ""
+"Service Title display on the booking form where customer can able to book "
+"service"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:239
+#: app/Backend/View/Services/ServiceCreate.php:248
+#: app/Backend/View/Services/ServiceEdit.php:239
+msgid "Service Description"
+msgstr "Dienstbeschreibung"
+
+#: app/Backend/View/Services/ServiceCreate.php:243
+#: app/Backend/View/Services/ServiceEdit.php:243
+msgid "Write some info about Services"
+msgstr "Schreiben Sie einige Informationen zu den Diensten"
+
+#: app/Backend/View/Services/ServiceCreate.php:252
+msgid ""
+"Service Description is a small text that display on blow in service Title."
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:261
+#: app/Backend/View/Services/ServiceEdit.php:250
+msgid "Service Icon"
+msgstr "Servicesymbol"
+
+#: app/Backend/View/Services/ServiceCreate.php:284
+#: app/Backend/View/Services/ServiceEdit.php:273
+msgid "Price and Duration"
+msgstr "Preis und Dauer"
+
+#: app/Backend/View/Services/ServiceCreate.php:291
+#: app/Backend/View/Services/ServiceEdit.php:280
+msgid "Cost"
+msgstr "Kosten"
+
+#: app/Backend/View/Services/ServiceCreate.php:292
+#: app/Backend/View/Services/ServiceEdit.php:281
+msgid "cost of services"
+msgstr "Kosten der Services"
+
+#: app/Backend/View/Services/ServiceCreate.php:305
+#: app/Backend/View/Services/ServiceEdit.php:293
+msgid "Service Cost"
+msgstr "Servicekosten"
+
+#: app/Backend/View/Services/ServiceCreate.php:310
+#: app/Backend/View/Services/ServiceEdit.php:297
+msgid ""
+"Fixed Cost of your service that you are offering.if you want to change the "
+"currency or symbol goto settings or link on blow"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:313
+#: app/Backend/View/Services/ServiceEdit.php:299
+msgid "Change Currency"
+msgstr "Währung ändern"
+
+#: app/Backend/View/Services/ServiceCreate.php:344
+#: app/Backend/View/Services/ServiceEdit.php:329
+msgid "Service Tax"
+msgstr "Servicesteuer"
+
+#: app/Backend/View/Services/ServiceCreate.php:348
+#: app/Backend/View/Services/ServiceEdit.php:332
+msgid "Add taxes to your service By default tax is off"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:355
+msgid "Set Service Capacity Limit"
+msgstr "Servicekapazitätslimit festlegen"
+
+#: app/Backend/View/Services/ServiceCreate.php:356
+msgid "Set a limit of space/size can book this service"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:365
+#: app/Backend/View/Services/ServiceEdit.php:349
+msgid "Single"
+msgstr "Einzeln"
+
+#: app/Backend/View/Services/ServiceCreate.php:371
+msgid "Minimum Limit"
+msgstr "Minimales Limit"
+
+#: app/Backend/View/Services/ServiceCreate.php:375
+msgid "Maximum Limit"
+msgstr "Maximales Limit"
+
+#: app/Backend/View/Services/ServiceCreate.php:384
+#: app/Backend/View/Services/ServiceEdit.php:367
+msgid "Capacity Limit"
+msgstr "Kapazitätslimit"
+
+#: app/Backend/View/Services/ServiceCreate.php:389
+#: app/Backend/View/Services/ServiceEdit.php:371
+msgid "Set How many people can book the same time"
+msgstr "Legen Sie fest, wie viele Personen gleichzeitig buchen können"
+
+#: app/Backend/View/Services/ServiceCreate.php:390
+#: app/Backend/View/Services/ServiceEdit.php:372
+msgid "Usage:"
+msgstr "Verwendung:"
+
+#: app/Backend/View/Services/ServiceCreate.php:392
+#: app/Backend/View/Services/ServiceEdit.php:374
+msgid "Group Booking"
+msgstr "Gruppenbuchung"
+
+#: app/Backend/View/Services/ServiceCreate.php:393
+#: app/Backend/View/Services/ServiceEdit.php:375
+msgid "Session Group"
+msgstr "Sitzungsgruppe"
+
+#: app/Backend/View/Services/ServiceCreate.php:394
+#: app/Backend/View/Services/ServiceEdit.php:376
+msgid "Seats Limit Booking"
+msgstr "Buchung mit Sitzplatzlimit"
+
+#: app/Backend/View/Services/ServiceCreate.php:396
+#: app/Backend/View/Services/ServiceEdit.php:378
+msgid "Note"
+msgstr "Hinweis"
+
+#: app/Backend/View/Services/ServiceCreate.php:397
+#: app/Backend/View/Services/ServiceEdit.php:379
+msgid ""
+"Group Capacity based on Time Slots per Day e.g: set capacity 2 12:00 pm "
+"customer can book max 2 slots"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:407
+#: app/Backend/View/Services/ServiceEdit.php:389
+msgid "Total Service Duration"
+msgstr "Gesamtservicedauer"
+
+#: app/Backend/View/Services/ServiceCreate.php:433
+#: app/Backend/View/Services/ServiceEdit.php:99
+msgid " Add time in minutes or hours"
+msgstr "Zeit in Minuten oder Stunden hinzufügen"
+
+#: app/Backend/View/Services/ServiceCreate.php:440
+msgid "Pick Service Duration"
+msgstr "Servicedauer auswählen"
+
+#: app/Backend/View/Services/ServiceCreate.php:444
+#, fuzzy
+#| msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgid "Set Service Duration by Minutes, Hours, Daily, Weekly. "
+msgstr "Dauer in Minuten Stunden festlegen Täglich Wöchentlich"
+
+#: app/Backend/View/Services/ServiceCreate.php:451
+#: app/Backend/View/Services/ServiceEdit.php:436
+msgid "Start Time Slot Increments"
+msgstr "Zeitfensterinkremente starten"
+
+#: app/Backend/View/Services/ServiceCreate.php:452
+#: app/Backend/View/Services/ServiceEdit.php:437
+msgid "Time slot space of service is total number of slots available"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:476
+#: app/Backend/View/Services/ServiceEdit.php:462
+msgid "Time Slot After Every"
+msgstr "Zeitfenster nach jedem"
+
+#: app/Backend/View/Services/ServiceCreate.php:505
+msgid "Time Slot Increment"
+msgstr "Zeitfensterinkrement"
+
+#: app/Backend/View/Services/ServiceCreate.php:509
+msgid "Time Slot increment base on duration that you set in above"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:515
+#: app/Backend/View/Services/ServiceEdit.php:491
+msgid "Buffer Time"
+msgstr "Puffer Zeit"
+
+#: app/Backend/View/Services/ServiceCreate.php:516
+#: app/Backend/View/Services/ServiceEdit.php:492
+msgid ""
+"Service Duration time period between the start Service and the finished."
+msgstr "Servicedauer: Zeitspanne zwischen Servicebeginn und Serviceende."
+
+#: app/Backend/View/Services/ServiceCreate.php:521
+#: app/Backend/View/Services/ServiceEdit.php:497
+msgid "Before Buffer Time"
+msgstr "Vor Pufferzeit"
+
+#: app/Backend/View/Services/ServiceCreate.php:537
+#: app/Backend/View/Services/ServiceEdit.php:513
+msgid "After Buffer Time"
+msgstr "Nach Pufferzeit"
+
+#: app/Backend/View/Services/ServiceCreate.php:558
+msgid "Service Buffer Time"
+msgstr "Service-Pufferzeit"
+
+#: app/Backend/View/Services/ServiceCreate.php:562
+msgid "Buffer is padding time allow space time before and after service"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:580
+#: app/Backend/View/Services/ServiceEdit.php:658
+msgid "Add Extra"
+msgstr "Extra hinzufügen"
+
+#: app/Backend/View/Services/ServiceCreate.php:595
+#: app/Backend/View/Services/ServiceEdit.php:674
+msgid "Advance Service Settings"
+msgstr "Erweiterte Serviceeinstellungen"
+
+#: app/Backend/View/Services/ServiceCreate.php:603
+#: app/Backend/View/Services/ServiceEdit.php:683
+#, fuzzy
+#| msgid "wooCommerce Product Name "
+msgid "WooCommerce Product Name "
+msgstr "WooCommerce-Produktname"
+
+#: app/Backend/View/Services/ServiceCreate.php:604
+#: app/Backend/View/Services/ServiceEdit.php:684
+msgid "Add WooCommerce product name to use WooCommerce payment"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:609
+#, fuzzy
+#| msgid "Select a "
+msgid "Select a product"
+msgstr "Wählen Sie einen"
+
+#: app/Backend/View/Services/ServiceCreate.php:620
+#: app/Backend/View/Services/ServiceEdit.php:708
+msgid "Minimum Time Required Before Book"
+msgstr "Mindestzeit vor Buchung"
+
+#: app/Backend/View/Services/ServiceCreate.php:621
+#: app/Backend/View/Services/ServiceEdit.php:709
+msgid ""
+"Set Minimum time for customer to book before the booking time near to Start"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:642
+msgid "Minimum Time Required Before Cancel Booking"
+msgstr "Mindestzeit vor Stornierung der Buchung"
+
+#: app/Backend/View/Services/ServiceCreate.php:643
+msgid "Set time for a Customer to cancel the booking before start"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceCreate.php:684
+#: app/Backend/View/Services/ServiceEdit.php:778
+msgid "Add service location for service"
+msgstr "Service-Standort für Service hinzufügen"
+
+#: app/Backend/View/Services/ServiceEdit.php:45
+msgid "$"
+msgstr "$"
+
+#: app/Backend/View/Services/ServiceEdit.php:116
+msgid "Edit Services"
+msgstr "Services bearbeiten"
+
+#: app/Backend/View/Services/ServiceEdit.php:222
+msgid "Edit Service"
+msgstr "Service bearbeiten"
+
+#: app/Backend/View/Services/ServiceEdit.php:339
+msgid "Limit Booking"
+msgstr "Buchung begrenzen"
+
+#: app/Backend/View/Services/ServiceEdit.php:340
+msgid "Total number of space available can book this service"
+msgstr "Gesamtzahl der verfügbaren Plätze, die diesen Service buchen können"
+
+#: app/Backend/View/Services/ServiceEdit.php:355
+msgid "Minimum Space"
+msgstr "Mindestplatz"
+
+#: app/Backend/View/Services/ServiceEdit.php:359
+msgid "Maximum Space"
+msgstr "Maximalplatz"
+
+#: app/Backend/View/Services/ServiceEdit.php:605
+msgid "Extra Duration"
+msgstr "Extra-Dauer"
+
+#: app/Backend/View/Services/ServiceEdit.php:731
+msgid "Cancel Booking"
+msgstr "Buchung stornieren"
+
+#: app/Backend/View/Services/ServiceEdit.php:732
+msgid "Set the time to Customer can cancel booking the before booking start"
+msgstr ""
+
+#: app/Backend/View/Services/ServiceView.php:29
+msgid "Services Name"
+msgstr "Servicename"
+
+#: app/Backend/View/Services/ServiceView.php:30
+msgid "category Name"
+msgstr "Kategoriename"
+
+#: app/Backend/View/Settings/Settings.php:14
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: app/Backend/View/Settings/Settings.php:32
+msgid "Email Settings"
+msgstr "E-Mail-Einstellungen"
+
+#: app/Backend/View/Settings/Settings.php:35
+msgid "Integration"
+msgstr "Integration"
+
+#: app/Backend/View/Settings/Settings.php:38
+msgid "Role Settings"
+msgstr "Rolleneinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:41
+#, fuzzy
+#| msgid "Action"
+msgid "Activation"
+msgstr "Aktion"
+
+#: app/Backend/View/Settings/Settings.php:50
+msgid "Basic Settings"
+msgstr "Grundeinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:57
+msgid "Default Time Slot Increment Length"
+msgstr "Standardlänge des Zeitfensterinkrements"
+
+#: app/Backend/View/Settings/Settings.php:77
+msgid "Default Appointment Status"
+msgstr "Standard-Terminstatus"
+
+#: app/Backend/View/Settings/Settings.php:84
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: app/Backend/View/Settings/Settings.php:86
+msgid "Terminate"
+msgstr "Beenden"
+
+#: app/Backend/View/Settings/Settings.php:93
+msgid "Set Weekly Time Sheet"
+msgstr "Wöchentlichen Stundenzettel festlegen"
+
+#: app/Backend/View/Settings/Settings.php:99
+msgid "Staff Hours"
+msgstr "Personalstunden"
+
+#: app/Backend/View/Settings/Settings.php:101
+msgid "Location Hours"
+msgstr "Standortstunden"
+
+#: app/Backend/View/Settings/Settings.php:104
+msgid "Use Each Service Hour"
+msgstr "Jede Servicestunde verwenden"
+
+#: app/Backend/View/Settings/Settings.php:114
+msgid "Duration Conversion"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:119
+#, fuzzy
+#| msgid "Set Duration by Minutes, Hours, Daily, Weekly"
+msgid "Convert Duration (eg. Minutes to Hours)"
+msgstr "Dauer in Minuten Stunden festlegen Täglich Wöchentlich"
+
+#: app/Backend/View/Settings/Settings.php:120
+#, fuzzy
+#| msgid "Total Service Duration"
+msgid "Do not Convert Duration"
+msgstr "Gesamtservicedauer"
+
+#: app/Backend/View/Settings/Settings.php:127
+msgid "Date Format"
+msgstr "Datumsformat"
+
+#: app/Backend/View/Settings/Settings.php:138
+msgid "Mon, Date, Year (short Dae)"
+msgstr "Mon Date Year (kurz Dae)"
+
+#: app/Backend/View/Settings/Settings.php:139
+msgid "Week Month Date, Year (Long Date)"
+msgstr "Woche Monat Datum Jahr (Langes Datum)"
+
+#: app/Backend/View/Settings/Settings.php:146
+msgid "Time Format"
+msgstr "Zeitformat"
+
+#: app/Backend/View/Settings/Settings.php:151
+#: app/Backend/View/Settings/Settings.php:152
+msgid "Hour"
+msgstr "Stunde"
+
+#: app/Backend/View/Settings/Settings.php:170
+msgid "Payment Settings"
+msgstr "Zahlungseinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:175
+msgid "Currency"
+msgstr "Währung"
+
+#: app/Backend/View/Settings/Settings.php:192
+msgid "Currency Symbol"
+msgstr "Währungssymbol"
+
+#: app/Backend/View/Settings/Settings.php:206
+msgid "Currency Format"
+msgstr "Währungsformat"
+
+#: app/Backend/View/Settings/Settings.php:221
+msgid "Currency Decimal"
+msgstr "Währung Dezimal"
+
+#: app/Backend/View/Settings/Settings.php:252
+msgid "Email Setup"
+msgstr "E-Mail-Setup"
+
+#: app/Backend/View/Settings/Settings.php:271
+msgid "Sender Email"
+msgstr "Absender-E-Mail"
+
+#: app/Backend/View/Settings/Settings.php:283
+msgid "Sender Name"
+msgstr "Absendername"
+
+#: app/Backend/View/Settings/Settings.php:293
+msgid "Test Email Wp Mail"
+msgstr "Test-E-Mail Wp Mail"
+
+#: app/Backend/View/Settings/Settings.php:298
+msgid "SMTP Host"
+msgstr "SMTP-Host"
+
+#: app/Backend/View/Settings/Settings.php:310
+msgid "SMTP Port"
+msgstr "SMTP-Port"
+
+#: app/Backend/View/Settings/Settings.php:322
+msgid "SMTP Source"
+msgstr "SMTP-Quelle"
+
+#: app/Backend/View/Settings/Settings.php:346
+msgid "Email Name"
+msgstr "E-Mail-Name"
+
+#: app/Backend/View/Settings/Settings.php:358
+#: app/Backend/View/Staff/StaffCreate.php:138
+#: app/Frontend/View/Login/LoginCustomer.php:19
+msgid "Password"
+msgstr "Passwort"
+
+#: app/Backend/View/Settings/Settings.php:368
+msgid "Test Email SMTP"
+msgstr "Test-E-Mail SMTP"
+
+#: app/Backend/View/Settings/Settings.php:378
+msgid "Integrations"
+msgstr "Integrationen"
+
+#: app/Backend/View/Settings/Settings.php:386
+msgid "PayPal"
+msgstr "PayPal"
+
+#: app/Backend/View/Settings/Settings.php:389
+msgid "Stripe"
+msgstr "Stripe"
+
+#: app/Backend/View/Settings/Settings.php:392
+msgid "Google Calender"
+msgstr "Google Kalender"
+
+#: app/Backend/View/Settings/Settings.php:395
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/Backend/View/Settings/Settings.php:398
+msgid "Google Maps"
+msgstr "Google Maps"
+
+#: app/Backend/View/Settings/Settings.php:401
+#, fuzzy
+#| msgid "woocommerce"
+msgid "WooCommerce"
+msgstr "woocommerce"
+
+#: app/Backend/View/Settings/Settings.php:404
+msgid "twilio"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:407
+#: app/Backend/View/Settings/Settings.php:1308
+msgid "Whatsapp"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:418
+msgid "Paypal Stand box API"
+msgstr "PayPal Standbox API"
+
+#: app/Backend/View/Settings/Settings.php:425
+#: app/Backend/View/Settings/Settings.php:461
+#: app/Backend/View/Settings/Settings.php:499
+#: app/Backend/View/Settings/Settings.php:535
+#: app/Backend/View/Settings/Settings.php:574
+#: app/Backend/View/Settings/Settings.php:613
+#: app/Backend/View/Settings/Settings.php:627
+#: app/Backend/View/Settings/Settings.php:641
+#: app/Backend/View/Settings/Settings.php:840
+#: app/Backend/View/Settings/Settings.php:1067
+#: app/Backend/View/Settings/Settings.php:1269
+#: app/Backend/View/Settings/Settings.php:1389
+#: app/Backend/View/Settings/Settings.php:1418
+#: app/Backend/View/Templates/settings-design-1.php:384
+#: app/Backend/View/Templates/settings-design-1.php:414
+#: app/Backend/View/Templates/settings-design-1.php:1398
+#: app/Backend/View/Templates/settings-design-1.php:1813
+#: app/Backend/View/Templates/settings-design-2.php:687
+#: app/Backend/View/Templates/settings-design-2.php:831
+#: app/Backend/View/Templates/settings-design-2.php:1713
+#: app/Backend/View/Templates/settings-design-2.php:1778
+#: app/Backend/View/Templates/settings-design-2.php:2236
+#: app/Backend/View/Templates/settings-design-3.php:736
+#: app/Backend/View/Templates/settings-design-3.php:1759
+#: app/Backend/View/Templates/settings-design-3.php:1963
+#: app/Backend/View/Templates/settings-design-3.php:2212
+#: app/Backend/View/Templates/settings-design-3.php:2821
+#: app/Backend/View/Templates/settings-design-4.php:327
+#: app/Backend/View/Templates/settings-design-4.php:823
+#: app/Backend/View/Templates/settings-design-4.php:938
+#: app/Backend/View/Templates/settings-design-4.php:1089
+#: app/Backend/View/Templates/settings-design-4.php:1472
+#: app/Backend/View/Templates/settings-design-5.php:451
+#: app/Backend/View/Templates/settings-design-5.php:546
+#: app/Backend/View/Templates/settings-design-5.php:577
+#: app/Backend/View/Templates/settings-design-5.php:611
+#: app/Backend/View/Templates/settings-design-5.php:1637
+#: app/Backend/View/Templates/settings-design-6.php:597
+#: app/Backend/View/Templates/settings-design-6.php:627
+#: app/Backend/View/Templates/settings-design-6.php:910
+#: app/Backend/View/Templates/settings-design-6.php:969
+#: app/Backend/View/Templates/settings-design-6.php:1520
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#: app/Backend/View/Settings/Settings.php:432
+#: app/Backend/View/Settings/Settings.php:468
+msgid "Paypal Public Key"
+msgstr "PayPal-öffentlicher Schlüssel"
+
+#: app/Backend/View/Settings/Settings.php:440
+#: app/Backend/View/Settings/Settings.php:476
+msgid "Paypal Secret Key"
+msgstr "PayPal-Geheimschlüssel"
+
+#: app/Backend/View/Settings/Settings.php:454
+msgid "Paypal Live API"
+msgstr "PayPal Live API"
+
+#: app/Backend/View/Settings/Settings.php:492
+msgid "Stripe Stand box API"
+msgstr "Stripe Standbox API"
+
+#: app/Backend/View/Settings/Settings.php:506
+#: app/Backend/View/Settings/Settings.php:542
+msgid "Stripe Public Key"
+msgstr "Stripe-öffentlicher Schlüssel"
+
+#: app/Backend/View/Settings/Settings.php:514
+#: app/Backend/View/Settings/Settings.php:550
+msgid "Stripe Secret Key"
+msgstr "Stripe-Geheimschlüssel"
+
+#: app/Backend/View/Settings/Settings.php:528
+msgid "Stripe Live API"
+msgstr "Stripe Live API"
+
+#: app/Backend/View/Settings/Settings.php:567
+msgid "Google Calendar API"
+msgstr "Google Kalender API"
+
+#: app/Backend/View/Settings/Settings.php:581
+#: app/Backend/View/Settings/Settings.php:855
+msgid "Client ID"
+msgstr "Client-ID"
+
+#: app/Backend/View/Settings/Settings.php:589
+msgid "Client Secret Key"
+msgstr "Client-Geheimschlüssel"
+
+#: app/Backend/View/Settings/Settings.php:597
+msgid "Redirect URI"
+msgstr "Umleitungs-URI"
+
+#: app/Backend/View/Settings/Settings.php:605
+msgid "Enable Google Meet"
+msgstr "Google Meet aktivieren"
+
+#: app/Backend/View/Settings/Settings.php:619
+msgid "Add Attendee to Google Calendar"
+msgstr "Teilnehmer zu Google Kalender hinzufügen"
+
+#: app/Backend/View/Settings/Settings.php:633
+msgid "Customer view other Attendees"
+msgstr "Kunde kann andere Teilnehmer anzeigen"
+
+#: app/Backend/View/Settings/Settings.php:650
+msgid "Google Calender Preview Setting"
+msgstr "Google Kalender-Vorschau Einstellung"
+
+#: app/Backend/View/Settings/Settings.php:659
+msgid "Title"
+msgstr "Titel"
+
+#: app/Backend/View/Settings/Settings.php:667
+msgid "Description"
+msgstr "Beschreibung"
+
+#: app/Backend/View/Settings/Settings.php:687
+#: app/Backend/View/Settings/Settings.php:914
+#: app/Backend/View/Settings/Settings.php:1120
+msgid "[#subcategory_name]"
+msgstr "[#subcategory_name]"
+
+#: app/Backend/View/Settings/Settings.php:705
+#: app/Backend/View/Settings/Settings.php:932
+#: app/Backend/View/Settings/Settings.php:1138
+msgid "[#service_discount]"
+msgstr "[#service_discount]"
+
+#: app/Backend/View/Settings/Settings.php:706
+#: app/Backend/View/Settings/Settings.php:933
+#: app/Backend/View/Settings/Settings.php:1139
+msgid "[#padding_start_time]"
+msgstr "[#padding_start_time]"
+
+#: app/Backend/View/Settings/Settings.php:737
+#: app/Backend/View/Settings/Settings.php:964
+#: app/Backend/View/Settings/Settings.php:1170
+msgid "[#zip_code]"
+msgstr "[#zip_code]"
+
+#: app/Backend/View/Settings/Settings.php:755
+#: app/Backend/View/Settings/Settings.php:982
+#: app/Backend/View/Settings/Settings.php:1188
+msgid "[#staff_about]"
+msgstr "[#staff_about]"
+
+#: app/Backend/View/Settings/Settings.php:756
+#: app/Backend/View/Settings/Settings.php:983
+#: app/Backend/View/Settings/Settings.php:1189
+msgid "[#staff_image]"
+msgstr "[#staff_image]"
+
+#: app/Backend/View/Settings/Settings.php:770
+#: app/Backend/View/Settings/Settings.php:997
+msgid "[#customer_name]"
+msgstr "[#customer_name]"
+
+#: app/Backend/View/Settings/Settings.php:833
+#, fuzzy
+#| msgid "Zoom"
+msgid "Zoom "
+msgstr "Zoom"
+
+#: app/Backend/View/Settings/Settings.php:847
+#: app/Backend/View/Settings/Settings.php:1276
+msgid "Account SID"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:863
+#, fuzzy
+#| msgid "Client Secret Key"
+msgid "Client Secret"
+msgstr "Client-Geheimschlüssel"
+
+#: app/Backend/View/Settings/Settings.php:877
+msgid "Zoom Meeting Data Setting"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:886
+#, fuzzy
+#| msgid "Service Title"
+msgid "Meeting Title"
+msgstr "Diensttitel"
+
+#: app/Backend/View/Settings/Settings.php:894
+msgid "Meeting Agenda"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1016
+msgid "[#appointment_name]"
+msgstr "[#appointment_name]"
+
+#: app/Backend/View/Settings/Settings.php:1017
+msgid "[#appointment_phone]"
+msgstr "[#appointment_phone]"
+
+#: app/Backend/View/Settings/Settings.php:1018
+#: app/Backend/View/Settings/Settings.php:1019
+msgid "[#appointment_email]"
+msgstr "[#appointment_email]"
+
+#: app/Backend/View/Settings/Settings.php:1036
+msgid "Google Map API"
+msgstr "Google Map API"
+
+#: app/Backend/View/Settings/Settings.php:1043
+msgid "API Key"
+msgstr "API-Schlüssel"
+
+#: app/Backend/View/Settings/Settings.php:1060
+msgid "woocommerce Payment"
+msgstr "woocommerce Zahlung"
+
+#: app/Backend/View/Settings/Settings.php:1074
+msgid "Default Page"
+msgstr "Standardseite"
+
+#: app/Backend/View/Settings/Settings.php:1079
+#: app/Backend/View/Templates/settings-design-1.php:1851
+#: app/Backend/View/Templates/settings-design-2.php:2274
+#: app/Backend/View/Templates/settings-design-3.php:2859
+#: app/Backend/View/Templates/settings-design-4.php:1510
+#: app/Backend/View/Templates/settings-design-5.php:1675
+#: app/Backend/View/Templates/settings-design-6.php:1558
+msgid "Cart"
+msgstr "Warenkorb"
+
+#: app/Backend/View/Settings/Settings.php:1080
+msgid "Checkout"
+msgstr "Kasse"
+
+#: app/Backend/View/Settings/Settings.php:1090
+msgid "Woocommcerce Additional Data"
+msgstr "Zusätzliche Woocommerce-Daten"
+
+#: app/Backend/View/Settings/Settings.php:1099
+msgid "Meta Data"
+msgstr "Metadaten"
+
+#: app/Backend/View/Settings/Settings.php:1262
+msgid "Twillo "
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1284
+msgid "Auth Token"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1292
+#, fuzzy
+#| msgid "Phone Number"
+msgid "Twilio phone number"
+msgstr "Telefonnummer"
+
+#: app/Backend/View/Settings/Settings.php:1315
+#, fuzzy
+#| msgid "Phone Number"
+msgid "Phone Number ID"
+msgstr "Telefonnummer"
+
+#: app/Backend/View/Settings/Settings.php:1323
+msgid "Permanent Access Token"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1331
+msgid "Whatsapp Business Account ID"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1353
+msgid "User Role Settings"
+msgstr "Benutzerrolleneinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:1363
+#: app/Backend/View/Staff/StaffView.php:13
+#: app/Backend/View/Templates/settings-design-1.php:407
+#: app/Backend/View/Templates/settings-design-2.php:1706
+#: app/Backend/View/Templates/settings-design-3.php:1752
+#: app/Backend/View/Templates/settings-design-4.php:816
+#: app/Backend/View/Templates/settings-design-5.php:570
+#: app/Backend/View/Templates/settings-design-6.php:620
+msgid "Staff"
+msgstr "Mitarbeiter"
+
+#: app/Backend/View/Settings/Settings.php:1374
+msgid "Customer Role Settings"
+msgstr "Kundenrolleneinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:1381
+msgid "Create an Wordpress Bookingor Account when Customer booking"
+msgstr "Erstellen Sie bei der Buchung eines Kunden ein Wordpress-Buchungskonto"
+
+#: app/Backend/View/Settings/Settings.php:1403
+msgid "Staff Role Settings"
+msgstr "Mitarbeiterrolleneinstellungen"
+
+#: app/Backend/View/Settings/Settings.php:1410
+msgid "Allow Staff to create an Wordpress Bookingor Account"
+msgstr "Ermöglichen Sie dem Personal, ein Wordpress-Buchungskonto zu erstellen"
+
+#: app/Backend/View/Settings/Settings.php:1438
+#, fuzzy
+#| msgid "Activated"
+msgid "Activate License"
+msgstr "Aktiviert"
+
+#: app/Backend/View/Settings/Settings.php:1485
+msgid "Plan :"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1489
+msgid "Expiration Date :"
+msgstr ""
+
+#: app/Backend/View/Settings/Settings.php:1493
+msgid "License :"
+msgstr ""
+
+#: app/Backend/View/Staff/StaffCreate.php:14
+#: app/Backend/View/Staff/StaffCreate.php:46
+#: app/Backend/View/Staff/StaffView.php:14
+#, fuzzy
+#| msgid "Staff"
+msgid "Add Staff"
+msgstr "Mitarbeiter"
+
+#: app/Backend/View/Staff/StaffCreate.php:28
+#: app/Backend/View/Staff/StaffEdit.php:33
+msgid "Basic Detail"
+msgstr "Grundlegende Details"
+
+#: app/Backend/View/Staff/StaffCreate.php:31
+#: app/Backend/View/Staff/StaffEdit.php:36
+msgid "Working Hours"
+msgstr "Arbeitszeiten"
+
+#: app/Backend/View/Staff/StaffCreate.php:34
+#: app/Backend/View/Staff/StaffEdit.php:39
+msgid "Special Days"
+msgstr "Sondertage"
+
+#: app/Backend/View/Staff/StaffCreate.php:37
+#: app/Backend/View/Staff/StaffEdit.php:42
+msgid "Holidays"
+msgstr "Feiertage"
+
+#: app/Backend/View/Staff/StaffCreate.php:53
+#: app/Backend/View/Staff/StaffEdit.php:60
+#, fuzzy
+#| msgid "First Name"
+msgid "Staff First Name"
+msgstr "Vorname"
+
+#: app/Backend/View/Staff/StaffCreate.php:61
+#: app/Backend/View/Staff/StaffEdit.php:68
+#, fuzzy
+#| msgid "Last Name"
+msgid "Staff Last Name"
+msgstr "Nachname"
+
+#: app/Backend/View/Staff/StaffCreate.php:85
+#: app/Backend/View/Staff/StaffEdit.php:105
+#: app/Frontend/View/Staff/StaffDashboard.php:304
+msgid "Assign Service"
+msgstr "Dienst zuweisen"
+
+#: app/Backend/View/Staff/StaffCreate.php:121
+msgid "Wordpress Login:"
+msgstr "Wordpress-Anmeldung:"
+
+#: app/Backend/View/Staff/StaffCreate.php:149
+#: app/Backend/View/Staff/StaffEdit.php:147
+#: app/Frontend/View/Staff/StaffDashboard.php:353
+#, fuzzy
+#| msgid "Add Member Image"
+msgid "Add Staff Image"
+msgstr "Bild des Mitglieds hinzufügen"
+
+#: app/Backend/View/Staff/StaffCreate.php:165
+#: app/Backend/View/Staff/StaffEdit.php:219
+msgid "Tag Line"
+msgstr ""
+
+#: app/Backend/View/Staff/StaffCreate.php:173
+#: app/Backend/View/Staff/StaffEdit.php:233
+msgid "About"
+msgstr ""
+
+#: app/Backend/View/Staff/StaffCreate.php:187
+#: app/Backend/View/Staff/StaffEdit.php:247
+#: app/Frontend/View/Staff/StaffDashboard.php:408
+msgid "Working Hour Schedule"
+msgstr "Arbeitsstundenplan"
+
+#: app/Backend/View/Staff/StaffCreate.php:515
+#: app/Backend/View/Staff/StaffEdit.php:679
+msgid "Special Day"
+msgstr "Sondertag"
+
+#: app/Backend/View/Staff/StaffCreate.php:520
+#: app/Backend/View/Staff/StaffEdit.php:747
+msgid "Add Special Days"
+msgstr "Sondertage hinzufügen"
+
+#: app/Backend/View/Staff/StaffCreate.php:528
+#: app/Backend/View/Staff/StaffEdit.php:755
+msgid "Holiday"
+msgstr "Feiertag"
+
+#: app/Backend/View/Staff/StaffEdit.php:17
+#, fuzzy
+#| msgid "Staff"
+msgid "Edit Staff"
+msgstr "Mitarbeiter"
+
+#: app/Backend/View/Staff/StaffEdit.php:53
+#, fuzzy
+#| msgid "Edit Location details"
+msgid "Edit Staff Details"
+msgstr "Standortdetails bearbeiten"
+
+#: app/Backend/View/Staff/StaffEdit.php:181
+#: app/Frontend/View/Staff/StaffDashboard.php:394
+msgid "Signout from Google"
+msgstr "Abmelden von Google"
+
+#: app/Backend/View/Staff/StaffEdit.php:193
+msgid "Zoom Account"
+msgstr ""
+
+#: app/Backend/View/Staff/StaffEdit.php:695
+msgid "Dates"
+msgstr "Daten"
+
+#: app/Backend/View/Staff/StaffView.php:52
+msgid "activated"
+msgstr "aktiviert"
+
+#: app/Backend/View/Templates/Templates.php:6
+msgid "Design Templates"
+msgstr "Designvorlagen"
+
+#: app/Backend/View/Templates/Templates.php:18
+msgid "Template 1"
+msgstr "Vorlage 1"
+
+#: app/Backend/View/Templates/Templates.php:19
+msgid ""
+" This Template has a Location, Services and Staff booking a landing page, "
+"you can turn off location or staff base on your needs"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:20
+msgid "[BOOKINGOR_DESIGN_1]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:22
+#: app/Backend/View/Templates/Templates.php:34
+#: app/Backend/View/Templates/Templates.php:47
+#: app/Backend/View/Templates/Templates.php:58
+#: app/Backend/View/Templates/Templates.php:69
+#: app/Backend/View/Templates/Templates.php:80
+#, fuzzy
+#| msgid "Customer"
+msgid "Customize"
+msgstr "Kunde"
+
+#: app/Backend/View/Templates/Templates.php:29
+msgid "Template 2"
+msgstr "Vorlage 2"
+
+#: app/Backend/View/Templates/Templates.php:30
+msgid ""
+" This Template has category services and location on a landing page. You can "
+"turn off category or location base on your needs."
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:31
+msgid "[BOOKINGOR_DESIGN_2]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:43
+msgid "Template 3"
+msgstr "Vorlage 3"
+
+#: app/Backend/View/Templates/Templates.php:44
+msgid ""
+" This Template has a step by step booking allow to make booking in process "
+"way. you can turn off any step base on your needs"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:45
+msgid "[BOOKINGOR_DESIGN_3]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:54
+msgid "Template 4"
+msgstr "Vorlage 4"
+
+#: app/Backend/View/Templates/Templates.php:55
+msgid ""
+"This Template has a a progress bar with step by step booking. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:56
+msgid "[BOOKINGOR_DESIGN_4]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:65
+msgid "Template 5"
+msgstr "Vorlage 5"
+
+#: app/Backend/View/Templates/Templates.php:66
+msgid ""
+"This Template has unique slider calendar with select option. if you don't "
+"have any images of services or category it best way to use it. you can turn "
+"off any step base on your needs"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:67
+msgid "[BOOKINGOR_DESIGN_5]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:76
+msgid "Template 6"
+msgstr "Vorlage 6"
+
+#: app/Backend/View/Templates/Templates.php:77
+msgid ""
+"This Template has a single service  booking form with location. if you want "
+"to show only one services then youse services or category ID"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:78
+msgid "[BOOKINGOR_DESIGN_6]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:87
+#, fuzzy
+#| msgid "Customer Details"
+msgid "Customer Dashboard"
+msgstr "Kundendetails"
+
+#: app/Backend/View/Templates/Templates.php:88
+msgid "Use Shortcode for Customer Dashboard"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:89
+msgid "[BOOKINGOR_CUSTOMER_ADMIN_DASHBOARD]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:97
+#, fuzzy
+#| msgid "Dashboard"
+msgid "Staff Dashboard"
+msgstr "Dashboard"
+
+#: app/Backend/View/Templates/Templates.php:98
+msgid "Use Shortcode for Staff Dashboard "
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:99
+msgid "[BOOKINGOR_STAFF_ADMIN_DASHBOARD]"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:109
+#: app/Frontend/View/Login/LoginCustomer.php:26
+msgid "Login"
+msgstr "Anmelden"
+
+#: app/Backend/View/Templates/Templates.php:110
+msgid "Use Shortcode for customer and Staff Login"
+msgstr ""
+
+#: app/Backend/View/Templates/Templates.php:111
+msgid "[BOOKINGOR_LOGIN]"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:18
+#, fuzzy
+#| msgid "Template 1"
+msgid "Edit Template 1"
+msgstr "Vorlage 1"
+
+#: app/Backend/View/Templates/settings-design-1.php:40
+#: app/Backend/View/Templates/settings-design-2.php:38
+#: app/Backend/View/Templates/settings-design-3.php:37
+#: app/Backend/View/Templates/settings-design-6.php:37
+msgid "Sidebar"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:45
+#: app/Backend/View/Templates/settings-design-2.php:43
+#: app/Backend/View/Templates/settings-design-3.php:42
+#: app/Backend/View/Templates/settings-design-6.php:42
+msgid "Sidebar Background Color"
+msgstr "Hintergrundfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-1.php:59
+#: app/Backend/View/Templates/settings-design-2.php:57
+#: app/Backend/View/Templates/settings-design-3.php:56
+#: app/Backend/View/Templates/settings-design-6.php:56
+msgid "Sidebar Text Color"
+msgstr "Textfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-1.php:72
+#: app/Backend/View/Templates/settings-design-2.php:70
+#: app/Backend/View/Templates/settings-design-6.php:69
+#, fuzzy
+#| msgid "Sidebar Text Color"
+msgid "Service List Text Color"
+msgstr "Textfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-1.php:85
+#: app/Backend/View/Templates/settings-design-2.php:83
+#: app/Backend/View/Templates/settings-design-3.php:104
+#: app/Backend/View/Templates/settings-design-4.php:59
+#: app/Backend/View/Templates/settings-design-5.php:60
+#: app/Backend/View/Templates/settings-design-6.php:82
+#, fuzzy
+#| msgid "Set calendar Style"
+msgid "Fonts and Style"
+msgstr "Kalenderstil festlegen"
+
+#: app/Backend/View/Templates/settings-design-1.php:89
+#: app/Backend/View/Templates/settings-design-2.php:87
+#: app/Backend/View/Templates/settings-design-3.php:108
+#: app/Backend/View/Templates/settings-design-4.php:63
+#: app/Backend/View/Templates/settings-design-5.php:64
+#: app/Backend/View/Templates/settings-design-6.php:86
+msgid "Hover and Active Border Color"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:100
+#: app/Backend/View/Templates/settings-design-2.php:98
+#: app/Backend/View/Templates/settings-design-3.php:119
+#: app/Backend/View/Templates/settings-design-4.php:74
+#: app/Backend/View/Templates/settings-design-5.php:75
+#: app/Backend/View/Templates/settings-design-6.php:97
+msgid "Heading Font Family"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:107
+#: app/Backend/View/Templates/settings-design-1.php:134
+#: app/Backend/View/Templates/settings-design-2.php:105
+#: app/Backend/View/Templates/settings-design-2.php:132
+#: app/Backend/View/Templates/settings-design-3.php:126
+#: app/Backend/View/Templates/settings-design-3.php:153
+#: app/Backend/View/Templates/settings-design-4.php:81
+#: app/Backend/View/Templates/settings-design-4.php:108
+#: app/Backend/View/Templates/settings-design-5.php:82
+#: app/Backend/View/Templates/settings-design-5.php:109
+#: app/Backend/View/Templates/settings-design-6.php:104
+#: app/Backend/View/Templates/settings-design-6.php:131
+msgid "Lato"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:108
+#: app/Backend/View/Templates/settings-design-1.php:135
+#: app/Backend/View/Templates/settings-design-2.php:106
+#: app/Backend/View/Templates/settings-design-2.php:133
+#: app/Backend/View/Templates/settings-design-3.php:127
+#: app/Backend/View/Templates/settings-design-3.php:154
+#: app/Backend/View/Templates/settings-design-4.php:82
+#: app/Backend/View/Templates/settings-design-4.php:109
+#: app/Backend/View/Templates/settings-design-5.php:83
+#: app/Backend/View/Templates/settings-design-5.php:110
+#: app/Backend/View/Templates/settings-design-6.php:105
+#: app/Backend/View/Templates/settings-design-6.php:132
+msgid "Roboto"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:109
+#: app/Backend/View/Templates/settings-design-1.php:136
+#: app/Backend/View/Templates/settings-design-2.php:107
+#: app/Backend/View/Templates/settings-design-2.php:134
+#: app/Backend/View/Templates/settings-design-3.php:128
+#: app/Backend/View/Templates/settings-design-3.php:155
+#: app/Backend/View/Templates/settings-design-4.php:83
+#: app/Backend/View/Templates/settings-design-4.php:110
+#: app/Backend/View/Templates/settings-design-5.php:84
+#: app/Backend/View/Templates/settings-design-5.php:111
+#: app/Backend/View/Templates/settings-design-6.php:106
+#: app/Backend/View/Templates/settings-design-6.php:133
+msgid "Merriweather"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:110
+#: app/Backend/View/Templates/settings-design-1.php:137
+#: app/Backend/View/Templates/settings-design-2.php:108
+#: app/Backend/View/Templates/settings-design-2.php:135
+#: app/Backend/View/Templates/settings-design-3.php:129
+#: app/Backend/View/Templates/settings-design-3.php:156
+#: app/Backend/View/Templates/settings-design-4.php:84
+#: app/Backend/View/Templates/settings-design-4.php:111
+#: app/Backend/View/Templates/settings-design-5.php:85
+#: app/Backend/View/Templates/settings-design-5.php:112
+#: app/Backend/View/Templates/settings-design-6.php:107
+#: app/Backend/View/Templates/settings-design-6.php:134
+msgid "Montserrat"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:111
+#: app/Backend/View/Templates/settings-design-1.php:138
+#: app/Backend/View/Templates/settings-design-2.php:109
+#: app/Backend/View/Templates/settings-design-2.php:136
+#: app/Backend/View/Templates/settings-design-3.php:130
+#: app/Backend/View/Templates/settings-design-3.php:157
+#: app/Backend/View/Templates/settings-design-4.php:85
+#: app/Backend/View/Templates/settings-design-4.php:112
+#: app/Backend/View/Templates/settings-design-5.php:86
+#: app/Backend/View/Templates/settings-design-5.php:113
+#: app/Backend/View/Templates/settings-design-6.php:108
+#: app/Backend/View/Templates/settings-design-6.php:135
+#, fuzzy
+#| msgid "Publish"
+msgid "Mulish"
+msgstr "Veröffentlichen"
+
+#: app/Backend/View/Templates/settings-design-1.php:112
+#: app/Backend/View/Templates/settings-design-1.php:139
+#: app/Backend/View/Templates/settings-design-2.php:110
+#: app/Backend/View/Templates/settings-design-2.php:137
+#: app/Backend/View/Templates/settings-design-3.php:131
+#: app/Backend/View/Templates/settings-design-3.php:158
+#: app/Backend/View/Templates/settings-design-4.php:86
+#: app/Backend/View/Templates/settings-design-4.php:113
+#: app/Backend/View/Templates/settings-design-5.php:87
+#: app/Backend/View/Templates/settings-design-5.php:114
+#: app/Backend/View/Templates/settings-design-6.php:109
+#: app/Backend/View/Templates/settings-design-6.php:136
+msgid "Nunito"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:113
+#: app/Backend/View/Templates/settings-design-1.php:140
+#: app/Backend/View/Templates/settings-design-2.php:111
+#: app/Backend/View/Templates/settings-design-2.php:138
+#: app/Backend/View/Templates/settings-design-3.php:132
+#: app/Backend/View/Templates/settings-design-3.php:159
+#: app/Backend/View/Templates/settings-design-4.php:87
+#: app/Backend/View/Templates/settings-design-4.php:114
+#: app/Backend/View/Templates/settings-design-5.php:88
+#: app/Backend/View/Templates/settings-design-5.php:115
+#: app/Backend/View/Templates/settings-design-6.php:110
+#: app/Backend/View/Templates/settings-design-6.php:137
+msgid "Asap Condensed"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:114
+#: app/Backend/View/Templates/settings-design-1.php:141
+#: app/Backend/View/Templates/settings-design-2.php:112
+#: app/Backend/View/Templates/settings-design-2.php:139
+#: app/Backend/View/Templates/settings-design-3.php:133
+#: app/Backend/View/Templates/settings-design-3.php:160
+#: app/Backend/View/Templates/settings-design-4.php:88
+#: app/Backend/View/Templates/settings-design-4.php:115
+#: app/Backend/View/Templates/settings-design-5.php:89
+#: app/Backend/View/Templates/settings-design-5.php:116
+#: app/Backend/View/Templates/settings-design-6.php:111
+#: app/Backend/View/Templates/settings-design-6.php:138
+msgid "Open Sans"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:115
+#: app/Backend/View/Templates/settings-design-1.php:142
+#: app/Backend/View/Templates/settings-design-2.php:113
+#: app/Backend/View/Templates/settings-design-2.php:140
+#: app/Backend/View/Templates/settings-design-3.php:134
+#: app/Backend/View/Templates/settings-design-3.php:161
+#: app/Backend/View/Templates/settings-design-4.php:89
+#: app/Backend/View/Templates/settings-design-4.php:116
+#: app/Backend/View/Templates/settings-design-5.php:90
+#: app/Backend/View/Templates/settings-design-5.php:117
+#: app/Backend/View/Templates/settings-design-6.php:112
+#: app/Backend/View/Templates/settings-design-6.php:139
+msgid "Barlow"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:116
+#: app/Backend/View/Templates/settings-design-1.php:143
+#: app/Backend/View/Templates/settings-design-2.php:114
+#: app/Backend/View/Templates/settings-design-2.php:141
+#: app/Backend/View/Templates/settings-design-3.php:135
+#: app/Backend/View/Templates/settings-design-3.php:162
+#: app/Backend/View/Templates/settings-design-4.php:90
+#: app/Backend/View/Templates/settings-design-4.php:117
+#: app/Backend/View/Templates/settings-design-5.php:91
+#: app/Backend/View/Templates/settings-design-5.php:118
+#: app/Backend/View/Templates/settings-design-6.php:113
+#: app/Backend/View/Templates/settings-design-6.php:140
+msgid "Oswald"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:117
+#: app/Backend/View/Templates/settings-design-1.php:144
+#: app/Backend/View/Templates/settings-design-2.php:115
+#: app/Backend/View/Templates/settings-design-2.php:142
+#: app/Backend/View/Templates/settings-design-3.php:136
+#: app/Backend/View/Templates/settings-design-3.php:163
+#: app/Backend/View/Templates/settings-design-4.php:91
+#: app/Backend/View/Templates/settings-design-4.php:118
+#: app/Backend/View/Templates/settings-design-5.php:92
+#: app/Backend/View/Templates/settings-design-5.php:119
+#: app/Backend/View/Templates/settings-design-6.php:114
+#: app/Backend/View/Templates/settings-design-6.php:141
+msgid "Bitter"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:118
+#: app/Backend/View/Templates/settings-design-1.php:145
+#: app/Backend/View/Templates/settings-design-2.php:116
+#: app/Backend/View/Templates/settings-design-2.php:143
+#: app/Backend/View/Templates/settings-design-3.php:137
+#: app/Backend/View/Templates/settings-design-3.php:164
+#: app/Backend/View/Templates/settings-design-4.php:92
+#: app/Backend/View/Templates/settings-design-4.php:119
+#: app/Backend/View/Templates/settings-design-5.php:93
+#: app/Backend/View/Templates/settings-design-5.php:120
+#: app/Backend/View/Templates/settings-design-6.php:115
+#: app/Backend/View/Templates/settings-design-6.php:142
+msgid "Poppins"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:119
+#: app/Backend/View/Templates/settings-design-1.php:146
+#: app/Backend/View/Templates/settings-design-2.php:117
+#: app/Backend/View/Templates/settings-design-2.php:144
+#: app/Backend/View/Templates/settings-design-3.php:138
+#: app/Backend/View/Templates/settings-design-3.php:165
+#: app/Backend/View/Templates/settings-design-4.php:93
+#: app/Backend/View/Templates/settings-design-4.php:120
+#: app/Backend/View/Templates/settings-design-5.php:94
+#: app/Backend/View/Templates/settings-design-5.php:121
+#: app/Backend/View/Templates/settings-design-6.php:116
+#: app/Backend/View/Templates/settings-design-6.php:143
+msgid "Carme"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:127
+#: app/Backend/View/Templates/settings-design-2.php:125
+#: app/Backend/View/Templates/settings-design-3.php:146
+#: app/Backend/View/Templates/settings-design-4.php:101
+#: app/Backend/View/Templates/settings-design-5.php:102
+#: app/Backend/View/Templates/settings-design-6.php:124
+msgid "Text Font Family"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:156
+#: app/Backend/View/Templates/settings-design-2.php:154
+#: app/Backend/View/Templates/settings-design-3.php:175
+#: app/Backend/View/Templates/settings-design-4.php:130
+#: app/Backend/View/Templates/settings-design-6.php:153
+#, fuzzy
+#| msgid "Back Button Background:"
+msgid "Background"
+msgstr "Hintergrund der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:160
+#: app/Backend/View/Templates/settings-design-2.php:158
+#: app/Backend/View/Templates/settings-design-3.php:179
+#: app/Backend/View/Templates/settings-design-4.php:134
+#: app/Backend/View/Templates/settings-design-6.php:157
+msgid "Background Border Radius"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:165
+#: app/Backend/View/Templates/settings-design-1.php:243
+#: app/Backend/View/Templates/settings-design-2.php:163
+#: app/Backend/View/Templates/settings-design-2.php:241
+#: app/Backend/View/Templates/settings-design-3.php:184
+#: app/Backend/View/Templates/settings-design-3.php:262
+#: app/Backend/View/Templates/settings-design-4.php:139
+#: app/Backend/View/Templates/settings-design-4.php:217
+#: app/Backend/View/Templates/settings-design-5.php:192
+#: app/Backend/View/Templates/settings-design-6.php:162
+#: app/Backend/View/Templates/settings-design-6.php:240
+msgid "px"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:171
+#: app/Backend/View/Templates/settings-design-2.php:169
+#: app/Backend/View/Templates/settings-design-3.php:190
+#: app/Backend/View/Templates/settings-design-4.php:145
+#: app/Backend/View/Templates/settings-design-6.php:168
+#, fuzzy
+#| msgid "Sidebar Background Color"
+msgid "Background Border"
+msgstr "Hintergrundfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-1.php:183
+#: app/Backend/View/Templates/settings-design-2.php:181
+#: app/Backend/View/Templates/settings-design-3.php:202
+#: app/Backend/View/Templates/settings-design-4.php:157
+#: app/Backend/View/Templates/settings-design-5.php:132
+#: app/Backend/View/Templates/settings-design-6.php:180
+msgid "Buttons"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:187
+#: app/Backend/View/Templates/settings-design-2.php:185
+#: app/Backend/View/Templates/settings-design-3.php:206
+#: app/Backend/View/Templates/settings-design-4.php:161
+#: app/Backend/View/Templates/settings-design-5.php:136
+#: app/Backend/View/Templates/settings-design-6.php:194
+#, fuzzy
+#| msgid "Back Button Text Color:"
+msgid "Book Button Text:"
+msgstr "Textfarbe der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:197
+#: app/Backend/View/Templates/settings-design-2.php:195
+#: app/Backend/View/Templates/settings-design-3.php:216
+#: app/Backend/View/Templates/settings-design-4.php:171
+#: app/Backend/View/Templates/settings-design-5.php:146
+#: app/Backend/View/Templates/settings-design-6.php:184
+msgid "Continue Button Text:"
+msgstr "Text der Schaltfläche „Weiter“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:207
+#: app/Backend/View/Templates/settings-design-2.php:205
+#: app/Backend/View/Templates/settings-design-3.php:226
+#: app/Backend/View/Templates/settings-design-4.php:181
+#: app/Backend/View/Templates/settings-design-5.php:156
+#: app/Backend/View/Templates/settings-design-6.php:204
+#, fuzzy
+#| msgid "Back Button Background:"
+msgid "Book Button Background:"
+msgstr "Hintergrund der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:217
+#: app/Backend/View/Templates/settings-design-2.php:215
+#: app/Backend/View/Templates/settings-design-3.php:236
+#: app/Backend/View/Templates/settings-design-4.php:191
+#: app/Backend/View/Templates/settings-design-5.php:166
+#: app/Backend/View/Templates/settings-design-6.php:214
+#, fuzzy
+#| msgid "Back Button Text Color:"
+msgid "Book Button Text Color:"
+msgstr "Textfarbe der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:227
+#: app/Backend/View/Templates/settings-design-2.php:225
+#: app/Backend/View/Templates/settings-design-3.php:246
+#: app/Backend/View/Templates/settings-design-4.php:201
+#: app/Backend/View/Templates/settings-design-5.php:176
+#: app/Backend/View/Templates/settings-design-6.php:224
+msgid "Button Border"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:238
+#: app/Backend/View/Templates/settings-design-2.php:236
+#: app/Backend/View/Templates/settings-design-3.php:257
+#: app/Backend/View/Templates/settings-design-4.php:212
+#: app/Backend/View/Templates/settings-design-5.php:187
+#: app/Backend/View/Templates/settings-design-6.php:235
+msgid "Button Border Radius"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:249
+#: app/Backend/View/Templates/settings-design-2.php:247
+#: app/Backend/View/Templates/settings-design-3.php:268
+#: app/Backend/View/Templates/settings-design-4.php:223
+#: app/Backend/View/Templates/settings-design-5.php:198
+#: app/Backend/View/Templates/settings-design-6.php:246
+#, fuzzy
+#| msgid "Back Button Text Color:"
+msgid "Back Button Text:"
+msgstr "Textfarbe der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:259
+#: app/Backend/View/Templates/settings-design-2.php:257
+#: app/Backend/View/Templates/settings-design-3.php:278
+#: app/Backend/View/Templates/settings-design-4.php:233
+#: app/Backend/View/Templates/settings-design-5.php:208
+#: app/Backend/View/Templates/settings-design-6.php:256
+#, fuzzy
+#| msgid "Back Button Background:"
+msgid "Back Button Background Color:"
+msgstr "Hintergrund der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:269
+#: app/Backend/View/Templates/settings-design-2.php:267
+#: app/Backend/View/Templates/settings-design-3.php:288
+#: app/Backend/View/Templates/settings-design-4.php:243
+#: app/Backend/View/Templates/settings-design-5.php:218
+#: app/Backend/View/Templates/settings-design-6.php:266
+msgid "Back Button Text Color:"
+msgstr "Textfarbe der Schaltfläche „Zurück“:"
+
+#: app/Backend/View/Templates/settings-design-1.php:298
+#: app/Backend/View/Templates/settings-design-2.php:746
+#: app/Backend/View/Templates/settings-design-3.php:795
+#: app/Backend/View/Templates/settings-design-4.php:448
+#: app/Backend/View/Templates/settings-design-5.php:489
+#: app/Backend/View/Templates/settings-design-6.php:511
+msgid "Service Required"
+msgstr "Benötigter Service"
+
+#: app/Backend/View/Templates/settings-design-1.php:306
+#: app/Backend/View/Templates/settings-design-2.php:754
+#: app/Backend/View/Templates/settings-design-3.php:803
+#: app/Backend/View/Templates/settings-design-4.php:456
+#: app/Backend/View/Templates/settings-design-6.php:519
+msgid "Show Service Description in Services"
+msgstr "Servicebeschreibung in Services anzeigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:314
+#: app/Backend/View/Templates/settings-design-2.php:762
+#: app/Backend/View/Templates/settings-design-3.php:811
+#: app/Backend/View/Templates/settings-design-4.php:464
+#: app/Backend/View/Templates/settings-design-5.php:498
+#: app/Backend/View/Templates/settings-design-6.php:527
+msgid "Show Service Price in Services"
+msgstr "Servicepreis in Services anzeigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:322
+#: app/Backend/View/Templates/settings-design-2.php:770
+#: app/Backend/View/Templates/settings-design-3.php:819
+#: app/Backend/View/Templates/settings-design-4.php:472
+#: app/Backend/View/Templates/settings-design-5.php:506
+#: app/Backend/View/Templates/settings-design-6.php:535
+msgid "Show Service Duration in Services"
+msgstr "Servicedauer in Services anzeigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:330
+#: app/Backend/View/Templates/settings-design-2.php:778
+#: app/Backend/View/Templates/settings-design-3.php:827
+#: app/Backend/View/Templates/settings-design-4.php:480
+#: app/Backend/View/Templates/settings-design-5.php:514
+#: app/Backend/View/Templates/settings-design-6.php:543
+msgid "Show Service Capacity in Services"
+msgstr "Servicekapazität in Services anzeigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:338
+#: app/Backend/View/Templates/settings-design-2.php:786
+#: app/Backend/View/Templates/settings-design-3.php:835
+#: app/Backend/View/Templates/settings-design-4.php:488
+#: app/Backend/View/Templates/settings-design-5.php:522
+#: app/Backend/View/Templates/settings-design-6.php:551
+msgid "Service Label"
+msgstr "Servicebezeichnung"
+
+#: app/Backend/View/Templates/settings-design-1.php:346
+#: app/Backend/View/Templates/settings-design-2.php:794
+#: app/Backend/View/Templates/settings-design-3.php:843
+#: app/Backend/View/Templates/settings-design-4.php:496
+#: app/Backend/View/Templates/settings-design-6.php:559
+#, fuzzy
+#| msgid "Show Service Images/Icons"
+msgid "Service Images/Icons"
+msgstr "Servicebilder/-symbole anzeigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:392
+#: app/Backend/View/Templates/settings-design-2.php:839
+#: app/Backend/View/Templates/settings-design-3.php:1972
+#: app/Backend/View/Templates/settings-design-4.php:947
+#: app/Backend/View/Templates/settings-design-6.php:605
+msgid "Location Label"
+msgstr "Standortbezeichnung"
+
+#: app/Backend/View/Templates/settings-design-1.php:421
+#: app/Backend/View/Templates/settings-design-2.php:1720
+#: app/Backend/View/Templates/settings-design-3.php:1766
+#: app/Backend/View/Templates/settings-design-4.php:830
+#: app/Backend/View/Templates/settings-design-5.php:584
+#: app/Backend/View/Templates/settings-design-6.php:634
+msgid "Staff Required"
+msgstr "Personal erforderlich"
+
+#: app/Backend/View/Templates/settings-design-1.php:429
+#: app/Backend/View/Templates/settings-design-2.php:1728
+#: app/Backend/View/Templates/settings-design-3.php:1774
+#: app/Backend/View/Templates/settings-design-4.php:838
+#: app/Backend/View/Templates/settings-design-5.php:592
+#: app/Backend/View/Templates/settings-design-6.php:642
+msgid "Staff Label"
+msgstr "Personalbezeichnung"
+
+#: app/Backend/View/Templates/settings-design-1.php:470
+#: app/Frontend/View/Templates/design-1.php:53
+msgid "Must Select a Location"
+msgstr "Sie müssen einen Standort auswählen"
+
+#: app/Backend/View/Templates/settings-design-1.php:551
+#: app/Backend/View/Templates/settings-design-1.php:1000
+#: app/Backend/View/Templates/settings-design-2.php:387
+#: app/Backend/View/Templates/settings-design-2.php:959
+#: app/Backend/View/Templates/settings-design-2.php:1357
+#: app/Backend/View/Templates/settings-design-3.php:433
+#: app/Backend/View/Templates/settings-design-3.php:1005
+#: app/Backend/View/Templates/settings-design-3.php:1457
+#: app/Backend/View/Templates/settings-design-4.php:560
+#: app/Backend/View/Templates/settings-design-4.php:711
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:65
+#: app/Frontend/View/Templates/Services/service-only.php:40
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:60
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:62
+#: app/Frontend/View/Templates/design-1.php:142
+#: app/Frontend/View/Templates/design-2.php:131
+#: app/Frontend/View/Templates/design-3.php:173
+#: app/Frontend/View/Templates/design-4.php:102
+msgid "min"
+msgstr "min"
+
+#: app/Backend/View/Templates/settings-design-1.php:555
+#: app/Backend/View/Templates/settings-design-1.php:1004
+#: app/Backend/View/Templates/settings-design-2.php:391
+#: app/Backend/View/Templates/settings-design-2.php:963
+#: app/Backend/View/Templates/settings-design-2.php:1361
+#: app/Backend/View/Templates/settings-design-3.php:437
+#: app/Backend/View/Templates/settings-design-3.php:1009
+#: app/Backend/View/Templates/settings-design-3.php:1461
+#: app/Backend/View/Templates/settings-design-4.php:564
+#: app/Backend/View/Templates/settings-design-4.php:715
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:69
+#: app/Frontend/View/Templates/Services/service-only.php:44
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:64
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:66
+#: app/Frontend/View/Templates/design-1.php:146
+#: app/Frontend/View/Templates/design-2.php:135
+#: app/Frontend/View/Templates/design-3.php:177
+#: app/Frontend/View/Templates/design-4.php:106
+msgid "max"
+msgstr "max"
+
+#: app/Backend/View/Templates/settings-design-1.php:559
+#: app/Backend/View/Templates/settings-design-1.php:1008
+#: app/Backend/View/Templates/settings-design-2.php:395
+#: app/Backend/View/Templates/settings-design-2.php:967
+#: app/Backend/View/Templates/settings-design-2.php:1365
+#: app/Backend/View/Templates/settings-design-4.php:568
+#: app/Backend/View/Templates/settings-design-4.php:719
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:73
+#: app/Frontend/View/Templates/Services/service-only.php:48
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:68
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:70
+#: app/Frontend/View/Templates/design-1.php:150
+#: app/Frontend/View/Templates/design-2.php:139
+#: app/Frontend/View/Templates/design-4.php:110
+msgid "apply"
+msgstr "anwenden"
+
+#: app/Backend/View/Templates/settings-design-1.php:573
+#: app/Backend/View/Templates/settings-design-1.php:1030
+#: app/Backend/View/Templates/settings-design-2.php:417
+#: app/Backend/View/Templates/settings-design-2.php:989
+#: app/Backend/View/Templates/settings-design-2.php:1387
+#: app/Backend/View/Templates/settings-design-3.php:462
+#: app/Backend/View/Templates/settings-design-3.php:1034
+#: app/Backend/View/Templates/settings-design-3.php:1486
+#: app/Backend/View/Templates/settings-design-4.php:272
+#: app/Backend/View/Templates/settings-design-4.php:395
+#: app/Backend/View/Templates/settings-design-6.php:351
+#: app/Backend/View/Templates/settings-design-6.php:724
+#: app/Backend/View/Templates/settings-design-6.php:1067
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:88
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:83
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:84
+#: app/Frontend/View/Templates/design-1.php:164
+#: app/Frontend/View/Templates/design-2.php:161
+#: app/Frontend/View/Templates/design-3.php:202
+#: app/Frontend/View/Templates/design-4.php:34
+#: app/Frontend/View/Templates/design-6.php:109
+msgid "Select a "
+msgstr "Wählen Sie einen"
+
+#: app/Backend/View/Templates/settings-design-1.php:574
+#: app/Backend/View/Templates/settings-design-1.php:1031
+#: app/Backend/View/Templates/settings-design-2.php:418
+#: app/Backend/View/Templates/settings-design-2.php:990
+#: app/Backend/View/Templates/settings-design-2.php:1388
+#: app/Backend/View/Templates/settings-design-3.php:463
+#: app/Backend/View/Templates/settings-design-3.php:1035
+#: app/Backend/View/Templates/settings-design-3.php:1487
+#: app/Backend/View/Templates/settings-design-4.php:582
+#: app/Backend/View/Templates/settings-design-4.php:733
+#: app/Backend/View/Templates/settings-design-6.php:352
+#: app/Backend/View/Templates/settings-design-6.php:725
+#: app/Backend/View/Templates/settings-design-6.php:1068
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:89
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:84
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:85
+#: app/Frontend/View/Templates/design-1.php:165
+#: app/Frontend/View/Templates/design-2.php:162
+#: app/Frontend/View/Templates/design-3.php:203
+#: app/Frontend/View/Templates/design-4.php:124
+#: app/Frontend/View/Templates/design-6.php:110
+msgid "No "
+msgstr "Nein"
+
+#: app/Backend/View/Templates/settings-design-1.php:574
+#: app/Backend/View/Templates/settings-design-1.php:1031
+#: app/Backend/View/Templates/settings-design-2.php:418
+#: app/Backend/View/Templates/settings-design-2.php:990
+#: app/Backend/View/Templates/settings-design-2.php:1388
+#: app/Backend/View/Templates/settings-design-4.php:582
+#: app/Backend/View/Templates/settings-design-4.php:733
+#: app/Frontend/View/Templates/Services/bookingor-woocommerce-service-design-6.php:89
+#: app/Frontend/View/Templates/Services/woocommerce-service-design-6.php:84
+#: app/Frontend/View/Templates/Services/woocommerce-service.php:85
+#: app/Frontend/View/Templates/design-1.php:165
+#: app/Frontend/View/Templates/design-2.php:162
+#: app/Frontend/View/Templates/design-4.php:124
+msgid "Try another"
+msgstr "Versuchen Sie einen anderen"
+
+#: app/Backend/View/Templates/settings-design-1.php:826
+#: app/Backend/View/Templates/settings-design-2.php:1816
+#: app/Backend/View/Templates/settings-design-6.php:312
+#: app/Backend/View/Templates/settings-design-6.php:686
+#: app/Backend/View/Templates/settings-design-6.php:1028
+#: app/Frontend/View/Templates/design-1.php:251
+#: app/Frontend/View/Templates/design-2.php:253
+#: app/Frontend/View/Templates/design-6.php:62
+msgid "Must Select a employee"
+msgstr "Sie müssen einen Mitarbeiter auswählen"
+
+#: app/Backend/View/Templates/settings-design-1.php:873
+#: app/Backend/View/Templates/settings-design-2.php:1230
+#: app/Backend/View/Templates/settings-design-3.php:1300
+#: app/Backend/View/Templates/settings-design-4.php:662
+#: app/Backend/View/Templates/settings-design-5.php:870
+#: app/Backend/View/Templates/settings-design-6.php:1212
+msgid "Extra Required"
+msgstr "Extra Erforderlich"
+
+#: app/Backend/View/Templates/settings-design-1.php:881
+#: app/Backend/View/Templates/settings-design-2.php:1238
+#: app/Backend/View/Templates/settings-design-3.php:1308
+#: app/Backend/View/Templates/settings-design-4.php:670
+#: app/Backend/View/Templates/settings-design-5.php:878
+#: app/Backend/View/Templates/settings-design-6.php:1220
+msgid "Extra Label"
+msgstr "Zusätzliche Bezeichnung"
+
+#: app/Backend/View/Templates/settings-design-1.php:906
+#: app/Backend/View/Templates/settings-design-2.php:297
+#: app/Backend/View/Templates/settings-design-2.php:871
+#: app/Backend/View/Templates/settings-design-2.php:1263
+#: app/Backend/View/Templates/settings-design-3.php:1894
+#: app/Frontend/View/Templates/design-1.php:330
+#: app/Frontend/View/Templates/design-2.php:36
+#: app/Frontend/View/Templates/design-3.php:285
+msgid "Must Select a "
+msgstr "Muss ausgewählt werden"
+
+#: app/Backend/View/Templates/settings-design-1.php:1286
+#: app/Backend/View/Templates/settings-design-2.php:1631
+#: app/Backend/View/Templates/settings-design-3.php:401
+#: app/Backend/View/Templates/settings-design-3.php:972
+#: app/Backend/View/Templates/settings-design-3.php:1423
+#: app/Backend/View/Templates/settings-design-5.php:285
+#: app/Backend/View/Templates/settings-design-5.php:300
+#: app/Backend/View/Templates/settings-design-5.php:314
+#: app/Backend/View/Templates/settings-design-5.php:328
+#: app/Backend/View/Templates/settings-design-5.php:716
+#: app/Backend/View/Templates/settings-design-5.php:731
+#: app/Backend/View/Templates/settings-design-5.php:745
+#: app/Backend/View/Templates/settings-design-5.php:759
+#: app/Backend/View/Templates/settings-design-5.php:938
+#: app/Backend/View/Templates/settings-design-5.php:953
+#: app/Backend/View/Templates/settings-design-5.php:967
+#: app/Backend/View/Templates/settings-design-5.php:981
+#: app/Backend/View/Templates/settings-design-5.php:1087
+#: app/Backend/View/Templates/settings-design-5.php:1318
+#: app/Backend/View/Templates/settings-design-5.php:1333
+#: app/Backend/View/Templates/settings-design-5.php:1347
+#: app/Backend/View/Templates/settings-design-5.php:1361
+#: app/Backend/View/Templates/settings-design-5.php:1745
+#: app/Backend/View/Templates/settings-design-5.php:1760
+#: app/Backend/View/Templates/settings-design-5.php:1774
+#: app/Backend/View/Templates/settings-design-5.php:1788
+#: app/Backend/View/Templates/settings-design-5.php:2146
+#: app/Backend/View/Templates/settings-design-5.php:2161
+#: app/Backend/View/Templates/settings-design-5.php:2175
+#: app/Backend/View/Templates/settings-design-5.php:2189
+#: app/Frontend/View/Templates/design-3.php:134
+#: app/Frontend/View/Templates/design-5.php:73
+#: app/Frontend/View/Templates/design-5.php:88
+#: app/Frontend/View/Templates/design-5.php:102
+#: app/Frontend/View/Templates/design-5.php:122
+#: app/Frontend/View/Templates/tabs/extra-side.php:16
+#: app/Frontend/View/Templates/tabs/extra-tab.php:18
+msgid "Select "
+msgstr "Auswählen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1289
+#: app/Backend/View/Templates/settings-design-2.php:1634
+#: app/Backend/View/Templates/settings-design-5.php:1090
+#: app/Frontend/View/Templates/tabs/extra-side.php:19
+#: app/Frontend/View/Templates/tabs/extra-tab.php:21
+msgid "Must Select a Extra Item"
+msgstr "Muss ein zusätzliches Element ausgewählt werden"
+
+#: app/Backend/View/Templates/settings-design-1.php:1336
+#: app/Backend/View/Templates/settings-design-2.php:1681
+#: app/Backend/View/Templates/settings-design-5.php:1137
+#: app/Frontend/View/Templates/tabs/extra-side.php:81
+#: app/Frontend/View/Templates/tabs/extra-tab.php:83
+msgid "Skip"
+msgstr "Überspringen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1362
+#: app/Backend/View/Templates/settings-design-2.php:1742
+#: app/Backend/View/Templates/settings-design-3.php:2176
+#: app/Backend/View/Templates/settings-design-4.php:1055
+#: app/Backend/View/Templates/settings-design-5.php:638
+#: app/Backend/View/Templates/settings-design-6.php:875
+msgid "Date and Time"
+msgstr "Datum und Uhrzeit"
+
+#: app/Backend/View/Templates/settings-design-1.php:1369
+#: app/Backend/View/Templates/settings-design-2.php:1749
+#: app/Backend/View/Templates/settings-design-3.php:2183
+#: app/Backend/View/Templates/settings-design-4.php:1062
+#: app/Backend/View/Templates/settings-design-5.php:645
+#: app/Backend/View/Templates/settings-design-6.php:882
+msgid "Time Required"
+msgstr "Uhrzeit erforderlich"
+
+#: app/Backend/View/Templates/settings-design-1.php:1377
+#: app/Backend/View/Templates/settings-design-2.php:1757
+#: app/Backend/View/Templates/settings-design-3.php:2191
+#: app/Backend/View/Templates/settings-design-4.php:1070
+#: app/Backend/View/Templates/settings-design-5.php:653
+#: app/Backend/View/Templates/settings-design-6.php:890
+#, fuzzy
+#| msgid "Date Time Label"
+msgid "Time Label"
+msgstr "Datum-Uhrzeit-Bezeichnung"
+
+#: app/Backend/View/Templates/settings-design-1.php:1391
+#: app/Backend/View/Templates/settings-design-2.php:1771
+#: app/Backend/View/Templates/settings-design-3.php:2205
+#: app/Backend/View/Templates/settings-design-4.php:1082
+#: app/Backend/View/Templates/settings-design-5.php:604
+#: app/Backend/View/Templates/settings-design-6.php:962
+#, fuzzy
+#| msgid "Capacity Limit"
+msgid "Capacity"
+msgstr "Kapazitätslimit"
+
+#: app/Backend/View/Templates/settings-design-1.php:1405
+#: app/Backend/View/Templates/settings-design-2.php:1785
+#: app/Backend/View/Templates/settings-design-3.php:2219
+#: app/Backend/View/Templates/settings-design-4.php:1096
+#: app/Backend/View/Templates/settings-design-5.php:618
+#: app/Backend/View/Templates/settings-design-6.php:976
+msgid "People Text"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:1464
+#: app/Backend/View/Templates/settings-design-2.php:1887
+#: app/Backend/View/Templates/settings-design-3.php:2379
+#: app/Backend/View/Templates/settings-design-4.php:1149
+#: app/Backend/View/Templates/settings-design-6.php:436
+#: app/Backend/View/Templates/settings-design-6.php:809
+#: app/Backend/View/Templates/settings-design-6.php:1152
+#: app/Frontend/View/Templates/design-2.php:327
+#: app/Frontend/View/Templates/design-3.php:450
+#: app/Frontend/View/Templates/design-4.php:387
+#: app/Frontend/View/Templates/design-6.php:244
+msgid "Must Select a Time"
+msgstr "Sie müssen eine Zeit auswählen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1508
+#: app/Backend/View/Templates/settings-design-2.php:1931
+#: app/Backend/View/Templates/settings-design-3.php:2400
+#: app/Backend/View/Templates/settings-design-4.php:1170
+#: app/Backend/View/Templates/settings-design-5.php:415
+#: app/Backend/View/Templates/settings-design-5.php:846
+#: app/Backend/View/Templates/settings-design-5.php:1068
+#: app/Backend/View/Templates/settings-design-5.php:1448
+#: app/Backend/View/Templates/settings-design-5.php:1875
+#: app/Backend/View/Templates/settings-design-5.php:2276
+#: app/Frontend/View/Templates/design-1.php:350
+#: app/Frontend/View/Templates/design-2.php:347
+#: app/Frontend/View/Templates/design-3.php:471
+#: app/Frontend/View/Templates/design-4.php:408
+#: app/Frontend/View/Templates/design-5.php:146
+#: app/Frontend/View/Templates/design-6.php:263
+msgid "Book"
+msgstr "Buchen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1535
+#: app/Backend/View/Templates/settings-design-2.php:1958
+#: app/Backend/View/Templates/settings-design-3.php:2424
+#: app/Backend/View/Templates/settings-design-4.php:1194
+#: app/Backend/View/Templates/settings-design-5.php:1167
+#: app/Backend/View/Templates/settings-design-6.php:1242
+msgid "Customer Details"
+msgstr "Kundendetails"
+
+#: app/Backend/View/Templates/settings-design-1.php:1542
+#: app/Backend/View/Templates/settings-design-2.php:1965
+#: app/Backend/View/Templates/settings-design-3.php:2431
+#: app/Backend/View/Templates/settings-design-4.php:1201
+#: app/Backend/View/Templates/settings-design-5.php:1174
+#: app/Backend/View/Templates/settings-design-6.php:1249
+msgid "Customer Details Required"
+msgstr "Kundendetails erforderlich"
+
+#: app/Backend/View/Templates/settings-design-1.php:1550
+#: app/Backend/View/Templates/settings-design-2.php:1973
+#: app/Backend/View/Templates/settings-design-3.php:2439
+#: app/Backend/View/Templates/settings-design-4.php:1209
+#: app/Backend/View/Templates/settings-design-5.php:1182
+#: app/Backend/View/Templates/settings-design-6.php:1257
+#, fuzzy
+#| msgid "Edit Location details"
+msgid "Hide Cart Details"
+msgstr "Standortdetails bearbeiten"
+
+#: app/Backend/View/Templates/settings-design-1.php:1558
+#: app/Backend/View/Templates/settings-design-2.php:1981
+#: app/Backend/View/Templates/settings-design-3.php:2447
+#: app/Backend/View/Templates/settings-design-4.php:1217
+#: app/Backend/View/Templates/settings-design-5.php:1190
+#: app/Backend/View/Templates/settings-design-6.php:1265
+#, fuzzy
+#| msgid "Customer Details"
+msgid "Customer Heading"
+msgstr "Kundendetails"
+
+#: app/Backend/View/Templates/settings-design-1.php:1566
+#: app/Backend/View/Templates/settings-design-2.php:1989
+#: app/Backend/View/Templates/settings-design-3.php:2455
+#: app/Backend/View/Templates/settings-design-4.php:1225
+#: app/Backend/View/Templates/settings-design-5.php:1198
+#: app/Backend/View/Templates/settings-design-6.php:1273
+#: app/Frontend/View/Customer/CustomerDashboard.php:184
+msgid "First Name"
+msgstr "Vorname"
+
+#: app/Backend/View/Templates/settings-design-1.php:1574
+#: app/Backend/View/Templates/settings-design-2.php:1997
+#: app/Backend/View/Templates/settings-design-3.php:2463
+#: app/Backend/View/Templates/settings-design-4.php:1233
+#: app/Backend/View/Templates/settings-design-5.php:1206
+#: app/Backend/View/Templates/settings-design-6.php:1281
+#, fuzzy
+#| msgid "First Name"
+msgid "First Name Label"
+msgstr "Vorname"
+
+#: app/Backend/View/Templates/settings-design-1.php:1582
+#: app/Backend/View/Templates/settings-design-2.php:2005
+#: app/Backend/View/Templates/settings-design-3.php:2471
+#: app/Backend/View/Templates/settings-design-4.php:1241
+#: app/Backend/View/Templates/settings-design-5.php:1214
+#: app/Backend/View/Templates/settings-design-6.php:1289
+#: app/Frontend/View/Customer/CustomerDashboard.php:192
+msgid "Last Name"
+msgstr "Nachname"
+
+#: app/Backend/View/Templates/settings-design-1.php:1590
+#: app/Backend/View/Templates/settings-design-2.php:2013
+#: app/Backend/View/Templates/settings-design-3.php:2479
+#: app/Backend/View/Templates/settings-design-4.php:1249
+#: app/Backend/View/Templates/settings-design-5.php:1222
+#: app/Backend/View/Templates/settings-design-6.php:1297
+#, fuzzy
+#| msgid "Last Name"
+msgid "Last Name Label"
+msgstr "Nachname"
+
+#: app/Backend/View/Templates/settings-design-1.php:1606
+#: app/Backend/View/Templates/settings-design-2.php:2029
+#: app/Backend/View/Templates/settings-design-3.php:2495
+#: app/Backend/View/Templates/settings-design-4.php:1265
+#: app/Backend/View/Templates/settings-design-5.php:1238
+#: app/Backend/View/Templates/settings-design-6.php:1313
+#, fuzzy
+#| msgid "Phone Number"
+msgid "Phone Label"
+msgstr "Telefonnummer"
+
+#: app/Backend/View/Templates/settings-design-1.php:1622
+#: app/Backend/View/Templates/settings-design-2.php:2045
+#: app/Backend/View/Templates/settings-design-3.php:2511
+#: app/Backend/View/Templates/settings-design-4.php:1281
+#: app/Backend/View/Templates/settings-design-5.php:1254
+#: app/Backend/View/Templates/settings-design-6.php:1329
+#, fuzzy
+#| msgid "Email Name"
+msgid "Email Label"
+msgstr "E-Mail-Name"
+
+#: app/Backend/View/Templates/settings-design-1.php:1684
+#: app/Backend/View/Templates/settings-design-1.php:1924
+#: app/Backend/View/Templates/settings-design-2.php:2107
+#: app/Backend/View/Templates/settings-design-2.php:2347
+#: app/Backend/View/Templates/settings-design-3.php:2690
+#: app/Backend/View/Templates/settings-design-3.php:3054
+#: app/Backend/View/Templates/settings-design-4.php:1343
+#: app/Backend/View/Templates/settings-design-4.php:1583
+#: app/Backend/View/Templates/settings-design-5.php:1504
+#: app/Backend/View/Templates/settings-design-5.php:1936
+#: app/Backend/View/Templates/settings-design-6.php:1391
+#: app/Backend/View/Templates/settings-design-6.php:1631
+#: app/Frontend/View/Templates/tabs/customer-book.php:68
+#: app/Frontend/View/Templates/tabs/customer-payment.php:67
+msgid "Jhon Doe"
+msgstr "Jhon Doe"
+
+#: app/Backend/View/Templates/settings-design-1.php:1728
+#: app/Backend/View/Templates/settings-design-1.php:1968
+#: app/Backend/View/Templates/settings-design-2.php:2151
+#: app/Backend/View/Templates/settings-design-2.php:2391
+#: app/Backend/View/Templates/settings-design-3.php:2734
+#: app/Backend/View/Templates/settings-design-3.php:3098
+#: app/Backend/View/Templates/settings-design-4.php:1387
+#: app/Backend/View/Templates/settings-design-4.php:1627
+#: app/Backend/View/Templates/settings-design-5.php:1548
+#: app/Backend/View/Templates/settings-design-5.php:1980
+#: app/Backend/View/Templates/settings-design-6.php:1435
+#: app/Backend/View/Templates/settings-design-6.php:1675
+#: app/Frontend/View/Templates/tabs/customer-book.php:112
+msgid "ADD"
+msgstr "HINZUFÜGEN"
+
+#: app/Backend/View/Templates/settings-design-1.php:1731
+#: app/Backend/View/Templates/settings-design-1.php:1971
+#: app/Backend/View/Templates/settings-design-2.php:2154
+#: app/Backend/View/Templates/settings-design-2.php:2394
+#: app/Backend/View/Templates/settings-design-3.php:2737
+#: app/Backend/View/Templates/settings-design-3.php:3101
+#: app/Backend/View/Templates/settings-design-4.php:1390
+#: app/Backend/View/Templates/settings-design-4.php:1630
+#: app/Backend/View/Templates/settings-design-5.php:1551
+#: app/Backend/View/Templates/settings-design-5.php:1983
+#: app/Backend/View/Templates/settings-design-6.php:1438
+#: app/Backend/View/Templates/settings-design-6.php:1678
+#: app/Frontend/View/Templates/tabs/customer-book.php:115
+#: app/Frontend/View/Templates/tabs/customer-payment.php:114
+msgid "SubTotal"
+msgstr "Zwischensumme"
+
+#: app/Backend/View/Templates/settings-design-1.php:1753
+#: app/Backend/View/Templates/settings-design-1.php:1993
+#: app/Backend/View/Templates/settings-design-2.php:2176
+#: app/Backend/View/Templates/settings-design-2.php:2416
+#: app/Backend/View/Templates/settings-design-3.php:2759
+#: app/Backend/View/Templates/settings-design-3.php:3123
+#: app/Backend/View/Templates/settings-design-4.php:1412
+#: app/Backend/View/Templates/settings-design-4.php:1652
+#: app/Backend/View/Templates/settings-design-5.php:1573
+#: app/Backend/View/Templates/settings-design-5.php:2005
+#: app/Backend/View/Templates/settings-design-6.php:1460
+#: app/Backend/View/Templates/settings-design-6.php:1700
+#: app/Frontend/View/Templates/tabs/customer-book.php:137
+msgid "VAT(TAX)"
+msgstr "MwSt."
+
+#: app/Backend/View/Templates/settings-design-1.php:1787
+#: app/Backend/View/Templates/settings-design-2.php:2210
+#: app/Backend/View/Templates/settings-design-3.php:2793
+#: app/Backend/View/Templates/settings-design-4.php:1446
+#: app/Backend/View/Templates/settings-design-5.php:1607
+#: app/Backend/View/Templates/settings-design-6.php:1494
+#: app/Frontend/View/Templates/tabs/customer-book.php:209
+msgid "Confirm Book"
+msgstr "Buchung bestätigen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1806
+#: app/Backend/View/Templates/settings-design-2.php:2229
+#: app/Backend/View/Templates/settings-design-3.php:2814
+#: app/Backend/View/Templates/settings-design-4.php:1465
+#: app/Backend/View/Templates/settings-design-5.php:1630
+#: app/Backend/View/Templates/settings-design-6.php:1513
+msgid "Customer Payment"
+msgstr "Kundenzahlung"
+
+#: app/Backend/View/Templates/settings-design-1.php:1821
+#: app/Backend/View/Templates/settings-design-2.php:2244
+#: app/Backend/View/Templates/settings-design-3.php:2829
+#: app/Backend/View/Templates/settings-design-4.php:1480
+#: app/Backend/View/Templates/settings-design-5.php:1645
+#: app/Backend/View/Templates/settings-design-6.php:1528
+#, fuzzy
+#| msgid "Customer Payment Required"
+msgid "Payment Required"
+msgstr "Kundenzahlung erforderlich"
+
+#: app/Backend/View/Templates/settings-design-1.php:1829
+#: app/Backend/View/Templates/settings-design-2.php:2252
+#: app/Backend/View/Templates/settings-design-3.php:2837
+#: app/Backend/View/Templates/settings-design-4.php:1488
+#: app/Backend/View/Templates/settings-design-5.php:1653
+#: app/Backend/View/Templates/settings-design-6.php:1536
+#, fuzzy
+#| msgid "Payment Settings"
+msgid "Payment Heading"
+msgstr "Zahlungseinstellungen"
+
+#: app/Backend/View/Templates/settings-design-1.php:1838
+#: app/Backend/View/Templates/settings-design-2.php:2261
+#: app/Backend/View/Templates/settings-design-3.php:2846
+#: app/Backend/View/Templates/settings-design-4.php:1497
+#: app/Backend/View/Templates/settings-design-5.php:1662
+#: app/Backend/View/Templates/settings-design-6.php:1545
+msgid "Pay On Visit Text"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-1.php:1859
+#: app/Backend/View/Templates/settings-design-2.php:2282
+#: app/Backend/View/Templates/settings-design-3.php:2867
+#: app/Backend/View/Templates/settings-design-4.php:1518
+#: app/Backend/View/Templates/settings-design-5.php:1683
+#: app/Backend/View/Templates/settings-design-6.php:1566
+#, fuzzy
+#| msgid "Basic Detail"
+msgid "Cart Details"
+msgstr "Grundlegende Details"
+
+#: app/Backend/View/Templates/settings-design-1.php:1896
+#: app/Backend/View/Templates/settings-design-2.php:2319
+#: app/Backend/View/Templates/settings-design-3.php:3026
+#: app/Backend/View/Templates/settings-design-4.php:1555
+#: app/Backend/View/Templates/settings-design-5.php:1908
+#: app/Backend/View/Templates/settings-design-6.php:1603
+#: app/Frontend/View/Templates/tabs/customer-payment.php:30
+#, fuzzy
+#| msgid "PayPal"
+msgid "payPal"
+msgstr "PayPal"
+
+#: app/Backend/View/Templates/settings-design-1.php:2024
+#: app/Backend/View/Templates/settings-design-2.php:2447
+#: app/Backend/View/Templates/settings-design-3.php:3154
+#: app/Backend/View/Templates/settings-design-4.php:1683
+#: app/Backend/View/Templates/settings-design-5.php:2036
+#: app/Backend/View/Templates/settings-design-6.php:1731
+#: app/Frontend/View/Templates/tabs/customer-payment.php:147
+#, fuzzy
+#| msgid "Customer Payment"
+msgid "Confirm Payment"
+msgstr "Kundenzahlung"
+
+#: app/Backend/View/Templates/settings-design-1.php:2043
+#: app/Backend/View/Templates/settings-design-2.php:2466
+#: app/Backend/View/Templates/settings-design-3.php:3175
+#: app/Backend/View/Templates/settings-design-4.php:1702
+#: app/Backend/View/Templates/settings-design-5.php:2059
+#: app/Backend/View/Templates/settings-design-6.php:1750
+#, fuzzy
+#| msgid "Last Name"
+msgid "Last Step"
+msgstr "Nachname"
+
+#: app/Backend/View/Templates/settings-design-1.php:2051
+#: app/Backend/View/Templates/settings-design-2.php:2474
+#: app/Backend/View/Templates/settings-design-3.php:3183
+#: app/Backend/View/Templates/settings-design-4.php:1710
+#: app/Backend/View/Templates/settings-design-5.php:2067
+#: app/Backend/View/Templates/settings-design-6.php:1758
+#, fuzzy
+#| msgid "Cart"
+msgid "show Cart"
+msgstr "Warenkorb"
+
+#: app/Backend/View/Templates/settings-design-1.php:2059
+#: app/Backend/View/Templates/settings-design-2.php:2482
+#: app/Backend/View/Templates/settings-design-3.php:3191
+#: app/Backend/View/Templates/settings-design-4.php:1718
+#: app/Backend/View/Templates/settings-design-5.php:2075
+#: app/Backend/View/Templates/settings-design-6.php:1766
+#, fuzzy
+#| msgid "Thank you"
+msgid "Thank you Text"
+msgstr "Danke"
+
+#: app/Backend/View/Templates/settings-design-1.php:2067
+#: app/Backend/View/Templates/settings-design-2.php:2490
+#: app/Backend/View/Templates/settings-design-3.php:3199
+#: app/Backend/View/Templates/settings-design-4.php:1726
+#: app/Backend/View/Templates/settings-design-5.php:2083
+#: app/Backend/View/Templates/settings-design-6.php:1774
+#, fuzzy
+#| msgid "Booking Confirmed"
+msgid "Booking Confirm Text"
+msgstr "Buchung bestätigt"
+
+#: app/Backend/View/Templates/settings-design-1.php:2097
+#: app/Backend/View/Templates/settings-design-2.php:2520
+#: app/Backend/View/Templates/settings-design-3.php:3363
+#: app/Backend/View/Templates/settings-design-4.php:1756
+#: app/Backend/View/Templates/settings-design-5.php:2300
+#: app/Backend/View/Templates/settings-design-6.php:1804
+#: app/Frontend/View/Templates/tabs/customer-thankyou.php:19
+msgid "Add to Google Calendar"
+msgstr "Zu Google Kalender hinzufügen"
+
+#: app/Backend/View/Templates/settings-design-1.php:2098
+#: app/Backend/View/Templates/settings-design-2.php:2521
+#: app/Backend/View/Templates/settings-design-3.php:3364
+#: app/Backend/View/Templates/settings-design-4.php:1757
+#: app/Backend/View/Templates/settings-design-5.php:2301
+#: app/Backend/View/Templates/settings-design-6.php:1805
+#: app/Frontend/View/Templates/tabs/customer-thankyou.php:20
+msgid "Add to Outlook Calendar"
+msgstr "Zum Outlook-Kalender hinzufügen"
+
+#: app/Backend/View/Templates/settings-design-1.php:2099
+#: app/Backend/View/Templates/settings-design-2.php:2522
+#: app/Backend/View/Templates/settings-design-3.php:3365
+#: app/Backend/View/Templates/settings-design-4.php:1758
+#: app/Backend/View/Templates/settings-design-5.php:2302
+#: app/Backend/View/Templates/settings-design-6.php:1806
+#: app/Frontend/View/Templates/tabs/customer-thankyou.php:21
+msgid "Add to Yahoo Calendar"
+msgstr "Zum Yahoo Kalender hinzufügen"
+
+#: app/Backend/View/Templates/settings-design-1.php:2100
+#: app/Backend/View/Templates/settings-design-2.php:2523
+#: app/Backend/View/Templates/settings-design-3.php:3366
+#: app/Backend/View/Templates/settings-design-4.php:1759
+#: app/Backend/View/Templates/settings-design-5.php:2303
+#: app/Backend/View/Templates/settings-design-6.php:1807
+#: app/Frontend/View/Templates/tabs/customer-thankyou.php:22
+msgid "Add to iCal"
+msgstr "Zu iCal hinzufügen"
+
+#: app/Backend/View/Templates/settings-design-2.php:17
+#, fuzzy
+#| msgid "Template 2"
+msgid "Edit Template 2"
+msgstr "Vorlage 2"
+
+#: app/Backend/View/Templates/settings-design-2.php:694
+#: app/Backend/View/Templates/settings-design-3.php:743
+#: app/Backend/View/Templates/settings-design-4.php:334
+#: app/Backend/View/Templates/settings-design-5.php:458
+msgid "Category Required"
+msgstr "Benötigte Kategorie"
+
+#: app/Backend/View/Templates/settings-design-2.php:702
+#: app/Backend/View/Templates/settings-design-3.php:751
+#: app/Backend/View/Templates/settings-design-4.php:342
+#: app/Backend/View/Templates/settings-design-5.php:466
+msgid "Category Label"
+msgstr "Kategoriebezeichnung"
+
+#: app/Backend/View/Templates/settings-design-2.php:710
+#: app/Backend/View/Templates/settings-design-3.php:759
+#: app/Backend/View/Templates/settings-design-4.php:350
+#, fuzzy
+#| msgid "Show Categry Images/Icons"
+msgid "Category Images/Icons"
+msgstr "Kategoriebilder/-symbole anzeigen"
+
+#: app/Backend/View/Templates/settings-design-3.php:17
+#, fuzzy
+#| msgid "Template 3"
+msgid "Edit Template 3"
+msgstr "Vorlage 3"
+
+#: app/Backend/View/Templates/settings-design-3.php:69
+#, fuzzy
+#| msgid "Sidebar Text Color"
+msgid "Active Text Color"
+msgstr "Textfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-3.php:80
+#, fuzzy
+#| msgid "Continue Button Text Color:"
+msgid "Completed Text Color"
+msgstr "Textfarbe der Schaltfläche „Weiter“:"
+
+#: app/Backend/View/Templates/settings-design-3.php:91
+#, fuzzy
+#| msgid "Border Color"
+msgid "Progress Color"
+msgstr "Rahmenfarbe"
+
+#: app/Backend/View/Templates/settings-design-3.php:383
+#: app/Backend/View/Templates/settings-design-3.php:952
+#: app/Backend/View/Templates/settings-design-3.php:1404
+#: app/Backend/View/Templates/settings-design-3.php:1880
+#: app/Backend/View/Templates/settings-design-3.php:2085
+#: app/Backend/View/Templates/settings-design-3.php:2345
+#: app/Backend/View/Templates/settings-design-3.php:2636
+#: app/Backend/View/Templates/settings-design-3.php:2995
+#: app/Backend/View/Templates/settings-design-3.php:3341
+#: app/Backend/View/Templates/settings-design-6.php:1834
+#: app/Frontend/View/Templates/design-3.php:112
+msgid "Done"
+msgstr "Fertig"
+
+#: app/Backend/View/Templates/settings-design-3.php:441
+#: app/Backend/View/Templates/settings-design-3.php:1013
+#: app/Backend/View/Templates/settings-design-3.php:1465
+#: app/Frontend/View/Templates/design-3.php:181
+msgid "Apply"
+msgstr "Anwenden"
+
+#: app/Backend/View/Templates/settings-design-3.php:463
+#: app/Backend/View/Templates/settings-design-3.php:1035
+#: app/Backend/View/Templates/settings-design-3.php:1487
+#: app/Frontend/View/Templates/design-3.php:203
+msgid "Try Another. Services Not Found"
+msgstr "Versuchen Sie einen anderen. Dienste nicht gefunden"
+
+#: app/Backend/View/Templates/settings-design-4.php:16
+#, fuzzy
+#| msgid "Template 4"
+msgid "Edit Template 4"
+msgstr "Vorlage 4"
+
+#: app/Backend/View/Templates/settings-design-4.php:37
+msgid "Progress Bar"
+msgstr ""
+
+#: app/Backend/View/Templates/settings-design-4.php:43
+#, fuzzy
+#| msgid "Sidebar Text Active Color"
+msgid "Progress Bar Active Color"
+msgstr "Aktivfarbe des Seitenleistentexts"
+
+#: app/Backend/View/Templates/settings-design-4.php:581
+#: app/Backend/View/Templates/settings-design-4.php:732
+#: app/Frontend/View/Templates/design-4.php:123
+msgid " Select a "
+msgstr "Wählen"
+
+#: app/Backend/View/Templates/settings-design-4.php:866
+#: app/Frontend/View/Templates/design-4.php:210
+msgid "Please Select a "
+msgstr "Bitte auswählen"
+
+#: app/Backend/View/Templates/settings-design-5.php:16
+#, fuzzy
+#| msgid "Template 5"
+msgid "Edit Template 5"
+msgstr "Vorlage 5"
+
+#: app/Backend/View/Templates/settings-design-5.php:37
+#, fuzzy
+#| msgid "Extra Label"
+msgid "Label"
+msgstr "Zusätzliche Bezeichnung"
+
+#: app/Backend/View/Templates/settings-design-5.php:44
+#, fuzzy
+#| msgid "Sidebar Text Color"
+msgid "Label Text Color"
+msgstr "Textfarbe der Seitenleiste"
+
+#: app/Backend/View/Templates/settings-design-5.php:292
+#: app/Backend/View/Templates/settings-design-5.php:306
+#: app/Backend/View/Templates/settings-design-5.php:321
+#: app/Backend/View/Templates/settings-design-5.php:334
+#: app/Backend/View/Templates/settings-design-5.php:356
+#: app/Backend/View/Templates/settings-design-5.php:723
+#: app/Backend/View/Templates/settings-design-5.php:737
+#: app/Backend/View/Templates/settings-design-5.php:752
+#: app/Backend/View/Templates/settings-design-5.php:765
+#: app/Backend/View/Templates/settings-design-5.php:787
+#: app/Backend/View/Templates/settings-design-5.php:945
+#: app/Backend/View/Templates/settings-design-5.php:959
+#: app/Backend/View/Templates/settings-design-5.php:974
+#: app/Backend/View/Templates/settings-design-5.php:987
+#: app/Backend/View/Templates/settings-design-5.php:1009
+#: app/Backend/View/Templates/settings-design-5.php:1325
+#: app/Backend/View/Templates/settings-design-5.php:1339
+#: app/Backend/View/Templates/settings-design-5.php:1354
+#: app/Backend/View/Templates/settings-design-5.php:1367
+#: app/Backend/View/Templates/settings-design-5.php:1389
+#: app/Backend/View/Templates/settings-design-5.php:1752
+#: app/Backend/View/Templates/settings-design-5.php:1766
+#: app/Backend/View/Templates/settings-design-5.php:1781
+#: app/Backend/View/Templates/settings-design-5.php:1794
+#: app/Backend/View/Templates/settings-design-5.php:1816
+#: app/Backend/View/Templates/settings-design-5.php:2153
+#: app/Backend/View/Templates/settings-design-5.php:2167
+#: app/Backend/View/Templates/settings-design-5.php:2182
+#: app/Backend/View/Templates/settings-design-5.php:2195
+#: app/Backend/View/Templates/settings-design-5.php:2217
+#: app/Frontend/View/Templates/design-5.php:79
+#: app/Frontend/View/Templates/design-5.php:94
+#: app/Frontend/View/Templates/design-5.php:114
+#: app/Frontend/View/Templates/design-5.php:127
+#: app/Frontend/View/Templates/design-5.php:135
+msgid "Must Select "
+msgstr "Muss ausgewählt werden"
+
+#: app/Backend/View/Templates/settings-design-5.php:555
+#, fuzzy
+#| msgid "Location Label"
+msgid "Loation Label"
+msgstr "Standortbezeichnung"
+
+#: app/Backend/View/Templates/settings-design-6.php:17
+#, fuzzy
+#| msgid "Template 6"
+msgid "Edit Template 6"
+msgstr "Vorlage 6"
+
+#: app/Backend/View/Templates/settings-design-6.php:352
+#: app/Backend/View/Templates/settings-design-6.php:725
+#: app/Backend/View/Templates/settings-design-6.php:1068
+#: app/Frontend/View/Templates/design-6.php:110
+msgid " Try another"
+msgstr "Versuchen Sie einen anderen"
+
+#: app/Backend/View/Templates/settings-design-6.php:917
+msgid "Show Business Logo"
+msgstr "Firmenlogo anzeigen"
+
+#: app/Backend/View/Templates/settings-design-6.php:925
+#, fuzzy
+#| msgid "Business Description"
+msgid "Show Business Description"
+msgstr "Geschäftsbeschreibung"
+
+#: app/Backend/View/Templates/settings-design-6.php:933
+msgid "Show Business Name"
+msgstr "Firmennamen anzeigen"
+
+#: app/Backend/View/Templates/settings-design-6.php:941
+msgid "Show Business Phone Number"
+msgstr "Firmentelefonnummer anzeigen"
+
+#: app/Backend/View/Templates/settings-design-6.php:949
+msgid "Show Business Email"
+msgstr "Firmen-E-Mail anzeigen"
+
+#: app/Backend/View/Templates/settings-design-6.php:1832
+#, fuzzy
+#| msgid "Customer Info:"
+msgid "Customer Information"
+msgstr "Kundeninformationen:"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:44
+#: app/Frontend/View/Staff/StaffDashboard.php:58
+msgid "Profile"
+msgstr "Profil"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:47
+#: app/Frontend/View/Staff/StaffDashboard.php:69
+msgid "Logout"
+msgstr "Abmelden"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:56
+#: app/Frontend/View/Staff/StaffDashboard.php:81
+msgid "Bookings"
+msgstr "Buchungen"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:66
+msgid "staff"
+msgstr "Personal"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:67
+#: app/Frontend/View/Staff/StaffDashboard.php:100
+msgid "Slots"
+msgstr "Slots"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:71
+msgid "Payment Method"
+msgstr "Zahlungsmethode"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:75
+msgid "Zoom Meeting"
+msgstr ""
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:123
+#: app/Frontend/View/Customer/CustomerDashboard.php:125
+#: app/Frontend/View/Staff/StaffDashboard.php:186
+#: app/Frontend/View/Staff/StaffDashboard.php:192
+msgid "Reschedule"
+msgstr "Neu planen"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:170
+#, fuzzy
+#| msgid "Customer"
+msgid "Edit Customer"
+msgstr "Kunde"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:224
+msgid "Change Password"
+msgstr "Passwort ändern"
+
+#: app/Frontend/View/Customer/CustomerDashboard.php:230
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: app/Frontend/View/Login/LoginCustomer.php:24
+#, fuzzy
+#| msgid "Change Password"
+msgid "Forget Password"
+msgstr "Passwort ändern"
+
+#: app/Frontend/View/Login/LoginCustomer.php:41
+#, fuzzy
+#| msgid "Password"
+msgid "Reset Password"
+msgstr "Passwort"
+
+#: app/Frontend/View/Staff/StaffDashboard.php:64
+msgid "Work Hours"
+msgstr "Arbeitszeiten"
+
+#: app/Frontend/View/Staff/StaffDashboard.php:109
+msgid " Booking"
+msgstr "Buchung"
+
+#: app/Frontend/View/Staff/StaffDashboard.php:112
+msgid " Zoom Meeting"
+msgstr ""
+
+#: app/Frontend/View/Staff/StaffDashboard.php:233
+#, fuzzy
+#| msgid "Edit Team Member"
+msgid "Edit Staff Member"
+msgstr "Teammitglied bearbeiten"
+
+#: app/Frontend/View/Staff/StaffDashboard.php:250
+msgid "Member First Name"
+msgstr "Vorname des Mitglieds"
+
+#: app/Frontend/View/Staff/StaffDashboard.php:264
+msgid "Member Last Name"
+msgstr "Nachname des Mitglieds"
+
+#: app/Frontend/View/Templates/Services/service-only.php:63
+msgid "No Services Try another"
+msgstr "Keine Dienste Versuchen Sie einen anderen"
+
+#: app/Frontend/View/Templates/tabs/customer-book.php:78
+#, fuzzy
+#| msgid "Date:"
+msgid "Date"
+msgstr "Datum:"
+
+#: app/Frontend/View/Templates/tabs/customer-book.php:160
+msgid "Pay"
+msgstr "Bezahlen"
+
+#: app/Frontend/View/Templates/tabs/customer-book.php:174
+msgid "Deposit Amount"
+msgstr "Anzahlung"
+
+#: app/Frontend/View/Templates/tabs/customer-book.php:185
+msgid "Due Amount"
+msgstr "Fälliger Betrag"
+
+#: app/Frontend/View/Templates/tabs/customer-payment.php:66
+msgid "Employee:"
+msgstr "Mitarbeiter:"
+
+#: app/Frontend/View/Templates/tabs/customer-payment.php:72
+msgid "Location:"
+msgstr "Standort:"
+
+#: app/Frontend/View/Templates/tabs/customer-payment.php:81
+msgid "Time:"
+msgstr "Zeit:"
+
+#: app/Frontend/View/Templates/tabs/customer-payment.php:88
+msgid "Service:"
+msgstr "Dienst:"
+
+#: app/Frontend/View/Templates/tabs/customer-payment.php:102
+msgid "Extra:"
+msgstr "Extra:"
+
+#: app/Routes/AdminRoute.php:269 app/Routes/AdminRoute.php:456
+#: app/Routes/AdminRoute.php:470 app/Routes/AdminRoute.php:489
+#: app/Routes/AdminRoute.php:505 app/Routes/AdminRoute.php:527
+#: app/Routes/AdminRoute.php:549 app/Routes/AdminRoute.php:577
+#: app/Routes/AdminRoute.php:592 app/Routes/AdminRoute.php:616
+#: app/Routes/AdminRoute.php:633 app/Routes/AdminRoute.php:651
+#: app/Routes/AdminRoute.php:676
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/class-bookingor-activator.php:362
+msgid "Bookingor Staff"
+msgstr "Buchung oder Personal"
+
+#: includes/class-bookingor-activator.php:372
+msgid "Bookingor Customer"
+msgstr "Buchung oder Kunde"
+
+#. Plugin Name of the plugin/theme
+msgid "Bookingor Pro"
+msgstr "Bookingor Pro"
+
+#. Description of the plugin/theme
+msgid ""
+"Bookingor is an all-in-one appointment and booking management system. "
+"Streamline scheduling processes for  any business or individuals. Bookingor "
+"helps you efficiently handle bookings, save time, and enhance the customer "
+"experience."
+msgstr ""
+"Bookingor ist ein All-in-One-Termin- und Buchungsverwaltungssystem. "
+"Optimieren Sie Planungsprozesse für Unternehmen und Einzelpersonen. "
+"Bookingor hilft Ihnen bei der effizienten Abwicklung von Buchungen, spart "
+"Zeit und verbessert das Kundenerlebnis."
+
+#. Author of the plugin/theme
+msgid "The Creative Next"
+msgstr "The Creative Next"
+
+#. Author URI of the plugin/theme
+msgid "https://thecreative-next.com"
+msgstr ""
+
+#~ msgid "UI Design Settings"
+#~ msgstr "UI-Designeinstellungen"
+
+#~ msgid "[#Service_name]"
+#~ msgstr "[#Service_name]"
+
+#~ msgid "Design Settings"
+#~ msgstr "Designeinstellungen"
+
+#~ msgid "Category Position"
+#~ msgstr "Kategorieposition"
+
+#~ msgid "Images"
+#~ msgstr "Bilder"
+
+#~ msgid "Icons"
+#~ msgstr "Symbole"
+
+#~ msgid "location Required"
+#~ msgstr "Standort erforderlich"
+
+#~ msgid "Repeat"
+#~ msgstr "Wiederholen"
+
+#~ msgid "Repeat Required"
+#~ msgstr "Wiederholen erforderlich"
+
+#~ msgid "Repeat Label"
+#~ msgstr "Wiederholen-Bezeichnung"
+
+#~ msgid "Customer Details Label"
+#~ msgstr "Kundendetails-Bezeichnung"
+
+#~ msgid "Continue Button Background:"
+#~ msgstr "Hintergrund der Schaltfläche „Weiter“:"
+
+#~ msgid "Set Text for Continue Button"
+#~ msgstr "Text für die Schaltfläche „Weiter“ festlegen"
+
+#~ msgid "Set Text for Back Button"
+#~ msgstr "Text für die Schaltfläche „Zurück“ festlegen"
+
+#, fuzzy
+#~| msgid "Profile"
+#~ msgid "Staff Profile"
+#~ msgstr "Profil"
+
+#~ msgid "Bring with you"
+#~ msgstr "Mitbringen"
+
+#~ msgid "Pick Time"
+#~ msgstr "Zeit auswählen"
+
+#~ msgid "Continue"
+#~ msgstr "Weiter"
+
+#~ msgid "Back"
+#~ msgstr "Zurück"
+
+#~ msgid "Search "
+#~ msgstr "Suchen"
+
+#~ msgid "https://bookingor.com"
+#~ msgstr "https://bookingor.com"
+
+#~ msgid "Order Date"
+#~ msgstr "Bestelldatum"
+
+#~ msgid "Business Category"
+#~ msgstr "Geschäftskategorie"
+
+#~ msgid "Health Care"
+#~ msgstr "Gesundheitswesen"
+
+#~ msgid "E Commerce"
+#~ msgstr "E-Commerce"
+
+#~ msgid "Marketing"
+#~ msgstr "Marketing"
+
+#~ msgid "Real Estate"
+#~ msgstr "Immobilien"
+
+#~ msgid "Translate"
+#~ msgstr "Übersetzen"
+
+#~ msgid "[#business_address]"
+#~ msgstr "[#business_address]"
+
+#~ msgid "Hourly"
+#~ msgstr "Stündlich"
+
+#~ msgid "Day"
+#~ msgstr "Tag"
+
+#~ msgid "Week"
+#~ msgstr "Woche"
+
+#~ msgid "Learn More"
+#~ msgstr "Weitere Informationen"
+
+#~ msgid "Set Booking Limit for each Customer"
+#~ msgstr "Buchungslimit für jeden Kunden festlegen"
+
+#~ msgid "Total number customer can book the services at the time"
+#~ msgstr ""
+#~ "Die Gesamtzahl der Kunden, die die Dienste gleichzeitig buchen können"
+
+#~ msgid "Minimum LImit"
+#~ msgstr "Mindestlimit"
+
+#~ msgid "Add Member Image"
+#~ msgstr "Bild des Mitglieds hinzufügen"
+
+#~ msgid "Read Documentation"
+#~ msgstr "Dokumentation lesen"
+
+#~ msgid "Disable"
+#~ msgstr "Deaktivieren"
+
+#~ msgid "Test Email"
+#~ msgstr "Test E-Mail"
+
+#~ msgid "Add More Duration"
+#~ msgstr "Weitere Dauer hinzufügen"
+
+#~ msgid "Service duration Total Length"
+#~ msgstr "Servicedauer Gesamtlänge"
+
+#~ msgid "Minimum Time Before Book"
+#~ msgstr "Mindestzeit vor Buchung"
+
+#~ msgid "0 hour"
+#~ msgstr "0 Stunde"
+
+#~ msgid "1 hour"
+#~ msgstr "1 Stunde"
+
+#~ msgid "2 hour"
+#~ msgstr "2 Stunden"
+
+#~ msgid "3 hour"
+#~ msgstr "3 Stunden"
+
+#~ msgid "4 hour"
+#~ msgstr "4 Stunden"
+
+#~ msgid "5 hour"
+#~ msgstr "5 Stunden"
+
+#~ msgid "30 Days Full Calendar"
+#~ msgstr "30 Tage Vollkalender"
+
+#~ msgid "Slider Calendar"
+#~ msgstr "Schiebekalender"
+
+#~ msgid "Time zone display"
+#~ msgstr "Zeitzonenanzeige"
+
+#~ msgid "Automatically detect your invitee's time zone"
+#~ msgstr "Automatische Erkennung der Zeitzone der eingeladenen Personen"
+
+#~ msgid "Lock the timezone (best for in-person events)"
+#~ msgstr "Zeitzone sperren (am besten für persönliche Veranstaltungen)"
+
+#~ msgid "Booking Days"
+#~ msgstr "Buchungstage"
+
+#~ msgid "Add Team Member"
+#~ msgstr "Teammitglied hinzufügen"
+
+#~ msgid "Preview"
+#~ msgstr "Vorschau"
+
+#~ msgid "Assign Staff Services"
+#~ msgstr "Dienst des Personals zuweisen"
+
+#~ msgid "Team"
+#~ msgstr "Team"
+
+#~ msgid "Add Member"
+#~ msgstr "Mitglied hinzufügen"
+
+#~ msgid "Member Profile"
+#~ msgstr "Mitgliedsprofil"
+
+#~ msgid " This Template has a booking form with a booking button"
+#~ msgstr ""
+#~ "Diese Vorlage hat ein Buchungsformular mit einer Buchungsschaltfläche"
+
+#~ msgid "you"
+#~ msgstr "Sie"
+
+#~ msgid "Select a service"
+#~ msgstr "Wählen Sie einen Dienst"
+
+#~ msgid "View"
+#~ msgstr "Anzeigen"
+
+#~ msgid "User Name or Email"
+#~ msgstr "Benutzername oder E-Mail"
+
+#~ msgid "Lost Your Password ?"
+#~ msgstr "Passwort vergessen?"
+
+#~ msgid "Payment Type"
+#~ msgstr "Zahlungsart"
+
+
+msgid "Date & Time"
+msgstr "Datum & Uhrzeit"
+
+
+msgid "Pay On Visit"
+msgstr "Vor Ort bezahlen"

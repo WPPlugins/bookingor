@@ -81,7 +81,7 @@ $allow_to_book = get_option('bookingor_settings_category_allow_to_book', 'on');
                                             <div id="categoryWarning"
                                                 class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                 <span
-                                                    class="bookingor-flex align-items-center justify-content-center">!</span><!?php esc_html_e('Must Select a ', 'bookingor-pro'); ?>
+                                                    class="bookingor-flex align-items-center justify-content-center">!</span><!?php esc_html_e('Must Select a ', 'bookingor'); ?>
                                                 <!?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
                                             </div>
                                         </div> -->

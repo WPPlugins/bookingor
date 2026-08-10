@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   
     const calendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'dayGridMonth',
+        locale: document.documentElement.lang || 'en',
 
         /* 🔥 timezone + start today */
         timeZone: 'local',

@@ -49,19 +49,29 @@ class HelperControl
     $weekly_time = date("H:i", strtotime($data));
     return  sprintf($weekly_time);
   }
-  public static function convert_duration($minutes, $format = '%d %s')
+  public static function convert_duration($minutes, $format = '%d %s', $type = null)
   {
+    if ($type === 'week' || $type === 'week-slots') {
+      $weeks = floor($minutes / 10080);
+      return sprintf($format, $weeks, $weeks > 1 ? 'Weeks ' : 'Week ');
+    } elseif ($type === 'day' || $type === 'day-slots') {
+      $days = floor($minutes / 1440);
+      return sprintf($format, $days, $days > 1 ? 'Days ' : 'Day ');
+    } elseif ($type === 'monthly' || $type === 'monthly-slots') {
+      $months = floor($minutes / 43200);
+      return sprintf($format, $months, $months > 1 ? 'Months ' : 'Month ');
+    }
+
     $hours = floor($minutes / 60);
     $remainingMinutes = ($minutes % 60);
     if ($hours >= 24) {
       $days = floor($hours / 24);
       $remainingHours = $hours % 24;
-      if ($days >= 7) {
+      if ($days >= 7 && ($days % 7 === 0)) {
         $weeks = floor($days / 7);
-        $remainingDays = $days % 7;
-        $timeString = sprintf($format, $weeks, 'Week ');
+        $timeString = sprintf($format, $weeks, $weeks > 1 ? 'Weeks ' : 'Week ');
       } else {
-        $timeString = sprintf($format, $days, 'Day ');
+        $timeString = sprintf($format, $days, $days > 1 ? 'Days ' : 'Day ');
       }
     } elseif ($hours > 0 && $remainingMinutes > 0) {
       $timeString = sprintf($format, $hours, 'hr ' . $remainingMinutes . ' min');
@@ -76,10 +86,10 @@ class HelperControl
   {
     if ($type === 'week') {
       $weeks = floor($minutes / 10080); // 7 days * 24 hours * 60 minutes = 10080 minutes
-      return sprintf($format, $weeks, 'Week');
+      return sprintf($format, $weeks, $weeks > 1 ? 'Weeks' : 'Week');
     } elseif ($type === 'day') {
       $days = floor($minutes / 1440); // 24 hours * 60 minutes = 1440 minutes
-      return sprintf($format, $days, 'Day');
+      return sprintf($format, $days, $days > 1 ? 'Days' : 'Day');
     } else {
       // Default to hours and minutes if type is not week or day
       $hours = floor($minutes / 60);
@@ -156,7 +166,7 @@ class HelperControl
   }
   public static function  convertTo12HourFormat($time24)
   {
-    return date("g:i a", strtotime($time24));
+    return date_i18n(get_option('bookingor_time_format', 'g:i a'), strtotime($time24));
   }
   public static function convert_day($day)
   {

@@ -120,7 +120,7 @@ class Glue_add_on
   }
   public static function  convertTo12HourFormat($time24)
   {
-    return date("g:i a", strtotime($time24));
+    return date_i18n(get_option('bookingor_time_format', 'g:i a'), strtotime($time24));
   }
   public static function convert_day($day)
   {

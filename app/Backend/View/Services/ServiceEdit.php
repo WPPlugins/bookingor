@@ -772,7 +772,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                         <select class="form-select" name="bookingor_woocommerce_product"
                                                             id="bookingor-woo-product">
                                                             <option value="">
-                                                                <?php esc_html_e("Select", "bookingor-pro"); ?></option>
+                                                                <?php esc_html_e("Select", "bookingor"); ?></option>
                                                             <?php foreach (WooCommercePaymentService::get_all_wooCommerce_products() as $key => $value_select) {
                                                                             if ($value->wc_id == $value_select->id) {
                                                                         ?>

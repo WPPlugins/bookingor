@@ -7,8 +7,42 @@ use Bookingor\Frontend\Controller\Service\ServiceControlFront;
 use Bookingor\Frontend\Controller\Location\LocationControlFront;
 
 // Exit if accessed directly
-if (! defined('ABSPATH')) exit; ?>
-<div class="bookingor" id="bookingor-design-5" data-design-id="<?php echo isset($get_design_id) ? esc_attr($get_design_id) : ''; ?>">
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+$design_id = 5;
+$align = get_option('bookingor_settings_alignment_design_' . $design_id, 'center');
+$width_val = get_option('bookingor_settings_width_value_design_' . $design_id, '730');
+$width_unit = get_option('bookingor_settings_width_unit_design_' . $design_id, 'px');
+
+if ($width_val === '') {
+    $width_val = '730';
+    $width_unit = 'px';
+}
+
+$style_parts = [];
+$style_parts[] = 'max-width: ' . $width_val . $width_unit . ' !important;';
+$style_parts[] = 'width: 100% !important;';
+
+if ($align === 'center') {
+    $style_parts[] = 'margin-left: auto !important; margin-right: auto !important;';
+} elseif ($align === 'left') {
+    $style_parts[] = 'margin-left: 0 !important; margin-right: auto !important;';
+} elseif ($align === 'right') {
+    $style_parts[] = 'margin-left: auto !important; margin-right: 0 !important;';
+}
+$inline_style = implode(' ', $style_parts);
+?>
+<style>
+#bookingor-design-<?php echo $design_id; ?> .bookingor-container,
+#bookingor-design-<?php echo $design_id; ?> .ma-container,
+#bookingor-design-<?php echo $design_id; ?> #bookingor-design-eight {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+</style>
+<div class="bookingor" id="bookingor-design-<?php echo $design_id; ?>" data-design-id="<?php echo isset($get_design_id) ? esc_attr($get_design_id) : ''; ?>" style="<?php echo esc_attr($inline_style); ?>">
   <div id="bookingor-design-eight">
     <div class="bookingor-loader-container ">
       <div class="bookingor-d-flex align-items-center justify-content-center pt-3 pb-3">
@@ -61,7 +95,52 @@ if (! defined('ABSPATH')) exit; ?>
             </div>
           </div>
         <?php } ?>
+        <?php if (get_option("bookingor_settings_staff_active") === "on") {  ?>
+          <div id="bookingor-staff-custom" class="b_kings_pro mb-3">
+            <div class="mt-3">
+              <label class="wid-lbl bookingor-f-14 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
+              
+              <select name="select_employee" class="bd form-control form-select" id="front-select-staffs" style="display: none;">
+                <option value="" data-staff-id="" data-get-service-id=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
+                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { ?>
+                  <option data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" value="<?php echo esc_attr($value->staff_first_name . " " . $value->staff_last_name); ?>"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></option>
+                <?php } ?>
+              </select>
+
+              <div class="staff-cards-container">
+                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { 
+                  $avatarUrl = $value->staff_icon ? wp_get_attachment_url($value->staff_icon) : '';
+                ?>
+                  <div class="staff-card-item select_list" data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>">
+                    <div class="staff-card-inner">
+                      <div class="staff-avatar-wrapper">
+                        <?php if ($avatarUrl) { ?>
+                          <img class="staff-avatar memeber-ava" src="<?php echo esc_url($avatarUrl); ?>" alt="<?php echo esc_attr($value->staff_first_name); ?>" />
+                        <?php } else { ?>
+                          <img class="staff-avatar memeber-ava" src="" data-avatar="<?php echo esc_attr($value->staff_first_name . ' ' . $value->staff_last_name); ?>" alt="<?php echo esc_attr($value->staff_first_name); ?>" />
+                        <?php } ?>
+                      </div>
+                      <div class="staff-info">
+                        <span class="staff-name-text"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></span>
+                        <?php if (!empty($value->staff_email)) { ?>
+                          <div class="staff-detail-text staff-email"><?php echo esc_html($value->staff_email); ?></div>
+                        <?php } ?>
+                        <?php if (!empty($value->staff_phone)) { ?>
+                          <div class="staff-detail-text staff-phone"><?php echo esc_html($value->staff_phone); ?></div>
+                        <?php } ?>
+                      </div>
+                    </div>
+                  </div>
+                <?php } ?>
+              </div>
+              <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
+            </div>
+          </div>
+        <?php } ?>
         <div id="cal-valid">
+          <div class="timezone-container mb-2">
+            <select class="form-select timezone-dropdown" style="width: 100%; max-width: 300px; margin-bottom: 10px;"></select>
+          </div>
           <div id="widget-calendar-final" class="acti"></div>
           <span class="cs-cal-vali"></span>
         </div>
@@ -70,13 +149,13 @@ if (! defined('ABSPATH')) exit; ?>
             <div class="mt-3">
               <label class="wid-lbl bookingor-f-14 bookingor-location-heading"><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></label>
               <select name="select_location" class="bd form-control form-select" id="bookingor-location-design-8" required="true">
-                <option value=""><?php esc_html_e("Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></option>
+                <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></option>
                 <?php foreach (LocationControlFront::$f_location_assign as $key => $value) {
                 ?>
                   <option data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-location-id="<?php echo esc_attr($value->location_id); ?>" data-get-staff-id="<?php echo esc_attr($value->staff_get_id); ?>"><?php echo esc_html($value->location_address); ?></option>
                 <?php } ?>
               </select>
-              <span class="cs-vali-location bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></span>
+              <span class="cs-vali-location bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></span>
             </div>
           </div>
         <?php }
@@ -85,13 +164,13 @@ if (! defined('ABSPATH')) exit; ?>
             <div class="mt-3">
               <label class="wid-lbl bookingor-f-14 bookingor-category-heading"><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></label>
               <select name="select_category" class="bd form-control form-select" id="boookingor-category-design-8">
-                <option value="all"><?php esc_html_e("Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
+                <option value="all"><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
                 <?php foreach (CategoryControlFront::bp_font_category_view() as $key => $value) {
                 ?>
                   <option data-category-id="<?php echo esc_attr($value->category_id); ?>" value="<?php echo esc_attr($value->category_name); ?>"><?php echo esc_html($value->category_name); ?></option>
                 <?php } ?>
               </select>
-              <span class="cs-vali-category bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></span>
+              <span class="cs-vali-category bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></span>
             </div>
           </div>
         <?php }
@@ -102,41 +181,28 @@ if (! defined('ABSPATH')) exit; ?>
             <div class="mt-3">
               <label class="wid-lbl bookingor-f-14 bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></label>
               <select name="select_service" class="bd form-control form-select" id="front-get-category-for-services">
-                <option value=""><?php esc_html_e("Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
+                <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
                 <?php foreach (ServiceControlFront::bp_front_services_view() as $key => $value) { ?>
                   <option data-staff-get-id="<?php echo esc_attr($value->staff_get_id); ?>" data-location-get-id="<?php echo esc_attr($value->location_get_id); ?>" data-service-id="<?php echo esc_attr($value->service_id); ?>" data-category-get-id="<?php echo esc_attr($value->category_get_id); ?>" value="<?php echo esc_attr($value->service_name); ?>"><?php echo esc_html($value->service_name); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
                     ( <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
                     <?php echo esc_html(HelperControl::priceDecimal($value->service_cost)) . ($value->service_duration_type === 'hour-period' ? ' /hr' : ''); ?> )
                   <?php } ?>
                   <?php if (get_option('bookingor_settings_service_duration_show') === 'on' && $value->service_duration_type !== 'hour-period') { ?>
-                    ( <?php echo esc_html(HelperControl::convert_duration($value->service_duration)); ?> )
+                    ( <?php echo esc_html(HelperControl::convert_duration($value->service_duration, '%d %s', $value->service_duration_type)); ?> )
                   <?php } ?>
                   </option>
                 <?php }  ?>
               </select>
-              <span class="cs-vali-service bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+              <span class="cs-vali-service bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
             </div>
           </div>
         <?php }
-        if (get_option("bookingor_settings_staff_active") === "on") {  ?>
-          <div id="bookingor-staff" class="b_kings_pro">
-            <div class="mt-3">
-              <label class="wid-lbl bookingor-f-14 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
-              <select name="select_employee" class="bd  form-control form-select" id="front-select-staffs">
-                <option value="" data-staff-id="" data-get-service-id=""><?php esc_html_e("Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
-                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { ?>
-                  <option data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" value="<?php echo esc_attr($value->staff_first_name . " " . $value->staff_last_name); ?>"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></option>
-                <?php } ?>
-              </select>
-              <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
-            </div>
-          </div>
-        <?php } ?>
-        <div id="bookingor-time" class="b_kings_pro">
+ ?>
+        <div id="bookingor-time" class="b_kings_pro bookingor-d-none">
           <div class="mt-3">
             <div>
               <div class="wid-lbl bookingor-f-14 bookingor-time-heading" id="wdgt-head"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></div>
-              <span class="cs-vali-timing bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor-pro"); ?><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></span>
+              <span class="cs-vali-timing bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></span>
             </div>
             <div class="b_kings_pro mt-1" id="bookingor-time-show-five">
               <!-- <div class="loader-wheel"></div> -->
@@ -147,7 +213,7 @@ if (! defined('ABSPATH')) exit; ?>
         </div>
         <div class="b_kings_pro">
           <div class="mt-3  ">
-            <button type="button" class="btn bt js-open-popup bookingor-cont-btn" data-target="custom-popup" id="chk-validation"><?php esc_html_e("Book", "bookingor-pro"); ?></button>
+            <button type="button" class="btn bt js-open-popup bookingor-cont-btn" data-target="custom-popup" id="chk-validation"><?php esc_html_e("Book", "bookingor"); ?></button>
           </div>
         </div>
       </div>

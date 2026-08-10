@@ -585,13 +585,13 @@ class PublicRoute
 
 		// inter tel
 
-		wp_enqueue_script($this->plugin_name . '-widget-calendar', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/widget-calendar-final.js', ['jquery'], $this->version, true);
+		wp_enqueue_script($this->plugin_name . '-widget-calendar', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/widget-calendar-final.js', ['jquery'], $this->version . '.2', true);
 
 		// calendar
 		wp_enqueue_script($this->plugin_name . '-widget-script', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-5/design-5.js', ['jquery'], $this->version, true);
 
 		//common js
-		wp_enqueue_script('bookingor-ajax-widget', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-ajax-widget.js', ['jquery'], $this->version, true);
+		wp_enqueue_script('bookingor-ajax-widget', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-ajax-widget.js', ['jquery'], $this->version . '.6', true);
 		wp_enqueue_script($this->plugin_name . '-widget-validates', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-5/widget-validate.js', ['jquery'], $this->version, true);
 		wp_enqueue_script($this->plugin_name . '-widget-modal', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-5/widget-validate-modal.js', ['jquery'], $this->version, true);
 		wp_enqueue_script($this->plugin_name . '-validate-customer-2', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/customer/customer-validate.js', ['jquery'], $this->version, true);

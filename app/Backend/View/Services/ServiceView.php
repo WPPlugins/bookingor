@@ -71,7 +71,7 @@ if (! defined('ABSPATH')) exit; ?>
                   <div><?php echo esc_html(HelperControl::priceDecimal($row->service_cost)); ?></div>
                 </div>
               </td>
-              <td class="bookingor-t-f"><?php echo esc_html(HelperControl::convert_duration($row->service_duration)); ?></td>
+              <td class="bookingor-t-f"><?php echo esc_html(HelperControl::convert_duration($row->service_duration, '%d %s', $row->service_duration_type)); ?></td>
               <td class="bookingor-t-f"><?php echo esc_html(($row->status === "1") ? 'Active' : 'Draft'); ?></td>
               <td class="bookingor-t-f">
                 <div class="dropdown c-drop">

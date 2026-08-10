@@ -20,40 +20,38 @@
     return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   }
 
-  var monthMap = {
-    1: "january",
-    2: "february",
-    3: "march",
-    4: "april",
-    5: "may",
-    6: "june",
-    7: "july",
-    8: "august",
-    9: "september",
-    10: "october",
-    11: "november",
-    12: "december",
-  };
+  var locale = document.documentElement.lang || 'en';
 
-  var dayMap = {
-    0: "sunday",
-    1: "monday",
-    2: "tuesday",
-    3: "wednesday",
-    4: "thursday",
-    5: "friday",
-    6: "saturday",
-  };
+  var monthMap = {};
+  for (var m = 1; m <= 12; m++) {
+    var dObj = new Date(2023, m - 1, 15);
+    monthMap[m] = new Intl.DateTimeFormat(locale, { month: 'long' }).format(dObj);
+  }
 
-  var alternateDayMap = {
-    1: "monday",
-    2: "tuesday",
-    3: "wednesday",
-    4: "thursday",
-    5: "friday",
-    6: "saturday",
-    7: "sunday",
-  };
+  var dayMap = {};
+  for (var d = 0; d <= 6; d++) {
+    var dObj = new Date(2023, 0, 15 + d);
+    dayMap[d] = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(dObj);
+  }
+
+  var alternateDayMap = {};
+  for (var d = 1; d <= 7; d++) {
+    var dObj = new Date(2023, 0, 16 + (d - 1));
+    alternateDayMap[d] = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(dObj);
+  }
+
+  var todayButtonText = "Today";
+  try {
+    var rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+    var relativeToday = rtf.format(0, 'day');
+    if (relativeToday) {
+      todayButtonText = relativeToday.charAt(0).toUpperCase() + relativeToday.slice(1);
+    }
+  } catch (e) {
+    if (locale.startsWith("ar")) {
+      todayButtonText = "اليوم";
+    }
+  }
 
   var defaults = {
     date: null,
@@ -87,7 +85,7 @@
     showTodayButton: true,
     highlightSelectedWeekday: true,
     highlightSelectedWeek: true,
-    todayButtonContent: "Today",
+    todayButtonContent: todayButtonText,
     showYearDropdown: false,
     min: null,
     max: null,

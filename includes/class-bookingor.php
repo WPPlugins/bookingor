@@ -102,6 +102,8 @@ class Bookingor
         $this->set_locale();
         $this->define_admin_hooks();
         $this->define_public_hooks();
+        add_filter('option_bookingor_settings_staff_active', array($this, 'filter_staff_active_setting'));
+        add_filter('option_bookingor_settings_location_active', array($this, 'filter_location_active_setting'));
     }
 
     /**
@@ -417,5 +419,53 @@ class Bookingor
     public function get_version()
     {
         return $this->version;
+    }
+
+    /**
+     * Filter to dynamically turn on/off the staff active setting based on whether staff is empty in the database.
+     *
+     * @param string $value The option value from the database.
+     * @return string 'on' or 'off' depending on staff count.
+     */
+    public function filter_staff_active_setting($value)
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'bookingor_staff_add';
+        
+        // Check if the database table exists before querying
+        if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name)) === $table_name) {
+            $count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table_name}");
+            if ($count === 0) {
+                return 'off';
+            } else {
+                return 'on';
+            }
+        }
+        
+        return $value;
+    }
+
+    /**
+     * Filter to dynamically turn on/off the location active setting based on whether location is empty in the database.
+     *
+     * @param string $value The option value from the database.
+     * @return string 'on' or 'off' depending on location count.
+     */
+    public function filter_location_active_setting($value)
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'bookingor_location';
+        
+        // Check if the database table exists before querying
+        if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $table_name)) === $table_name) {
+            $count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table_name}");
+            if ($count === 0) {
+                return 'off';
+            } else {
+                return 'on';
+            }
+        }
+        
+        return $value;
     }
 }

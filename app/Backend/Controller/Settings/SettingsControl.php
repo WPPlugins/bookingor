@@ -47,24 +47,24 @@ class SettingsControl
             if (empty($to)) {
                 $to = get_option('admin_email');
             }
-            
+
             // fix test sending email issue
             if ($mail_type === 'wp_mail') {
                 $subject = 'Test Email';
                 $body = 'Test Email Via WP Mail';
-                
+
                 $mail_error = null;
-                $catch_mail_error = function($error) use (&$mail_error) {
+                $catch_mail_error = function ($error) use (&$mail_error) {
                     if (is_wp_error($error)) {
                         $mail_error = $error->get_error_message();
                     }
                 };
                 add_action('wp_mail_failed', $catch_mail_error);
-                
+
                 $mailed = EmailNotification::sendEmail($to, $subject, $body);
-                
+
                 remove_action('wp_mail_failed', $catch_mail_error);
-                
+
                 if ($mailed) {
                     $response = [
                         'status' => 'success',
@@ -169,13 +169,13 @@ class SettingsControl
         add_option(self::$name_prefix . '_settings_service_required', 'on');
         add_option(self::$name_prefix . '_settings_location_required', 'on');
         add_option(self::$name_prefix . '_settings_staff_required', 'on');
-        add_option(self::$name_prefix . '_settings_category_name', 'Category');
-        add_option(self::$name_prefix . '_settings_service_name', 'Services');
-        add_option(self::$name_prefix . '_settings_location_name', 'Location');
-        add_option(self::$name_prefix . '_settings_staff_name', 'Staff');
-        add_option(self::$name_prefix . '_settings_date_time_name', 'Date & Time');
-        add_option(self::$name_prefix . '_settings_customer_book_name', 'Cart');
-        add_option(self::$name_prefix . '_settings_customer_payment_name', 'Payment');
+        add_option(self::$name_prefix . '_settings_category_name', __('Category', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_service_name', __('Services', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_location_name', __('Location', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_staff_name', __('Staff', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_date_time_name', __('Date & Time', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_customer_book_name', __('Cart', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_customer_payment_name', __('Payment', 'bookingor'));
 
         // service show
         add_option(self::$name_prefix . '_settings_service_price_show', 'on');
@@ -208,15 +208,15 @@ class SettingsControl
         add_option(self::$name_prefix . '_settings_color_back_button_text', '#FFFFFF');
         add_option(self::$name_prefix . '_settings_color_hover_border', '#7752DD');
         add_option(self::$name_prefix . '_settings_color_bg_border', '#7752DD');
-        add_option(self::$name_prefix . '_settings_back_button_text', 'Back');
-        add_option(self::$name_prefix . '_settings_continue_button_text', 'Continue');
-        add_option(self::$name_prefix . '_settings_book_button_text', 'Book');
+        add_option(self::$name_prefix . '_settings_back_button_text', __('Back', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_continue_button_text', __('Continue', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_book_button_text', __('Book', 'bookingor'));
         add_option(self::$name_prefix . '_settings_customer_payment_required', 'on');
         add_option(self::$name_prefix . '_settings_customer_details_required', 'on');
         add_option(self::$name_prefix . '_settings_cart_information_required', 'on');
         add_option(self::$name_prefix . '_settings_cart_payment_information_required', 'on');
 
-        add_option(self::$name_prefix . '_settings_button_text_book', 'Book');
+        add_option(self::$name_prefix . '_settings_button_text_book', __('Book', 'bookingor'));
 
         // design 1
         add_option(self::$name_prefix . '_settings_background_border_active_design_1', '1px');
@@ -262,20 +262,20 @@ class SettingsControl
         add_option(self::$name_prefix . '_settings_customer_email_active', 'on');
         add_option(self::$name_prefix . '_settings_customer_phone_active', 'on');
 
-        add_option(self::$name_prefix . '_settings_customer_first_name_label', 'First Name');
-        add_option(self::$name_prefix . '_settings_customer_last_name_label', 'Last Name');
-        add_option(self::$name_prefix . '_settings_customer_email_label', 'Email');
-        add_option(self::$name_prefix . '_settings_customer_phone_label', 'Phone');
-        add_option(self::$name_prefix . '_settings_pay_on_visit_name', 'Pay On Visit');
+        add_option(self::$name_prefix . '_settings_customer_first_name_label', __('First Name', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_customer_last_name_label', __('Last Name', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_customer_email_label', __('Email', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_customer_phone_label', __('Phone', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_pay_on_visit_name', __('Pay On Visit', 'bookingor'));
 
-        add_option(self::$name_prefix . '_settings_booking_thank_you_text', 'Thank you');
-        add_option(self::$name_prefix . '_settings_booking_confirm_text', 'Booking Confirmed');
+        add_option(self::$name_prefix . '_settings_booking_thank_you_text', __('Thank you', 'bookingor'));
+        add_option(self::$name_prefix . '_settings_booking_confirm_text', __('Booking Confirmed', 'bookingor'));
         add_option(self::$name_prefix . '_settings_capacity_required', 'on');
         add_option(self::$name_prefix . '_settings_location_city', 'on');
         add_option(self::$name_prefix . '_settings_location_address', 'on');
         add_option(self::$name_prefix . '_settings_location_phone', 'on');
         add_option(self::$name_prefix . '_settings_design_3_active_color_text', '#ccc');
-        add_option(self::$name_prefix . '_settings_time_name', 'Pick Time');
+        add_option(self::$name_prefix . '_settings_time_name', __('Pick Time', 'bookingor'));
 
         add_option(self::$name_prefix . '_customer_dashboard_page', '/customer-dashboard');
         add_option(self::$name_prefix . '_staff_dashboard_page', '/staff-dashboard');
