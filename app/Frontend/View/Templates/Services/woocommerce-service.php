@@ -88,8 +88,8 @@ if (!defined('ABSPATH')) {
                                 <div class="full-head-1 pd-l-o"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                 <div id="serviceWarning" class="align-items-center justify-content-center">
                                     <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                        <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
+                                        <?php esc_html_e('Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e('Try another', 'bookingor'); ?></span>
                                 </div>
                             </div>
                             <div id="selectService-<?php echo esc_attr($get_design_id); ?>" class="select-list-1">

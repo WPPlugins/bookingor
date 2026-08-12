@@ -136,8 +136,8 @@ $inline_style = implode(' ', $style_parts);
                                         <div class="full-head-1 bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                         <div id="serviceWarning" class="align-items-center justify-content-center">
                                             <span class="select_warning align-items-center bookingor-d-none justify-content-center">
-                                                <?php esc_html_e('Select a ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e(' Try another', 'bookingor'); ?></span>
+                                                <?php esc_html_e('Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php echo ' ';  esc_html_e('Try another', 'bookingor'); ?></span>
                                         </div>
                                     </div>
                                     <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>

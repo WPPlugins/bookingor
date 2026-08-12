@@ -265,7 +265,7 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#category_name]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#category_name]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -281,27 +281,27 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#currency_symbol]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_description]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_cost]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_deposit]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_deposit_type]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_tax]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_duration]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_duration_type]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#timeslot_length]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_slot_increment]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#padding_before]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#padding_after]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_capacity_min]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#service_capacity_max]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#recurring_status]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#recurring_type]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#recurring_payment]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#status]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#zoom_meeting_url]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#zoom_join_url]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#currency_symbol]'); ?></li>
+                          <li><?php echo esc_html('[#service_name]'); ?></li>
+                          <li><?php echo esc_html('[#service_description]'); ?></li>
+                          <li><?php echo esc_html('[#service_cost]'); ?></li>
+                          <li><?php echo esc_html('[#service_deposit]'); ?></li>
+                          <li><?php echo esc_html('[#service_deposit_type]'); ?></li>
+                          <li><?php echo esc_html('[#service_tax]'); ?></li>
+                          <li><?php echo esc_html('[#service_duration]'); ?></li>
+                          <li><?php echo esc_html('[#service_duration_type]'); ?></li>
+                          <li><?php echo esc_html('[#timeslot_length]'); ?></li>
+                          <li><?php echo esc_html('[#service_slot_increment]'); ?></li>
+                          <li><?php echo esc_html('[#padding_before]'); ?></li>
+                          <li><?php echo esc_html('[#padding_after]'); ?></li>
+                          <li><?php echo esc_html('[#service_capacity_min]'); ?></li>
+                          <li><?php echo esc_html('[#service_capacity_max]'); ?></li>
+                          <li><?php echo esc_html('[#recurring_status]'); ?></li>
+                          <li><?php echo esc_html('[#recurring_type]'); ?></li>
+                          <li><?php echo esc_html('[#recurring_payment]'); ?></li>
+                          <li><?php echo esc_html('[#status]'); ?></li>
+                          <li><?php echo esc_html('[#zoom_meeting_url]'); ?></li>
+                          <li><?php echo esc_html('[#zoom_join_url]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -318,11 +318,11 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#location_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#location_country]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#location_city]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#location_address]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#location_phone]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#location_name]'); ?></li>
+                          <li><?php echo esc_html('[#location_country]'); ?></li>
+                          <li><?php echo esc_html('[#location_city]'); ?></li>
+                          <li><?php echo esc_html('[#location_address]'); ?></li>
+                          <li><?php echo esc_html('[#location_phone]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -338,10 +338,10 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#staff_first_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#staff_last_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#staff_email]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#staff_phone]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#staff_first_name]'); ?></li>
+                          <li><?php echo esc_html('[#staff_last_name]'); ?></li>
+                          <li><?php echo esc_html('[#staff_email]'); ?></li>
+                          <li><?php echo esc_html('[#staff_phone]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -357,10 +357,10 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#customer_first_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#customer_last_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#customer_phone]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#customer_email]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#customer_first_name]'); ?></li>
+                          <li><?php echo esc_html('[#customer_last_name]'); ?></li>
+                          <li><?php echo esc_html('[#customer_phone]'); ?></li>
+                          <li><?php echo esc_html('[#customer_email]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -375,11 +375,11 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#book_start_time]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#book_end_time]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#book_date]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#book_payment_method]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#book_paid_amount]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#book_start_time]'); ?></li>
+                          <li><?php echo esc_html('[#book_end_time]'); ?></li>
+                          <li><?php echo esc_html('[#book_date]'); ?></li>
+                          <li><?php echo esc_html('[#book_payment_method]'); ?></li>
+                          <li><?php echo esc_html('[#book_paid_amount]'); ?></li>
                         </ul>
                       </div>
                     </div>
@@ -394,10 +394,10 @@ if (! defined('ABSPATH')) exit; ?>
                       data-bs-parent="#accordionFlushExample">
                       <div>
                         <ul>
-                          <li><?php esc_html_e("[#business_name]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#business_email]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#business_phone]", "bookingor"); ?></li>
-                          <li><?php esc_html_e("[#business_website]", "bookingor"); ?></li>
+                          <li><?php echo esc_html('[#business_name]'); ?></li>
+                          <li><?php echo esc_html('[#business_email]'); ?></li>
+                          <li><?php echo esc_html('[#business_phone]'); ?></li>
+                          <li><?php echo esc_html('[#business_website]'); ?></li>
                         </ul>
                       </div>
                     </div>

@@ -65,7 +65,7 @@ $inline_style = implode(' ', $style_parts);
                                             <div class="full-head-1 mb-3 bookingor-category-heading"><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></div>
                                             <div id="categoryWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                 <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                                <?php esc_html_e("Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
+                                                <?php esc_html_e('Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?>
                                             </div>
                                         </div>
                                         <div id="selectListCategory-1" class="select-list-1">
@@ -158,8 +158,8 @@ $inline_style = implode(' ', $style_parts);
                                     <div class="bookingor-flex gap-5 bookingor-heading-top">
                                         <div class="full-head-1 bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                         <div id="serviceWarning" class="align-items-center justify-content-center">
-                                            <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
+                                            <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e('Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                            <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try another", "bookingor"); ?></span>
                                         </div>
                                     </div>
                                     <div id="selectService-4" class="select-list-1">
@@ -249,7 +249,7 @@ $inline_style = implode(' ', $style_parts);
                                     <div class="select">
                                         <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                             <span class="bookingor-flex align-items-center justify-content-center">!</span>
-                                            <?php esc_html_e("Please Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
+                                            <?php esc_html_e('Please Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
                                         </div>
                                         <div class="bookingor-flex align-items-center justify-content-between bookingor-heading-top">
                                             <div class="full-head-1 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></div>

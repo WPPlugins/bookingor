@@ -173,6 +173,8 @@ class Bookingor
             $this->loader->add_action('admin_menu', $plugin_admin, 'add_admin_pages');
             $this->loader->add_action('admin_init', $plugin_admin, 'default_image');
             $this->loader->add_action('admin_init', $plugin_admin, 'check_activation_redirect');
+            $this->loader->add_action('admin_footer', $plugin_admin, 'render_deactivate_feedback_modal');
+            $this->loader->add_action('wp_ajax_bookingor_deactivate_feedback', $plugin_admin, 'bookingor_deactivate_feedback');
 
             //category
             $this->loader->add_action('admin_init', $plugin_admin_category, 'bp_category_view');

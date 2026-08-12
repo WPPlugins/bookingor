@@ -116,20 +116,20 @@ $allow_to_book = get_option('bookingor_settings_service_allow_to_book', 'on');
                                                         <div class="form-control-select form-control-select-sm">
                                                             <div class="mb-3">
                                                                 <select class="form-select form-select-sm" name="settings_headings_font_family" id="heading-font-family">
-                                                                    <option value=""><?php echo esc_html("Theme Heading Fonts", "bookingor"); ?></option>
-                                                                    <option value="Lato" <?php selected($headings_font, 'Lato'); ?>><?php esc_html_e('Lato', 'bookingor'); ?></option>
-                                                                    <option value="Roboto" <?php selected($headings_font, 'Roboto'); ?>><?php esc_html_e('Roboto', 'bookingor'); ?></option>
-                                                                    <option value="Merriweather" <?php selected($headings_font, 'Merriweather'); ?>><?php esc_html_e('Merriweather', 'bookingor'); ?></option>
-                                                                    <option value="Montserrat" <?php selected($headings_font, 'Montserrat'); ?>><?php esc_html_e('Montserrat', 'bookingor'); ?></option>
-                                                                    <option value="Mulish" <?php selected($headings_font, 'Mulish'); ?>><?php esc_html_e('Mulish', 'bookingor'); ?></option>
-                                                                    <option value="Nunito" <?php selected($headings_font, 'Nunito'); ?>><?php esc_html_e('Nunito', 'bookingor'); ?></option>
-                                                                    <option value="Asap Condensed" <?php selected($headings_font, 'Asap Condensed'); ?>><?php esc_html_e('Asap Condensed', 'bookingor'); ?></option>
-                                                                    <option value="Open Sans" <?php selected($headings_font, 'Open Sans'); ?>><?php esc_html_e('Open Sans', 'bookingor'); ?></option>
-                                                                    <option value="Barlow" <?php selected($headings_font, 'Barlow'); ?>><?php esc_html_e('Barlow', 'bookingor'); ?></option>
-                                                                    <option value="Oswald" <?php selected($headings_font, 'Oswald'); ?>><?php esc_html_e('Oswald', 'bookingor'); ?></option>
-                                                                    <option value="Bitter" <?php selected($headings_font, 'Bitter'); ?>><?php esc_html_e('Bitter', 'bookingor'); ?></option>
-                                                                    <option value="Poppins" <?php selected($headings_font, 'Poppins'); ?>><?php esc_html_e('Poppins', 'bookingor'); ?></option>
-                                                                    <option value="Carme" <?php selected($headings_font, 'Carme'); ?>><?php esc_html_e('Carme', 'bookingor'); ?></option>
+                                                                    <option value=""><?php echo esc_html__("Theme Heading Fonts", "bookingor"); ?></option>
+                                                                    <option value="Lato" <?php selected($headings_font, 'Lato'); ?>>Lato</option>
+                                                                    <option value="Roboto" <?php selected($headings_font, 'Roboto'); ?>>Roboto</option>
+                                                                    <option value="Merriweather" <?php selected($headings_font, 'Merriweather'); ?>>Merriweather</option>
+                                                                    <option value="Montserrat" <?php selected($headings_font, 'Montserrat'); ?>>Montserrat</option>
+                                                                    <option value="Mulish" <?php selected($headings_font, 'Mulish'); ?>>Mulish</option>
+                                                                    <option value="Nunito" <?php selected($headings_font, 'Nunito'); ?>>Nunito</option>
+                                                                    <option value="Asap Condensed" <?php selected($headings_font, 'Asap Condensed'); ?>>Asap Condensed</option>
+                                                                    <option value="Open Sans" <?php selected($headings_font, 'Open Sans'); ?>>Open Sans</option>
+                                                                    <option value="Barlow" <?php selected($headings_font, 'Barlow'); ?>>Barlow</option>
+                                                                    <option value="Oswald" <?php selected($headings_font, 'Oswald'); ?>>Oswald</option>
+                                                                    <option value="Bitter" <?php selected($headings_font, 'Bitter'); ?>>Bitter</option>
+                                                                    <option value="Poppins" <?php selected($headings_font, 'Poppins'); ?>>Poppins</option>
+                                                                    <option value="Carme" <?php selected($headings_font, 'Carme'); ?>>Carme</option>
                                                                 </select>
                                                             </div>
                                                         </div>

@@ -86,20 +86,20 @@ if (!defined('ABSPATH')) {
                                                         <div class="form-control-select form-control-select-sm">
                                                             <div class="mb-3">
                                                                 <select class="form-select form-select-sm" name="settings_headings_font_family" id="heading-font-family">
-                                                                    <option value=""><?php echo esc_html("Theme Heading Fonts", "bookingor"); ?></option>
-                                                                    <option value="Lato" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Lato' ? 'selected' : ''; ?>><?php esc_html_e('Lato', 'bookingor'); ?></option>
-                                                                    <option value="Roboto" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Roboto' ? 'selected' : ''; ?>><?php esc_html_e('Roboto', 'bookingor'); ?></option>
-                                                                    <option value="Merriweather" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Merriweather' ? 'selected' : ''; ?>><?php esc_html_e('Merriweather', 'bookingor'); ?></option>
-                                                                    <option value="Montserrat" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Montserrat' ? 'selected' : ''; ?>><?php esc_html_e('Montserrat', 'bookingor'); ?></option>
-                                                                    <option value="Mulish" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Mulish' ? 'selected' : ''; ?>><?php esc_html_e('Mulish', 'bookingor'); ?></option>
-                                                                    <option value="Nunito" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Nunito' ? 'selected' : ''; ?>><?php esc_html_e('Nunito', 'bookingor'); ?></option>
-                                                                    <option value="Asap Condensed" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Asap Condensed' ? 'selected' : ''; ?>><?php esc_html_e('Asap Condensed', 'bookingor'); ?></option>
-                                                                    <option value="Open Sans" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Open Sans' ? 'selected' : ''; ?>><?php esc_html_e('Open Sans', 'bookingor'); ?></option>
-                                                                    <option value="Barlow" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Barlow' ? 'selected' : ''; ?>><?php esc_html_e('Barlow', 'bookingor'); ?></option>
-                                                                    <option value="Oswald" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Oswald' ? 'selected' : ''; ?>><?php esc_html_e('Oswald', 'bookingor'); ?></option>
-                                                                    <option value="Bitter" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Bitter' ? 'selected' : ''; ?>><?php esc_html_e('Bitter', 'bookingor'); ?></option>
-                                                                    <option value="Poppins" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Poppins' ? 'selected' : ''; ?>><?php esc_html_e('Poppins', 'bookingor'); ?></option>
-                                                                    <option value="Carme" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Carme' ? 'selected' : ''; ?>><?php esc_html_e('Carme', 'bookingor'); ?></option>
+                                                                    <option value=""><?php echo esc_html__("Theme Heading Fonts", "bookingor"); ?></option>
+                                                                    <option value="Lato" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Lato' ? 'selected' : ''; ?>>Lato</option>
+                                                                    <option value="Roboto" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Roboto' ? 'selected' : ''; ?>>Roboto</option>
+                                                                    <option value="Merriweather" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Merriweather' ? 'selected' : ''; ?>>Merriweather</option>
+                                                                    <option value="Montserrat" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Montserrat' ? 'selected' : ''; ?>>Montserrat</option>
+                                                                    <option value="Mulish" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Mulish' ? 'selected' : ''; ?>>Mulish</option>
+                                                                    <option value="Nunito" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Nunito' ? 'selected' : ''; ?>>Nunito</option>
+                                                                    <option value="Asap Condensed" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Asap Condensed' ? 'selected' : ''; ?>>Asap Condensed</option>
+                                                                    <option value="Open Sans" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Open Sans' ? 'selected' : ''; ?>>Open Sans</option>
+                                                                    <option value="Barlow" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Barlow' ? 'selected' : ''; ?>>Barlow</option>
+                                                                    <option value="Oswald" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Oswald' ? 'selected' : ''; ?>>Oswald</option>
+                                                                    <option value="Bitter" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Bitter' ? 'selected' : ''; ?>>Bitter</option>
+                                                                    <option value="Poppins" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Poppins' ? 'selected' : ''; ?>>Poppins</option>
+                                                                    <option value="Carme" <?php echo  get_option('bookingor_settings_fonts_headings') === 'Carme' ? 'selected' : ''; ?>>Carme</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -113,20 +113,20 @@ if (!defined('ABSPATH')) {
                                                         <div class="form-control-select form-control-select-sm">
                                                             <div class="mb-3">
                                                                 <select class="form-select form-select-sm" name="settings_all_font_family" id="all-other-font-family">
-                                                                    <option value="" selected><?php echo esc_html("Theme Text Fonts", "bookingor"); ?></option>
-                                                                    <option value="Lato" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Lato' ? 'selected' : ''; ?>><?php esc_html_e('Lato', 'bookingor'); ?></option>
-                                                                    <option value="Roboto" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Roboto' ? 'selected' : ''; ?>><?php esc_html_e('Roboto', 'bookingor'); ?></option>
-                                                                    <option value="Merriweather" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Merriweather' ? 'selected' : ''; ?>><?php esc_html_e('Merriweather', 'bookingor'); ?></option>
-                                                                    <option value="Montserrat" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Montserrat' ? 'selected' : ''; ?>><?php esc_html_e('Montserrat', 'bookingor'); ?></option>
-                                                                    <option value="Mulish" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Mulish' ? 'selected' : ''; ?>><?php esc_html_e('Mulish', 'bookingor'); ?></option>
-                                                                    <option value="Nunito" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Nunito' ? 'selected' : ''; ?>><?php esc_html_e('Nunito', 'bookingor'); ?></option>
-                                                                    <option value="Asap Condensed" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Asap Condensed' ? 'selected' : ''; ?>><?php esc_html_e('Asap Condensed', 'bookingor'); ?></option>
-                                                                    <option value="Open Sans" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Open Sans' ? 'selected' : ''; ?>><?php esc_html_e('Open Sans', 'bookingor'); ?></option>
-                                                                    <option value="Barlow" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Barlow' ? 'selected' : ''; ?>><?php esc_html_e('Barlow', 'bookingor'); ?></option>
-                                                                    <option value="Oswald" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Oswald' ? 'selected' : ''; ?>><?php esc_html_e('Oswald', 'bookingor'); ?></option>
-                                                                    <option value="Bitter" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Bitter' ? 'selected' : ''; ?>><?php esc_html_e('Bitter', 'bookingor'); ?></option>
-                                                                    <option value="Poppins" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Poppins' ? 'selected' : ''; ?>><?php esc_html_e('Poppins', 'bookingor'); ?></option>
-                                                                    <option value="Carme" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Carme' ? 'selected' : ''; ?>><?php esc_html_e('Carme', 'bookingor'); ?></option>
+                                                                    <option value="" selected><?php echo esc_html__("Theme Text Fonts", "bookingor"); ?></option>
+                                                                    <option value="Lato" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Lato' ? 'selected' : ''; ?>>Lato</option>
+                                                                    <option value="Roboto" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Roboto' ? 'selected' : ''; ?>>Roboto</option>
+                                                                    <option value="Merriweather" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Merriweather' ? 'selected' : ''; ?>>Merriweather</option>
+                                                                    <option value="Montserrat" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Montserrat' ? 'selected' : ''; ?>>Montserrat</option>
+                                                                    <option value="Mulish" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Mulish' ? 'selected' : ''; ?>>Mulish</option>
+                                                                    <option value="Nunito" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Nunito' ? 'selected' : ''; ?>>Nunito</option>
+                                                                    <option value="Asap Condensed" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Asap Condensed' ? 'selected' : ''; ?>>Asap Condensed</option>
+                                                                    <option value="Open Sans" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Open Sans' ? 'selected' : ''; ?>>Open Sans</option>
+                                                                    <option value="Barlow" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Barlow' ? 'selected' : ''; ?>>Barlow</option>
+                                                                    <option value="Oswald" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Oswald' ? 'selected' : ''; ?>>Oswald</option>
+                                                                    <option value="Bitter" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Bitter' ? 'selected' : ''; ?>>Bitter</option>
+                                                                    <option value="Poppins" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Poppins' ? 'selected' : ''; ?>>Poppins</option>
+                                                                    <option value="Carme" <?php echo  get_option('bookingor_settings_fonts_all_other') === 'Carme' ? 'selected' : ''; ?>>Carme</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -549,7 +549,7 @@ if (!defined('ABSPATH')) {
                                                                                             <div>
                                                                                                 <div id="bookingor-selected-data"></div>
                                                                                                 <div class="bookingor-flex align-items-center justify-content-between">
-                                                                                                    <div id="extra-editing" class="full-head-1"><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_extra_name')); ?></div>
+                                                                                                    <div id="extra-editing" class="full-head-1"><?php esc_html_e('Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_extra_name')); ?></div>
                                                                                                     <div id="extraWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
                                                                                                         <span class="bookingor-flex align-items-center justify-content-center">!</span>
                                                                                                         <?php esc_html_e('Must Select a Extra Item', 'bookingor'); ?>
@@ -1281,14 +1281,14 @@ if (!defined('ABSPATH')) {
                                                     <label class="wid-lbl bookingor-f-14 live-location-name"><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></label>
                                                     <div class="form-control-select">
                                                         <select name="select_location" class="bd form-control form-select" id="bookingor-location-design-8">
-                                                            <option value=""><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></option>
+                                                            <option value=""><?php esc_html_e('Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></option>
                                                             <option value="Category Name 1"><?php echo esc_html("Location Name 1", "bookingor"); ?></option>
                                                             <option value="Category Name 2"><?php echo esc_html("Location Name 2", "bookingor"); ?></option>
                                                             <option value="Category Name 3"><?php echo esc_html("Location Name 3", "bookingor"); ?></option>
                                                             <option value="Category Name 4"><?php echo esc_html("Location Name 4", "bookingor"); ?></option>
                                                         </select>
                                                     </div>
-                                                    <span class="cs-vali-location bookingor-d-none"><?php esc_html_e('Must Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></span>
+                                                    <span class="cs-vali-location bookingor-d-none"><?php esc_html_e('Must Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_location_name')); ?></span>
                                                 </div>
                                             </div>
 
@@ -1296,13 +1296,13 @@ if (!defined('ABSPATH')) {
                                                 <div class="mt-3">
                                                     <label class="wid-lbl bookingor-f-14 live-category"><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></label>
                                                     <select name="select_category" class="bd form-control form-select" id="boookingor-category-design-8">
-                                                        <option value="all"><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
+                                                        <option value="all"><?php esc_html_e('Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
                                                         <option value="Category Name 1"><?php echo esc_html("Category Name 1", "bookingor"); ?></option>
                                                         <option value="Category Name 2"><?php echo esc_html("Category Name 2", "bookingor"); ?></option>
                                                         <option value="Category Name 3"><?php echo esc_html("Category Name 3", "bookingor"); ?></option>
                                                         <option value="Category Name 4"><?php echo esc_html("Category Name 4", "bookingor"); ?></option>
                                                     </select>
-                                                    <span class="cs-vali-category bookingor-d-none"><?php esc_html_e('Must Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></span>
+                                                    <span class="cs-vali-category bookingor-d-none"><?php esc_html_e('Must Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></span>
                                                 </div>
                                             </div>
 
@@ -1310,27 +1310,27 @@ if (!defined('ABSPATH')) {
                                                 <div class="mt-3">
                                                     <label class="wid-lbl bookingor-f-14 live-service"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></label>
                                                     <select name="select_service" class="bd form-control form-select" id="front-get-category-for-services">
-                                                        <option value=""><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
+                                                        <option value=""><?php esc_html_e('Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
                                                         <option value="Service Name 1"><?php echo esc_html("Service Name 1 ", "bookingor"); ?><?php echo esc_html("($30.00)", "bookingor"); ?><?php echo esc_html(" (30 Min)", "bookingor"); ?></option>
                                                         <option value="Service Name 2"><?php echo esc_html("Service Name 2 ", "bookingor"); ?><?php echo esc_html("($100.00)", "bookingor"); ?><?php echo esc_html(" (50 Min)", "bookingor"); ?></option>
                                                         <option value="Service Name 3"><?php echo esc_html("Service Name 3 ", "bookingor"); ?><?php echo esc_html("($450.00)", "bookingor"); ?><?php echo esc_html(" (45 Min)", "bookingor"); ?></option>
                                                         <option value="Service Name 4"><?php echo esc_html("Service Name 4 ", "bookingor"); ?><?php echo esc_html("($1080.00)", "bookingor"); ?><?php echo esc_html(" (1 hr)", "bookingor"); ?></option>
 
                                                     </select>
-                                                    <span class="cs-vali-service bookingor-d-none"><?php esc_html_e('Must Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                    <span class="cs-vali-service bookingor-d-none"><?php esc_html_e('Must Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
                                                 </div>
                                             </div>
                                             <div id="bookingor-staff" class="b_kings_pro bookingor-staff-editing">
                                                 <div class="mt-3">
                                                     <label class="wid-lbl bookingor-f-14 live-staff-name"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
                                                     <select name="select_employee" class="bd  form-control form-select" id="front-select-staffs">
-                                                        <option value="" data-staff- data-get-service-><?php esc_html_e('Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
+                                                        <option value="" data-staff- data-get-service-><?php esc_html_e('Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
                                                         <option value="Category Name 1"><?php echo esc_html("Staff Name 1", "bookingor"); ?></option>
                                                         <option value="Category Name 2"><?php echo esc_html("Staff Name 2", "bookingor"); ?></option>
                                                         <option value="Category Name 3"><?php echo esc_html("Staff Name 3", "bookingor"); ?></option>
                                                         <option value="Category Name 4"><?php echo esc_html("Staff Name 4", "bookingor"); ?></option>
                                                     </select>
-                                                    <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e('Must Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
+                                                    <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e('Must Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
                                                 </div>
                                             </div>
 
@@ -1339,7 +1339,7 @@ if (!defined('ABSPATH')) {
                                                 <div class="mt-3">
                                                     <div>
                                                         <div class="wid-lbl bookingor-f-14 pick-time-editing-c" id="wdgt-head"><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></div>
-                                                        <span class="cs-vali-timing bookingor-d-none"><?php esc_html_e('Must Select ', 'bookingor'); ?><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></span>
+                                                        <span class="cs-vali-timing bookingor-d-none"><?php esc_html_e('Must Select', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_time_name')); ?></span>
                                                     </div>
                                                     <div class="b_kings_pro mt-1 ">
                                                         <!-- <div class="loader-wheel"></div> -->

@@ -856,7 +856,7 @@ if (! defined('ABSPATH')) exit; ?>
                                                 <div
                                                     class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-4 ">
                                                     <label
-                                                        class="h-l-n lft"><?php esc_html_e("WooCommerce Product Name ", "bookingor"); ?></label>
+                                                        class="h-l-n lft"><?php esc_html_e("WooCommerce Product Name", 'bookingor');  echo ' '; ?></label>
                                                     <span
                                                         class="info-detail pd-b-1"><?php esc_html_e("Add WooCommerce product name to use WooCommerce payment", "bookingor"); ?></span>
                                                 </div>

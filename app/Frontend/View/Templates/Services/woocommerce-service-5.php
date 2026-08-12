@@ -24,7 +24,7 @@ if (! defined('ABSPATH')) exit; ?>
       </div>
     <?php } else { ?>
       <select name="select_service" class="bd form-control form-select" id="front-get-category-for-services">
-        <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
+        <option value=""><?php esc_html_e("Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></option>
         <?php foreach (ServiceControlFront::bp_front_services_view() as $key =>  $data) { ?>
           <option data-staff-get-id="<?php echo esc_attr($data['staff_get_id']); ?>" data-location-get-id="<?php echo esc_attr($data['location_get_id']); ?>" data-service-id="<?php echo esc_attr($data['service_id']); ?>" data-category-get-id="<?php echo esc_attr($data['category_get_id']); ?>" data-repeat-status="<?php echo esc_attr($data['recurring_status']); ?>" value="<?php echo esc_attr($data['name']); ?>"><?php echo esc_html($data['name']); ?><?php if (get_option('bookingor_settings_service_price_show') === 'on') { ?>
             ( <?php echo esc_html(get_option('bookingor_settings_currency_symbol')); ?>
@@ -37,6 +37,6 @@ if (! defined('ABSPATH')) exit; ?>
         <?php }  ?>
       </select>
     <?php } ?>
-    <span class="cs-vali-service bookingor-d-none"><?php esc_html_e("Must Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+    <span class="cs-vali-service bookingor-d-none"><?php esc_html_e("Must Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
   </div>
 </div>

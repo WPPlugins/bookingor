@@ -266,7 +266,7 @@ class BookingsControl
                 }
                 $response = [
                     'status' => 'success',
-                    'message' =>  __("Booking Status ", "bookingor") . $get_book_status . __(" Updated", "bookingor"),
+                    'message' => sprintf(__('Booking Status %s Updated', 'bookingor'), $get_book_status),
                 ];
                 echo wp_json_encode($response);
                 exit;

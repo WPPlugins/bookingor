@@ -165,7 +165,7 @@ $inline_style = implode(' ', $style_parts);
                                                         <?php if (get_option("bookingor_settings_category_active") === "on") { ?>
                                                             <div id="the-category-select-3">
                                                                 <select class="form-select" id="bookingor-6-category">
-                                                                    <option value=""><?php esc_html_e("Select ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
+                                                                    <option value=""><?php esc_html_e("Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_category_name')); ?></option>
                                                                     <?php foreach (CategoryControlFront::bp_font_category_view() as $key => $value) {
                                                                     ?>
                                                                         <option data-category-id="<?php echo esc_attr($value->category_id); ?>" value="<?php echo esc_attr($value->category_name); ?>"><?php echo esc_html($value->category_name); ?></option>
@@ -233,8 +233,8 @@ $inline_style = implode(' ', $style_parts);
                                             <div class="bookingor-flex gap-5">
                                                 <div class="full-head-1 pd-l-o bookingor-service-heading"><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></div>
                                                 <div id="serviceWarning" class="align-items-center justify-content-center">
-                                                    <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e("Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
-                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try Another. Services Not Found", "bookingor"); ?></span>
+                                                    <span class="select_warning align-items-center bookingor-d-none justify-content-center"><?php esc_html_e('Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?></span>
+                                                    <span class="blank_wraing bookingor-d-none"><?php esc_html_e("No", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php esc_html_e("Try Another. Services Not Found", "bookingor"); ?></span>
                                                 </div>
                                             </div>
                                             <div id="selectService-3" class="select-list-1">
@@ -315,7 +315,7 @@ $inline_style = implode(' ', $style_parts);
                                     <div class="sidebar_container bookingor-flex flex-column pd-serv-header">
                                         <div class="select">
                                             <div id="employeeWarning" class="select_warning bookingor-d-none align-items-center justify-content-center">
-                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e("Must Select a ", "bookingor"); ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
+                                                <span class="bookingor-flex align-items-center justify-content-center">!</span><?php esc_html_e('Must Select a', 'bookingor'); echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?>
                                             </div>
                                             <div class="bookingor-flex align-items-center justify-content-between">
                                                 <div class="full-head-1 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></div>

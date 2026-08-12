@@ -170,7 +170,7 @@ class AdminRoute
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_styles()
+	public function enqueue_styles($hook = '')
 	{
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -200,13 +200,17 @@ class AdminRoute
 		wp_enqueue_style($this->plugin_name . '-jquery-timepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/jonthornton-jquery-timepicker/css/jquery.timepicker.css', '1.0', 'all');
 		// datepicker
 		wp_enqueue_style($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/css/bootstrap-datepicker.css', '1.0', 'all');
+
+		if ('plugins.php' === $hook) {
+			wp_enqueue_style($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/css/deactivate-feedback.css', array(), $this->version, 'all');
+		}
 	}
 	/**
 	 * Register the JavaScript for the admin area.
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_scripts()
+	public function enqueue_scripts($hook = '')
 	{
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -256,6 +260,13 @@ class AdminRoute
 		wp_enqueue_script($this->plugin_name . '-toastr', plugin_dir_url(dirname(__FILE__)) . 'includes/toastr/js/jquery.toast.js', array(), '2.1.4', true);
 		// datepicker
 		wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', array(), '1.0.0', true);
+
+		if ('plugins.php' === $hook) {
+			wp_enqueue_script($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/deactivate-feedback.js', array('jquery'), $this->version, true);
+			wp_localize_script($this->plugin_name . '-deactivate-feedback', 'bookingor_deactivate_vars', array(
+				'nonce' => wp_create_nonce('bookingor_deactivate_nonce')
+			));
+		}
 	}
 	/**
 	 * Add admin menu pages
@@ -272,7 +283,7 @@ class AdminRoute
 
 
 
-		add_menu_page($this->plugin_name, 'Bookingor', 'manage_options', $this->plugin_name, array($this, 'admin_booking_dashboard'), plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/images/svg/bookingor-admin-icon-free.svg', 26);
+		add_menu_page($this->plugin_name, 'Bookingor', 'manage_options', $this->plugin_name, array($this, 'admin_booking_dashboard'), 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4NCjxzdmcgaWQ9ImIiDQogICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTUwIDE1MCIgd2lkdGg9IjE4cHgiIGhlaWdodD0iMThweCI+DQogICAgPHBhdGggZD0ibTkwLjQyLDg1LjY0Yy0yLjM1LTEuNzktNi4xNS0yLjY4LTExLjM4LTIuNjgtMy4xMywwLTUuNjctMi41NC01LjY3LTUuNjd2LTUuNjZjMC0yLjk3LDIuMjktNS40Myw1LjI1LTUuNjUuODMtLjA2LDEuNi0uMTMsMi4xNS0uMjIsMi41Mi0uMzgsNC44My0uOTgsNi4yNS0xLjgxLDIuNi0xLjU0LDMuOS0zLjk5LDMuOS03LjM5di0uMjVjMC0zLjA1LTEuMTItNS4zOC0zLjM5LTctMi4yNi0xLjYtNy42Mi0yLjQxLTExLjg4LTIuNDFoLS41MmMtMTAuNjgsMC0xOS4zNCw4LjY2LTE5LjM0LDE5LjM0aDB2MTYuNzJjMCwxMS4xMiw5LjAxLDIwLjEzLDIwLjEzLDIwLjEzaDMuNzhjNC40NCwwLDcuOTEtLjgxLDEwLjQ1LTIuNDMsMi41My0xLjYsMy44LTQuMTEsMy44LTcuNXYtLjI3YzAtMy4wNS0xLjE4LTUuNDYtMy41My03LjI1WiIgZmlsbD0iI2ZmZmZmZmZmIiBzdHJva2Utd2lkdGg9IjAiLz4NCiAgICA8cGF0aCBkPSJtNzUsMS40N0MzNC4zOSwxLjQ3LDEuNDcsMzQuMzksMS40Nyw3NXMzMi45Miw3My41Myw3My41Myw3My41Myw3My41My0zMi45Miw3My41My03My41M1MxMTUuNjEsMS40Nyw3NSwxLjQ3Wm0zOC44MSw5NC4xN2MwLDQuMTctLjgxLDcuODUtMi40MSwxMC45Ny0xLjYyLDMuMTQtMy45Myw1Ljc1LTYuOTIsNy44NS0zLjAxLDIuMS02LjYzLDMuNjYtMTAuODQsNC42OS00LjIyLDEuMDYtOC44OSwxLjU4LTE0LjAyLDEuNThoLTEuMDRjLTIzLjQxLDAtNDIuMzktMTguOTgtNDIuMzktNDIuMzl2LTYuNjdjMC0yMy40MSwxOC45OC00Mi4zOSw0Mi4zOS00Mi4zOWgwYzkuMzksMCwxOC44NCwyLjEyLDI0LjE4LDYuNCw1LjM2LDQuMjYsOC4wMiwxMC4wMSw4LjAyLDE3LjI0di4yN2MwLDIuNi0uMzEsNC45Mi0uOTgsNi45Mi0uNjQsMi4wMS0xLjUsMy44Mi0yLjYsNS40Mi0xLjA4LDEuNjItMi4zMywzLjAzLTMuNzYsNC4yNi0uMTIuMS0uMjUuMi0uNC4zLTIuMTcsMS40NS0yLjE1LDQuNTUuMDcsNS45MSwyLjQsMS40Nyw0LjQ0LDMuMTcsNi4xNCw1LjA5LDMuMDMsMy40Myw0LjU1LDguMiw0LjU1LDE0LjI5di4yN1oiIGZpbGw9IiNmZmZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIwIi8+DQo8L3N2Zz4=', 26);
 		add_submenu_page($this->plugin_name, 'Dashboard', 'Dashboard', 'manage_options', $this->plugin_name, array($this, 'admin_booking_dashboard'));
 
 		global $wpdb;
@@ -882,5 +893,124 @@ class AdminRoute
 			wp_safe_redirect(admin_url('admin.php?page=bookingor-starter-installer'));
 			exit;
 		}
+	}
+
+	/**
+	 * Render the deactivation feedback modal HTML.
+	 *
+	 * @since 1.0.0
+	 */
+	public function render_deactivate_feedback_modal()
+	{
+		global $pagenow;
+		if ('plugins.php' !== $pagenow) {
+			return;
+		}
+?>
+		<div id="bookingor-deactivate-feedback-modal" class="bookingor-feedback-overlay" style="display: none;">
+			<div class="dialog-widget-content dialog-lightbox-widget-content bookingor-feedback-modal">
+				<div class="dialog-header dialog-lightbox-header">
+					<div id="bookingor-deactivate-feedback-dialog-header">
+						<span class="dashicons dashicons-feedback" style="font-size: 20px; width: 20px; height: 20px; color: #4f46e5;"></span>
+						<span id="bookingor-deactivate-feedback-dialog-header-title"><?php esc_html_e('Quick Feedback', 'bookingor'); ?></span>
+					</div>
+					<button class="dialog-close">&times;</button>
+				</div>
+				<div class="dialog-message dialog-lightbox-message">
+					<form id="bookingor-deactivate-feedback-dialog-form" method="post">
+						<div id="bookingor-deactivate-feedback-dialog-form-caption">
+							<?php esc_html_e('If you have a moment, please share why you are deactivating Bookingor:', 'bookingor'); ?>
+						</div>
+						<div id="bookingor-deactivate-feedback-dialog-form-body">
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-no_longer_needed" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="no_longer_needed">
+								<label for="bookingor-deactivate-feedback-no_longer_needed" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e('I no longer need the plugin', 'bookingor'); ?></label>
+							</div>
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-found_a_better_plugin" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="found_a_better_plugin">
+								<label for="bookingor-deactivate-feedback-found_a_better_plugin" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e('I found a better plugin', 'bookingor'); ?></label>
+								<input class="bookingor-feedback-text" type="text" name="reason_found_a_better_plugin" placeholder="<?php esc_attr_e('Please share which plugin', 'bookingor'); ?>" style="display: none;">
+							</div>
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-couldnt_get_the_plugin_to_work" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="couldnt_get_the_plugin_to_work">
+								<label for="bookingor-deactivate-feedback-couldnt_get_the_plugin_to_work" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e("I couldn't get the plugin to work", 'bookingor'); ?></label>
+							</div>
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-temporary_deactivation" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="temporary_deactivation">
+								<label for="bookingor-deactivate-feedback-temporary_deactivation" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e("It's a temporary deactivation", 'bookingor'); ?></label>
+							</div>
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-bookingor_pro" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="bookingor_pro">
+								<label for="bookingor-deactivate-feedback-bookingor_pro" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e('I have Bookingor Pro', 'bookingor'); ?></label>
+								<div class="bookingor-feedback-text" style="display: none;">
+									<?php esc_html_e("Wait! Don't deactivate Bookingor. You have to activate both Bookingor and Bookingor Pro in order for the plugin to work.", 'bookingor'); ?>
+								</div>
+							</div>
+							<div class="elementor-deactivate-feedback-dialog-input-wrapper">
+								<input id="bookingor-deactivate-feedback-other" class="bookingor-deactivate-feedback-dialog-input" type="radio" name="reason_key" value="other">
+								<label for="bookingor-deactivate-feedback-other" class="bookingor-deactivate-feedback-dialog-label"><?php esc_html_e('Other', 'bookingor'); ?></label>
+								<input class="bookingor-feedback-text" type="text" name="reason_other" placeholder="<?php esc_attr_e('Please share the reason', 'bookingor'); ?>" style="display: none;">
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="dialog-buttons-wrapper dialog-lightbox-buttons-wrapper">
+					<button class="dialog-button dialog-cancel"><?php esc_html_e('Cancel', 'bookingor'); ?></button>
+					<button class="dialog-button dialog-skip dialog-lightbox-skip"><?php esc_html_e('Skip &amp; Deactivate', 'bookingor'); ?></button>
+					<button class="dialog-button dialog-submit dialog-lightbox-submit" disabled><?php esc_html_e('Submit &amp; Deactivate', 'bookingor'); ?></button>
+				</div>
+			</div>
+		</div>
+<?php
+	}
+
+	/**
+	 * Handles AJAX request for deactivation feedback.
+	 *
+	 * @since 1.0.0
+	 */
+	public function bookingor_deactivate_feedback()
+	{
+		check_ajax_referer('bookingor_deactivate_nonce', 'security');
+
+		if (!current_user_can('activate_plugins')) {
+			wp_send_json_error('Unauthorized');
+		}
+
+		$reason_key = isset($_POST['reason_key']) ? sanitize_text_field(wp_unslash($_POST['reason_key'])) : '';
+		$reason_detail = isset($_POST['reason_detail']) ? sanitize_text_field(wp_unslash($_POST['reason_detail'])) : '';
+
+		// Save feedback locally in options just in case
+		$feedbacks = get_option('bookingor_deactivation_feedback', array());
+		if (!is_array($feedbacks)) {
+			$feedbacks = array();
+		}
+
+		$feedbacks[] = array(
+			'reason' => $reason_key,
+			'detail' => $reason_detail,
+			'time'   => current_time('mysql'),
+			'user'   => wp_get_current_user()->user_email
+		);
+
+		update_option('bookingor_deactivation_feedback', $feedbacks);
+
+		// Send feedback via HTTP POST (non-blocking = fire-and-forget, no loading delay)
+		$current_user = wp_get_current_user();
+		wp_remote_post('https://bookingor.com/wp-json/bookingor/v1/deactivate-feedback', array(
+			'method'    => 'POST',
+			'body'      => array(
+				'reason'       => $reason_key,
+				'detail'       => $reason_detail,
+				'site_url'     => esc_url(home_url()),
+				'user_website' => esc_url($current_user->user_url),
+				'admin_email'  => sanitize_email(get_option('admin_email')),
+				'version'      => BOOKINGOR_VERSION,
+			),
+			'timeout'   => 0.01, // Non-blocking: just enough time to open the connection
+			'blocking'  => false, // Don't wait for the response — instant return
+		));
+
+		wp_send_json_success();
 	}
 }
