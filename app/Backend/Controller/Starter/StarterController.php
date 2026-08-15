@@ -62,7 +62,7 @@ class StarterController
     }
 
 
- 
+
 
     /**
      * Imports demo data based on business type.
@@ -339,14 +339,14 @@ class StarterController
                     ['icon' => '', 'category_name' => 'Consultation', 'status' => 1],
                 ];
                 $services = [
-                    ['service_name' => 'Introductory Call', 'service_cost' => 0, 'service_duration' => 30, 'category_get_id' => 1],
+                    ['service_name' => 'Introductory Call', 'service_cost' => 30, 'service_duration' => 30, 'category_get_id' => 1],
                     ['service_name' => 'Strategy Session', 'service_cost' => 100, 'service_duration' => 60, 'category_get_id' => 2],
                 ];
                 $staff = [
                     ['staff_first_name' => 'John', 'staff_last_name' => 'Advisor', 'staff_email' => 'john.advisor@example.com', 'staff_about' => 'Specialist in strategic consulting and personal sessions.'],
                 ];
                 $locations = [
-                    ['location_title' => 'Online Meeting', 'location_address' => 'Zoom or Google Meet'],
+                    ['location_title' => 'Online Meeting', 'location_address' => '15 Street Brooklyn, New York', 'location_phone' => '1234567890'],
                 ];
                 break;
 
@@ -356,14 +356,14 @@ class StarterController
                     ['icon' => '', 'category_name' => 'Onboarding', 'status' => 1],
                 ];
                 $services = [
-                    ['service_name' => 'Product Walkthrough', 'service_cost' => 0, 'service_duration' => 45, 'category_get_id' => 1],
+                    ['service_name' => 'Product Walkthrough', 'service_cost' => 35, 'service_duration' => 45, 'category_get_id' => 1],
                     ['service_name' => 'Onboarding & Setup', 'service_cost' => 50, 'service_duration' => 60, 'category_get_id' => 2],
                 ];
                 $staff = [
                     ['staff_first_name' => 'Sarah', 'staff_last_name' => 'Success', 'staff_email' => 'sarah.success@example.com', 'staff_about' => 'Customer success manager helping you get the best value.'],
                 ];
                 $locations = [
-                    ['location_title' => 'Online Video Call', 'location_address' => 'Zoom or Microsoft Teams'],
+                    ['location_title' => 'Online Video Call', 'location_address' => '15 Street Brooklyn, New York ', 'location_phone' => '1234567890'],
                 ];
                 break;
 
@@ -439,6 +439,22 @@ class StarterController
                 ];
                 break;
 
+            case 'round_robin':
+                $categories = [
+                    ['icon' => '', 'category_name' => 'Meetings', 'status' => 1],
+                ];
+                $services = [
+                    ['service_name' => 'Round Robin Consultation', 'service_cost' => 0, 'service_duration' => 30, 'category_get_id' => 1],
+                ];
+                $staff = [
+                    ['staff_first_name' => 'Alex', 'staff_last_name' => 'Trainer', 'staff_email' => 'alex.trainer@example.com', 'staff_about' => 'Specialist in fitness and training consultation.'],
+                    ['staff_first_name' => 'Sarah', 'staff_last_name' => 'Success', 'staff_email' => 'sarah.success@example.com', 'staff_about' => 'Customer success manager helping you get the best value.'],
+                ];
+                $locations = [
+                    ['location_title' => 'Online Meeting', 'location_address' => 'Online', 'location_phone' => '1234567890'],
+                ];
+                break;
+
             case 'spa':
             default:
                 $categories = [
@@ -457,7 +473,6 @@ class StarterController
                     ['location_title' => 'Main Spa Location', 'location_address' => '123 Spa Street, Wellness City'],
                 ];
                 break;
-                
         }
 
         // Insert Categories
@@ -601,6 +616,14 @@ class StarterController
         // Call the seeder's import method
         $result = self::import_demo_seeder($type);
 
+        if (in_array($type, ['meeting', 'product_meeting', 'round_robin'])) {
+            update_option('bookingor_settings_staff_name', 'Host');
+            update_option('bookingor_settings_service_name', 'Schedule');
+        } else {
+            update_option('bookingor_settings_staff_name', 'Staff');
+            update_option('bookingor_settings_service_name', 'Services');
+        }
+
         $response_data = [
             'message' => 'Demo data imported successfully for ' . ucfirst($type),
             'service_id' => !empty($result['service_ids']) ? $result['service_ids'][0] : null,
@@ -629,6 +652,29 @@ class StarterController
 
         update_option('bookingor_starter_setup_completed', 'yes');
         wp_send_json_success(['message' => 'Setup marked as complete.']);
+    }
+
+    /**
+     * Saves manual business type selection.
+     */
+    public static function save_wizard_business_type()
+    {
+        if (isset($_POST['nonce'])) {
+            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
+                wp_send_json_error(['message' => 'Nonce verification failed.']);
+            }
+        }
+
+        $business_type = sanitize_text_field(wp_unslash($_POST['business_type'] ?? ''));
+        if ($business_type === 'meetings') {
+            update_option('bookingor_settings_staff_name', 'Host');
+            update_option('bookingor_settings_service_name', 'Schedule');
+        } else {
+            update_option('bookingor_settings_staff_name', 'Staff');
+            update_option('bookingor_settings_service_name', 'Services');
+        }
+
+        wp_send_json_success(['message' => 'Business type updated successfully.']);
     }
 
     /**

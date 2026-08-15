@@ -140,6 +140,30 @@ $inline_style = implode(' ', $style_parts);
                                             <span class="blank_wraing bookingor-d-none"><?php esc_html_e('No', 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_service_name')); ?><?php echo ' ';  esc_html_e('Try another', 'bookingor'); ?></span>
                                         </div>
                                     </div>
+                                    <?php
+                                    $service_count = is_array(ServiceControlFront::$f_service_all) ? count(ServiceControlFront::$f_service_all) : 0;
+                                    $staff_count = is_array(StaffControlFront::$f_staff) ? count(StaffControlFront::$f_staff) : 0;
+                                    if ($service_count === 1 || ($service_count === 1 && $staff_count === 1)) {
+                                        ?>
+                                        <style>
+                                            <?php if ($service_count === 1) { ?>
+                                            #selectService-6 > ul {
+                                                overflow-y: auto !important;
+                                                height: fit-content !important;
+                                                max-height: none !important;
+                                            }
+                                            <?php } ?>
+                                            <?php if ($service_count === 1 && $staff_count === 1) { ?>
+                                            #selectListEmployee-6 .select_list.bookingor-active:not(.disabled) {
+                                                border: none !important;
+                                                box-shadow: none !important;
+                                                pointer-events: none !important;
+                                            }
+                                            <?php } ?>
+                                        </style>
+                                        <?php
+                                    }
+                                    ?>
                                     <?php if (get_option("bookingor_settings_woocommcerce_payment_active") === "on") { ?>
                                         <?php include plugin_dir_path(__FILE__) . 'Services/woocommerce-service-6.php'; ?>
                                     <?php } else { ?>
@@ -183,6 +207,16 @@ $inline_style = implode(' ', $style_parts);
                                                                                 </div>
                                                                                 <div class="bookingor-f-12 bookingor-f-location-address"><?php echo esc_html($value->location_address); ?></div>
                                                                             </div>
+                                                                            <?php if (!empty($value->location_phone)) { ?>
+                                                                                <div class="bookingor-d-flex gap-1 align-items-center mt-1" style="padding-left: 2px;">
+                                                                                    <div class="bookingor-d-flex">
+                                                                                        <svg class="bookingor-tele-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 14px; height: 14px; color: #6c757d; vertical-align: middle;">
+                                                                                            <path d="M7 4V20H17V4H7ZM6 2H18C18.5523 2 19 2.44772 19 3V21C19 21.5523 18.5523 22 18 22H6C5.44772 22 5 21.5523 5 21V3C5 2.44772 5.44772 2 6 2ZM12 17C12.5523 17 13 17.4477 13 18C13 18.5523 12.5523 19 12 19C11.4477 19 11 18.5523 11 18C11 17.4477 11.4477 17 12 17Z"></path>
+                                                                                        </svg>
+                                                                                    </div>
+                                                                                    <span class="location-phone bookingor-f-12" style="color: #6c757d; font-size: 12px; font-weight: normal;"><?php echo esc_html($value->location_phone); ?></span>
+                                                                                </div>
+                                                                            <?php } ?>
                                                                         </div>
                                                                         <?php }
                                                                     // Check if Google Meet is enabled globally
@@ -264,6 +298,16 @@ $inline_style = implode(' ', $style_parts);
                                                                                 </div>
                                                                                 <div class="bookingor-f-12 bookingor-f-location-address"><?php echo esc_html($value->location_address); ?></div>
                                                                             </div>
+                                                                            <?php if (!empty($value->location_phone)) { ?>
+                                                                                <div class="bookingor-d-flex gap-1 align-items-center mt-1" style="padding-left: 2px;">
+                                                                                    <div class="bookingor-d-flex">
+                                                                                        <svg class="bookingor-tele-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width: 14px; height: 14px; color: #6c757d; vertical-align: middle;">
+                                                                                            <path d="M7 4V20H17V4H7ZM6 2H18C18.5523 2 19 2.44772 19 3V21C19 21.5523 18.5523 22 18 22H6C5.44772 22 5 21.5523 5 21V3C5 2.44772 5.44772 2 6 2ZM12 17C12.5523 17 13 17.4477 13 18C13 18.5523 12.5523 19 12 19C11.4477 19 11 18.5523 11 18C11 17.4477 11.4477 17 12 17Z"></path>
+                                                                                        </svg>
+                                                                                    </div>
+                                                                                    <span class="location-phone bookingor-f-12" style="color: #6c757d; font-size: 12px; font-weight: normal;"><?php echo esc_html($value->location_phone); ?></span>
+                                                                                </div>
+                                                                            <?php } ?>
                                                                         </div>
                                                                     <?php } ?>
                                                                     <div class="service-price">

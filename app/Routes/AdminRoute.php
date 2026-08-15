@@ -288,9 +288,14 @@ class AdminRoute
 
 		global $wpdb;
 		$services_table = $wpdb->prefix . self::$dp_prefix . 'services';
-		$services_count = $wpdb->get_var("SELECT COUNT(*) FROM {$services_table}");
+		$staff_table = $wpdb->prefix . self::$dp_prefix . 'staff_add';
+		$location_table = $wpdb->prefix . self::$dp_prefix . 'location';
 
-		if ((int) $services_count === 0) {
+		$services_count = $wpdb->get_var("SELECT COUNT(*) FROM {$services_table}");
+		$staff_count = $wpdb->get_var("SELECT COUNT(*) FROM {$staff_table}");
+		$location_count = $wpdb->get_var("SELECT COUNT(*) FROM {$location_table}");
+
+		if ((int) $services_count === 0 && (int) $staff_count === 0 && (int) $location_count === 0) {
 			add_submenu_page($this->plugin_name, 'Starter Installer', 'Starter Installer', 'manage_options', 'bookingor-starter-installer', array($this, 'admin_starter_installer'));
 		} else {
 			if (isset($_GET['page']) && $_GET['page'] === 'bookingor-starter-installer') {
@@ -302,7 +307,7 @@ class AdminRoute
 		add_submenu_page($this->plugin_name, 'Business Profile', 'Business Profile', 'manage_options', 'bookingor-profile', array($this, 'admin_booking_business_details'));
 		add_submenu_page($this->plugin_name, 'Bookings', 'Bookings', 'manage_options', 'bookingor-appointment', array($this, 'admin_booking_detail'));
 		add_submenu_page($this->plugin_name, 'Category', 'Category', 'manage_options', 'bookingor-category', array($this, 'admin_booking_category'));
-		add_submenu_page($this->plugin_name, 'Services', 'Services', 'manage_options', 'bookingor-services', array($this, 'admin_booking_services'));
+		add_submenu_page($this->plugin_name, 'Services', get_option('bookingor_settings_service_name', 'Services'), 'manage_options', 'bookingor-services', array($this, 'admin_booking_services'));
 		add_submenu_page($this->plugin_name, 'Locations', 'Locations', 'manage_options', 'bookingor-location', array($this, 'admin_booking_location'));
 		add_submenu_page($this->plugin_name, 'Staff', get_option('bookingor_settings_staff_name', 'Staff'), 'manage_options', 'bookingor-staff', array($this, 'admin_booking_team'));
 		add_submenu_page($this->plugin_name, 'Customer', 'Customer', 'manage_options', 'bookingor-customer', array($this, 'admin_booking_customer'));

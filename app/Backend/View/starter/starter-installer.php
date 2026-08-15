@@ -25,17 +25,21 @@ if (!defined('ABSPATH')) {
         </div>
         <div class="wizard-step-item manual-setup-step" data-step="3" style="display: none;">
             <div class="wizard-step-circle">4</div>
-            <div class="wizard-step-label"><?php esc_html_e('Service', 'bookingor'); ?></div>
+            <div class="wizard-step-label"><?php esc_html_e('Business Type', 'bookingor'); ?></div>
         </div>
         <div class="wizard-step-item manual-setup-step" data-step="4" style="display: none;">
             <div class="wizard-step-circle">5</div>
+            <div class="wizard-step-label"><?php esc_html_e('Service', 'bookingor'); ?></div>
+        </div>
+        <div class="wizard-step-item manual-setup-step" data-step="5" style="display: none;">
+            <div class="wizard-step-circle">6</div>
             <div class="wizard-step-label"><?php esc_html_e('Staff', 'bookingor'); ?></div>
         </div>
-        <div class="wizard-step-item" data-step="5">
+        <div class="wizard-step-item" data-step="6">
             <div class="wizard-step-circle">4</div>
             <div class="wizard-step-label"><?php esc_html_e('Booking', 'bookingor'); ?></div>
         </div>
-        <div class="wizard-step-item" data-step="6">
+        <div class="wizard-step-item" data-step="7">
             <div class="wizard-step-circle">5</div>
             <div class="wizard-step-label"><?php esc_html_e('Finish', 'bookingor'); ?></div>
         </div>
@@ -320,7 +324,19 @@ if (!defined('ABSPATH')) {
                     <?php esc_html_e('Select a demo to import tailored services and settings.', 'bookingor'); ?>
                 </p>
 
-                <div class="row g-4 justify-content-center">
+                <!-- Tabs Navigation -->
+                <div class="demo-tabs mb-4">
+                    <button type="button" class="demo-tab-btn active" data-tab="business-demos">
+                        <?php esc_html_e('Business Demos', 'bookingor'); ?>
+                    </button>
+                    <button type="button" class="demo-tab-btn" data-tab="meeting-demos">
+                        <?php esc_html_e('Meeting & Schedule Demos', 'bookingor'); ?>
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <!-- Business Demos Tab Content -->
+                <div class="row g-4 justify-content-center demo-tab-content active" id="business-demos">
                     <!-- Spa Demo -->
                     <div class="bookingor-col-md-4">
                         <div class="card demo-card" data-demo="spa"
@@ -624,46 +640,6 @@ if (!defined('ABSPATH')) {
                         </div>
                     </div>
 
-                    <!-- 1:1 Meeting Demo -->
-                    <div class="bookingor-col-md-4">
-                        <div class="card demo-card" data-demo="meeting"
-                            style="cursor: pointer; transition: all 0.3s;">
-                            <div class="card-body text-center p-4">
-                                <span class="dashicons dashicons-groups mb-3"
-                                    style="font-size: 40px; width: 40px; height: 40px; color: #9c27b0;"></span>
-                                <h5 class="card-title fw-bold"><?php esc_html_e('1:1 Meeting', 'bookingor'); ?>
-                                </h5>
-                                <p class="card-text text-muted small">
-                                    <?php esc_html_e('Personal consultations, one-on-one sessions, and private interviews.', 'bookingor'); ?>
-                                </p>
-                                <div class="form-check mt-3 d-flex justify-content-center">
-                                    <input class="form-check-input" type="radio" name="demo_template" value="meeting"
-                                        id="demo_meeting">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Product Meeting Demo -->
-                    <div class="bookingor-col-md-4">
-                        <div class="card demo-card" data-demo="product_meeting"
-                            style="cursor: pointer; transition: all 0.3s;">
-                            <div class="card-body text-center p-4">
-                                <span class="dashicons dashicons-cart mb-3"
-                                    style="font-size: 40px; width: 40px; height: 40px; color: #20c997;"></span>
-                                <h5 class="card-title fw-bold"><?php esc_html_e('Product Meeting', 'bookingor'); ?>
-                                </h5>
-                                <p class="card-text text-muted small">
-                                    <?php esc_html_e('Product demos, onboarding sessions, and client walkthroughs.', 'bookingor'); ?>
-                                </p>
-                                <div class="form-check mt-3 d-flex justify-content-center">
-                                    <input class="form-check-input" type="radio" name="demo_template" value="product_meeting"
-                                        id="demo_product_meeting">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Car Rental Demo -->
                     <div class="bookingor-col-md-4">
                         <div class="card demo-card" data-demo="car_rental"
@@ -744,11 +720,93 @@ if (!defined('ABSPATH')) {
                         </div>
                     </div>
                 </div>
+
+                <!-- Meeting & Schedule Demos Tab Content -->
+                <div class="row g-4 justify-content-center demo-tab-content" id="meeting-demos" style="display: none;">
+                    <!-- 1:1 Meeting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="meeting"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-groups mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #9c27b0;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('1:1 Meeting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Personal consultations, one-on-one sessions, and private interviews.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="meeting"
+                                        id="demo_meeting">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Meeting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="product_meeting"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-cart mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #20c997;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Product Meeting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Product demos, onboarding sessions, and client walkthroughs.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="product_meeting"
+                                        id="demo_product_meeting">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Round Robin Meeting Demo -->
+                    <div class="bookingor-col-md-4">
+                        <div class="card demo-card" data-demo="round_robin"
+                            style="cursor: pointer; transition: all 0.3s;">
+                            <div class="card-body text-center p-4">
+                                <span class="dashicons dashicons-networking mb-3"
+                                    style="font-size: 40px; width: 40px; height: 40px; color: #0d6efd;"></span>
+                                <h5 class="card-title fw-bold"><?php esc_html_e('Round Robin Meeting', 'bookingor'); ?>
+                                </h5>
+                                <p class="card-text text-muted small">
+                                    <?php esc_html_e('Distribute meetings among multiple team members automatically.', 'bookingor'); ?>
+                                </p>
+                                <div class="form-check mt-3 d-flex justify-content-center">
+                                    <input class="form-check-input" type="radio" name="demo_template" value="round_robin"
+                                        id="demo_round_robin">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Step 4: Manual Service Setup -->
+            <!-- Step 4: Business Type Selection -->
             <div class="step-pane bookingor" id="step-3">
-                <h3 class="mb-4"><?php esc_html_e('Setup Your First Service', 'bookingor'); ?></h3>
+                <h3 class="mb-4"><?php esc_html_e('Choose Business Type', 'bookingor'); ?></h3>
+                <p class="text-muted mb-4">
+                    <?php esc_html_e('Select your business type to configure your service scheduling.', 'bookingor'); ?>
+                </p>
+
+                <!-- Business Type Selection -->
+                <div class="form-group mb-4">
+                    <label for="wizard_business_type"><?php esc_html_e('Business Type', 'bookingor'); ?> <span
+                            class="text-danger">*</span></label>
+                    <select id="wizard_business_type" name="business_type" class="form-control">
+                        <option value="service"><?php esc_html_e('Service Business (e.g. Salon, Spa, Clinic)', 'bookingor'); ?></option>
+                        <option value="rental"><?php esc_html_e('Rental Business (e.g. Car Rental, Equipment)', 'bookingor'); ?></option>
+                        <option value="meetings"><?php esc_html_e('Meetings & Schedule (e.g. 1:1, Consultations)', 'bookingor'); ?></option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 5: Manual Service Setup -->
+            <div class="step-pane bookingor" id="step-4">
+                <h3 class="mb-4" id="manual-service-title"><?php esc_html_e('Setup Your First Service', 'bookingor'); ?></h3>
                 <p class="text-muted mb-4">
                     <?php esc_html_e('Create a category and a service to get started.', 'bookingor'); ?>
                 </p>
@@ -761,7 +819,7 @@ if (!defined('ABSPATH')) {
                 </div>
 
                 <div class="form-group mb-4">
-                    <label for="wizard_service_name"><?php esc_html_e('Service Name', 'bookingor'); ?> <span
+                    <label for="wizard_service_name" id="manual-service-name-label"><?php esc_html_e('Service Name', 'bookingor'); ?> <span
                             class="text-danger">*</span></label>
                     <input type="text" id="wizard_service_name" name="service_name" class="form-control"
                         placeholder="<?php esc_attr_e('e.g. Full Body Massage', 'bookingor'); ?>">
@@ -851,9 +909,9 @@ if (!defined('ABSPATH')) {
             </div>
 
             <!-- Step 5: Manual Staff Setup -->
-            <div class="step-pane bookingor" id="step-4">
-                <h3 class="mb-4"><?php esc_html_e('Add Your First Staff Member', 'bookingor'); ?></h3>
-                <p class="text-muted mb-4">
+            <div class="step-pane bookingor" id="step-5">
+                <h3 class="mb-4" id="manual-staff-title"><?php esc_html_e('Add Your First Staff Member', 'bookingor'); ?></h3>
+                <p class="text-muted mb-4" id="manual-staff-desc">
                     <?php esc_html_e('Who will be providing the services?', 'bookingor'); ?>
                 </p>
 
@@ -898,7 +956,7 @@ if (!defined('ABSPATH')) {
 
 
             <!-- Step 7: Booking Page Selection -->
-            <div class="step-pane bookingor" id="step-5">
+            <div class="step-pane bookingor" id="step-6">
                 <h3 class="mb-4"><?php esc_html_e('Choose Booking Page Design', 'bookingor'); ?></h3>
                 <p class="text-muted mb-4">
                     <?php esc_html_e('Select one of the 6 booking designs for your appointment page.', 'bookingor'); ?>
@@ -941,7 +999,7 @@ if (!defined('ABSPATH')) {
             </div>
 
             <!-- Step 8: Finish -->
-            <div class="step-pane bookingor" id="step-6">
+            <div class="step-pane bookingor" id="step-7">
                 <div class="text-center py-4">
                     <div class="mb-4">
                         <span class="dashicons dashicons-yes-alt"
