@@ -254,15 +254,18 @@ class BookingsControl
                 if (!empty(get_option("bookingor_settings_email_type"))) {
 
                     // send customer email
-                    $subject = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $customer_email_content->subject);
-                    $body = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $customer_email_content->text);
+                    if (!empty($customer_email_content) && (int)$customer_email_content->status === 1) {
+                        $subject_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $customer_email_content->subject);
+                        $body_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $customer_email_content->text);
+                        EmailNotification::sendEmail($customer_details->customer_email, $subject_customer, $body_customer);
+                    }
 
                     // staff email send
-                    $subject = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $staff_email_content->subject);
-                    $body = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $staff_email_content->text);
-
-                    EmailNotification::sendEmail($customer_details->customer_email, $subject, $body);
-                    EmailNotification::sendEmail($staff_details->staff_email, $subject, $body);
+                    if (!empty($staff_email_content) && (int)$staff_email_content->status === 1) {
+                        $subject_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $staff_email_content->subject);
+                        $body_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $staff_email_content->text);
+                        EmailNotification::sendEmail($staff_details->staff_email, $subject_staff, $body_staff);
+                    }
                 }
                 $response = [
                     'status' => 'success',

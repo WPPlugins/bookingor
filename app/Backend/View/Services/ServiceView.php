@@ -103,17 +103,19 @@ if (! defined('ABSPATH')) exit; ?>
                 echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ']');
                 // Query assigned staff for this service
                 $assigned_staff = $wpdb->get_results($wpdb->prepare(
-                  "SELECT sa.staff_get_id, st.staff_first_name, st.staff_last_name
+                  "SELECT sa.staff_get_id, st.staff_first_name, st.staff_last_name, las.location_get_id
                      FROM {$wpdb->prefix}bookingor_staff_assign_service sa
                      INNER JOIN {$wpdb->prefix}bookingor_staff_add st ON sa.staff_get_id = st.staff_id
+                     LEFT JOIN {$wpdb->prefix}bookingor_location_assign_staff las ON sa.staff_get_id = las.staff_get_id
                      WHERE sa.service_get_id = %d",
                   $row->service_id
                 ));
                 if (!empty($assigned_staff)) {
                   foreach ($assigned_staff as $staff) {
                     echo '<br>';
-                    echo '<small>' . esc_html($staff->staff_first_name . ' ' . $staff->staff_last_name) . " shortcoode" . ': </small>';
-                    echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ' staff=' . $staff->staff_get_id . ']');
+                    echo '<small>' . esc_html($staff->staff_first_name . ' ' . $staff->staff_last_name) . " shortcode" . ': </small>';
+                    $location_param = !empty($staff->location_get_id) ? ' location=' . $staff->location_get_id : '';
+                    echo esc_html('[BOOKINGOR_DESIGN_6 service=' . $row->service_id . ' staff=' . $staff->staff_get_id . $location_param . ']');
                   }
                 }
                 ?>

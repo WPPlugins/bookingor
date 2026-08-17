@@ -512,7 +512,7 @@ class WooCommercePaymentService
                     $locationString  = $bookingData['locationString'] ?? [];
                     $businessString  = $bookingData['businessString'] ?? [];
 
-                    if ($woo_content) {
+                    if ($woo_content && (int)$woo_content->status === 1) {
                         $subject = EmailNotification::string_Placeholder_variable(
                             $categoryString,
                             $serviceString,
@@ -537,7 +537,7 @@ class WooCommercePaymentService
                         EmailNotification::sendEmail($customer_email_address, $subject, $body);
                     }
 
-                    if ($staff_content) {
+                    if ($staff_content && (int)$staff_content->status === 1) {
                         $staff_email = $bookingData['staffString'][2] ?? $js['get_staff_email'] ?? '';
                         if (!empty($staff_email)) {
                             $subject_staff = EmailNotification::string_Placeholder_variable(

@@ -175,31 +175,32 @@ class BookingControlFront
 				$locationString = isset($bookingData['locationString']) ? $bookingData['locationString'] : "";
 				$businessString = isset($bookingData['businessString']) ? $bookingData['businessString'] : "";
 				if (!empty(get_option("bookingor_settings_email_type"))) {
-					$subject_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->subject);
-					$subject_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $content_staff_only->subject);
-					$body_customer = EmailNotification::string_Placeholder_variable(
-						$categoryString,
-						$serviceString,
-						$staffString,
-						$customerString,
-						$bookedString,
-						$locationString,
-						$businessString,
-						$email_content_customer->text
-					);
-
-					$body_staff = EmailNotification::string_Placeholder_variable(
-						$categoryString,
-						$serviceString,
-						$staffString,
-						$customerString,
-						$bookedString,
-						$locationString,
-						$businessString,
-						$content_staff_only->text
-					);
-					if (!empty(get_option("bookingor_settings_email_type"))) {
+					if (!empty($email_content_customer) && (int)$email_content_customer->status === 1) {
+						$subject_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->subject);
+						$body_customer = EmailNotification::string_Placeholder_variable(
+							$categoryString,
+							$serviceString,
+							$staffString,
+							$customerString,
+							$bookedString,
+							$locationString,
+							$businessString,
+							$email_content_customer->text
+						);
 						EmailNotification::sendEmail($customer_email_address, $subject_customer, $body_customer);
+					}
+					if (!empty($content_staff_only) && (int)$content_staff_only->status === 1) {
+						$subject_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $content_staff_only->subject);
+						$body_staff = EmailNotification::string_Placeholder_variable(
+							$categoryString,
+							$serviceString,
+							$staffString,
+							$customerString,
+							$bookedString,
+							$locationString,
+							$businessString,
+							$content_staff_only->text
+						);
 						EmailNotification::sendEmail($js['get_staff_email'] ?? "", $subject_staff, $body_staff);
 					}
 				}
@@ -300,12 +301,16 @@ class BookingControlFront
 				$locationString = $bookingData['locationString'];
 				$businessString = $bookingData['businessString'];
 				if (!empty(get_option("bookingor_settings_email_type"))) {
-					$subject_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->subject);
-					$body_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->text);
-					$subject_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_staff->subject);
-					$body_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_staff->text);
-					EmailNotification::sendEmail($customer_email_address, $subject_customer, $body_customer);
-					EmailNotification::sendEmail($js['get_staff_email'] ?? "", $subject_staff, $body_staff);
+					if (!empty($email_content_customer) && (int)$email_content_customer->status === 1) {
+						$subject_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->subject);
+						$body_customer = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_customer->text);
+						EmailNotification::sendEmail($customer_email_address, $subject_customer, $body_customer);
+					}
+					if (!empty($email_content_staff) && (int)$email_content_staff->status === 1) {
+						$subject_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_staff->subject);
+						$body_staff = EmailNotification::string_Placeholder_variable($categoryString, $serviceString, $staffString, $customerString, $bookedString, $locationString, $businessString, $email_content_staff->text);
+						EmailNotification::sendEmail($js['get_staff_email'] ?? "", $subject_staff, $body_staff);
+					}
 				}
 			}
 		}
