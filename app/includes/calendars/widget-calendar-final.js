@@ -1,4 +1,29 @@
 'use strict';
+function isWeekdayOff(weekdayIndex, timesheetJsonStr) {
+  if (!timesheetJsonStr) return false;
+  try {
+    var timesheet = typeof timesheetJsonStr === 'string' ? JSON.parse(timesheetJsonStr) : timesheetJsonStr;
+    if (!Array.isArray(timesheet) || timesheet.length < 7) return false;
+    var mapping = {
+      1: { index: 0, key: 'Monday' },
+      2: { index: 1, key: 'tuesday' },
+      3: { index: 2, key: 'wednesday' },
+      4: { index: 3, key: 'thursday' },
+      5: { index: 4, key: 'friday' },
+      6: { index: 5, key: 'saturday' },
+      0: { index: 6, key: 'sunday' }
+    };
+    var map = mapping[weekdayIndex];
+    if (!map) return false;
+    var dayObj = timesheet[map.index];
+    if (dayObj && (dayObj[map.key] === 1 || dayObj[map.key] === "1" || dayObj[map.key] === "off")) {
+      return true;
+    }
+  } catch (e) {
+    console.error("Error parsing timesheet", e);
+  }
+  return false;
+}
 var renderCalendar = function () {
   // Get timezone and shift today's date if selected
   var tz = (typeof final_obj !== "undefined" && final_obj.timeZoneName) ? final_obj.timeZoneName : null;
@@ -96,6 +121,50 @@ var renderCalendar = function () {
       weekDays.forEach((day) => {
         const dayCell = document.createElement('div');
         dayCell.classList.add('bookingor-day-container');
+
+        var isOffDay = false;
+        var blockOffToggle = 'off';
+        if (typeof TCN_BIND_FRONT !== 'undefined') {
+          blockOffToggle = TCN_BIND_FRONT.bookingor_settings_block_off_dates;
+        }
+
+        if (blockOffToggle === 'on') {
+          var timesheet = null;
+          var default_time_sheet = 'business-time-sheet';
+          if (typeof TCN_BIND_FRONT !== 'undefined') {
+            default_time_sheet = TCN_BIND_FRONT.bookingor_settings_default_time_sheet;
+          }
+
+          var widgetEl = jQuery('.bookingor');
+          if (widgetEl.length > 0 && typeof jQuery.data === 'function') {
+            var state = widgetEl.data('bookingor-instance-state') || {};
+            var timeSheetType = state.get_time_sheet || default_time_sheet;
+            if (timeSheetType === 'staff-time-sheet') {
+              timesheet = state.staff_sheet_weekly;
+            } else if (timeSheetType === 'business-time-sheet') {
+              timesheet = state.get_business_time;
+            }
+          }
+
+          if (!timesheet && typeof TCN_BIND_FRONT !== 'undefined') {
+            timesheet = TCN_BIND_FRONT.bookingor_business_hours;
+          }
+
+          if (timesheet) {
+            var cleanDay = day.includes('Today') ? day.slice(8) : day;
+            var dateObj = new Date(cleanDay);
+            var weekday = dateObj.getDay();
+            if (isWeekdayOff(weekday, timesheet)) {
+              isOffDay = true;
+            }
+          }
+        }
+
+        if (isOffDay) {
+          dayCell.classList.add('disabled');
+          dayCell.style.pointerEvents = 'none';
+          dayCell.style.opacity = '0.5';
+        }
         
         var dayDateStr = day.includes('Today') ? day.slice(8) : day;
         dayCell.dataset.date = dayDateStr;

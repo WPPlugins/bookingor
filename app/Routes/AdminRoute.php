@@ -252,8 +252,14 @@ class AdminRoute
 		wp_enqueue_script($this->plugin_name . '-validation', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/validation.js', array('jquery'), $this->version, true);
 
 
+		$staff_count = \Bookingor\Backend\Controller\Staff\StaffControl::get_staff_count();
+
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
-		wp_localize_script('jquery', 'TCN_BIND', array('GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce));
+		wp_localize_script('jquery', 'TCN_BIND', array(
+			'GET_URL' => admin_url('admin-ajax.php'),
+			'nonce' => $ajax_nonce,
+			'staff_count' => $staff_count
+		));
 
 
 		// tostr
@@ -335,6 +341,8 @@ class AdminRoute
 	 */
 	public function admin_booking_design()
 	{
+		$staff_count = \Bookingor\Backend\Controller\Staff\StaffControl::get_staff_count();
+
 		wp_enqueue_script($this->plugin_name . '-edit-templates', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/templates/edit-templates.js', array('jquery'), $this->version, true);
 		if (isset($_GET['type']) && $_GET['type'] === 'edit-template') {
 			if (!empty($_GET['id'] === '1')) {

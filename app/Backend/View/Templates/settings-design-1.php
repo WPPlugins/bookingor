@@ -449,7 +449,7 @@ if (!defined('ABSPATH')) {
                                                         </div>
                                                         <div class="staff-tier-toggle">
                                                             <label class="switch">
-                                                                <input type="checkbox" class="form-check-input" name="staff_front_active" tabindex="0" value="<?php echo esc_attr(get_option('bookingor_settings_staff_active')); ?>" id="staff-active-toggle">
+                                                                <input type="checkbox" class="form-check-input" name="staff_front_active" tabindex="0" value="<?php echo esc_attr(get_option('bookingor_settings_staff_active')); ?>" id="staff-active-toggle" data-staff-count="<?php echo esc_attr($staff_count); ?>">
                                                                 <span class="slider round"></span>
                                                             </label>
                                                             <span class="switch-text"><?php esc_html_e('Disabled', 'bookingor'); ?></span>

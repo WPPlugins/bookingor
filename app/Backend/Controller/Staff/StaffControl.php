@@ -26,6 +26,22 @@ class StaffControl
 {
 
 	private static $bookingorDb;
+
+	/**
+	 * Get the count of staff members.
+	 *
+	 * @return int
+	 */
+	public static function get_staff_count()
+	{
+		global $wpdb;
+		$staff_table = $wpdb->prefix . self::$dp_prefix . 'staff_add';
+		$staff_count = 0;
+		if ($wpdb->get_var($wpdb->prepare("SHOW TABLES LIKE %s", $staff_table)) === $staff_table) {
+			$staff_count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$staff_table}");
+		}
+		return $staff_count;
+	}
 	/**
 	 * Database table prefix for booking-related tables.
 	 *

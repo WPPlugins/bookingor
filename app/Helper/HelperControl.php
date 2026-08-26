@@ -46,7 +46,7 @@ class HelperControl
   }
   public static function weekly_time($data)
   {
-    $weekly_time = date("H:i", strtotime($data));
+    $weekly_time = date("h:i A", strtotime($data));
     return  sprintf($weekly_time);
   }
   public static function convert_duration($minutes, $format = '%d %s', $type = null)

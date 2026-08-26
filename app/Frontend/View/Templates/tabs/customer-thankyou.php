@@ -2,6 +2,7 @@
 // Exit if accessed directly
 if (! defined('ABSPATH')) exit; ?>
 <div id="final-show" class="bookingor-ft bookingor-d-none bk-pd-all f-height">
+    <div class="custom-popup__close js-close-popup mb-2 bookingor-d-none"></div>
     <div class="row justify-content-between f-height align-items-center">
         <div class="bookingor-col-lg-12 bookingor-d-flex flex-column align-content-center align-items-center">
             <div class="min-chk-mrk">

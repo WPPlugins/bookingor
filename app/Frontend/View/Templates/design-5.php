@@ -95,48 +95,6 @@ $inline_style = implode(' ', $style_parts);
             </div>
           </div>
         <?php } ?>
-        <?php if (get_option("bookingor_settings_staff_active") === "on") {  ?>
-          <div id="bookingor-staff-custom" class="b_kings_pro mb-3">
-            <div class="mt-3">
-              <label class="wid-lbl bookingor-f-14 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
-              
-              <select name="select_employee" class="bd form-control form-select" id="front-select-staffs" style="display: none;">
-                <option value="" data-staff-id="" data-get-service-id=""><?php esc_html_e("Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
-                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { ?>
-                  <option data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" value="<?php echo esc_attr($value->staff_first_name . " " . $value->staff_last_name); ?>"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></option>
-                <?php } ?>
-              </select>
-
-              <div class="staff-cards-container">
-                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { 
-                  $avatarUrl = $value->staff_icon ? wp_get_attachment_url($value->staff_icon) : '';
-                ?>
-                  <div class="staff-card-item select_list" data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>">
-                    <div class="staff-card-inner">
-                      <div class="staff-avatar-wrapper">
-                        <?php if ($avatarUrl) { ?>
-                          <img class="staff-avatar memeber-ava" src="<?php echo esc_url($avatarUrl); ?>" alt="<?php echo esc_attr($value->staff_first_name); ?>" />
-                        <?php } else { ?>
-                          <img class="staff-avatar memeber-ava" src="" data-avatar="<?php echo esc_attr($value->staff_first_name . ' ' . $value->staff_last_name); ?>" alt="<?php echo esc_attr($value->staff_first_name); ?>" />
-                        <?php } ?>
-                      </div>
-                      <div class="staff-info">
-                        <span class="staff-name-text"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></span>
-                        <?php if (!empty($value->staff_email)) { ?>
-                          <div class="staff-detail-text staff-email"><?php echo esc_html($value->staff_email); ?></div>
-                        <?php } ?>
-                        <?php if (!empty($value->staff_phone)) { ?>
-                          <div class="staff-detail-text staff-phone"><?php echo esc_html($value->staff_phone); ?></div>
-                        <?php } ?>
-                      </div>
-                    </div>
-                  </div>
-                <?php } ?>
-              </div>
-              <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e("Must Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
-            </div>
-          </div>
-        <?php } ?>
         <div id="cal-valid">
           <div class="timezone-container mb-2">
             <select class="form-select timezone-dropdown" style="width: 100%; max-width: 300px; margin-bottom: 10px;"></select>
@@ -198,6 +156,21 @@ $inline_style = implode(' ', $style_parts);
           </div>
         <?php }
  ?>
+        <?php if (get_option("bookingor_settings_staff_active") === "on") {  ?>
+          <div id="bookingor-staff" class="b_kings_pro">
+            <div class="mt-3">
+              <label class="wid-lbl bookingor-f-14 bookingor-staff-heading"><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></label>
+              
+              <select name="select_employee" class="bd form-control form-select" id="front-select-staffs">
+                <option value="" data-staff-id="" data-get-service-id=""><?php esc_html_e("Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></option>
+                <?php foreach (StaffControlFront::bp_front_staff_view() as $key => $value) { ?>
+                  <option data-staff-id="<?php echo esc_attr($value->staff_id); ?>" data-get-service-id="<?php echo esc_attr($value->service_get_id); ?>" data-get-location-id="<?php echo esc_attr($value->location_get_id); ?>" value="<?php echo esc_attr($value->staff_first_name . " " . $value->staff_last_name); ?>"><?php echo esc_html($value->staff_first_name . " " . $value->staff_last_name); ?></option>
+                <?php } ?>
+              </select>
+              <span class="cs-vali-staff bookingor-d-none"><?php esc_html_e("Must Select", 'bookingor');  echo ' '; ?><?php echo esc_html(get_option('bookingor_settings_staff_name')); ?></span>
+            </div>
+          </div>
+        <?php } ?>
         <div id="bookingor-time" class="b_kings_pro bookingor-d-none">
           <div class="mt-3">
             <div>
@@ -221,7 +194,7 @@ $inline_style = implode(' ', $style_parts);
       <div class="custom-popup js-custom-popup bookingor-d-none" id="custom-popup" data-popup="custom-popup">
         <div class="custom-popup__holder js-custom-popup-holder bookingor-d-flex">
           <div class="bookingor-my-model">
-            <div class="custom-popup__close js-close-popup mb-2 bookingor-d-none"></div>
+            
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-book.php'; ?>
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-payment.php'; ?>
             <?php include plugin_dir_path(__FILE__) . 'tabs/customer-thankyou.php'; ?>

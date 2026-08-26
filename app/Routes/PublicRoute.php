@@ -271,10 +271,7 @@ class PublicRoute
 		wp_enqueue_script('jquery');
 		wp_enqueue_script('jquery-ui-slider');
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
-		wp_localize_script('jquery', 'TCN_BIND_FRONT', array(
-			'GET_URL' => admin_url('admin-ajax.php'),
-			'nonce' => $ajax_nonce
-		));
+		wp_localize_script('jquery', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 
 
 
@@ -297,7 +294,7 @@ class PublicRoute
 
 		if ($this->has_bookingor_asset('BOOKINGOR_DESIGN_4', 'design_four')) {
 			wp_enqueue_script($this->plugin_name . '-design-4', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-4/design-4.js', ['jquery'], $this->version, true);
-			wp_localize_script($this->plugin_name . '-design-4', 'TCN_BIND_FRONT', array('GET_URL' => admin_url('admin-ajax.php')));
+			wp_localize_script($this->plugin_name . '-design-4', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 			wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
 		}
 		if ($this->has_bookingor_asset('BOOKINGOR_DESIGN_5', 'design_five')) {
@@ -324,7 +321,7 @@ class PublicRoute
 		if ($this->has_bookingor_asset('BOOKINGOR_START_STAFF', 'design_staff')) {
 			wp_enqueue_script($this->plugin_name . '-design-start-staff', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-staff/design-start-staff.js', ['jquery'], $this->version, true);
 			$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
-			wp_localize_script($this->plugin_name . '-design-start-staff', 'TCN_BIND_FRONT', array('GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce));
+			wp_localize_script($this->plugin_name . '-design-start-staff', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 			wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(__FILE__)) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
 		}
 
@@ -335,7 +332,7 @@ class PublicRoute
 			if (function_exists('is_wc_endpoint_url')) {
 				if (is_wc_endpoint_url('order-received')) {
 					$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
-					wp_localize_script('jquery', 'TCN_BIND_FRONT', array('GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce));
+					wp_localize_script('jquery', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 				}
 			}
 		}
@@ -374,7 +371,7 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-1.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 	/**
@@ -404,7 +401,9 @@ class PublicRoute
 		wp_enqueue_style($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/css/bootstrap-datepicker.css', '1.0', 'all');
 		ob_start();
 		wp_enqueue_script('jquery');
-		wp_enqueue_script('tcn_admin_jquery_ajx', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-ajax-load.js', ['jquery'], $this->version, true);
+		// calendar
+		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
+		wp_enqueue_script('tcn_admin_jquery_ajx', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/design-ajax-load.js', ['jquery', $this->plugin_name . '-calendar-full'], $this->version, true);
 		wp_enqueue_script($this->plugin_name . '-validate-d-2', plugin_dir_url(dirname(__FILE__)) . 'Frontend/assets/js/customer/customer-validate.js', ['jquery'], $this->version, true);
 		// datepicker
 		wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', ['jquery'], '1.0.0', true);
@@ -412,14 +411,12 @@ class PublicRoute
 
 		// letter avatar
 		wp_enqueue_script($this->plugin_name . '-letter-avatr', plugin_dir_url(dirname(__FILE__)) . 'includes/letter-avatar/letter.js', [], '1.0.0', false);
-		// calendar
-		wp_enqueue_script($this->plugin_name . '-calendar-full', plugin_dir_url(dirname(__FILE__)) . 'includes/calendars/calendar-full.js', ['jquery'], $this->version, true);
 		$this->f_image_default = plugin_dir_url(dirname(__FILE__)) .  'Backend/assets/images/cate-serv.jpg';
 		$this->f_default_staff_img = plugin_dir_url(dirname(__FILE__)) .  'Backend/assets/images/staff-icon.jpg';
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-2.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 	/**
@@ -469,7 +466,7 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-6.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 	/**
@@ -517,7 +514,7 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-3.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 	/**
@@ -558,7 +555,7 @@ class PublicRoute
 
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 	/**
@@ -599,7 +596,7 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-5.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('bookingor-ajax-widget', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('bookingor-ajax-widget', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 
@@ -652,8 +649,8 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-category.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
-		wp_localize_script($this->plugin_name . '-design-category', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
+		wp_localize_script($this->plugin_name . '-design-category', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 
@@ -709,7 +706,7 @@ class PublicRoute
 		include_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Templates/design-service.php';
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('tcn_admin_jquery_ajx', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 
@@ -762,8 +759,8 @@ class PublicRoute
 
 		$ajax_nonce = wp_create_nonce('bookingor_ajax_nonce');
 
-		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
-		wp_localize_script($this->plugin_name . '-design-start-staff', 'TCN_BIND_FRONT', ['GET_URL' => admin_url('admin-ajax.php'), 'nonce' => $ajax_nonce]);
+		wp_localize_script('bookingor-ajax', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
+		wp_localize_script($this->plugin_name . '-design-start-staff', 'TCN_BIND_FRONT', $this->get_tcn_bind_front_data($ajax_nonce));
 		return ob_get_clean();
 	}
 
@@ -824,5 +821,16 @@ class PublicRoute
 		}
 
 		return false;
+	}
+
+	private function get_tcn_bind_front_data($ajax_nonce)
+	{
+		return [
+			'GET_URL' => admin_url('admin-ajax.php'),
+			'nonce' => $ajax_nonce,
+			'bookingor_settings_block_off_dates' => get_option('bookingor_settings_block_off_dates', 'off'),
+			'bookingor_business_hours' => get_option('bookingor_business_hours'),
+			'bookingor_settings_default_time_sheet' => get_option('bookingor_settings_default_time_sheet')
+		];
 	}
 }

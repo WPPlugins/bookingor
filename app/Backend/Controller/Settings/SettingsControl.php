@@ -117,6 +117,7 @@ class SettingsControl
 
         // default time slot
         add_option(self::$name_prefix . '_settings_default_time_slot', 1);
+        add_option(self::$name_prefix . '_settings_block_off_dates', 'off');
         //email setings
         add_option(self::$name_prefix . '_settings_wp_email_sender', get_option('admin_email'));
         add_option(self::$name_prefix . '_settings_wp_sender_name', get_option('blogname'));
@@ -353,6 +354,7 @@ class SettingsControl
 
             // update Time sheet settings
             update_option(self::$name_prefix . '_settings_default_time_sheet', sanitize_text_field(wp_unslash($_POST['bookingor_setting_set_default_time_sheet'] ?? '')));
+            update_option(self::$name_prefix . '_settings_block_off_dates', sanitize_text_field(wp_unslash($_POST['bookingor_settings_block_off_dates'] ?? 'off')));
             update_option(self::$name_prefix . '_settings_business_details_active', sanitize_text_field(wp_unslash($_POST['settings_business_details_active'] ?? '')));
             update_option(self::$name_prefix . '_settings_repeat_position', sanitize_text_field(isset($_POST['settings_repeat_set_position']) ? sanitize_text_field(wp_unslash($_POST['settings_repeat_set_position'])) : ''));
             update_option(self::$name_prefix . '_settings_default_calendar', sanitize_text_field(isset($_POST['settings_default_set_calendar']) ? sanitize_text_field(wp_unslash($_POST['settings_default_set_calendar'])) : ''));            // service show
@@ -390,6 +392,7 @@ class SettingsControl
                 'active_category' => get_option(self::$name_prefix . '_settings_category_active'),
                 'active_staff' => get_option(self::$name_prefix . '_settings_staff_active'),
                 'active_location' => get_option(self::$name_prefix . '_settings_location_active'),
+                'block_off_dates' => get_option(self::$name_prefix . '_settings_block_off_dates', 'off'),
                 'category_required' => get_option(self::$name_prefix . '_settings_category_required'),
                 'default_time_sheet' => get_option(self::$name_prefix . '_settings_default_time_sheet'),
                 'css_border_color' => get_option(self::$name_prefix . '_settings_color_border'),

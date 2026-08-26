@@ -227,11 +227,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -272,11 +272,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -317,11 +317,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -362,11 +362,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -407,11 +407,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -452,11 +452,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>
@@ -497,11 +497,11 @@ if (! defined('ABSPATH')) exit; ?>
                               <div class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
                                 <div class="bookingor-flex">
                                   <div class="wkly-time">
-                                    <input class="form-control time day-start" value="09:00" type="text" />
+                                    <input class="form-control time day-start" value="09:00 AM" type="text" />
                                   </div>
                                   <span class="time-space">—</span>
                                   <div class="wkly-time">
-                                    <input class="form-control time day-end" value="17:00" type="text" />
+                                    <input class="form-control time day-end" value="05:00 PM" type="text" />
                                   </div>
                                 </div>
                               </div>

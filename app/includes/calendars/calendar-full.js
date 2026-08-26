@@ -20,6 +20,32 @@
     return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   }
 
+  function isWeekdayOff(weekdayIndex, timesheetJsonStr) {
+    if (!timesheetJsonStr) return false;
+    try {
+      var timesheet = typeof timesheetJsonStr === 'string' ? JSON.parse(timesheetJsonStr) : timesheetJsonStr;
+      if (!Array.isArray(timesheet) || timesheet.length < 7) return false;
+      var mapping = {
+        1: { index: 0, key: 'Monday' },
+        2: { index: 1, key: 'tuesday' },
+        3: { index: 2, key: 'wednesday' },
+        4: { index: 3, key: 'thursday' },
+        5: { index: 4, key: 'friday' },
+        6: { index: 5, key: 'saturday' },
+        0: { index: 6, key: 'sunday' }
+      };
+      var map = mapping[weekdayIndex];
+      if (!map) return false;
+      var dayObj = timesheet[map.index];
+      if (dayObj && (dayObj[map.key] === 1 || dayObj[map.key] === "1" || dayObj[map.key] === "off")) {
+        return true;
+      }
+    } catch (e) {
+      console.error("Error parsing timesheet", e);
+    }
+    return false;
+  }
+
   var locale = document.documentElement.lang || 'en';
 
   var monthMap = {};
@@ -489,8 +515,42 @@
         ">";
 
       week.forEach(function (day, dayNo) {
+        var isOffDay = false;
+        var blockOffToggle = 'off';
+        if (typeof TCN_BIND_FRONT !== 'undefined' && TCN_BIND_FRONT.bookingor_settings_block_off_dates) {
+          blockOffToggle = TCN_BIND_FRONT.bookingor_settings_block_off_dates;
+        } else if (typeof BOOKINGOR_BIND_FRONT !== 'undefined' && BOOKINGOR_BIND_FRONT.bookingor_settings_block_off_dates) {
+          blockOffToggle = BOOKINGOR_BIND_FRONT.bookingor_settings_block_off_dates;
+        }
+
+        if (blockOffToggle === 'on') {
+          var container = self.el.closest(".bookingor");
+          var designType = container.find("#get-design-type").val() || container.attr("data-design-id") || "default";
+          var state = (window.bookingor_sessions && window.bookingor_sessions[designType]) ? window.bookingor_sessions[designType] : null;
+
+          var timesheet = null;
+          var timeSheetType = state ? state.get_time_sheet : (typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_settings_default_time_sheet : 'business-time-sheet');
+
+          if (timeSheetType === 'staff-time-sheet') {
+            timesheet = state ? state.staff_sheet_weekly : null;
+          } else if (timeSheetType === 'business-time-sheet') {
+            timesheet = state ? state.get_business_time : (typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_business_hours : null);
+          }
+
+          if (!timesheet) {
+            timesheet = typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_business_hours : (typeof BOOKINGOR_BIND_FRONT !== 'undefined' ? BOOKINGOR_BIND_FRONT.bookingor_business_hours : null);
+          }
+
+          if (timesheet) {
+            var weekday = day.getDay();
+            if (isWeekdayOff(weekday, timesheet)) {
+              isOffDay = true;
+            }
+          }
+        }
+
         var disabled = false;
-        if (day.getMonth() !== currentDate.getMonth()) disabled = true;
+        if (day.getMonth() !== currentDate.getMonth() || isOffDay) disabled = true;
         disabled = disabled ? " disabled" : "";
 
         var selected = false;
@@ -510,6 +570,7 @@
         if (
           (self.settings.min && self.settings.min > day) ||
           (self.settings.max && self.settings.max < day) ||
+          isOffDay ||
           (self.settings.disable &&
             typeof self.settings.disable === "function" &&
             self.settings.disable(day))

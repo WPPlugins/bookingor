@@ -176,6 +176,28 @@ if (!defined('ABSPATH')) {
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="form-group row align-items-top mb-3 pb-3 bdr-b">
+                                            <div
+                                                class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-3 pd-1">
+                                                <label
+                                                    class="h-l-n"><?php esc_html_e('Block Off/Closed Dates', 'bookingor'); ?></label>
+                                            </div>
+                                            <div
+                                                class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-4">
+                                                <div class="service-tier-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox"
+                                                            name="bookingor_settings_block_off_dates"
+                                                            tabindex="0"
+                                                            value="<?php echo esc_attr(get_option('bookingor_settings_block_off_dates', 'off')); ?>"
+                                                            id="bookingor-block-off-dates-toggle"
+                                                            <?php echo (get_option('bookingor_settings_block_off_dates', 'off') === 'on') ? 'checked' : ''; ?>>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <span class="switch-text"><?php esc_html_e('Disabled', 'bookingor'); ?></span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div
                                         class="bookingor-col-12 bookingor-col-sm-10 bookingor-col-md-12 bookingor-col-lg-12 bookingor-col-xl-12">
