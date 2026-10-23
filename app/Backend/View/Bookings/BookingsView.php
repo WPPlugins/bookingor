@@ -17,6 +17,24 @@ if (! defined('ABSPATH')) exit; ?>
         </div>
     </header>
     <div class="bookingor">
+        <?php if (\Bookingor\Backend\Controller\Cloud\CloudControl::is_connected() && get_option('bookingor_cloud_mode_enabled', '0') === '1'): ?>
+        <div style="background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 20px; margin: 15px 0 20px 0; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(37,99,235,0.06);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 22px;">☁️</span>
+                <div>
+                    <strong style="color: #1e3a8a; font-size: 14px; display: block; margin-bottom: 2px;">
+                        <?php esc_html_e('Bookingor Cloud Engine is Active', 'bookingor'); ?>
+                    </strong>
+                    <span style="color: #1e40af; font-size: 13px;">
+                        <?php esc_html_e('Your website bookings, real-time availability, and WhatsApp reminders are running live on Bookingor Cloud.', 'bookingor'); ?>
+                    </span>
+                </div>
+            </div>
+            <a href="https://bookingor.com/manage" target="_blank" class="button button-primary" style="background: #2563eb; border: none; font-weight: 700; padding: 6px 16px; border-radius: 8px;">
+                ↗ <?php esc_html_e('Open Cloud Dashboard', 'bookingor'); ?>
+            </a>
+        </div>
+        <?php endif; ?>
         <div id="myTable" class="bookingor-admin-bg t-p-all bookingor-d-none">
             <table aria-label="Tables" id="bookingTable" class="table table-hover mb-0 table table-bordered">
                 <thead class="bookingor-t-head bookingor-t-h-r">

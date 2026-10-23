@@ -322,6 +322,7 @@ class AdminRoute
 		add_submenu_page($this->plugin_name, 'Settings', 'Settings', 'manage_options', 'bookingor-settings', array($this, 'admin_booking_settings'));
 		add_submenu_page($this->plugin_name, 'Custom Fields', 'Custom Fields', 'manage_options', 'bookingor-custom-fields', array($this, 'admin_booking_custom_fields'));
 		add_submenu_page($this->plugin_name, 'Design', 'Style Templates', 'manage_options', 'bookingor-design', array($this, 'admin_booking_design'));
+		add_submenu_page($this->plugin_name, 'Bookingor Cloud', '<span style="color:#f59e0b;font-weight:700;">☁️ Bookingor Cloud</span>', 'manage_options', 'bookingor-cloud', array($this, 'admin_bookingor_cloud'));
 	}
 	/**
 	 * Set the default image for categories and services
@@ -1010,7 +1011,7 @@ class AdminRoute
 
 		// Send feedback via HTTP POST (non-blocking = fire-and-forget, no loading delay)
 		$current_user = wp_get_current_user();
-		wp_remote_post('https://bookingor.com/wp-json/bookingor/v1/deactivate-feedback', array(
+		wp_remote_post('https://wp.bookingor.com/wp-json/bookingor/v1/deactivate-feedback', array(
 			'method'    => 'POST',
 			'body'      => array(
 				'reason'       => $reason_key,
@@ -1025,5 +1026,37 @@ class AdminRoute
 		));
 
 		wp_send_json_success();
+	}
+
+	/**
+	 * Render Bookingor Cloud integration page
+	 *
+	 * @since 2.1.8
+	 */
+	public function admin_bookingor_cloud()
+	{
+		if (!current_user_can('manage_options')) {
+			wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'bookingor'));
+		}
+
+		if (!empty($_GET['bookingor_token'])) {
+			$incoming_token = sanitize_text_field(trim($_GET['bookingor_token']));
+			$incoming_base  = !empty($_GET['cloud_base_url']) ? esc_url_raw(trim($_GET['cloud_base_url'])) : 'https://bookingor.com';
+			\Bookingor\Backend\Controller\Cloud\CloudControl::connect_with_token($incoming_token, $incoming_base);
+			wp_safe_redirect(admin_url('admin.php?page=bookingor-cloud&connected=1'));
+			exit;
+		}
+
+		$cloud_js_path = plugin_dir_path(dirname(__FILE__)) . 'Backend/assets/js/cloud/cloud.js';
+		$cloud_js_ver  = file_exists($cloud_js_path) ? filemtime($cloud_js_path) : $this->version;
+		wp_enqueue_script($this->plugin_name . '-cloud-js', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/cloud/cloud.js', array('jquery'), $cloud_js_ver, true);
+		wp_localize_script($this->plugin_name . '-cloud-js', 'bookingor_cloud_vars', array(
+			'ajaxurl'   => admin_url('admin-ajax.php'),
+			'nonce'     => wp_create_nonce('bookingor_ajax_nonce'),
+			'site_url'  => home_url(),
+			'site_name' => get_bloginfo('name'),
+		));
+
+		include plugin_dir_path(dirname(__FILE__)) . 'Backend/View/Cloud/CloudView.php';
 	}
 }

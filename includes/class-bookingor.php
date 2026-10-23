@@ -19,6 +19,7 @@ use Bookingor\Backend\Controller\Settings\SettingsControl;
 use Bookingor\Backend\Controller\Staff\StaffControl;
 use Bookingor\Backend\Controller\Starter\StarterController;
 use Bookingor\Backend\Controller\Templates\TemplatesControl;
+use Bookingor\Backend\Controller\Cloud\CloudControl;
 use Bookingor\Frontend\Controller\Booking\BookingControlFront;
 use Bookingor\Frontend\Controller\Category\CategoryControlFront;
 use Bookingor\Frontend\Controller\Customer\CustomerControlFront;
@@ -163,6 +164,7 @@ class Bookingor
             $plugin_admin_calendar = new FullCalendarControl();
             $plugin_admin_templates = new TemplatesControl();
             $plugin_admin_starter = new StarterController();
+            $plugin_admin_cloud = new CloudControl();
             $elementorIntegration = new ElementorIntegration();
 
 
@@ -175,6 +177,14 @@ class Bookingor
             $this->loader->add_action('admin_init', $plugin_admin, 'check_activation_redirect');
             $this->loader->add_action('admin_footer', $plugin_admin, 'render_deactivate_feedback_modal');
             $this->loader->add_action('wp_ajax_bookingor_deactivate_feedback', $plugin_admin, 'bookingor_deactivate_feedback');
+
+            // Bookingor Cloud
+            $this->loader->add_action('wp_ajax_bookingor_cloud_login', $plugin_admin_cloud, 'ajax_login');
+            $this->loader->add_action('wp_ajax_bookingor_cloud_google_login', $plugin_admin_cloud, 'ajax_google_login');
+            $this->loader->add_action('wp_ajax_bookingor_cloud_connect_token', $plugin_admin_cloud, 'ajax_connect_token');
+            $this->loader->add_action('wp_ajax_bookingor_cloud_sync', $plugin_admin_cloud, 'ajax_sync');
+            $this->loader->add_action('wp_ajax_bookingor_cloud_save_settings', $plugin_admin_cloud, 'ajax_save_settings');
+            $this->loader->add_action('wp_ajax_bookingor_cloud_disconnect', $plugin_admin_cloud, 'ajax_disconnect');
 
             //category
             $this->loader->add_action('admin_init', $plugin_admin_category, 'bp_category_view');
@@ -307,6 +317,9 @@ class Bookingor
         $this->loader->add_shortcode('BOOKINGOR_STARTER', $plugin_public, 'bookingor_starter');
         $this->loader->add_shortcode('BOOKINGOR_START_SERVICE', $plugin_public, 'bookingor_starter');
         $this->loader->add_shortcode('BOOKINGOR_START_STAFF', $plugin_public, 'bookingor_start_staff_booking');
+        $this->loader->add_shortcode('bookingor_cloud', $plugin_public, 'bookingor_cloud_shortcode');
+        $this->loader->add_shortcode('BOOKINGOR_CLOUD', $plugin_public, 'bookingor_cloud_shortcode');
+        $this->loader->add_action('init', $plugin_public, 'register_cloud_block');
 
         // timesheet
         $this->loader->add_action('wp_ajax_front_get_staff_time_sheet', $plugin_public_timesheet, 'front_get_staff_time_sheet');

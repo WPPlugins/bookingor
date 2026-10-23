@@ -8,18 +8,18 @@ include plugin_dir_path(__FILE__) . 'vendor/autoload.php';
 /**
  *
  * @link              Bookingor
- * @since             2.1.7
+ * @since             2.1.8
  * @package           Bookingor
  *
  * @wordpress-plugin
  * Plugin Name:       Bookingor - Booking System for Appointment Booking Calendar, Meeting Scheduling & WooCommerce
  * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
- * Version:           2.1.7
+ * Version:           2.1.8
  * License:           GPL-2.0+
  * Tags:              booking, appointment, booking System, Schedule appointment, calendar, scheduling
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Author:            Bookingor.com
- * Author URI:        https://bookingor.com
+ * Author URI:        https://wp.bookingor.com
  * Text Domain:       bookingor
  * Domain Path:       /languages
  * Requires at least: 3.4 
@@ -36,7 +36,7 @@ if (! defined('WPINC')) {
 /**
  * Currently plugin version.
  */
-define('BOOKINGOR_VERSION', '2.1.7');
+define('BOOKINGOR_VERSION', '2.1.8');
 
 /**
  * The code that runs during plugin activation.

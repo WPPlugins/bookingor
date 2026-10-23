@@ -113,10 +113,27 @@ if (!defined('ABSPATH')) {
     </div>
   </div>
   <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
-    <a href="https://bookingor.com/documentation/add-category" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <a href="https://wp.bookingor.com/documentation/add-category" target="_blank" class=" bookingor-f-13">Documentation</a>
     <div> | </div>
     <a href="https://youtu.be/15hzR33FmwU" target="_blank" class="bookingor-f-13">Video Tutorial</a>
     <div> | </div>
-    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+    <a href="https://wp.bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 </div>
+<script>
+jQuery(document).ready(function($) {
+  if (window.location.hash === '#add' || window.location.hash === '#categoryModal') {
+    setTimeout(function() {
+      var modalEl = document.getElementById('categoryModal');
+      if (typeof bootstrap !== 'undefined' && bootstrap.Modal && modalEl) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      } else {
+        var $btn = $('#category-add-btn');
+        if ($btn.length) {
+          $btn.trigger('click');
+        }
+      }
+    }, 350);
+  }
+});
+</script>

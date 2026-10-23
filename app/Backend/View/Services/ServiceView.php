@@ -27,6 +27,24 @@ if (! defined('ABSPATH')) exit; ?>
     </div>
   </header>
   <div class="bookingor">
+    <?php if (\Bookingor\Backend\Controller\Cloud\CloudControl::is_connected() && get_option('bookingor_cloud_mode_enabled', '0') === '1'): ?>
+    <div style="background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 20px; margin: 15px 0 20px 0; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(37,99,235,0.06);">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 22px;">☁️</span>
+            <div>
+                <strong style="color: #1e3a8a; font-size: 14px; display: block; margin-bottom: 2px;">
+                    <?php esc_html_e('Bookingor Cloud Engine is Active', 'bookingor'); ?>
+                </strong>
+                <span style="color: #1e40af; font-size: 13px;">
+                    <?php esc_html_e('Your services and appointment slots are managed directly from your enterprise cloud dashboard.', 'bookingor'); ?>
+                </span>
+            </div>
+        </div>
+        <a href="https://bookingor.com/manage/services" target="_blank" class="button button-primary" style="background: #2563eb; border: none; font-weight: 700; padding: 6px 16px; border-radius: 8px;">
+            ↗ <?php esc_html_e('Manage Cloud Services', 'bookingor'); ?>
+        </a>
+    </div>
+    <?php endif; ?>
     <div id="myTable" class="bookingor-admin-bg t-p-all bookingor-d-none">
       <table id="example" class="table table-hover mb-0 table table-bordered">
         <thead class="bookingor-t-head bookingor-t-h-r">
@@ -127,11 +145,11 @@ if (! defined('ABSPATH')) exit; ?>
     </div>
   </div>
   <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
-    <a href="https://bookingor.com/documentation/add-services" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <a href="https://wp.bookingor.com/documentation/add-services" target="_blank" class=" bookingor-f-13">Documentation</a>
     <div> | </div>
     <a href="https://youtu.be/YpC3ascDukg" target="_blank" class="bookingor-f-13">Video Tutorial</a>
     <div> | </div>
-    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+    <a href="https://wp.bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
   <!-- Pro Plan Modal -->
   <div class="modal fade" id="proServiceModal" tabindex="-1" aria-labelledby="proServiceModalLabel" aria-hidden="true">
@@ -157,7 +175,7 @@ if (! defined('ABSPATH')) exit; ?>
           </ul>
         </div>
         <div class="modal-footer justify-content-center">
-          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+          <a href="https://wp.bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
         </div>
       </div>
     </div>

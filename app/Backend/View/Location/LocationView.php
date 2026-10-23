@@ -83,9 +83,9 @@ if (! defined('ABSPATH')) exit; ?>
     </div>
   </div>
   <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
-    <a href="https://bookingor.com/docs-category/location" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <a href="https://wp.bookingor.com/docs-category/location" target="_blank" class=" bookingor-f-13">Documentation</a>
     <div> | </div>
-    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+    <a href="https://wp.bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 
   <!-- Pro Plan Modal -->
@@ -111,8 +111,21 @@ if (! defined('ABSPATH')) exit; ?>
           </ul>
         </div>
         <div class="modal-footer justify-content-center">
-          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+          <a href="https://wp.bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
         </div>
       </div>
     </div>
   </div>
+</div>
+<script>
+jQuery(document).ready(function($) {
+  if (window.location.hash === '#add' || window.location.hash === '#locationModal') {
+    setTimeout(function() {
+      var btn = document.getElementById('bk_add_location_btn');
+      if (btn) {
+        btn.click();
+      }
+    }, 350);
+  }
+});
+</script>

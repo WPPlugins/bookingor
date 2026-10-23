@@ -98,9 +98,9 @@ if (! defined('ABSPATH')) exit; ?>
     </div>
   </div>
   <div class="mt-2 bookingor-d-flex bookingor-g-5 bookingor-doc-help">
-    <a href="https://bookingor.com/documentation/add-staff" target="_blank" class=" bookingor-f-13">Documentation</a>
+    <a href="https://wp.bookingor.com/documentation/add-staff" target="_blank" class=" bookingor-f-13">Documentation</a>
     <div> | </div>
-    <a href="https://bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
+    <a href="https://wp.bookingor.com/contact-support" target="_blank" class="bookingor-f-13">Need Help?</a>
   </div>
 
   <!-- Pro Plan Modal -->
@@ -127,7 +127,7 @@ if (! defined('ABSPATH')) exit; ?>
           </ul>
         </div>
         <div class="modal-footer justify-content-center">
-          <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
+          <a href="https://wp.bookingor.com/pricing" target="_blank" class="bookingor-btn bookingor-btn-primary w-100 text-center bookingor-pro-btn"><?php esc_html_e("Buy Pro Plan", "bookingor"); ?></a>
         </div>
       </div>
     </div>

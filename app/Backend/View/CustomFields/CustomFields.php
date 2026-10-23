@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
                         <?php echo esc_html__('Collect all the information you need from your clients with powerful, flexible custom fields. Whether you need to ask custom questions, gather specific user requirements, or provide custom inputs like text, dropdowns, and checkboxes,    Bookingor Pro gives you the tools to tailor every booking experience to your exact business needs.', 'bookingor'); ?>
                     </div>
                     <div class="mt-4">
-                        <a href="https://bookingor.com/pricing" target="_blank" class="bookingor-buy-pro-btn"><?php esc_html_e('Buy Pro Version Now', 'bookingor'); ?></a>
+                        <a href="https://wp.bookingor.com/pricing" target="_blank" class="bookingor-buy-pro-btn"><?php esc_html_e('Buy Pro Version Now', 'bookingor'); ?></a>
                     </div>
                 </header>
             </div>

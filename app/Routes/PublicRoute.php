@@ -348,6 +348,11 @@ class PublicRoute
 	 */
 	public function bp_booking_design_one($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'service' => ''
 		), $atts);
@@ -385,6 +390,11 @@ class PublicRoute
 	 */
 	public function bp_booking_design_two($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'category' => '',
 			'service' => '',
@@ -431,6 +441,11 @@ class PublicRoute
 	 */
 	public function bp_booking_design_four($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		ob_start();
 		$atts = shortcode_atts(array(
 			'service' => '',
@@ -480,6 +495,11 @@ class PublicRoute
 	 */
 	public function bp_booking_design_six($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'service' => '',
 			'staff' => '',
@@ -528,6 +548,11 @@ class PublicRoute
 	 */
 	public function bp_booking_design_seven($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		ob_start();
 		$atts = shortcode_atts(array(
 			'service' => '',
@@ -569,6 +594,11 @@ class PublicRoute
 	 */
 	public function bookingor_booking_widget($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'service' => '',
 		), $atts);
@@ -603,6 +633,11 @@ class PublicRoute
 
 	public function bookingor_start_category_booking($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'service' => '',
 			'column'  => '',
@@ -657,6 +692,10 @@ class PublicRoute
 
 	public function bookingor_starter($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
 
 		$atts = shortcode_atts(array(
 			'service' => '',
@@ -713,6 +752,11 @@ class PublicRoute
 
 	public function bookingor_start_staff_booking($atts)
 	{
+		$cloud_override = $this->maybe_render_cloud_override($atts);
+		if ($cloud_override !== null) {
+			return $cloud_override;
+		}
+
 		$atts = shortcode_atts(array(
 			'service' => '',
 			'staff' => '',
@@ -832,5 +876,51 @@ class PublicRoute
 			'bookingor_business_hours' => get_option('bookingor_business_hours'),
 			'bookingor_settings_default_time_sheet' => get_option('bookingor_settings_default_time_sheet')
 		];
+	}
+
+	/**
+	 * Check if Cloud Engine override is enabled
+	 *
+	 * @param array $atts
+	 * @return string|null
+	 */
+	private function maybe_render_cloud_override($atts = [])
+	{
+		if (\Bookingor\Backend\Controller\Cloud\CloudControl::is_connected() && get_option('bookingor_cloud_mode_enabled', '0') === '1') {
+			require_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Cloud/CloudEmbed.php';
+			return \BookingorCloudEmbedRenderer::render($atts);
+		}
+		return null;
+	}
+
+	/**
+	 * Shortcode callback for [bookingor_cloud]
+	 *
+	 * @param array $atts Shortcode attributes
+	 * @return string HTML output
+	 */
+	public function bookingor_cloud_shortcode($atts = [])
+	{
+		require_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Cloud/CloudEmbed.php';
+		return \BookingorCloudEmbedRenderer::render($atts);
+	}
+
+	/**
+	 * Register Gutenberg block for Bookingor Cloud
+	 */
+	public function register_cloud_block()
+	{
+		if (function_exists('register_block_type')) {
+			register_block_type('bookingor/cloud', [
+				'render_callback' => [$this, 'bookingor_cloud_shortcode'],
+				'attributes'      => [
+					'mode'    => ['type' => 'string', 'default' => 'inline'],
+					'design'  => ['type' => 'string', 'default' => ''],
+					'service' => ['type' => 'string', 'default' => ''],
+					'height'  => ['type' => 'string', 'default' => '750px'],
+					'text'    => ['type' => 'string', 'default' => 'Book Appointment Now'],
+				],
+			]);
+		}
 	}
 }

@@ -1,10 +1,10 @@
-=== Bookingor - Booking System for Appointment Booking Calendar, Meeting Scheduling & WooCommerce ===
+=== Bookingor - Booking System and Appointment Booking Calendar, Meeting Scheduling & WooCommerce ===
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
 Requires at least: 3.4
 Tested up to: 7.1
-Donate link: https://bookingor.com
-Stable tag: 2.1.7
+Donate link: https://wp.bookingor.com
+Stable tag: 2.1.8
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Bookingor is a wp Booking plugin for Appointment Booking system. Scheduling Booking Calendar events, meeting scheduler, Automated book appointment
 
 == Description ==
-[**Bookingor**](https://bookingor.com) is a free Wordpress Booking Plugin and **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
+[**Bookingor**](https://wp.bookingor.com) is a free Wordpress Booking Plugin and **Booking System** for **Appointment Booking** Plugin, **Schedule Booking** Calendar, automates **online appointments** and **WordPress** and WooCommerce booking **reservation system**. It streamlines your scheduling process, integrates seamlessly with popular WooCommerce payment gateways and ensures your business runs smoothly by keeping you organized. Whether you offer individual services or manage group bookings, Bookingor makes it easy for your clients to book their appointments online.
 
 
 [youtube https://www.youtube.com/watch?v=-5gLDhSgy2k]
@@ -30,7 +30,7 @@ Elevate your appointment and reservation system with Bookingor all-in-one appoin
 ==Bookingor Live Editor:==
 Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live editor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
 
-Checkout Live Editor playground: [Playground](https://bookingor.com/playground)
+Checkout Live Editor playground: [Playground](https://wp.bookingor.com/playground)
 
 ==Bookingor Useful For:==
 Suitable for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservation, One on One Meetings, Online Meetings**. Bookingor support Minutes, Hourly, Daily, Weekly Durations 
@@ -237,7 +237,7 @@ Upgrade to Bookingor Pro to unlock advanced features:
 
 = Where can I get Bookingor docs? =
 
-[https://bookingor.com/docs/](https://bookingor.com/documentation/)
+[https://wp.bookingor.com/docs/](https://wp.bookingor.com/documentation/)
 
 
 == Screenshots ==
@@ -497,10 +497,10 @@ New stable release of Bookingor. Adds Custom field shortcode and Custom field bu
 
 
 == Useful Links ==
-** Main Page: ** [Bookingor](https://bookingor.com/) || ** Live Editor: ** [Playground](https://bookingor.com/playground) || ** Documentation: ** [Documentation](https://bookingor.com/documentation/) || ** Support: ** [Contact Support](https://bookingor.com/contact-support) || ** Blog: ** [Blog](https://bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)
+** Main Page: ** [Bookingor](https://wp.bookingor.com/) || ** Live Editor: ** [Playground](https://wp.bookingor.com/playground) || ** Documentation: ** [Documentation](https://wp.bookingor.com/documentation/) || ** Support: ** [Contact Support](https://wp.bookingor.com/contact-support) || ** Blog: ** [Blog](https://wp.bookingor.com/blog/) || ** Facebook: ** [Facebook](https://www.facebook.com/bookingor) || ** Instagram: ** [Instagram](https://www.instagram.com/bookingor_offical)
 
 
 
 == Support ==
 
-For support or any issues, please contact us via email at [Email](mailto:contact@bookingor.com) or visit us at [Bookingor Support](https://bookingor.com/contact-support)
+For support or any issues, please contact us via email at [Email](mailto:contact@bookingor.com) or visit us at [Bookingor Support](https://wp.bookingor.com/contact-support)
