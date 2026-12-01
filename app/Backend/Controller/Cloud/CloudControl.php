@@ -19,6 +19,15 @@ class CloudControl
     }
 
     /**
+     * Get active cloud base URL
+     */
+    public static function get_base_url()
+    {
+        $base_url = get_option('bookingor_cloud_base_url', self::get_default_base_url());
+        return untrailingslashit(!empty($base_url) ? $base_url : self::get_default_base_url());
+    }
+
+    /**
      * Check if currently connected to Bookingor Cloud
      */
     public static function is_connected()
@@ -72,10 +81,28 @@ class CloudControl
         }
         $slug = self::get_booking_slug();
         if (!empty($slug)) {
-            $base_url = self::get_default_base_url();
+            $base_url = self::get_base_url();
             return $base_url . '/' . $slug;
         }
-        return self::get_default_base_url();
+        return self::get_base_url();
+    }
+
+    /**
+     * Get direct starter widget URL (category, staff, location)
+     */
+    public static function get_cloud_starter_url($type)
+    {
+        $type = sanitize_key($type);
+        if (!in_array($type, ['category', 'staff', 'location'], true)) {
+            return '';
+        }
+
+        $slug = self::get_booking_slug();
+        if (empty($slug)) {
+            return '';
+        }
+
+        return self::get_base_url() . '/widget/starter/' . $type . '/' . $slug;
     }
 
     /**
@@ -83,7 +110,7 @@ class CloudControl
      */
     public static function get_cloud_resource_urls()
     {
-        $base_url = untrailingslashit(get_option('bookingor_cloud_base_url', 'https://bookingor.com') ?: 'https://bookingor.com');
+        $base_url = self::get_base_url();
 
         return [
             'add_category'  => $base_url . '/manage/all-category',
@@ -115,12 +142,16 @@ class CloudControl
 
         if (!$force_refresh) {
             $cached = get_transient('bookingor_cloud_resource_counts');
-            if (is_array($cached) && isset($cached['category'], $cached['service'], $cached['staff'], $cached['location'])) {
+            if (
+                is_array($cached)
+                && !empty($cached['fetched_ok'])
+                && isset($cached['category'], $cached['service'], $cached['staff'], $cached['location'])
+            ) {
                 return $cached;
             }
         }
 
-        $base_url = untrailingslashit(get_option('bookingor_cloud_base_url', 'https://bookingor.com') ?: 'https://bookingor.com');
+        $base_url = self::get_base_url();
 
         $headers = [
             'Authorization' => 'Bearer ' . $token,
@@ -136,12 +167,15 @@ class CloudControl
             'location' => $base_url . '/api/v1/partner/locations',
         ];
 
+        $saved_counts = get_option('bookingor_cloud_resource_counts', []);
         $counts = [
             'category' => 0,
             'service'  => 0,
             'staff'    => 0,
             'location' => 0,
         ];
+
+        $all_ok = true;
 
         foreach ($endpoints as $key => $url) {
             $response = wp_remote_get($url, [
@@ -152,17 +186,39 @@ class CloudControl
 
             if (!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200) {
                 $body = json_decode(wp_remote_retrieve_body($response), true);
-                if (isset($body['data']) && is_array($body['data'])) {
-                    $counts[$key] = count($body['data']);
+                if (is_array($body)) {
+                    if (isset($body['meta']['total']) && is_numeric($body['meta']['total'])) {
+                        $counts[$key] = (int) $body['meta']['total'];
+                    } elseif (isset($body['total']) && is_numeric($body['total'])) {
+                        $counts[$key] = (int) $body['total'];
+                    } elseif (isset($body['data']['data']) && is_array($body['data']['data'])) {
+                        $counts[$key] = isset($body['data']['total']) ? (int) $body['data']['total'] : count($body['data']['data']);
+                    } elseif (isset($body['data']) && is_array($body['data'])) {
+                        $counts[$key] = count($body['data']);
+                    } else {
+                        $all_ok = false;
+                    }
+                } else {
+                    $all_ok = false;
+                }
+            } else {
+                $all_ok = false;
+                if (is_array($saved_counts) && isset($saved_counts[$key])) {
+                    $counts[$key] = (int) $saved_counts[$key];
                 }
             }
         }
 
-        $counts['total'] = $counts['category'] + $counts['service'] + $counts['staff'] + $counts['location'];
+        $counts['total']      = $counts['category'] + $counts['service'] + $counts['staff'] + $counts['location'];
+        $counts['fetched_ok'] = $all_ok;
 
-        // Cache for 5 minutes
-        set_transient('bookingor_cloud_resource_counts', $counts, 5 * MINUTE_IN_SECONDS);
-        update_option('bookingor_cloud_resource_counts', $counts);
+        if ($all_ok) {
+            // Only cache for 5 minutes when all endpoints succeeded
+            set_transient('bookingor_cloud_resource_counts', $counts, 5 * MINUTE_IN_SECONDS);
+            update_option('bookingor_cloud_resource_counts', $counts);
+        } else {
+            delete_transient('bookingor_cloud_resource_counts');
+        }
 
         return $counts;
     }
@@ -227,6 +283,8 @@ class CloudControl
         update_option('bookingor_cloud_user', $user);
         update_option('bookingor_cloud_mode_enabled', '1');
         update_option('bookingor_cloud_connected_at', current_time('mysql'));
+        delete_transient('bookingor_cloud_resource_counts');
+        delete_option('bookingor_cloud_resource_counts');
 
         wp_send_json_success([
             'message' => __('Successfully connected to Bookingor Cloud!', 'bookingor'),
@@ -296,6 +354,8 @@ class CloudControl
         update_option('bookingor_cloud_user', $user);
         update_option('bookingor_cloud_mode_enabled', '1');
         update_option('bookingor_cloud_connected_at', current_time('mysql'));
+        delete_transient('bookingor_cloud_resource_counts');
+        delete_option('bookingor_cloud_resource_counts');
 
         wp_send_json_success([
             'message' => __('Successfully connected with your Google account!', 'bookingor'),
@@ -356,6 +416,8 @@ class CloudControl
         update_option('bookingor_cloud_user', $user);
         update_option('bookingor_cloud_mode_enabled', '1');
         update_option('bookingor_cloud_connected_at', current_time('mysql'));
+        delete_transient('bookingor_cloud_resource_counts');
+        delete_option('bookingor_cloud_resource_counts');
 
         wp_send_json_success([
             'message' => __('API Token verified! Successfully connected to Bookingor Cloud.', 'bookingor'),
@@ -407,6 +469,8 @@ class CloudControl
         update_option('bookingor_cloud_user', $user);
         update_option('bookingor_cloud_mode_enabled', '1');
         update_option('bookingor_cloud_connected_at', current_time('mysql'));
+        delete_transient('bookingor_cloud_resource_counts');
+        delete_option('bookingor_cloud_resource_counts');
 
         return true;
     }
@@ -423,7 +487,7 @@ class CloudControl
         }
 
         $token    = get_option('bookingor_cloud_token');
-        $base_url = self::get_default_base_url();
+        $base_url = self::get_base_url();
 
         if (empty($token)) {
             wp_send_json_error(['message' => __('Not connected to Bookingor Cloud.', 'bookingor')]);
@@ -507,6 +571,8 @@ class CloudControl
         update_option('bookingor_cloud_token', '');
         update_option('bookingor_cloud_user', []);
         update_option('bookingor_cloud_mode_enabled', '0');
+        delete_transient('bookingor_cloud_resource_counts');
+        delete_option('bookingor_cloud_resource_counts');
 
         wp_send_json_success(['message' => __('Successfully disconnected from Bookingor Cloud.', 'bookingor')]);
     }

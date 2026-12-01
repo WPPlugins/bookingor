@@ -485,14 +485,8 @@ jQuery(document).ready(function ($) {
     // Embed code sub-tab switching
     $(document).on('click', '.embed-subtab-btn', function () {
         var targetTab = $(this).data('tab');
-        $('.embed-subtab-btn').removeClass('active').css({
-            color: '#64748b',
-            borderBottomColor: 'transparent'
-        });
-        $(this).addClass('active').css({
-            color: '#4e26e0',
-            borderBottomColor: '#4e26e0'
-        });
+        $('.embed-subtab-btn').removeClass('active');
+        $(this).addClass('active');
 
         $('.embed-subtab-content').hide();
         $('#' + targetTab).fadeIn(150);

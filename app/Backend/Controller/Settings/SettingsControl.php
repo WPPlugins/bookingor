@@ -22,6 +22,29 @@ class SettingsControl
     public static $name_prefix = 'bookingor';
 
     /**
+     * Resolve how off/leave days behave in booking calendars.
+     *
+     * @return string 'disable_day' or 'show_no_availability'
+     */
+    public static function get_off_day_behavior()
+    {
+        $behavior = get_option(self::$name_prefix . '_settings_off_day_behavior', '');
+        if (in_array($behavior, ['disable_day', 'show_no_availability'], true)) {
+            return $behavior;
+        }
+
+        $legacy_block = get_option(self::$name_prefix . '_settings_block_off_dates', '');
+        if ($legacy_block === 'off') {
+            return 'show_no_availability';
+        }
+        if ($legacy_block === 'on') {
+            return 'disable_day';
+        }
+
+        return 'disable_day';
+    }
+
+    /**
      * Ajax function to send test email using current email settings.
      *
      * @return void
@@ -117,7 +140,11 @@ class SettingsControl
 
         // default time slot
         add_option(self::$name_prefix . '_settings_default_time_slot', 1);
-        add_option(self::$name_prefix . '_settings_block_off_dates', 'off');
+        add_option(self::$name_prefix . '_settings_block_off_dates', 'on');
+        $initial_off_day_behavior = get_option(self::$name_prefix . '_settings_block_off_dates', 'on') === 'off'
+            ? 'show_no_availability'
+            : 'disable_day';
+        add_option(self::$name_prefix . '_settings_off_day_behavior', $initial_off_day_behavior);
         //email setings
         add_option(self::$name_prefix . '_settings_wp_email_sender', get_option('admin_email'));
         add_option(self::$name_prefix . '_settings_wp_sender_name', get_option('blogname'));
@@ -354,7 +381,17 @@ class SettingsControl
 
             // update Time sheet settings
             update_option(self::$name_prefix . '_settings_default_time_sheet', sanitize_text_field(wp_unslash($_POST['bookingor_setting_set_default_time_sheet'] ?? '')));
-            update_option(self::$name_prefix . '_settings_block_off_dates', sanitize_text_field(wp_unslash($_POST['bookingor_settings_block_off_dates'] ?? 'off')));
+            $off_day_behavior = isset($_POST['bookingor_settings_off_day_behavior'])
+                ? sanitize_text_field(wp_unslash($_POST['bookingor_settings_off_day_behavior']))
+                : '';
+            if (!in_array($off_day_behavior, ['disable_day', 'show_no_availability'], true)) {
+                $legacy_block = isset($_POST['bookingor_settings_block_off_dates'])
+                    ? sanitize_text_field(wp_unslash($_POST['bookingor_settings_block_off_dates']))
+                    : '';
+                $off_day_behavior = ($legacy_block === 'off') ? 'show_no_availability' : 'disable_day';
+            }
+            update_option(self::$name_prefix . '_settings_off_day_behavior', $off_day_behavior);
+            update_option(self::$name_prefix . '_settings_block_off_dates', $off_day_behavior === 'disable_day' ? 'on' : 'off');
             update_option(self::$name_prefix . '_settings_business_details_active', sanitize_text_field(wp_unslash($_POST['settings_business_details_active'] ?? '')));
             update_option(self::$name_prefix . '_settings_repeat_position', sanitize_text_field(isset($_POST['settings_repeat_set_position']) ? sanitize_text_field(wp_unslash($_POST['settings_repeat_set_position'])) : ''));
             update_option(self::$name_prefix . '_settings_default_calendar', sanitize_text_field(isset($_POST['settings_default_set_calendar']) ? sanitize_text_field(wp_unslash($_POST['settings_default_set_calendar'])) : ''));            // service show
@@ -385,6 +422,7 @@ class SettingsControl
 
             //stripe
             $dcimal_point = get_option(self::$name_prefix . '_currency_decimal_point');
+            $off_day_behavior = self::get_off_day_behavior();
 
             $stripe_data = [
                 'bookingor_business_timesheet' => get_option(self::$name_prefix . '_business_hours'),
@@ -392,9 +430,10 @@ class SettingsControl
                 'active_category' => get_option(self::$name_prefix . '_settings_category_active'),
                 'active_staff' => get_option(self::$name_prefix . '_settings_staff_active'),
                 'active_location' => get_option(self::$name_prefix . '_settings_location_active'),
-                'block_off_dates' => get_option(self::$name_prefix . '_settings_block_off_dates', 'off'),
+                'off_day_behavior' => $off_day_behavior,
+                'block_off_dates' => ($off_day_behavior === 'disable_day' ? 'on' : 'off'),
                 'category_required' => get_option(self::$name_prefix . '_settings_category_required'),
-                'default_time_sheet' => get_option(self::$name_prefix . '_settings_default_time_sheet'),
+                'default_time_sheet' => get_option(self::$name_prefix . '_settings_default_time_sheet') ?: 'business-time-sheet',
                 'css_border_color' => get_option(self::$name_prefix . '_settings_color_border'),
                 'date_format' => get_option(self::$name_prefix . '_date_format'),
                 'decimal_point' => get_option(self::$name_prefix . '_currency_decimal_point'),

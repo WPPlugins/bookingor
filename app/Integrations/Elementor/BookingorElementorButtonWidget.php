@@ -183,11 +183,8 @@ class BookingorElementorButtonWidget extends Widget_Base
         $base_url = plugin_dir_url(dirname(dirname(__FILE__)));
         ?>
         <script type="text/javascript">
-            if (typeof TCN_BIND_FRONT === 'undefined') {
-                var TCN_BIND_FRONT = {
-                    GET_URL: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
-                    nonce: '<?php echo esc_js($ajax_nonce); ?>'
-                };
+            if (typeof window.TCN_BIND_FRONT === 'undefined') {
+                window.TCN_BIND_FRONT = <?php echo wp_json_encode(\Bookingor\Routes\PublicRoute::get_tcn_bind_front_data($ajax_nonce)); ?>;
             }
         </script>
         <?php
@@ -298,7 +295,7 @@ class BookingorElementorButtonWidget extends Widget_Base
                 wp_enqueue_style($this->plugin_name . '-design-4', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/css/design-4/design-4.css', [], $this->version, "all");
                 wp_enqueue_style('jquery-ui-slider', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/jquery/jquery-ui.css', [], '1.12.1', 'all');
                 wp_enqueue_script($this->plugin_name . '-design-4', plugin_dir_url(dirname(dirname(__FILE__))) . 'Frontend/assets/js/design-4/design-4.js', ['jquery'], $this->version, true);
-                wp_localize_script($this->plugin_name . '-design-4', 'TCN_BIND_FRONT', array('GET_URL' => admin_url('admin-ajax.php')));
+                wp_localize_script($this->plugin_name . '-design-4', 'TCN_BIND_FRONT', \Bookingor\Routes\PublicRoute::get_tcn_bind_front_data($ajax_nonce));
                 wp_enqueue_script($this->plugin_name . '-bootstrap', plugin_dir_url(dirname(dirname(__FILE__))) . 'includes/bootstrap/bootstrap.bundle.min.js', ['jquery'], '5.3.3', true);
 
                 echo do_shortcode('[BOOKINGOR_DESIGN_4]');

@@ -176,25 +176,24 @@ if (!defined('ABSPATH')) {
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php $off_day_behavior = \Bookingor\Backend\Controller\Settings\SettingsControl::get_off_day_behavior(); ?>
                                         <div class="form-group row align-items-top mb-3 pb-3 bdr-b">
                                             <div
                                                 class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-3 pd-1">
                                                 <label
-                                                    class="h-l-n"><?php esc_html_e('Block Off/Closed Dates', 'bookingor'); ?></label>
+                                                    class="h-l-n"><?php esc_html_e('Off Day / Leave Day Display', 'bookingor'); ?></label>
                                             </div>
                                             <div
-                                                class="bookingor-col-12 bookingor-col-sm-12 bookingor-col-md-8 bookingor-col-lg-8 bookingor-col-xl-4">
-                                                <div class="service-tier-toggle">
-                                                    <label class="switch">
-                                                        <input type="checkbox"
-                                                            name="bookingor_settings_block_off_dates"
-                                                            tabindex="0"
-                                                            value="<?php echo esc_attr(get_option('bookingor_settings_block_off_dates', 'off')); ?>"
-                                                            id="bookingor-block-off-dates-toggle"
-                                                            <?php echo (get_option('bookingor_settings_block_off_dates', 'off') === 'on') ? 'checked' : ''; ?>>
-                                                        <span class="slider round"></span>
-                                                    </label>
-                                                    <span class="switch-text"><?php esc_html_e('Disabled', 'bookingor'); ?></span>
+                                                class="bookingor-col-12 bookingor-col-sm-6 bookingor-col-md-4 bookingor-col-lg-4 bookingor-col-xl-8">
+                                                <div class="form-control-select">
+                                                    <select class="form-control" name="bookingor_settings_off_day_behavior" id="bookingor-off-day-behavior">
+                                                        <option value="disable_day" <?php selected($off_day_behavior, 'disable_day'); ?>>
+                                                            <?php esc_html_e('Disable day in calendar', 'bookingor'); ?>
+                                                        </option>
+                                                        <option value="show_no_availability" <?php selected($off_day_behavior, 'show_no_availability'); ?>>
+                                                            <?php esc_html_e('Show "No Availability, Try another Date"', 'bookingor'); ?>
+                                                        </option>
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>

@@ -11,14 +11,20 @@ if (!defined('ABSPATH')) {
  */
 class BookingorCloudEmbedRenderer
 {
+    private static $starter_sdk_printed = false;
+
     public static function render($atts = [])
     {
+        $atts = is_array($atts) ? $atts : [];
+        $has_custom_height = !empty($atts['height']);
         $default_url = CloudControl::get_cloud_booking_url();
+        $base_url    = CloudControl::get_base_url();
 
         $args = shortcode_atts([
             'mode'    => 'inline', // 'inline' | 'button' | 'floating'
             'design'  => '',       // 1 through 8 (or design-1 .. design-8)
             'service' => '',       // service slug (e.g. 'haircut')
+            'starter' => '',       // 'category' | 'staff' | 'location'
             'url'     => '',       // optional custom URL override
             'width'   => '',       // optional custom max-width override (e.g. '900px', '100%')
             'height'  => '750px',
@@ -26,10 +32,30 @@ class BookingorCloudEmbedRenderer
             'title'   => __('Schedule Your Appointment', 'bookingor'),
         ], $atts, 'bookingor_cloud');
 
-        $url = !empty($args['url']) ? esc_url_raw($args['url']) : $default_url;
+        $starter_map = [
+            'category'   => 'category',
+            'categories' => 'category',
+            'staff'      => 'staff',
+            'team'       => 'staff',
+            'location'   => 'location',
+            'locations'  => 'location',
+        ];
+        $starter_raw  = sanitize_key($args['starter']);
+        $starter_type = isset($starter_map[$starter_raw]) ? $starter_map[$starter_raw] : '';
+
+        if (!empty($args['url'])) {
+            $url = esc_url_raw($args['url']);
+        } elseif (!empty($starter_type)) {
+            $url = CloudControl::get_cloud_starter_url($starter_type);
+            if (!$has_custom_height) {
+                $args['height'] = ($starter_type === 'category') ? '500px' : '600px';
+            }
+        } else {
+            $url = $default_url;
+        }
 
         // Append service slug if specified (e.g. https://bookingor.com/{slug}/{service})
-        if (!empty($args['service']) && !empty($url)) {
+        if (empty($starter_type) && !empty($args['service']) && !empty($url)) {
             $service_slug = sanitize_title($args['service']);
             $parts = explode('?', $url, 2);
             $base_path = untrailingslashit($parts[0]) . '/' . $service_slug;
@@ -47,7 +73,7 @@ class BookingorCloudEmbedRenderer
         $text   = esc_html($args['text']);
         $mode   = sanitize_key($args['mode']);
 
-        if (empty($url) || $url === 'https://bookingor.com') {
+        if (empty($url) || untrailingslashit($url) === $base_url) {
             return '<div class="bookingor-cloud-notice" style="padding:15px; background:#fff3cd; color:#856404; border:1px solid #ffeeba; border-radius:8px; font-family:sans-serif; text-align:center;">'
                 . esc_html__('Please connect your Bookingor Cloud account in WordPress admin under Bookingor > Bookingor Cloud.', 'bookingor')
                 . '</div>';
@@ -106,12 +132,17 @@ class BookingorCloudEmbedRenderer
         endif;
         ?>
 
+        <?php if (!empty($starter_type) && !self::$starter_sdk_printed): self::$starter_sdk_printed = true; ?>
+            <script src="<?php echo esc_url($base_url . '/js/bookingor-starter.js'); ?>" defer></script>
+        <?php endif; ?>
+
         <script>
             (function() {
                 if (!window.bookingorResizeHandlerAttached) {
                     window.bookingorResizeHandlerAttached = true;
                     window.addEventListener('message', function (e) {
-                        if (e.data && e.data.action === 'bookingor_resize' && e.data.height) {
+                        var isResize = e.data && e.data.height && (e.data.action === 'bookingor_resize' || e.data.type === 'bookingor-resize');
+                        if (isResize) {
                             var iframes = document.querySelectorAll('.bookingor-cloud-iframe');
                             iframes.forEach(function (iframe) {
                                 if (iframe.contentWindow === e.source && iframe.closest('.bookingor-cloud-inline-container')) {

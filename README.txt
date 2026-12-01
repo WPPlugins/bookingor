@@ -1,10 +1,10 @@
 === Bookingor - Booking System and Appointment Booking Calendar, Meeting Scheduling & WooCommerce ===
 Contributors: BOOKINGOR
 Tags: appointment, booking, booking system, calendar, scheduling
-Requires at least: 3.4
-Tested up to: 7.1
+Requires at least: 5.3
+Tested up to: 7.2
 Donate link: https://wp.bookingor.com
-Stable tag: 2.1.8
+Stable tag: 2.1.9
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,6 +31,27 @@ Elevate your appointment and reservation system with Bookingor all-in-one appoin
 Bookingor Live Editor is a powerful feature that allows real-time customization of your booking system without needing any coding skills. Instantly edit headings, text, colors, background colors, button styles, border radius, border colors, and much more—all in a live editor. Make design changes effortlessly and see the results instantly, ensuring your booking interface matches your brand perfectly. With an intuitive and user-friendly interface, the Live Editor gives you full control over the look and feel of your booking page.
 
 Checkout Live Editor playground: [Playground](https://wp.bookingor.com/playground)
+
+== Bookingor Cloud (bookingor.com Integration) ==
+**Bookingor Cloud** lets you connect your WordPress website directly to [**bookingor.com**](https://bookingor.com) to run appointment scheduling on enterprise cloud infrastructure with zero server bloat.
+
+**What You Get with Bookingor Cloud:**
+- **1-Click Cloud Connection:** Connect with your Bookingor.com account (Google, Email/Password, or API Token) under **Bookingor > Bookingor Cloud**.
+- **Official WhatsApp & SMS Automation:** Automated booking confirmations and 24h / 2h appointment reminders via Meta Cloud API.
+- **Reserve with Google Integration:** Let clients book your services directly from Google Search and Google Maps.
+- **Mobile Partner App (iOS & Android):** Track appointments, accept bookings, and receive push notifications on the go.
+- **Instant Video Rooms (Bookingor Call Pro):** Built-in WebRTC video consultations without separate Zoom accounts.
+- **Live Cloud Resource Sync:** View live counts and quick-manage your Cloud Categories, Services, Staff, and Locations, with direct links to the **Bookingor Cloud Live Editor**.
+- **Focused Cloud Admin Mode:** When connected to Bookingor Cloud, the WordPress admin menu automatically streamlines to the **Bookingor Cloud** panel so your team manages everything from one place.
+
+**Bookingor Cloud Shortcodes & Embeds:**
+- `[bookingor_cloud]` — Embeds your full Bookingor Cloud booking page (supports `design="1"`, `2`, `4`, `5`, `6`, `7`, `8`).
+- `[bookingor_cloud service="your-service-slug"]` — Embeds a direct single-service checkout flow.
+- `[bookingor_cloud starter="category"]` or `[BOOKINGOR_START_CATEGORY]` — Category Starter Design.
+- `[bookingor_cloud starter="staff"]` or `[BOOKINGOR_START_STAFF]` — Staff Starter Design.
+- `[bookingor_cloud starter="location"]` or `[BOOKINGOR_START_LOCATION]` — Location Starter Design.
+- **3 Display Modes:** `mode="inline"` (auto-resizing embed), `mode="button"` (lightbox popup modal), and `mode="floating"` (sticky corner widget).
+- **Gutenberg Block:** Also available as the **Bookingor Cloud** block in the WordPress Block Editor.
 
 ==Bookingor Useful For:==
 Suitable for **Bookings, Appointments, Scheduling, Book a Demo, Meetings, Reservation, One on One Meetings, Online Meetings**. Bookingor support Minutes, Hourly, Daily, Weekly Durations 
@@ -261,12 +282,19 @@ Yes! Bookingor supports WooCommerce payment Checkout. Simply create a product an
 = Is Bookingor mobile-friendly? =
 Absolutely! Bookingor is designed with a responsive layout, ensuring that both you and your clients have an optimal experience on mobile devices.
 
+= How does Bookingor Cloud work? =
+Navigate to **Bookingor > Bookingor Cloud** in your WordPress admin dashboard and connect your [bookingor.com](https://bookingor.com) account using 1-Click Connect, Google, Email/Password, or an API token. Once connected, you can embed any Cloud design (`[bookingor_cloud]`), single service, or Category/Staff/Location Starter Design on your WordPress pages while managing bookings, WhatsApp/SMS reminders, and Live Editor styling on Bookingor Cloud.
+
 ### Third-party Services
 
 This plugin utilizes a third-party service, [ipinfo.io](https://ipinfo.io), to auto-detect the user's country based on their IP address. This feature is used to initialize country-specific settings, such as phone number input.
 
 - [Terms of Use](https://ipinfo.io/terms)
 - [Privacy Policy](https://ipinfo.io/privacy)
+
+When you optionally connect your site to **Bookingor Cloud** ([bookingor.com](https://bookingor.com)), the plugin communicates with the Bookingor Cloud API (`https://bookingor.com/api/v1/...`) to authenticate your partner account, fetch catalog resource counts, and render embedded booking widgets.
+
+- [Bookingor Cloud](https://bookingor.com)
 
 
 == Changelog ==
@@ -493,6 +521,13 @@ Fix design 6 booking design and some bug fix
 
 = 2.1.2 =
 New stable release of Bookingor. Adds Custom field shortcode and Custom field bulk save.
+
+= 2.1.9 =
+* Added **Bookingor Cloud** (`bookingor.com`) integration with 1-Click Connect, API token/login auth, and live resource count sync.
+* Added `[bookingor_cloud]` shortcode & Gutenberg block with Designs 1, 2, 4, 5, 6, 7, 8, Single Service embeds, and Inline / Lightbox Button / Floating display modes.
+* Added Category, Staff, and Location **Starter Design** shortcodes (`[bookingor_cloud starter="category|staff|location"]`, `[BOOKINGOR_START_CATEGORY]`, `[BOOKINGOR_START_STAFF]`, `[BOOKINGOR_START_LOCATION]`).
+* Added **Live Editor** and **Preview** quick actions on all Bookingor Cloud design and starter cards.
+* Streamlined WordPress admin menu to show only the **Bookingor Cloud** panel when connected to Bookingor Cloud.
 
 
 

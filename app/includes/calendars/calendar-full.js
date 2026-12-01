@@ -20,6 +20,61 @@
     return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   }
 
+  function parseLocalDateInput(val) {
+    if (!val) return null;
+    if (val instanceof Date) return new Date(val.getTime());
+    if (typeof val === "string") {
+      var match = val.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (match) {
+        return new Date(parseInt(match[1], 10), parseInt(match[2], 10) - 1, parseInt(match[3], 10));
+      }
+    }
+    var parsed = new Date(val);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  function resolveOffDayBehavior(state) {
+    var bind = typeof TCN_BIND_FRONT !== 'undefined'
+      ? TCN_BIND_FRONT
+      : (typeof BOOKINGOR_BIND_FRONT !== 'undefined' ? BOOKINGOR_BIND_FRONT : null);
+
+    if (state && (state.off_day_behavior === 'disable_day' || state.off_day_behavior === 'show_no_availability')) {
+      return state.off_day_behavior;
+    }
+    if (state && (state.block_off_dates === 'on' || state.block_off_dates === 'off')) {
+      return state.block_off_dates === 'on' ? 'disable_day' : 'show_no_availability';
+    }
+    if (bind && (bind.bookingor_settings_off_day_behavior === 'disable_day' || bind.bookingor_settings_off_day_behavior === 'show_no_availability')) {
+      return bind.bookingor_settings_off_day_behavior;
+    }
+    if (bind && (bind.bookingor_settings_block_off_dates === 'on' || bind.bookingor_settings_block_off_dates === 'off')) {
+      return bind.bookingor_settings_block_off_dates === 'on' ? 'disable_day' : 'show_no_availability';
+    }
+    return bind ? 'disable_day' : 'show_no_availability';
+  }
+
+  function resolveActiveTimesheet(state) {
+    var bind = typeof TCN_BIND_FRONT !== 'undefined'
+      ? TCN_BIND_FRONT
+      : (typeof BOOKINGOR_BIND_FRONT !== 'undefined' ? BOOKINGOR_BIND_FRONT : null);
+
+    var timesheet = null;
+    var timeSheetType = (state && state.get_time_sheet)
+      || (bind && bind.bookingor_settings_default_time_sheet)
+      || 'business-time-sheet';
+
+    if (timeSheetType === 'staff-time-sheet') {
+      timesheet = state ? state.staff_sheet_weekly : null;
+    } else if (timeSheetType === 'business-time-sheet') {
+      timesheet = (state && state.get_business_time) || (bind ? bind.bookingor_business_hours : null);
+    }
+
+    if (!timesheet && bind) {
+      timesheet = bind.bookingor_business_hours || null;
+    }
+    return timesheet;
+  }
+
   function isWeekdayOff(weekdayIndex, timesheetJsonStr) {
     if (!timesheetJsonStr) return false;
     try {
@@ -145,13 +200,13 @@
     }
 
     if (this.settings.date) {
-      if (typeof this.settings.date === "string") {
-        this.selectedDate = new Date(this.settings.date);
+      this.selectedDate = parseLocalDateInput(this.settings.date);
+      if (this.selectedDate) {
+        this.selectedDate.setHours(0, 0, 0, 0);
+        this.currentDate = this.selectedDate;
       } else {
-        this.selectedDate = this.settings.date;
+        this.currentDate = this.todayDate;
       }
-      this.selectedDate.setHours(0, 0, 0, 0);
-      this.currentDate = this.selectedDate;
     } else {
       if (this.settings.enableTimezone) {
         this.currentDate = getShiftedDate(new Date(), this.settings.timezone);
@@ -167,16 +222,36 @@
     this.render();
   }
 
+  CalendarInstance.prototype.getWidgetState = function () {
+    var container = this.el.closest(".bookingor");
+    if (!container.length) return null;
+    var designType = container.find("#get-design-type").val() || container.attr("data-design-id") || "default";
+    return (window.bookingor_sessions && window.bookingor_sessions[designType]) ? window.bookingor_sessions[designType] : null;
+  };
+
+  CalendarInstance.prototype.isDateOff = function (day) {
+    var parsedDay = parseLocalDateInput(day);
+    if (!parsedDay) return false;
+    var state = this.getWidgetState();
+    if (resolveOffDayBehavior(state) !== 'disable_day') {
+      return false;
+    }
+    var timesheet = resolveActiveTimesheet(state);
+    return timesheet ? isWeekdayOff(parsedDay.getDay(), timesheet) : false;
+  };
+
   CalendarInstance.prototype.update = function (options) {
     this.settings = $.extend(this.settings, options);
-    if (options.date) {
-      if (typeof options.date === "string") {
-        this.selectedDate = new Date(options.date);
+    if (options && 'date' in options) {
+      if (options.date === null) {
+        this.selectedDate = null;
       } else {
-        this.selectedDate = options.date;
+        this.selectedDate = parseLocalDateInput(options.date);
+        if (this.selectedDate) {
+          this.selectedDate.setHours(0, 0, 0, 0);
+          this.currentDate = this.selectedDate;
+        }
       }
-      this.selectedDate.setHours(0, 0, 0, 0);
-      this.currentDate = this.selectedDate;
     }
     this.render();
   };
@@ -515,68 +590,36 @@
         ">";
 
       week.forEach(function (day, dayNo) {
+        var state = self.getWidgetState();
+        var offDayBehavior = resolveOffDayBehavior(state);
         var isOffDay = false;
-        var blockOffToggle = 'off';
-        if (typeof TCN_BIND_FRONT !== 'undefined' && TCN_BIND_FRONT.bookingor_settings_block_off_dates) {
-          blockOffToggle = TCN_BIND_FRONT.bookingor_settings_block_off_dates;
-        } else if (typeof BOOKINGOR_BIND_FRONT !== 'undefined' && BOOKINGOR_BIND_FRONT.bookingor_settings_block_off_dates) {
-          blockOffToggle = BOOKINGOR_BIND_FRONT.bookingor_settings_block_off_dates;
-        }
 
-        if (blockOffToggle === 'on') {
-          var container = self.el.closest(".bookingor");
-          var designType = container.find("#get-design-type").val() || container.attr("data-design-id") || "default";
-          var state = (window.bookingor_sessions && window.bookingor_sessions[designType]) ? window.bookingor_sessions[designType] : null;
-
-          var timesheet = null;
-          var timeSheetType = state ? state.get_time_sheet : (typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_settings_default_time_sheet : 'business-time-sheet');
-
-          if (timeSheetType === 'staff-time-sheet') {
-            timesheet = state ? state.staff_sheet_weekly : null;
-          } else if (timeSheetType === 'business-time-sheet') {
-            timesheet = state ? state.get_business_time : (typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_business_hours : null);
-          }
-
-          if (!timesheet) {
-            timesheet = typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT.bookingor_business_hours : (typeof BOOKINGOR_BIND_FRONT !== 'undefined' ? BOOKINGOR_BIND_FRONT.bookingor_business_hours : null);
-          }
-
-          if (timesheet) {
-            var weekday = day.getDay();
-            if (isWeekdayOff(weekday, timesheet)) {
-              isOffDay = true;
-            }
+        if (offDayBehavior === 'disable_day') {
+          var timesheet = resolveActiveTimesheet(state);
+          if (timesheet && isWeekdayOff(day.getDay(), timesheet)) {
+            isOffDay = true;
           }
         }
 
-        var disabled = false;
-        if (day.getMonth() !== currentDate.getMonth() || isOffDay) disabled = true;
-        disabled = disabled ? " disabled" : "";
-
-        var selected = false;
-        if (self.selectedDate) {
-          if (day == self.selectedDate.toString()) selected = true;
-          selected = selected ? " selected" : "";
-        } else {
-          selected = "";
-        }
-
-        var today = false;
-
-        if (day == self.todayDate.toString()) today = true;
-        today = today ? " today" : "";
-
-        var dateDisabled = "data-ola";
-        if (
+        var isCellDisabled =
           (self.settings.min && self.settings.min > day) ||
           (self.settings.max && self.settings.max < day) ||
           isOffDay ||
           (self.settings.disable &&
             typeof self.settings.disable === "function" &&
-            self.settings.disable(day))
-        ) {
-          dateDisabled = 'data-disabled="disabled" ';
+            self.settings.disable(day));
+
+        var disabled = (day.getMonth() !== currentDate.getMonth() || isOffDay) ? " disabled" : "";
+
+        var selected = "";
+        if (self.selectedDate && !isCellDisabled) {
+          if (day == self.selectedDate.toString()) selected = " selected";
         }
+
+        var today = "";
+        if (day == self.todayDate.toString()) today = " today";
+
+        var dateDisabled = isCellDisabled ? 'data-disabled="disabled" ' : "data-ola";
 
         const { classes, data } = self.settings.customDateProps(day);
         let dataStr = "";
@@ -798,6 +841,12 @@
         "click",
         ".today-button",
         function (e) {
+          if (self.isDateOff(self.todayDate) || (self.settings.disable && typeof self.settings.disable === "function" && self.settings.disable(self.todayDate))) {
+            self.currentDate = self.todayDate;
+            self.yearView = false;
+            self.render();
+            return;
+          }
           self.currentDate = self.todayDate;
           self.selectedDate = self.todayDate;
           self.settings.onClickToday(self.todayDate);

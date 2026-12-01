@@ -24,6 +24,37 @@ function isWeekdayOff(weekdayIndex, timesheetJsonStr) {
   }
   return false;
 }
+function parseWidgetLocalDate(dateStr) {
+  if (!dateStr) return null;
+  var clean = String(dateStr).trim();
+  var parts = clean.split('-');
+  if (parts.length === 3) {
+    var y = parseInt(parts[0], 10);
+    var m = parseInt(parts[1], 10);
+    var d = parseInt(parts[2], 10);
+    if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+      return new Date(y, m - 1, d);
+    }
+  }
+  var parsed = new Date(clean);
+  return isNaN(parsed.getTime()) ? null : parsed;
+}
+function resolveWidgetOffDayBehavior(state) {
+  var bind = typeof TCN_BIND_FRONT !== 'undefined' ? TCN_BIND_FRONT : null;
+  if (state && (state.off_day_behavior === 'disable_day' || state.off_day_behavior === 'show_no_availability')) {
+    return state.off_day_behavior;
+  }
+  if (state && (state.block_off_dates === 'on' || state.block_off_dates === 'off')) {
+    return state.block_off_dates === 'on' ? 'disable_day' : 'show_no_availability';
+  }
+  if (bind && (bind.bookingor_settings_off_day_behavior === 'disable_day' || bind.bookingor_settings_off_day_behavior === 'show_no_availability')) {
+    return bind.bookingor_settings_off_day_behavior;
+  }
+  if (bind && (bind.bookingor_settings_block_off_dates === 'on' || bind.bookingor_settings_block_off_dates === 'off')) {
+    return bind.bookingor_settings_block_off_dates === 'on' ? 'disable_day' : 'show_no_availability';
+  }
+  return bind ? 'disable_day' : 'show_no_availability';
+}
 var renderCalendar = function () {
   // Get timezone and shift today's date if selected
   var tz = (typeof final_obj !== "undefined" && final_obj.timeZoneName) ? final_obj.timeZoneName : null;
@@ -106,6 +137,11 @@ var renderCalendar = function () {
     const table = document.getElementById('widget-calendar-final');
     if (!table) return;
 
+    var prevSelectedDate = '';
+    if (typeof jQuery !== "undefined") {
+      prevSelectedDate = jQuery(table).find(".bookingor-day-container.widget-cal-active").attr("data-date") || '';
+    }
+
     if (typeof jQuery !== "undefined" && jQuery(table).find(".week").hasClass("slick-initialized")) {
       try {
         jQuery(table).find(".week").slick("unslick");
@@ -113,60 +149,61 @@ var renderCalendar = function () {
     }
     jQuery(table).empty();
 
+    var widgetEl = (typeof jQuery !== "undefined")
+      ? (jQuery('#bookingor-design-5').length ? jQuery('#bookingor-design-5') : jQuery('.bookingor').first())
+      : null;
+    var state = (widgetEl && widgetEl.length > 0 && typeof jQuery.data === 'function')
+      ? (widgetEl.data('bookingor-instance-state') || window.final_obj || {})
+      : (window.final_obj || {});
+    var offDayBehavior = resolveWidgetOffDayBehavior(state);
+    var default_time_sheet = (typeof TCN_BIND_FRONT !== 'undefined' && TCN_BIND_FRONT.bookingor_settings_default_time_sheet)
+      ? TCN_BIND_FRONT.bookingor_settings_default_time_sheet
+      : 'business-time-sheet';
+    var timeSheetType = state.get_time_sheet || default_time_sheet;
+    var timesheet = null;
+    if (offDayBehavior === 'disable_day') {
+      if (timeSheetType === 'staff-time-sheet') {
+        timesheet = state.staff_sheet_weekly;
+      } else if (timeSheetType === 'business-time-sheet') {
+        timesheet = state.get_business_time;
+      }
+      if (!timesheet && typeof TCN_BIND_FRONT !== 'undefined') {
+        timesheet = TCN_BIND_FRONT.bookingor_business_hours;
+      }
+    }
+
     const weeksDOM = [];
     const weekTemplate = document.createElement('div');
     weekTemplate.classList.add('week');
+    var selectedDateStillDisabled = false;
 
     for (const weekDays of Object.values(weeks)) {
       weekDays.forEach((day) => {
         const dayCell = document.createElement('div');
         dayCell.classList.add('bookingor-day-container');
 
+        var dayDateStr = day.includes('Today') ? day.slice(8) : day;
+        var dayDate = parseWidgetLocalDate(dayDateStr) || new Date();
         var isOffDay = false;
-        var blockOffToggle = 'off';
-        if (typeof TCN_BIND_FRONT !== 'undefined') {
-          blockOffToggle = TCN_BIND_FRONT.bookingor_settings_block_off_dates;
-        }
 
-        if (blockOffToggle === 'on') {
-          var timesheet = null;
-          var default_time_sheet = 'business-time-sheet';
-          if (typeof TCN_BIND_FRONT !== 'undefined') {
-            default_time_sheet = TCN_BIND_FRONT.bookingor_settings_default_time_sheet;
-          }
-
-          var widgetEl = jQuery('.bookingor');
-          if (widgetEl.length > 0 && typeof jQuery.data === 'function') {
-            var state = widgetEl.data('bookingor-instance-state') || {};
-            var timeSheetType = state.get_time_sheet || default_time_sheet;
-            if (timeSheetType === 'staff-time-sheet') {
-              timesheet = state.staff_sheet_weekly;
-            } else if (timeSheetType === 'business-time-sheet') {
-              timesheet = state.get_business_time;
-            }
-          }
-
-          if (!timesheet && typeof TCN_BIND_FRONT !== 'undefined') {
-            timesheet = TCN_BIND_FRONT.bookingor_business_hours;
-          }
-
-          if (timesheet) {
-            var cleanDay = day.includes('Today') ? day.slice(8) : day;
-            var dateObj = new Date(cleanDay);
-            var weekday = dateObj.getDay();
-            if (isWeekdayOff(weekday, timesheet)) {
-              isOffDay = true;
-            }
+        if (offDayBehavior === 'disable_day' && timesheet) {
+          if (isWeekdayOff(dayDate.getDay(), timesheet)) {
+            isOffDay = true;
           }
         }
 
         if (isOffDay) {
           dayCell.classList.add('disabled');
+          dayCell.setAttribute('data-disabled', 'disabled');
           dayCell.style.pointerEvents = 'none';
-          dayCell.style.opacity = '0.5';
+          dayCell.style.opacity = '0.45';
+          if (prevSelectedDate && prevSelectedDate === dayDateStr) {
+            selectedDateStillDisabled = true;
+          }
+        } else if (prevSelectedDate && prevSelectedDate === dayDateStr) {
+          dayCell.classList.add('widget-cal-active');
         }
-        
-        var dayDateStr = day.includes('Today') ? day.slice(8) : day;
+
         dayCell.dataset.date = dayDateStr;
 
         const dayName = document.createElement("div");
@@ -178,15 +215,11 @@ var renderCalendar = function () {
 
         if (day.includes('Today')) {
           dayCell.classList.add('today');
-          // Don't mark selected by default so we wait for explicit date click as requested by user
-          let removedToday = day.slice(8);
-          dayNum.textContent = moment(removedToday).format('D');
+          dayNum.textContent = dayDate.getDate();
         } else {
-          dayNum.textContent = moment(day).format('D');
+          dayNum.textContent = dayDate.getDate();
         }
 
-        var dateParts = dayDateStr.split('-');
-        var dayDate = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
         var locale = document.documentElement.lang || 'en';
         dayName.textContent = new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(dayDate);
         dayMonth.textContent = new Intl.DateTimeFormat(locale, { month: 'short' }).format(dayDate);
@@ -196,12 +229,21 @@ var renderCalendar = function () {
         dayCell.appendChild(dayMonth);
 
         weekTemplate.appendChild(dayCell);
-        weeksDOM.push(weekTemplate);
       });
     }
+    weeksDOM.push(weekTemplate);
 
     weeksDOM.forEach((row) => table.appendChild(row));
     initSlick();
+
+    if (selectedDateStillDisabled && typeof jQuery !== "undefined") {
+      if (state) {
+        state.get_full_date = "";
+      }
+      jQuery("#get-day").val("").attr("data-full-day", "");
+      jQuery("#bookingor-widget-design-8 #bookingor-time").addClass("bookingor-d-none");
+      jQuery("#bookingor-all-time-show").empty();
+    }
   };
 
   if (document.readyState === "loading") {
@@ -211,4 +253,5 @@ var renderCalendar = function () {
   }
 };
 
+window.bookingorRefreshWidgetCalendar = renderCalendar;
 renderCalendar();

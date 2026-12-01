@@ -74,10 +74,9 @@ class BookingorElementorStarterWidget extends Widget_Base
         $base_url = plugin_dir_url(dirname(dirname(__FILE__)));
 ?>
         <script type="text/javascript">
-            window.TCN_BIND_FRONT = {
-                GET_URL: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
-                nonce: '<?php echo esc_js($ajax_nonce); ?>'
-            };
+            if (typeof window.TCN_BIND_FRONT === 'undefined') {
+                window.TCN_BIND_FRONT = <?php echo wp_json_encode(\Bookingor\Routes\PublicRoute::get_tcn_bind_front_data($ajax_nonce)); ?>;
+            }
         </script>
         <?php
 

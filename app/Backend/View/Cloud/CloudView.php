@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 
 $is_connected   = CloudControl::is_connected();
 $cloud_user     = CloudControl::get_cloud_user();
-$base_url       = 'https://bookingor.com';
+$base_url       = CloudControl::get_base_url();
 $booking_slug   = CloudControl::get_booking_slug();
 $booking_url    = CloudControl::get_cloud_booking_url();
 $cloud_mode     = get_option('bookingor_cloud_mode_enabled', '1');
@@ -86,7 +86,7 @@ if ($is_connected) {
 
             <?php if ($is_connected): ?>
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <a href="https://bookingor.com/manage" target="_blank" class="button" style="background: linear-gradient(135deg, #633cf3, #4e26e0); border: none; color: #ffffff; padding: 10px 20px; height: auto; border-radius: 8px; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(78, 38, 224, 0.35);">
+                    <a href="<?php echo esc_url($base_url . '/manage'); ?>" target="_blank" class="button" style="background: linear-gradient(135deg, #633cf3, #4e26e0); border: none; color: #ffffff; padding: 10px 20px; height: auto; border-radius: 8px; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(78, 38, 224, 0.35);">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                         <?php esc_html_e('Cloud Dashboard', 'bookingor'); ?>
                     </a>
@@ -102,8 +102,8 @@ if ($is_connected) {
         </div>
     </div>
 
-    <!-- Hidden Base URL: Always strictly bookingor.com -->
-    <input type="hidden" id="cloud-base-url-input" value="https://bookingor.com" />
+    <!-- Hidden Base URL -->
+    <input type="hidden" id="cloud-base-url-input" value="<?php echo esc_url($base_url); ?>" />
 
     <!-- Dynamic Feedback Alert Box -->
     <div id="cloud-alert-box" style="display: none; padding: 14px 18px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;"></div>
@@ -367,7 +367,8 @@ if ($is_connected) {
             <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
                 <div style="width: 58px; height: 58px; border-radius: 14px; background: #f5f3ff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: #4e26e0; overflow: hidden; border: 1.5px solid #e0d7fe; flex-shrink: 0;">
                     <?php if (!empty($avatar_url)): ?>
-                        <img src="<?php echo esc_url($avatar_url); ?>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" />
+                        <?php $safe_avatar_src = (strpos($avatar_url, 'data:image/') === 0) ? esc_attr($avatar_url) : esc_url($avatar_url); ?>
+                        <img src="<?php echo $safe_avatar_src; ?>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" />
                     <?php else: ?>
                         <?php echo esc_html(strtoupper(substr($business_name, 0, 2))); ?>
                     <?php endif; ?>
@@ -380,7 +381,7 @@ if ($is_connected) {
                         <?php echo esc_html($partner_email); ?>
                     </div>
                     <div style="font-size: 11.5px; color: #94a3b8;">
-                        <?php esc_html_e('Connected to:', 'bookingor'); ?> <strong style="color: #4e26e0;">https://bookingor.com</strong>
+                        <?php esc_html_e('Connected to:', 'bookingor'); ?> <strong style="color: #4e26e0;"><?php echo esc_html($base_url); ?></strong>
                     </div>
                 </div>
             </div>
@@ -510,181 +511,603 @@ if ($is_connected) {
                 stroke: #ffffff !important;
             }
             .bk-preview-link {
-                font-size: 11.5px;
-                font-weight: 600;
+                font-size: 12px;
+                font-weight: 700;
                 color: #4e26e0;
                 text-decoration: none;
                 display: inline-flex;
                 align-items: center;
                 gap: 4px;
-                transition: color 0.15s ease;
+                padding: 4px 10px;
+                border-radius: 7px;
+                background: #f5f3ff;
+                border: 1px solid #ede9fe;
+                white-space: nowrap;
+                transition: all 0.16s ease;
             }
             .bk-preview-link:hover {
-                color: #3718b5;
-                text-decoration: underline;
+                color: #ffffff;
+                background: #4e26e0;
+                border-color: #4e26e0;
+                text-decoration: none;
+            }
+            .bk-card-actions {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            .bk-editor-link {
+                font-size: 12px;
+                font-weight: 700;
+                color: #0f766e;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 4px 10px;
+                border-radius: 7px;
+                background: #f0fdfa;
+                border: 1px solid #ccfbf1;
+                white-space: nowrap;
+                transition: all 0.16s ease;
+            }
+            .bk-editor-link:hover {
+                color: #ffffff;
+                background: #0f766e;
+                border-color: #0f766e;
+                text-decoration: none;
+            }
+            .bk-embed-tabs {
+                display: inline-flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 5px;
+                background: #f1f5f9;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                margin-bottom: 24px;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            .bk-embed-tabs .embed-subtab-btn {
+                appearance: none;
+                background: transparent;
+                border: 1px solid transparent;
+                border-radius: 9px;
+                padding: 9px 16px;
+                font-size: 13px;
+                font-weight: 700;
+                color: #64748b;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.18s ease;
+                white-space: nowrap;
+                line-height: 1.2;
+            }
+            .bk-embed-tabs .embed-subtab-btn:hover {
+                color: #1e293b;
+                background: rgba(255, 255, 255, 0.65);
+            }
+            .bk-embed-tabs .embed-subtab-btn.active {
+                background: #ffffff;
+                color: #4e26e0;
+                border-color: #e2e8f0;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+            }
+            .bk-embed-tabs .embed-subtab-btn .bk-tab-pill {
+                background: #e2e8f0;
+                color: #475569;
+                padding: 2px 8px;
+                border-radius: 9999px;
+                font-size: 11px;
+                font-weight: 800;
+                transition: all 0.18s ease;
+            }
+            .bk-embed-tabs .embed-subtab-btn.active .bk-tab-pill {
+                background: #ede9fe;
+                color: #4e26e0;
+            }
+            .bk-design-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            .bk-starter-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+                gap: 20px;
+            }
+            .bk-design-card {
+                border: 1.5px solid #e2e8f0;
+                border-radius: 16px;
+                background: #ffffff;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            }
+            .bk-design-card:hover {
+                transform: translateY(-4px);
+                border-color: #c4b5fd;
+                box-shadow: 0 14px 30px -8px rgba(78, 38, 224, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+            }
+            .bk-design-thumb {
+                position: relative;
+                height: 192px;
+                background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+                border-bottom: 1px solid #e2e8f0;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 12px;
+                box-sizing: border-box;
+            }
+            .bk-design-thumb.is-cover {
+                padding: 0;
+                background: #0f172a;
+            }
+            .bk-design-thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                border-radius: 8px;
+                background: #ffffff;
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+                border: 1px solid rgba(226, 232, 240, 0.9);
+                transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                display: block;
+            }
+            .bk-design-thumb.is-cover img {
+                object-fit: cover;
+                object-position: center;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+                background: transparent;
+            }
+            .bk-design-card:hover .bk-design-thumb img {
+                transform: scale(1.035);
+            }
+            .bk-design-thumb-num {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background: rgba(15, 23, 42, 0.82);
+                backdrop-filter: blur(6px);
+                color: #ffffff;
+                font-size: 11px;
+                font-weight: 800;
+                padding: 4px 9px;
+                border-radius: 8px;
+                letter-spacing: 0.2px;
+                z-index: 2;
+            }
+            .bk-design-thumb-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                font-size: 10.5px;
+                font-weight: 800;
+                padding: 4px 10px;
+                border-radius: 9999px;
+                white-space: nowrap;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+                z-index: 2;
+            }
+            .bk-design-thumb-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.36);
+                backdrop-filter: blur(2px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: opacity 0.2s ease;
+                z-index: 3;
+                text-decoration: none;
+            }
+            .bk-design-card:hover .bk-design-thumb-overlay {
+                opacity: 1;
+            }
+            .bk-design-thumb-overlay span {
+                background: #ffffff;
+                color: #0f172a;
+                font-size: 12px;
+                font-weight: 800;
+                padding: 8px 15px;
+                border-radius: 9999px;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+            }
+            .bk-design-body {
+                padding: 18px 18px 16px 18px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                flex: 1;
+                gap: 14px;
+            }
+            .bk-design-title {
+                margin: 0 0 5px 0;
+                font-size: 15px;
+                font-weight: 800;
+                color: #0f172a;
+                line-height: 1.3;
+                letter-spacing: -0.2px;
+            }
+            .bk-design-desc {
+                font-size: 12.5px;
+                color: #64748b;
+                margin: 0;
+                line-height: 1.5;
+            }
+            .bk-design-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding-top: 10px;
+                border-top: 1px solid #f1f5f9;
+            }
+            .bk-section-divider {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin: 30px 0 18px 0;
+                padding: 14px 18px;
+                background: linear-gradient(135deg, #faf8ff 0%, #f5f3ff 100%);
+                border: 1px solid #e0d7fe;
+                border-radius: 12px;
             }
         </style>
 
+        <?php
+        $bk_assets_img_dir = plugin_dir_path(dirname(dirname(__FILE__))) . 'assets/images/';
+        $bk_assets_img_url = plugin_dir_url(dirname(dirname(__FILE__))) . 'assets/images/';
+        $bk_resolve_design_img = function ($base_name, $fallback = 'design-service.jpg') use ($bk_assets_img_dir, $bk_assets_img_url) {
+            foreach (['.jpg', '.png', '.webp', '.svg'] as $ext) {
+                if (file_exists($bk_assets_img_dir . $base_name . $ext)) {
+                    return $bk_assets_img_url . $base_name . $ext;
+                }
+            }
+            return $bk_assets_img_url . $fallback;
+        };
+
+        $all_designs = [
+            [
+                'id'          => 1,
+                'name'        => __('Design 1: Classic Grid', 'bookingor'),
+                'badge'       => __('Classic', 'bookingor'),
+                'badge_color' => '#334155',
+                'badge_bg'    => '#f1f5f9',
+                'desc'        => __('Clean catalog grid with locations, services, and staff sidebars in a structured layout.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="1"]',
+                'image'       => $bk_resolve_design_img('design-1'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor-1',
+            ],
+            [
+                'id'          => 2,
+                'name'        => __('Design 2: Modern Structured', 'bookingor'),
+                'badge'       => __('Default', 'bookingor'),
+                'badge_color' => '#15803d',
+                'badge_bg'    => '#dcfce7',
+                'desc'        => __('Modern layout with category navigation tabs, rich service cards, and instant slot picking.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="2"]',
+                'image'       => $bk_resolve_design_img('design-2'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor-2',
+            ],
+            /*
+            [
+                'id'          => 3,
+                'name'        => __('Design 3: Clean Split-View', 'bookingor'),
+                'badge'       => __('Split-View', 'bookingor'),
+                'badge_color' => '#0369a1',
+                'badge_bg'    => '#e0f2fe',
+                'desc'        => __('Two-column split view with service list on the left and live booking calendar on the right.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="3"]',
+                'image'       => $bk_resolve_design_img('design-3'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor',
+            ],
+            */
+            [
+                'id'          => 4,
+                'name'        => __('Design 4: Step-by-Step Wizard', 'bookingor'),
+                'badge'       => __('Wizard', 'bookingor'),
+                'badge_color' => '#6d28d9',
+                'badge_bg'    => '#ede9fe',
+                'desc'        => __('Guided multi-step booking wizard with progress indicators, category search, and fast checkout.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="4"]',
+                'image'       => $bk_resolve_design_img('design-4'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor-4',
+            ],
+            [
+                'id'          => 5,
+                'name'        => __('Design 5: Minimalist Express', 'bookingor'),
+                'badge'       => __('Minimalist', 'bookingor'),
+                'badge_color' => '#b45309',
+                'badge_bg'    => '#fef3c7',
+                'desc'        => __('Compact slider-calendar booking flow optimized for fast date & time selection.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="5"]',
+                'image'       => $bk_resolve_design_img('design-5'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor-5',
+            ],
+            [
+                'id'          => 6,
+                'name'        => __('Design 6: High-Converting Premium', 'bookingor'),
+                'badge'       => __('Premium', 'bookingor'),
+                'badge_color' => '#4e26e0',
+                'badge_bg'    => '#f5f3ff',
+                'desc'        => __('High-converting premium layout with prominent pricing, staff selection, and sticky summary.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="6"]',
+                'image'       => $bk_resolve_design_img('design-6'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor-6',
+            ],
+            [
+                'id'          => 7,
+                'name'        => __('Design 7: Custom Elegant Cards', 'bookingor'),
+                'badge'       => __('Custom Cards', 'bookingor'),
+                'badge_color' => '#0f766e',
+                'badge_bg'    => '#ccfbf1',
+                'desc'        => __('Card-based catalog featuring sleek badges, duration tags, and customizable service metadata.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="7"]',
+                'image'       => $bk_resolve_design_img('design-7', 'design-service.jpg'),
+                'cover'       => false,
+                'editor_url'  => $base_url . '/manage/live-editor',
+            ],
+            [
+                'id'          => 8,
+                'name'        => __('Design 8: Full-Screen Immersive', 'bookingor'),
+                'badge'       => __('Immersive', 'bookingor'),
+                'badge_color' => '#b91c1c',
+                'badge_bg'    => '#fee2e2',
+                'desc'        => __('Full-width hero booking experience with customizable glass backdrop and instant checkout.', 'bookingor'),
+                'code'        => '[bookingor_cloud design="8"]',
+                'image'       => $bk_resolve_design_img('design-8', 'design-6.jpg'),
+                'cover'       => true,
+                'editor_url'  => $base_url . '/manage/live-editor-8',
+            ],
+        ];
+
+        $starter_widgets = [
+            [
+                'id'          => 'category',
+                'name'        => __('Category Starter', 'bookingor'),
+                'badge'       => __('Category First', 'bookingor'),
+                'badge_color' => '#4e26e0',
+                'badge_bg'    => '#f5f3ff',
+                'accent_bd'   => '#e0d7fe',
+                'desc'        => __('Displays service categories as interactive starter cards so visitors choose a category first.', 'bookingor'),
+                'code'        => '[bookingor_cloud starter="category"]',
+                'button_code' => '[bookingor_cloud starter="category" mode="button" text="Browse Categories"]',
+                'alias'       => '[BOOKINGOR_START_CATEGORY]',
+                'image'       => $bk_resolve_design_img('design-category'),
+                'preview_url' => CloudControl::get_cloud_starter_url('category'),
+                'editor_url'  => $base_url . '/manage/live-editor-category',
+            ],
+            [
+                'id'          => 'staff',
+                'name'        => __('Staff Starter', 'bookingor'),
+                'badge'       => __('Staff First', 'bookingor'),
+                'badge_color' => '#1d4ed8',
+                'badge_bg'    => '#eff6ff',
+                'accent_bd'   => '#bfdbfe',
+                'desc'        => __('Displays staff members & providers as starter cards so clients pick their specialist first.', 'bookingor'),
+                'code'        => '[bookingor_cloud starter="staff"]',
+                'button_code' => '[bookingor_cloud starter="staff" mode="button" text="Choose Staff"]',
+                'alias'       => '[BOOKINGOR_START_STAFF]',
+                'image'       => $bk_resolve_design_img('design-staff'),
+                'preview_url' => CloudControl::get_cloud_starter_url('staff'),
+                'editor_url'  => $base_url . '/manage/live-editor-staff',
+            ],
+            [
+                'id'          => 'location',
+                'name'        => __('Location Starter', 'bookingor'),
+                'badge'       => __('Location First', 'bookingor'),
+                'badge_color' => '#b45309',
+                'badge_bg'    => '#fffbeb',
+                'accent_bd'   => '#fde68a',
+                'desc'        => __('Displays branches & venues as starter cards so customers pick their nearest location first.', 'bookingor'),
+                'code'        => '[bookingor_cloud starter="location"]',
+                'button_code' => '[bookingor_cloud starter="location" mode="button" text="Select Location"]',
+                'alias'       => '[BOOKINGOR_START_LOCATION]',
+                'image'       => $bk_resolve_design_img('design-location'),
+                'preview_url' => CloudControl::get_cloud_starter_url('location'),
+                'editor_url'  => $base_url . '/manage/live-editor-location',
+            ],
+        ];
+        ?>
+
         <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0; margin-bottom: 24px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px; margin-bottom: 20px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 18px; margin-bottom: 20px;">
                 <div>
                     <div style="display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #b45309; padding: 3px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                         <?php esc_html_e('Embedding & Integration Center', 'bookingor'); ?>
                     </div>
                     <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #0f172a;"><?php esc_html_e('Shortcodes & Embed Code', 'bookingor'); ?></h2>
-                    <p style="margin: 4px 0 0 0; font-size: 13.5px; color: #64748b;"><?php esc_html_e('Bookingor Cloud offers 8 full booking page designs, dedicated single-service embed designs, and 3 display modes (Inline, Lightbox Popup, Sticky Floating).', 'bookingor'); ?></p>
+                    <p style="margin: 4px 0 0 0; font-size: 13.5px; color: #64748b;"><?php esc_html_e('Choose from 7 full booking designs, Category/Staff/Location starter designs, single-service embeds, and 3 display modes.', 'bookingor'); ?></p>
                 </div>
+                <?php if (!empty($booking_url)): ?>
+                    <a href="<?php echo esc_url($booking_url); ?>" target="_blank" rel="noopener noreferrer" style="background: #f5f3ff; color: #4e26e0; border: 1px solid #ddd6fe; border-radius: 9px; padding: 9px 15px; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                        <span><?php esc_html_e('Open Live Cloud Page', 'bookingor'); ?></span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                <?php endif; ?>
             </div>
 
-            <!-- Sub Navigation Tabs -->
-            <div style="display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; margin-bottom: 24px; overflow-x: auto; padding-bottom: 0;">
-                <button type="button" class="embed-subtab-btn active" data-tab="tab-full-designs" style="background: transparent; border: none; border-bottom: 2px solid #4e26e0; padding: 10px 18px; font-size: 13.5px; font-weight: 700; color: #4e26e0; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; margin-bottom: -2px; white-space: nowrap;">
+            <!-- Sub Navigation Segmented Tabs -->
+            <div class="bk-embed-tabs">
+                <button type="button" class="embed-subtab-btn active" data-tab="tab-full-designs">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                    <?php esc_html_e('All Services Designs (1 - 8)', 'bookingor'); ?>
-                    <span style="background: #ede9fe; color: #4e26e0; padding: 2px 7px; border-radius: 9999px; font-size: 11px; font-weight: 800;">8</span>
+                    <span><?php esc_html_e('All Designs & Starters', 'bookingor'); ?></span>
+                    <span class="bk-tab-pill"><?php echo (int) (count($all_designs) + count($starter_widgets)); ?></span>
                 </button>
-                <button type="button" class="embed-subtab-btn" data-tab="tab-single-service" style="background: transparent; border: none; border-bottom: 2px solid transparent; padding: 10px 18px; font-size: 13.5px; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; margin-bottom: -2px; white-space: nowrap;">
+                <button type="button" class="embed-subtab-btn" data-tab="tab-starter-widgets">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span><?php esc_html_e('Starter Design', 'bookingor'); ?></span>
+                    <span class="bk-tab-pill">3</span>
+                </button>
+                <button type="button" class="embed-subtab-btn" data-tab="tab-single-service">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-                    <?php esc_html_e('Single Service Designs', 'bookingor'); ?>
-                    <span style="background: #f1f5f9; color: #475569; padding: 2px 7px; border-radius: 9999px; font-size: 11px; font-weight: 800;">Single</span>
+                    <span><?php esc_html_e('Single Service Designs', 'bookingor'); ?></span>
+                    <span class="bk-tab-pill">7</span>
                 </button>
-                <button type="button" class="embed-subtab-btn" data-tab="tab-display-modes" style="background: transparent; border: none; border-bottom: 2px solid transparent; padding: 10px 18px; font-size: 13.5px; font-weight: 700; color: #64748b; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; margin-bottom: -2px; white-space: nowrap;">
+                <button type="button" class="embed-subtab-btn" data-tab="tab-display-modes">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                    <?php esc_html_e('Display Modes & Cheatsheet', 'bookingor'); ?>
+                    <span><?php esc_html_e('Display Modes & Cheatsheet', 'bookingor'); ?></span>
                 </button>
             </div>
 
-            <!-- TAB 1: ALL SERVICES DESIGNS (DESIGNS 1 - 8) -->
+            <!-- TAB 1: ALL SERVICES DESIGNS (1 - 8) + STARTER WIDGETS -->
             <div id="tab-full-designs" class="embed-subtab-content" style="display: block;">
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-                    <div style="font-size: 13px; color: #475569;">
-                        <strong><?php esc_html_e('Full Catalog Designs:', 'bookingor'); ?></strong> <?php esc_html_e('Embed your entire booking catalog using any of the 8 cloud layouts. Add the shortcode to any WordPress page, post, or builder.', 'bookingor'); ?>
-                    </div>
-                    <?php if (!empty($booking_url)): ?>
-                        <a href="<?php echo esc_url($booking_url); ?>" target="_blank" rel="noopener noreferrer" style="font-size: 12.5px; font-weight: 700; color: #4e26e0; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-                            <span><?php esc_html_e('Live Cloud Booking Page', 'bookingor'); ?></span>
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </a>
-                    <?php endif; ?>
-                </div>
-
-                <?php
-                $all_designs = [
-                    [
-                        'id'          => 1,
-                        'name'        => __('Design 1: Classic Grid', 'bookingor'),
-                        'badge'       => __('Classic', 'bookingor'),
-                        'badge_color' => '#475569',
-                        'badge_bg'    => '#f1f5f9',
-                        'desc'        => __('Clean, classic catalog grid displaying all services and categories in a simple multi-column layout.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="1"]',
-                    ],
-                    [
-                        'id'          => 2,
-                        'name'        => __('Design 2: Modern Structured', 'bookingor'),
-                        'badge'       => __('Default', 'bookingor'),
-                        'badge_color' => '#16a34a',
-                        'badge_bg'    => '#dcfce7',
-                        'desc'        => __('Modern layout with category navigation tabs, bold cards, duration pills, and instant slot picking.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="2"]',
-                    ],
-                    [
-                        'id'          => 3,
-                        'name'        => __('Design 3: Clean Split-View', 'bookingor'),
-                        'badge'       => __('Split-View', 'bookingor'),
-                        'badge_color' => '#0284c7',
-                        'badge_bg'    => '#e0f2fe',
-                        'desc'        => __('Two-column split view with service list on left and dynamic booking calendar and summary on right.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="3"]',
-                    ],
-                    [
-                        'id'          => 4,
-                        'name'        => __('Design 4: Step-by-Step Wizard', 'bookingor'),
-                        'badge'       => __('Interactive Wizard', 'bookingor'),
-                        'badge_color' => '#7c3aed',
-                        'badge_bg'    => '#ede9fe',
-                        'desc'        => __('Structured multi-step booking wizard with progress step indicators, category search, and fast checkout.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="4"]',
-                    ],
-                    [
-                        'id'          => 5,
-                        'name'        => __('Design 5: Minimalist Express', 'bookingor'),
-                        'badge'       => __('Minimalist', 'bookingor'),
-                        'badge_color' => '#d97706',
-                        'badge_bg'    => '#fef3c7',
-                        'desc'        => __('Ultra-compact booking layout optimized for rapid calendar slot picking with sleek typography.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="5"]',
-                    ],
-                    [
-                        'id'          => 6,
-                        'name'        => __('Design 6: High-Converting Premium', 'bookingor'),
-                        'badge'       => __('High-Converting', 'bookingor'),
-                        'badge_color' => '#4e26e0',
-                        'badge_bg'    => '#f5f3ff',
-                        'desc'        => __('High-converting premium design with rich service cards, staff selection, and sticky order summary.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="6"]',
-                    ],
-                    [
-                        'id'          => 7,
-                        'name'        => __('Design 7: Custom Elegant Cards', 'bookingor'),
-                        'badge'       => __('Custom Cards', 'bookingor'),
-                        'badge_color' => '#0d9488',
-                        'badge_bg'    => '#ccfbf1',
-                        'desc'        => __('Customized card-based layout featuring rich badges, duration tags, and elegant service metadata.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="7"]',
-                    ],
-                    [
-                        'id'          => 8,
-                        'name'        => __('Design 8: Full-Screen Immersive', 'bookingor'),
-                        'badge'       => __('Hero Immersive', 'bookingor'),
-                        'badge_color' => '#dc2626',
-                        'badge_bg'    => '#fee2e2',
-                        'desc'        => __('Full-width hero layout featuring a customizable visual background and high-impact booking experience.', 'bookingor'),
-                        'code'        => '[bookingor_cloud design="8"]',
-                    ],
-                ];
-                ?>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                <div class="bk-design-grid">
                     <?php foreach ($all_designs as $d): ?>
-                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-                            <div>
-                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <span style="background: #f5f3ff; color: #4e26e0; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">
-                                            <?php echo $d['id']; ?>
+                        <?php $preview_href = !empty($booking_url) ? add_query_arg('design', $d['id'], $booking_url) : ''; ?>
+                        <div class="bk-design-card">
+                            <div class="bk-design-thumb <?php echo !empty($d['cover']) ? 'is-cover' : ''; ?>">
+                                <span class="bk-design-thumb-num">#<?php echo (int) $d['id']; ?></span>
+                                <span class="bk-design-thumb-badge" style="background: <?php echo esc_attr($d['badge_bg']); ?>; color: <?php echo esc_attr($d['badge_color']); ?>;">
+                                    <?php echo esc_html($d['badge']); ?>
+                                </span>
+                                <img src="<?php echo esc_url($d['image']); ?>" alt="<?php echo esc_attr($d['name']); ?>" loading="lazy" />
+                                <?php if (!empty($preview_href)): ?>
+                                    <a href="<?php echo esc_url($preview_href); ?>" target="_blank" rel="noopener noreferrer" class="bk-design-thumb-overlay">
+                                        <span>
+                                            <?php esc_html_e('Live Preview', 'bookingor'); ?>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                                         </span>
-                                        <strong style="font-size: 13.5px; color: #0f172a;"><?php echo esc_html($d['name']); ?></strong>
-                                    </div>
-                                    <span style="background: <?php echo esc_attr($d['badge_bg']); ?>; color: <?php echo esc_attr($d['badge_color']); ?>; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">
-                                        <?php echo esc_html($d['badge']); ?>
-                                    </span>
-                                </div>
-                                <p style="font-size: 12px; color: #64748b; margin: 0 0 12px 0; line-height: 1.5; min-height: 36px;">
-                                    <?php echo esc_html($d['desc']); ?>
-                                </p>
+                                    </a>
+                                <?php endif; ?>
                             </div>
 
-                            <div>
-                                <div class="bk-embed-code-wrap">
-                                    <code id="sc-full-<?php echo $d['id']; ?>" class="bk-embed-code"><?php echo esc_html($d['code']); ?></code>
-                                    <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-full-<?php echo $d['id']; ?>">
-                                        <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                        </svg>
-                                        <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
-                                    </button>
+                            <div class="bk-design-body">
+                                <div>
+                                    <h3 class="bk-design-title"><?php echo esc_html($d['name']); ?></h3>
+                                    <p class="bk-design-desc"><?php echo esc_html($d['desc']); ?></p>
                                 </div>
-                                <div style="display: flex; align-items: center; justify-content: space-between;">
-                                    <small style="color: #94a3b8; font-size: 11px;"><?php echo ($d['id'] === 2) ? esc_html__('Default layout', 'bookingor') : sprintf(esc_html__('Loads Design %d', 'bookingor'), $d['id']); ?></small>
-                                    <?php if (!empty($booking_url)): ?>
-                                        <a href="<?php echo esc_url(add_query_arg('design', $d['id'], $booking_url)); ?>" target="_blank" rel="noopener noreferrer" class="bk-preview-link">
-                                            <span><?php esc_html_e('Preview', 'bookingor'); ?></span>
-                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                        </a>
-                                    <?php endif; ?>
+
+                                <div>
+                                    <div class="bk-embed-code-wrap" style="margin-bottom: 10px;">
+                                        <code id="sc-full-<?php echo (int) $d['id']; ?>" class="bk-embed-code"><?php echo esc_html($d['code']); ?></code>
+                                        <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-full-<?php echo (int) $d['id']; ?>">
+                                            <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
+                                        </button>
+                                    </div>
+                                    <div class="bk-design-footer">
+                                        <small style="color: #94a3b8; font-size: 11.5px; font-weight: 600;">
+                                            <?php echo ($d['id'] === 2) ? esc_html__('Default cloud layout', 'bookingor') : sprintf(esc_html__('Full catalog • Design %d', 'bookingor'), $d['id']); ?>
+                                        </small>
+                                        <div class="bk-card-actions">
+                                            <?php if (!empty($d['editor_url'])): ?>
+                                                <a href="<?php echo esc_url($d['editor_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-editor-link">
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                                    <span><?php esc_html_e('Live Editor', 'bookingor'); ?></span>
+                                                </a>
+                                            <?php endif; ?>
+                                            <?php if (!empty($preview_href)): ?>
+                                                <a href="<?php echo esc_url($preview_href); ?>" target="_blank" rel="noopener noreferrer" class="bk-preview-link">
+                                                    <span><?php esc_html_e('Preview', 'bookingor'); ?></span>
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <!-- Starter Design Showcase inside All Designs -->
+                <div class="bk-section-divider">
+                    <div>
+                        <strong style="font-size: 15px; color: #0f172a; display: block; margin-bottom: 2px;">
+                            <?php esc_html_e('Starter Design — Category, Staff & Location', 'bookingor'); ?>
+                        </strong>
+                        <span style="font-size: 12.5px; color: #64748b;">
+                            <?php esc_html_e('Let visitors start booking by picking a Category, Staff Member, or Location first with instant modal checkout.', 'bookingor'); ?>
+                        </span>
+                    </div>
+                    <span style="background: #ede9fe; color: #4e26e0; font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 9999px; white-space: nowrap;">
+                        <?php esc_html_e('3 Starter Designs', 'bookingor'); ?>
+                    </span>
+                </div>
+
+                <div class="bk-starter-grid">
+                    <?php foreach ($starter_widgets as $sw): ?>
+                        <div class="bk-design-card" style="border-color: <?php echo esc_attr($sw['accent_bd']); ?>;">
+                            <div class="bk-design-thumb">
+                                <span class="bk-design-thumb-badge" style="background: <?php echo esc_attr($sw['badge_bg']); ?>; color: <?php echo esc_attr($sw['badge_color']); ?>;">
+                                    <?php echo esc_html($sw['badge']); ?>
+                                </span>
+                                <img src="<?php echo esc_url($sw['image']); ?>" alt="<?php echo esc_attr($sw['name']); ?>" loading="lazy" />
+                                <?php if (!empty($sw['preview_url'])): ?>
+                                    <a href="<?php echo esc_url($sw['preview_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-design-thumb-overlay">
+                                        <span>
+                                            <?php esc_html_e('Live Preview', 'bookingor'); ?>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                        </span>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="bk-design-body">
+                                <div>
+                                    <h3 class="bk-design-title"><?php echo esc_html($sw['name']); ?></h3>
+                                    <p class="bk-design-desc"><?php echo esc_html($sw['desc']); ?></p>
+                                </div>
+
+                                <div>
+                                    <div class="bk-embed-code-wrap" style="margin-bottom: 10px;">
+                                        <code id="sc-all-starter-<?php echo esc_attr($sw['id']); ?>" class="bk-embed-code"><?php echo esc_html($sw['code']); ?></code>
+                                        <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-all-starter-<?php echo esc_attr($sw['id']); ?>">
+                                            <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
+                                        </button>
+                                    </div>
+                                    <div class="bk-design-footer">
+                                        <small style="color: #94a3b8; font-size: 11px;">
+                                            <?php esc_html_e('Alias:', 'bookingor'); ?> <code style="font-size: 10.5px; color: #475569; background: #f1f5f9; padding: 2px 5px; border-radius: 4px;"><?php echo esc_html($sw['alias']); ?></code>
+                                        </small>
+                                        <div class="bk-card-actions">
+                                            <?php if (!empty($sw['editor_url'])): ?>
+                                                <a href="<?php echo esc_url($sw['editor_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-editor-link">
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                                    <span><?php esc_html_e('Live Editor', 'bookingor'); ?></span>
+                                                </a>
+                                            <?php endif; ?>
+                                            <?php if (!empty($sw['preview_url'])): ?>
+                                                <a href="<?php echo esc_url($sw['preview_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-preview-link">
+                                                    <span><?php esc_html_e('Preview', 'bookingor'); ?></span>
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -692,7 +1115,93 @@ if ($is_connected) {
                 </div>
             </div>
 
-            <!-- TAB 2: SINGLE SERVICE DESIGNS -->
+            <!-- TAB 2: STARTER DESIGN (DEDICATED VIEW) -->
+            <div id="tab-starter-widgets" class="embed-subtab-content" style="display: none;">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13px; color: #475569;">
+                    <strong><?php esc_html_e('Starter Design:', 'bookingor'); ?></strong>
+                    <?php esc_html_e('Let customers start booking by choosing a Category, a Staff Member, or a Location first. Clicking any card opens the seamless Bookingor Cloud checkout modal directly on your page.', 'bookingor'); ?>
+                </div>
+
+                <div class="bk-starter-grid">
+                    <?php foreach ($starter_widgets as $sw): ?>
+                        <div class="bk-design-card" style="border-color: <?php echo esc_attr($sw['accent_bd']); ?>;">
+                            <div class="bk-design-thumb">
+                                <span class="bk-design-thumb-badge" style="background: <?php echo esc_attr($sw['badge_bg']); ?>; color: <?php echo esc_attr($sw['badge_color']); ?>;">
+                                    <?php echo esc_html($sw['badge']); ?>
+                                </span>
+                                <img src="<?php echo esc_url($sw['image']); ?>" alt="<?php echo esc_attr($sw['name']); ?>" loading="lazy" />
+                                <?php if (!empty($sw['preview_url'])): ?>
+                                    <a href="<?php echo esc_url($sw['preview_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-design-thumb-overlay">
+                                        <span>
+                                            <?php esc_html_e('Live Preview', 'bookingor'); ?>
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                        </span>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="bk-design-body">
+                                <div>
+                                    <h3 class="bk-design-title"><?php echo esc_html($sw['name']); ?></h3>
+                                    <p class="bk-design-desc"><?php echo esc_html($sw['desc']); ?></p>
+                                </div>
+
+                                <div>
+                                    <div style="font-size: 10.5px; font-weight: 700; color: #64748b; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;">
+                                        <?php esc_html_e('Inline Starter Shortcode', 'bookingor'); ?>
+                                    </div>
+                                    <div class="bk-embed-code-wrap">
+                                        <code id="sc-starter-<?php echo esc_attr($sw['id']); ?>" class="bk-embed-code"><?php echo esc_html($sw['code']); ?></code>
+                                        <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-starter-<?php echo esc_attr($sw['id']); ?>">
+                                            <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
+                                        </button>
+                                    </div>
+
+                                    <div style="font-size: 10.5px; font-weight: 700; color: #64748b; margin: 10px 0 5px 0; text-transform: uppercase; letter-spacing: 0.4px;">
+                                        <?php esc_html_e('Popup Modal Button', 'bookingor'); ?>
+                                    </div>
+                                    <div class="bk-embed-code-wrap" style="margin-bottom: 10px;">
+                                        <code id="sc-starter-btn-<?php echo esc_attr($sw['id']); ?>" class="bk-embed-code"><?php echo esc_html($sw['button_code']); ?></code>
+                                        <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-starter-btn-<?php echo esc_attr($sw['id']); ?>">
+                                            <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
+                                        </button>
+                                    </div>
+
+                                    <div class="bk-design-footer">
+                                        <small style="color: #94a3b8; font-size: 11px;">
+                                            <?php esc_html_e('Alias:', 'bookingor'); ?> <code style="font-size: 10.5px; color: #475569; background: #f1f5f9; padding: 2px 5px; border-radius: 4px;"><?php echo esc_html($sw['alias']); ?></code>
+                                        </small>
+                                        <div class="bk-card-actions">
+                                            <?php if (!empty($sw['editor_url'])): ?>
+                                                <a href="<?php echo esc_url($sw['editor_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-editor-link">
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                                    <span><?php esc_html_e('Live Editor', 'bookingor'); ?></span>
+                                                </a>
+                                            <?php endif; ?>
+                                            <?php if (!empty($sw['preview_url'])): ?>
+                                                <a href="<?php echo esc_url($sw['preview_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-preview-link">
+                                                    <span><?php esc_html_e('Preview', 'bookingor'); ?></span>
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                                </a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <!-- TAB 3: SINGLE SERVICE DESIGNS -->
             <div id="tab-single-service" class="embed-subtab-content" style="display: none;">
                 <!-- Instructions Banner -->
                 <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;">
@@ -712,103 +1221,136 @@ if ($is_connected) {
                     [
                         'name'        => __('Standard Single Service (Design 6)', 'bookingor'),
                         'badge'       => __('Recommended', 'bookingor'),
-                        'badge_color' => '#16a34a',
+                        'badge_color' => '#15803d',
                         'badge_bg'    => '#dcfce7',
-                        'desc'        => __('Direct 1-service checkout layout featuring staff selection, service overview, live calendar, and booking confirmation.', 'bookingor'),
+                        'desc'        => __('Direct 1-service checkout layout featuring staff selection, service overview, live calendar, and confirmation.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug"]',
                         'note'        => __('Defaults to Design 6 Single Layout', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-6'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor-6',
                     ],
                     [
                         'name'        => __('Minimalist Single Service (Design 5)', 'bookingor'),
                         'badge'       => __('Design 5', 'bookingor'),
-                        'badge_color' => '#d97706',
+                        'badge_color' => '#b45309',
                         'badge_bg'    => '#fef3c7',
-                        'desc'        => __('Minimalist single-service slot picker layout with clean typography, compact layout, and quick slot selection.', 'bookingor'),
+                        'desc'        => __('Minimalist single-service slot picker layout with clean typography and rapid slot selection.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" design="5"]',
                         'note'        => __('Fast minimalist slot picker', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-5'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor-5',
                     ],
                     [
                         'name'        => __('Premium Single Service (Design 6)', 'bookingor'),
                         'badge'       => __('Design 6', 'bookingor'),
                         'badge_color' => '#4e26e0',
                         'badge_bg'    => '#f5f3ff',
-                        'desc'        => __('High-converting premium single-service layout with prominent pricing, staff selection, and sticky appointment summary.', 'bookingor'),
+                        'desc'        => __('High-converting single-service layout with prominent pricing, staff selection, and sticky summary.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" design="6"]',
                         'note'        => __('High-converting single layout', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-6'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor-6',
                     ],
                     [
                         'name'        => __('Custom Single Service (Design 7)', 'bookingor'),
                         'badge'       => __('Design 7', 'bookingor'),
-                        'badge_color' => '#0d9488',
+                        'badge_color' => '#0f766e',
                         'badge_bg'    => '#ccfbf1',
-                        'desc'        => __('Customized single service card layout featuring badges, duration pills, service description, and calendar slots.', 'bookingor'),
+                        'desc'        => __('Customized single service card layout featuring badges, duration pills, description, and calendar slots.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" design="7"]',
                         'note'        => __('Custom card style', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-7', 'design-service.jpg'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor',
                     ],
                     [
                         'name'        => __('Full-Screen Single Service (Design 8)', 'bookingor'),
                         'badge'       => __('Design 8', 'bookingor'),
-                        'badge_color' => '#dc2626',
+                        'badge_color' => '#b91c1c',
                         'badge_bg'    => '#fee2e2',
-                        'desc'        => __('Immersive full-screen background layout tailored for high-ticket individual services and executive bookings.', 'bookingor'),
+                        'desc'        => __('Immersive full-screen hero layout tailored for high-ticket individual services and executive bookings.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" design="8"]',
                         'note'        => __('Full-width visual layout', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-8', 'design-6.jpg'),
+                        'cover'       => true,
+                        'editor_url'  => $base_url . '/manage/live-editor-8',
                     ],
                     [
-                        'name'        => __('Single Service Lightbox Modal Button', 'bookingor'),
+                        'name'        => __('Single Service Lightbox Button', 'bookingor'),
                         'badge'       => __('Popup Modal', 'bookingor'),
-                        'badge_color' => '#7c3aed',
+                        'badge_color' => '#6d28d9',
                         'badge_bg'    => '#ede9fe',
-                        'desc'        => __('Renders an interactive button on your page that opens this single service booking directly in an overlay lightbox.', 'bookingor'),
+                        'desc'        => __('Renders an interactive button that opens this single service booking directly in an overlay lightbox.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" mode="button" text="Book Service Now"]',
                         'note'        => __('Lightbox popup button', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-service'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor',
                     ],
                     [
-                        'name'        => __('Single Service Floating Corner Widget', 'bookingor'),
+                        'name'        => __('Single Service Floating Widget', 'bookingor'),
                         'badge'       => __('Floating Widget', 'bookingor'),
-                        'badge_color' => '#0284c7',
+                        'badge_color' => '#0369a1',
                         'badge_bg'    => '#e0f2fe',
                         'desc'        => __('A persistent floating button pinned in the corner of your page that opens instant booking for this service.', 'bookingor'),
                         'code'        => '[bookingor_cloud service="your-service-slug" mode="floating"]',
                         'note'        => __('Bottom-right floating trigger', 'bookingor'),
+                        'image'       => $bk_resolve_design_img('design-4'),
+                        'cover'       => false,
+                        'editor_url'  => $base_url . '/manage/live-editor',
                     ],
                 ];
                 ?>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+                <div class="bk-design-grid">
                     <?php foreach ($single_designs as $idx => $s): ?>
-                        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-                            <div>
-                                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                                    <strong style="font-size: 13.5px; color: #0f172a;"><?php echo esc_html($s['name']); ?></strong>
-                                    <span style="background: <?php echo esc_attr($s['badge_bg']); ?>; color: <?php echo esc_attr($s['badge_color']); ?>; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">
-                                        <?php echo esc_html($s['badge']); ?>
-                                    </span>
-                                </div>
-                                <p style="font-size: 12px; color: #64748b; margin: 0 0 12px 0; line-height: 1.5; min-height: 36px;">
-                                    <?php echo esc_html($s['desc']); ?>
-                                </p>
+                        <div class="bk-design-card">
+                            <div class="bk-design-thumb <?php echo !empty($s['cover']) ? 'is-cover' : ''; ?>">
+                                <span class="bk-design-thumb-badge" style="background: <?php echo esc_attr($s['badge_bg']); ?>; color: <?php echo esc_attr($s['badge_color']); ?>;">
+                                    <?php echo esc_html($s['badge']); ?>
+                                </span>
+                                <img src="<?php echo esc_url($s['image']); ?>" alt="<?php echo esc_attr($s['name']); ?>" loading="lazy" />
                             </div>
 
-                            <div>
-                                <div class="bk-embed-code-wrap">
-                                    <code id="sc-single-<?php echo $idx; ?>" class="bk-embed-code"><?php echo esc_html($s['code']); ?></code>
-                                    <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-single-<?php echo $idx; ?>">
-                                        <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                        </svg>
-                                        <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
-                                    </button>
+                            <div class="bk-design-body">
+                                <div>
+                                    <h3 class="bk-design-title"><?php echo esc_html($s['name']); ?></h3>
+                                    <p class="bk-design-desc"><?php echo esc_html($s['desc']); ?></p>
                                 </div>
-                                <small style="color: #94a3b8; font-size: 11px;"><?php echo esc_html($s['note']); ?></small>
+
+                                <div>
+                                    <div class="bk-embed-code-wrap" style="margin-bottom: 10px;">
+                                        <code id="sc-single-<?php echo (int) $idx; ?>" class="bk-embed-code"><?php echo esc_html($s['code']); ?></code>
+                                        <button type="button" class="bk-modern-copy-btn copy-text-btn" data-target="#sc-single-<?php echo (int) $idx; ?>">
+                                            <svg class="bk-copy-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                            <span class="bk-copy-label"><?php esc_html_e('Copy', 'bookingor'); ?></span>
+                                        </button>
+                                    </div>
+                                    <div class="bk-design-footer">
+                                        <small style="color: #94a3b8; font-size: 11.5px; font-weight: 600;"><?php echo esc_html($s['note']); ?></small>
+                                        <?php if (!empty($s['editor_url'])): ?>
+                                            <div class="bk-card-actions">
+                                                <a href="<?php echo esc_url($s['editor_url']); ?>" target="_blank" rel="noopener noreferrer" class="bk-editor-link">
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                                    <span><?php esc_html_e('Live Editor', 'bookingor'); ?></span>
+                                                </a>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
             </div>
 
-            <!-- TAB 3: DISPLAY MODES & CHEATSHEET -->
+            <!-- TAB 4: DISPLAY MODES & CHEATSHEET -->
             <div id="tab-display-modes" class="embed-subtab-content" style="display: none;">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 24px;">
 
@@ -897,15 +1439,21 @@ if ($is_connected) {
                         <tbody>
                             <tr style="border-bottom: 1px solid #f1f5f9;">
                                 <td style="padding: 10px 16px;"><code style="color: #4e26e0; font-weight: 700;">design</code></td>
-                                <td style="padding: 10px 16px;"><code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code></td>
+                                <td style="padding: 10px 16px;"><code>1</code>, <code>2</code>, <!-- <code>3</code>, --> <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code></td>
                                 <td style="padding: 10px 16px;">Cloud default</td>
-                                <td style="padding: 10px 16px; color: #64748b;"><?php esc_html_e('Selects which of the 8 cloud layouts to render.', 'bookingor'); ?></td>
+                                <td style="padding: 10px 16px; color: #64748b;"><?php esc_html_e('Selects which cloud booking layout to render.', 'bookingor'); ?></td>
                             </tr>
                             <tr style="border-bottom: 1px solid #f1f5f9;">
                                 <td style="padding: 10px 16px;"><code style="color: #4e26e0; font-weight: 700;">service</code></td>
                                 <td style="padding: 10px 16px;">Service slug (e.g. <code>hair-styling-consultation</code>)</td>
                                 <td style="padding: 10px 16px;"><em><?php esc_html_e('None (all services)', 'bookingor'); ?></em></td>
                                 <td style="padding: 10px 16px; color: #64748b;"><?php esc_html_e('Directly embeds a single specific service booking flow.', 'bookingor'); ?></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #f1f5f9;">
+                                <td style="padding: 10px 16px;"><code style="color: #4e26e0; font-weight: 700;">starter</code></td>
+                                <td style="padding: 10px 16px;"><code>category</code>, <code>staff</code>, <code>location</code></td>
+                                <td style="padding: 10px 16px;"><em><?php esc_html_e('None', 'bookingor'); ?></em></td>
+                                <td style="padding: 10px 16px; color: #64748b;"><?php esc_html_e('Renders the Category, Staff, or Location Starter Design with instant modal checkout.', 'bookingor'); ?></td>
                             </tr>
                             <tr style="border-bottom: 1px solid #f1f5f9;">
                                 <td style="padding: 10px 16px;"><code style="color: #4e26e0; font-weight: 700;">mode</code></td>

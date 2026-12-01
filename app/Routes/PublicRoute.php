@@ -633,7 +633,8 @@ class PublicRoute
 
 	public function bookingor_start_category_booking($atts)
 	{
-		$cloud_override = $this->maybe_render_cloud_override($atts);
+		$cloud_atts = array_merge(['starter' => 'category'], is_array($atts) ? $atts : []);
+		$cloud_override = $this->maybe_render_cloud_override($cloud_atts);
 		if ($cloud_override !== null) {
 			return $cloud_override;
 		}
@@ -752,7 +753,8 @@ class PublicRoute
 
 	public function bookingor_start_staff_booking($atts)
 	{
-		$cloud_override = $this->maybe_render_cloud_override($atts);
+		$cloud_atts = array_merge(['starter' => 'staff'], is_array($atts) ? $atts : []);
+		$cloud_override = $this->maybe_render_cloud_override($cloud_atts);
 		if ($cloud_override !== null) {
 			return $cloud_override;
 		}
@@ -867,14 +869,16 @@ class PublicRoute
 		return false;
 	}
 
-	private function get_tcn_bind_front_data($ajax_nonce)
+	public static function get_tcn_bind_front_data($ajax_nonce)
 	{
+		$off_day_behavior = \Bookingor\Backend\Controller\Settings\SettingsControl::get_off_day_behavior();
 		return [
 			'GET_URL' => admin_url('admin-ajax.php'),
 			'nonce' => $ajax_nonce,
-			'bookingor_settings_block_off_dates' => get_option('bookingor_settings_block_off_dates', 'off'),
+			'bookingor_settings_off_day_behavior' => $off_day_behavior,
+			'bookingor_settings_block_off_dates' => ($off_day_behavior === 'disable_day' ? 'on' : 'off'),
 			'bookingor_business_hours' => get_option('bookingor_business_hours'),
-			'bookingor_settings_default_time_sheet' => get_option('bookingor_settings_default_time_sheet')
+			'bookingor_settings_default_time_sheet' => get_option('bookingor_settings_default_time_sheet') ?: 'business-time-sheet',
 		];
 	}
 
@@ -891,6 +895,19 @@ class PublicRoute
 			return \BookingorCloudEmbedRenderer::render($atts);
 		}
 		return null;
+	}
+
+	/**
+	 * Shortcode callback for [BOOKINGOR_START_LOCATION]
+	 *
+	 * @param array $atts Shortcode attributes
+	 * @return string HTML output
+	 */
+	public function bookingor_start_location_booking($atts = [])
+	{
+		$cloud_atts = array_merge(['starter' => 'location'], is_array($atts) ? $atts : []);
+		require_once plugin_dir_path(dirname(__FILE__)) . 'Frontend/View/Cloud/CloudEmbed.php';
+		return \BookingorCloudEmbedRenderer::render($cloud_atts);
 	}
 
 	/**
@@ -917,6 +934,7 @@ class PublicRoute
 					'mode'    => ['type' => 'string', 'default' => 'inline'],
 					'design'  => ['type' => 'string', 'default' => ''],
 					'service' => ['type' => 'string', 'default' => ''],
+					'starter' => ['type' => 'string', 'default' => ''],
 					'height'  => ['type' => 'string', 'default' => '750px'],
 					'text'    => ['type' => 'string', 'default' => 'Book Appointment Now'],
 				],

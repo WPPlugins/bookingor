@@ -15,6 +15,22 @@ class WeeklyTimeSheetControlFront
 	public static $staff_slot_availability = 'one_at_a_time';
 
 	/**
+	 * Determine whether a stored weekday schedule value represents an off/closed day.
+	 *
+	 * @param mixed $dayValue
+	 * @return bool
+	 */
+	private static function is_day_off_value($dayValue)
+	{
+		return $dayValue === 1
+			|| $dayValue === '1'
+			|| $dayValue === 'off'
+			|| !is_array($dayValue)
+			|| empty($dayValue[0])
+			|| empty($dayValue[1]);
+	}
+
+	/**
 	 * Ajax function to get the weekly time sheet of a service.
 	 * 
 	 * @package bookingor
@@ -223,8 +239,15 @@ class WeeklyTimeSheetControlFront
 				if ($innerKey === ($date_get_day === 0 ? 6 : $date_get_day - 1)) {
 					$weekly_time = [];
 					foreach ($innerValue as $dayKey => $dayValue) {
-						$StartTime   = !empty($dayValue[0]) ? strtotime($dayValue[0]) : ""; //Get Timestamp
-						$EndTime     = !empty($dayValue[1]) ? strtotime($dayValue[1]) : ""; //Get Timestamp
+						if ($dayKey === 'breaks') {
+							continue;
+						}
+						if (self::is_day_off_value($dayValue)) {
+							echo wp_json_encode(["success" => false, "error" => "No Availability, Try another Date"]);
+							die();
+						}
+						$StartTime   = strtotime($dayValue[0]); //Get Timestamp
+						$EndTime     = strtotime($dayValue[1]); //Get Timestamp
 						$AddDuration = $service_duration * 60; // Add Duration
 						$breakTimestamps = [];
 
@@ -269,7 +292,7 @@ class WeeklyTimeSheetControlFront
 									}
 								}
 							}
-							if ($weekly_time[$dayKey] === null) {
+							if (empty($weekly_time[$dayKey])) {
 								echo wp_json_encode(["success" => false, "error" => "No Availability, Try another Date"]);
 								die();
 							} else {
@@ -290,7 +313,7 @@ class WeeklyTimeSheetControlFront
 							continue;
 						}
 
-						if ($dayValue == "off") {
+						if (self::is_day_off_value($dayValue)) {
 							echo wp_json_encode(["success" => false, "error" => "No Availability, Try another Date"]);
 							die();
 						}
@@ -432,7 +455,7 @@ class WeeklyTimeSheetControlFront
 				foreach ($decoded_business_hours as $innerKey => $innerValue) {
 					if ($innerKey === ($date_get_day === 0 ? 6 : $date_get_day - 1)) {
 						foreach ($innerValue as $dayKey => $dayValue) {
-							if ($dayValue === "off" || !is_array($dayValue) || empty($dayValue[0]) || empty($dayValue[1])) {
+							if ($dayKey === 'breaks' || self::is_day_off_value($dayValue)) {
 								continue;
 							}
 							$StartTime   = strtotime($date_full . ' ' . $dayValue[0]);
@@ -475,7 +498,7 @@ class WeeklyTimeSheetControlFront
 				foreach ($decoded_business_hours as $innerKey => $innerValue) {
 					if ($innerKey === ($date_get_day === 0 ? 6 : $date_get_day - 1)) {
 						foreach ($innerValue as $dayKey => $dayValue) {
-							if ($dayKey === 'breaks' || $dayValue == "off" || !is_array($dayValue) || empty($dayValue[0]) || empty($dayValue[1])) {
+							if ($dayKey === 'breaks' || self::is_day_off_value($dayValue)) {
 								continue;
 							}
 							if (!empty($all_booked_slots)) {
