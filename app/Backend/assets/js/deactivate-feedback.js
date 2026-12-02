@@ -3,9 +3,19 @@ jQuery(document).ready(function($) {
     var $overlay = $('#bookingor-deactivate-feedback-modal');
     var $form = $('#bookingor-deactivate-feedback-dialog-form');
     var $submitBtn = $overlay.find('.dialog-submit');
+    var submitBtnDefaultText = $submitBtn.text();
+    var pluginBasename = (typeof bookingor_deactivate_vars !== 'undefined' && bookingor_deactivate_vars.plugin_basename)
+        ? bookingor_deactivate_vars.plugin_basename
+        : 'bookingor/bookingor.php';
+    var deactivateSelectors = [
+        'tr[data-plugin="' + pluginBasename + '"] .deactivate a',
+        'tr[data-slug="bookingor"] .deactivate a',
+        '#deactivate-bookingor',
+        'tr[data-slug="bookingor"] a.deactivate'
+    ].join(', ');
 
     // Intercept click on deactivate link
-    $(document).on('click', '#deactivate-bookingor, tr[data-slug="bookingor"] a.deactivate', function(e) {
+    $(document).on('click', deactivateSelectors, function(e) {
         e.preventDefault();
         
         // Capture the original deactivation URL
@@ -14,7 +24,7 @@ jQuery(document).ready(function($) {
         // Reset form state
         $form[0].reset();
         $overlay.find('.bookingor-feedback-text').hide();
-        $submitBtn.prop('disabled', true);
+        $submitBtn.prop('disabled', true).text(submitBtnDefaultText);
         
         // Show modal lightbox
         $overlay.fadeIn(200, function() {
@@ -59,11 +69,11 @@ jQuery(document).ready(function($) {
         $overlay.removeClass('active').fadeOut(200);
     }
 
-    // Skip & Deactivate
-    $overlay.on('click', '.dialog-skip', function(e) {
+    // Handle Enter key inside form inputs
+    $form.on('submit', function(e) {
         e.preventDefault();
-        if (deactivateUrl) {
-            window.location.href = deactivateUrl;
+        if (!$submitBtn.prop('disabled')) {
+            $submitBtn.trigger('click');
         }
     });
 
@@ -84,12 +94,21 @@ jQuery(document).ready(function($) {
         $submitBtn.prop('disabled', true)
                   .html('<span class="bookingor-feedback-spinner"></span>Submitting...');
 
+        var ajaxUrl = (typeof bookingor_deactivate_vars !== 'undefined' && bookingor_deactivate_vars.ajax_url)
+            ? bookingor_deactivate_vars.ajax_url
+            : ajaxurl;
+
         // Perform AJAX request
-        $.post(ajaxurl, {
-            action: 'bookingor_deactivate_feedback',
-            security: bookingor_deactivate_vars.nonce,
-            reason_key: reasonKey,
-            reason_detail: reasonDetail
+        $.ajax({
+            url: ajaxUrl,
+            type: 'POST',
+            timeout: 15000,
+            data: {
+                action: 'bookingor_deactivate_feedback',
+                security: bookingor_deactivate_vars.nonce,
+                reason_key: reasonKey,
+                reason_detail: reasonDetail
+            }
         }).always(function() {
             // Redirect to deactivate URL regardless of AJAX success/failure
             if (deactivateUrl) {

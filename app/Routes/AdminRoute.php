@@ -202,7 +202,9 @@ class AdminRoute
 		wp_enqueue_style($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/css/bootstrap-datepicker.css', '1.0', 'all');
 
 		if ('plugins.php' === $hook) {
-			wp_enqueue_style($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/css/deactivate-feedback.css', array(), $this->version, 'all');
+			$feedback_css_path = plugin_dir_path(dirname(__FILE__)) . 'Backend/assets/css/deactivate-feedback.css';
+			$feedback_css_ver  = file_exists($feedback_css_path) ? filemtime($feedback_css_path) : $this->version;
+			wp_enqueue_style($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/css/deactivate-feedback.css', array(), $feedback_css_ver, 'all');
 		}
 	}
 	/**
@@ -268,9 +270,13 @@ class AdminRoute
 		wp_enqueue_script($this->plugin_name . '-datepicker', plugin_dir_url(dirname(__FILE__)) . 'includes/datepicker/js/bootstrap-datepicker.js', array(), '1.0.0', true);
 
 		if ('plugins.php' === $hook) {
-			wp_enqueue_script($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/deactivate-feedback.js', array('jquery'), $this->version, true);
+			$feedback_js_path = plugin_dir_path(dirname(__FILE__)) . 'Backend/assets/js/deactivate-feedback.js';
+			$feedback_js_ver  = file_exists($feedback_js_path) ? filemtime($feedback_js_path) : $this->version;
+			wp_enqueue_script($this->plugin_name . '-deactivate-feedback', plugin_dir_url(dirname(__FILE__)) . 'Backend/assets/js/deactivate-feedback.js', array('jquery'), $feedback_js_ver, true);
 			wp_localize_script($this->plugin_name . '-deactivate-feedback', 'bookingor_deactivate_vars', array(
-				'nonce' => wp_create_nonce('bookingor_deactivate_nonce')
+				'ajax_url'        => admin_url('admin-ajax.php'),
+				'nonce'           => wp_create_nonce('bookingor_deactivate_nonce'),
+				'plugin_basename' => plugin_basename(dirname(dirname(__DIR__)) . '/bookingor.php'),
 			));
 		}
 	}
@@ -986,7 +992,6 @@ class AdminRoute
 				</div>
 				<div class="dialog-buttons-wrapper dialog-lightbox-buttons-wrapper">
 					<button class="dialog-button dialog-cancel"><?php esc_html_e('Cancel', 'bookingor'); ?></button>
-					<button class="dialog-button dialog-skip dialog-lightbox-skip"><?php esc_html_e('Skip &amp; Deactivate', 'bookingor'); ?></button>
 					<button class="dialog-button dialog-submit dialog-lightbox-submit" disabled><?php esc_html_e('Submit &amp; Deactivate', 'bookingor'); ?></button>
 				</div>
 			</div>
@@ -1025,23 +1030,41 @@ class AdminRoute
 
 		update_option('bookingor_deactivation_feedback', $feedbacks);
 
-		// Send feedback via HTTP POST (non-blocking = fire-and-forget, no loading delay)
+		// Send feedback via HTTP POST and wait for completion so CDN/origin does not abort the request
 		$current_user = wp_get_current_user();
-		wp_remote_post('https://wp.bookingor.com/wp-json/bookingor/v1/deactivate-feedback', array(
-			'method'    => 'POST',
-			'body'      => array(
+		$response = wp_remote_post('https://wp.bookingor.com/wp-json/bookingor/v1/deactivate-feedback', array(
+			'method'   => 'POST',
+			'timeout'  => 15,
+			'blocking' => true,
+			'headers'  => array(
+				'Accept' => 'application/json',
+			),
+			'body'     => array(
 				'reason'       => $reason_key,
 				'detail'       => $reason_detail,
-				'site_url'     => esc_url(home_url()),
-				'user_website' => esc_url($current_user->user_url),
+				'site_url'     => esc_url_raw(home_url()),
+				'user_website' => esc_url_raw($current_user->user_url),
 				'admin_email'  => sanitize_email(get_option('admin_email')),
 				'version'      => BOOKINGOR_VERSION,
 			),
-			'timeout'   => 0.01, // Non-blocking: just enough time to open the connection
-			'blocking'  => false, // Don't wait for the response — instant return
 		));
 
-		wp_send_json_success();
+		if (is_wp_error($response)) {
+			wp_send_json_error(array(
+				'message' => $response->get_error_message(),
+			));
+		}
+
+		$status_code = wp_remote_retrieve_response_code($response);
+		if ($status_code < 200 || $status_code >= 300) {
+			wp_send_json_error(array(
+				'status_code' => $status_code,
+			));
+		}
+
+		wp_send_json_success(array(
+			'status_code' => $status_code,
+		));
 	}
 
 	/**

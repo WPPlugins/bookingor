@@ -1,20 +1,15 @@
 <?php
 
-include_once ABSPATH . 'wp-admin/includes/plugin.php';
-include plugin_dir_path(__FILE__) . 'vendor/autoload.php';
-
-
-
 /**
  *
  * @link              Bookingor
- * @since             2.1.9
+ * @since             2.1.10
  * @package           Bookingor
  *
  * @wordpress-plugin
  * Plugin Name:       Bookingor - Booking System for Appointment Booking Calendar, Meeting Scheduling & WooCommerce
  * Description:       Bookingor is an all-in-one appointment and booking management system. Streamline scheduling processes for any business or individuals. Bookingor helps you efficiently handle bookings, save time, and enhance the customer experience.
- * Version:           2.1.9
+ * Version:           2.1.10
  * License:           GPL-2.0+
  * Tags:              booking, appointment, booking System, Schedule appointment, calendar, scheduling
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -22,7 +17,7 @@ include plugin_dir_path(__FILE__) . 'vendor/autoload.php';
  * Author URI:        https://wp.bookingor.com
  * Text Domain:       bookingor
  * Domain Path:       /languages
- * Requires at least: 3.4 
+ * Requires at least: 5.3
  * Requires PHP:      7.2 
 
  * 
@@ -33,10 +28,34 @@ if (! defined('WPINC')) {
     die;
 }
 
+include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+/**
+ * Prevent conflict when Bookingor Pro is active.
+ * Both plugins share the Bookingor\ namespace, so Free must not boot alongside Pro.
+ */
+if (defined('BOOKINGOR_PRO_VERSION') || (function_exists('is_plugin_active') && is_plugin_active('bookingor-pro/bookingor-pro.php'))) {
+    add_action('admin_init', function () {
+        if (function_exists('deactivate_plugins')) {
+            deactivate_plugins(plugin_basename(__FILE__), true);
+        }
+    });
+    add_action('admin_notices', function () {
+        if (current_user_can('activate_plugins')) {
+            echo '<div class="notice notice-warning is-dismissible"><p>'
+                . esc_html__('Bookingor (Free) was automatically deactivated because Bookingor Pro is already active.', 'bookingor')
+                . '</p></div>';
+        }
+    });
+    return;
+}
+
+include plugin_dir_path(__FILE__) . 'vendor/autoload.php';
+
 /**
  * Currently plugin version.
  */
-define('BOOKINGOR_VERSION', '2.1.9');
+define('BOOKINGOR_VERSION', '2.1.10');
 
 /**
  * The code that runs during plugin activation.

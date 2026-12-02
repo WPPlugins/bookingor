@@ -175,18 +175,6 @@
     cursor: not-allowed;
 }
 
-.bookingor-feedback-modal .dialog-skip {
-    background-color: transparent;
-    border-color: #cbd5e1;
-    color: #64748b;
-}
-
-.bookingor-feedback-modal .dialog-skip:hover {
-    background-color: #f1f5f9;
-    border-color: #94a3b8;
-    color: #334155;
-}
-
 .bookingor-feedback-modal .dialog-cancel {
     background-color: transparent;
     border: none;

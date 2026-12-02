@@ -317,10 +317,16 @@ class Bookingor
         $this->loader->add_shortcode('BOOKINGOR_STARTER', $plugin_public, 'bookingor_starter');
         $this->loader->add_shortcode('BOOKINGOR_START_SERVICE', $plugin_public, 'bookingor_starter');
         $this->loader->add_shortcode('BOOKINGOR_START_STAFF', $plugin_public, 'bookingor_start_staff_booking');
-        $this->loader->add_shortcode('BOOKINGOR_START_LOCATION', $plugin_public, 'bookingor_start_location_booking');
-        $this->loader->add_shortcode('bookingor_cloud', $plugin_public, 'bookingor_cloud_shortcode');
-        $this->loader->add_shortcode('BOOKINGOR_CLOUD', $plugin_public, 'bookingor_cloud_shortcode');
-        $this->loader->add_action('init', $plugin_public, 'register_cloud_block');
+        if (method_exists($plugin_public, 'bookingor_start_location_booking')) {
+            $this->loader->add_shortcode('BOOKINGOR_START_LOCATION', $plugin_public, 'bookingor_start_location_booking');
+        }
+        if (method_exists($plugin_public, 'bookingor_cloud_shortcode')) {
+            $this->loader->add_shortcode('bookingor_cloud', $plugin_public, 'bookingor_cloud_shortcode');
+            $this->loader->add_shortcode('BOOKINGOR_CLOUD', $plugin_public, 'bookingor_cloud_shortcode');
+        }
+        if (method_exists($plugin_public, 'register_cloud_block')) {
+            $this->loader->add_action('init', $plugin_public, 'register_cloud_block');
+        }
 
         // timesheet
         $this->loader->add_action('wp_ajax_front_get_staff_time_sheet', $plugin_public_timesheet, 'front_get_staff_time_sheet');
