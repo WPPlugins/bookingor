@@ -46,23 +46,55 @@ class BookingControlFront
 
 
 		if (isset($_REQUEST['action'])) {
-			if (isset($_POST['nonce'])) {
-				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-					$response = [
-						'status' => htmlspecialchars('error'),
-						'message' => htmlspecialchars('Nonce verification failed.')
-					];
-					echo wp_json_encode($response);
-				}
+			check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+
+			// Refuse direct booking confirmation when WooCommerce payment is active
+			if (get_option('bookingor_settings_woocommcerce_payment_active') === 'on') {
+				wp_send_json_error([
+					'status'  => 'error',
+					'message' => __('Payment must be completed via WooCommerce checkout.', 'bookingor'),
+				], 403);
 			}
 
 			$customer_password = wp_generate_password(12, true);
 			$js = map_deep(wp_unslash($_POST['design_final_booking'] ?? ""), 'sanitize_text_field');
 			$timeZoneName = $js['timeZoneName'] ?? "";
-			if (get_option('bookingor_settings_woocommerce_payment_active') === 'on' && !empty($js['wc_product_id'])) {
-				$order_id = get_query_var('order-received');
-				$order = wc_get_order($order_id);
+			$verified_service_id = isset($js['get_service_id']) ? intval($js['get_service_id']) : 0;
+			$db_service_row = $verified_service_id > 0 ? self::$bookingorDb->get_row(
+				$wpdb->prepare(
+					"SELECT service_cost, service_tax, service_capacity_min, service_capacity_max, status FROM {$wpdb->prefix}bookingor_services WHERE service_id = %d AND status = 1",
+					$verified_service_id
+				)
+			) : null;
+			if (!$db_service_row) {
+				wp_send_json_error([
+					'status'  => 'error',
+					'message' => __('Invalid or inactive service.', 'bookingor'),
+				], 400);
 			}
+
+			$picked_date = sanitize_text_field($js['get_full_date'] ?? '');
+			$today = current_time('Y-m-d');
+			if (empty($picked_date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $picked_date) || strtotime($picked_date) < strtotime($today)) {
+				wp_send_json_error([
+					'status'  => 'error',
+					'message' => __('Invalid or past booking date.', 'bookingor'),
+				], 400);
+			}
+
+			$people_count = isset($js['selected_max_capacity']) && $js['selected_max_capacity'] !== '' ? intval($js['selected_max_capacity']) : 1;
+			$min_cap = max(1, intval($db_service_row->service_capacity_min));
+			$max_cap = intval($db_service_row->service_capacity_max);
+			if ($people_count < $min_cap || ($max_cap > 0 && $people_count > $max_cap)) {
+				wp_send_json_error([
+					'status'  => 'error',
+					'message' => __('Invalid number of people for this service.', 'bookingor'),
+				], 400);
+			}
+
+			$verified_service_price = $db_service_row->service_cost;
+			$verified_service_tax = $db_service_row->service_tax;
+			$verified_extra_price = isset($js['extra_total_price']) ? max(0, floatval($js['extra_total_price'])) : 0;
 
 			// user logged in
 			if (is_user_logged_in() && in_array('administrator', wp_get_current_user()->roles)) {
@@ -72,8 +104,8 @@ class BookingControlFront
 				$get_customer_id = null;
 				$get_customer_id = self::$bookingorDb->get_var(
 					$wpdb->prepare(
-						"SELECT customer_id FROM {$wpdb->prefix}bookingor_customer_add WHERE customer_email = '$user_email'",
-
+						"SELECT customer_id FROM {$wpdb->prefix}bookingor_customer_add WHERE customer_email = %s",
+						$user_email
 					)
 				);
 				if (empty($get_customer_id)) {
@@ -104,9 +136,9 @@ class BookingControlFront
 						'picked_date' => $js['get_full_date'] ?? "",
 						'picked_date_end' => !empty($js['get_end_date']) ? $js['get_end_date'] : date('Y-m-d', strtotime(($js['get_full_date'] ?? '') . ' ' . HelperControl::convert12To24($js['get_start_time'] ?? '') . ' + ' . ($js['service_duration'] ?? '') . ' minutes')),
 						'discount_get_price' => '',
-						'extra_get_price' => isset($js['extra_total_price']) ? $js['extra_total_price'] : 0,
-						'service_get_price' => $js['service_price'] ?? "",
-						'tax_get_price' => $js['service_tax'] ?? "",
+						'extra_get_price' => $verified_extra_price,
+						'service_get_price' => $verified_service_price,
+						'tax_get_price' => $verified_service_tax,
 						'token_code' => sanitize_text_field(wp_unslash($_POST['nonce'])),
 						'payment_method' => $customer_payment_design,
 						'appoint_status' => $default_booking_status
@@ -221,9 +253,9 @@ class BookingControlFront
 						'duration_service' => $js['service_duration'] ?? "",
 						'picked_date' => $js['get_full_date'] ?? "",
 						'picked_date_end' => !empty($js['get_end_date']) ? $js['get_end_date'] : date('Y-m-d', strtotime(($js['get_full_date'] ?? '') . ' ' . HelperControl::convert12To24($js['get_start_time'] ?? '') . ' + ' . ($js['service_duration'] ?? '') . ' minutes')),
-						'extra_get_price' => isset($js['extra_total_price']) ? $js['extra_total_price'] : 0,
-						'service_get_price' => $js['service_price'] ?? "",
-						'tax_get_price' => $js['service_tax'] ?? "",
+						'extra_get_price' => $verified_extra_price,
+						'service_get_price' => $verified_service_price,
+						'tax_get_price' => $verified_service_tax,
 						'token_code' => sanitize_text_field(wp_unslash($_POST['nonce'])),
 						'payment_method' => $customer_payment_design,
 						'appoint_status' => $default_booking_status

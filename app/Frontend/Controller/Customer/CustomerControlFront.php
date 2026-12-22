@@ -33,6 +33,8 @@ class CustomerControlFront
                     'status' => htmlspecialchars('error'),
                     'message' => htmlspecialchars('Nonce verification failed.')
                 ];
+                echo wp_json_encode($response);
+                die();
             }
         }
         $user = get_user_by('user_email', $customer_email_address);

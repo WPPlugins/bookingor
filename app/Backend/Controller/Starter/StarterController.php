@@ -15,10 +15,9 @@ class StarterController
      */
     public static function create_booking_page()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         $shortcode = sanitize_text_field(wp_unslash($_POST['shortcode'] ?? ''));
@@ -602,10 +601,9 @@ class StarterController
      */
     public static function import_demo()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         $type = sanitize_text_field(wp_unslash($_POST['demo_type'] ?? 'spa'));
@@ -644,10 +642,9 @@ class StarterController
      */
     public static function mark_setup_complete()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         update_option('bookingor_starter_setup_completed', 'yes');
@@ -659,10 +656,9 @@ class StarterController
      */
     public static function save_wizard_business_type()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         $business_type = sanitize_text_field(wp_unslash($_POST['business_type'] ?? ''));
@@ -682,10 +678,9 @@ class StarterController
      */
     public static function save_wizard_service()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         global $wpdb;
@@ -782,10 +777,9 @@ class StarterController
      */
     public static function save_wizard_staff()
     {
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                wp_send_json_error(['message' => 'Nonce verification failed.']);
-            }
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
         }
 
         global $wpdb;

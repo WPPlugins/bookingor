@@ -1330,7 +1330,7 @@ Best regards,
     $get_all_category = self::$bookedingorDb->get_row($wpdb->prepare("SELECT category_id, icon, category_name, status FROM {$wpdb->prefix}bookingor_categories where category_id = %d", $get_all_services['category_get_id']), ARRAY_A);
     // fix when no subcategory selected in last row restuls
     if (class_exists('Bookingor\Frontend\Controller\ServiceSubcategory\ServiceSubcategoryControl')) {
-      $get_all_subcategory = self::$bookedingorDb->get_row("SELECT subcategory_name FROM {$wpdb->prefix}bookingor_subcategory  where category_get_id = %d", $get_all_services['category_get_id'], ARRAY_A);
+      $get_all_subcategory = self::$bookedingorDb->get_row($wpdb->prepare("SELECT subcategory_name FROM {$wpdb->prefix}bookingor_subcategory WHERE category_get_id = %d", $get_all_services['category_get_id']), ARRAY_A);
     }
     if (!empty($last_row['location_get_id'])) {
       $get_all_location = self::$bookedingorDb->get_row(

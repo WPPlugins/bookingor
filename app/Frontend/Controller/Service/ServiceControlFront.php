@@ -80,13 +80,14 @@ class ServiceControlFront
 					%4\$s l ON l.location_id = la.location_get_id 
  
 				WHERE 
-					s.status = 1 and s.service_id = $service_id
+					s.status = 1 and s.service_id = %5\$d
 				GROUP BY 
-					s.service_id = $service_id",
+					s.service_id",
 							$service,
 							$location_assign,
 							$staff_assign,
-							$location
+							$location,
+							intval($service_id)
 						)
 					);
 				}
@@ -172,13 +173,14 @@ class ServiceControlFront
 					%4\$s l ON l.location_id = la.location_get_id 
  
 				WHERE 
-					s.status = 1 and s.category_get_id = $category_id 
+					s.status = 1 and s.category_get_id = %5\$d 
 				GROUP BY 
 					s.service_id",
 							$service,
 							$location_assign,
 							$staff_assign,
-							$location
+							$location,
+							intval($category_id)
 						)
 					);
 				}

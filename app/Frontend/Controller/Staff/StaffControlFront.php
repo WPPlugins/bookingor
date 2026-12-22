@@ -213,19 +213,12 @@ class StaffControlFront
 
     public static function bp_get_staff_email()
     {
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
         global $wpdb;
-        $get_id_staff = sanitize_text_field(wp_unslash($_POST['staff_id'] ?? ''));
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
-            }
-        }
+        $get_id_staff = isset($_POST['staff_id']) ? intval($_POST['staff_id']) : 0;
         self::$get_staff_email = self::$bookingorDb->get_results(
             $wpdb->prepare(
-                "SELECT staff_first_name, staff_last_name, staff_email, staff_phone, zoom_user_id FROM {$wpdb->prefix}bookingor_staff_add WHERE staff_id = %d",
+                "SELECT staff_first_name, staff_last_name, staff_email FROM {$wpdb->prefix}bookingor_staff_add WHERE staff_id = %d",
                 $get_id_staff
             )
         );

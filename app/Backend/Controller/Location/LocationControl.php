@@ -117,22 +117,16 @@ class LocationControl
      */
     public static function bp_get_location()
     {
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
+        }
         $response  = new \stdclass();
         $response->success = false;
         global $wpdb;
         $location = $wpdb->prefix . self::$dp_prefix . 'location';
 
         $location_id = isset($_POST['locations_id']) ? intval($_POST['locations_id']) : 0;
-
-
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
-            }
-        }
 
 
         $response = self::$bookingorDb->get_results($wpdb->prepare("SELECT location_id, location_title, location_icon, location_address, status FROM {$wpdb->prefix}bookingor_location WHERE location_id = %d", $location_id));

@@ -571,13 +571,16 @@ class ServiceControl
      */
     public function bp_delete_service()
     {
+        check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have permission.'], 403);
+        }
         global $wpdb;
         self::$bookingorDb = $wpdb;
         $delete_service = $wpdb->prefix . self::$dp_prefix . 'services';
         $delete_time_sheet = $wpdb->prefix . self::$dp_prefix . 'timesheet';
         $delete_service_subcategory = $wpdb->prefix . self::$dp_prefix . 'service_subcategory';
         $delete_staff_assign_service = $wpdb->prefix . self::$dp_prefix . 'staff_assign_service';
-        self::$bookingorDb = $wpdb;
         self::$bookingorDb->delete($delete_service, [
             'service_id' => sanitize_text_field(wp_unslash($_REQUEST['id'] ?? '')),
 
@@ -586,15 +589,6 @@ class ServiceControl
         self::$bookingorDb->delete($delete_time_sheet, [
             'service_get_id' => sanitize_text_field(wp_unslash($_REQUEST['id'] ?? '')),
         ]);
-
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
-            }
-        }
 
         if (class_exists('Bookingor\Frontend\Controller\ServiceSubcategory\ServiceSubcategoryControl')) {
             require_once ABSPATH . 'wp-content/plugins/bookingor-subcategory-addon/admin/include/subcategory/subcategory-control.php';
@@ -605,14 +599,6 @@ class ServiceControl
         self::$bookingorDb->delete($delete_staff_assign_service, [
             'service_get_id' => sanitize_text_field(wp_unslash($_REQUEST['id'] ?? '')),
         ]);
-        if (isset($_POST['nonce'])) {
-            if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
-            }
-        }
         $response = [
             'status' => htmlspecialchars('success'),
             'message' => htmlspecialchars('Service Deleted Successfully'),
@@ -632,6 +618,9 @@ class ServiceControl
     public static function bp_update_service()
     {
         $serviceUpdate = new stdClass();
+        if (!current_user_can('manage_options')) {
+            return $serviceUpdate;
+        }
         global $wpdb;
         self::$bookingorDb = $wpdb;
         $get_subcategory = $wpdb->prefix . self::$dp_prefix . 'subcategory';
@@ -639,10 +628,7 @@ class ServiceControl
         $id = isset($_REQUEST['id']) ? intval($_REQUEST['id']) : 0;
         if (isset($_POST['nonce'])) {
             if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                $response = [
-                    'status' => htmlspecialchars('error'),
-                    'message' => htmlspecialchars('Nonce verification failed.')
-                ];
+                wp_send_json_error(['message' => 'Nonce verification failed.'], 403);
             }
         }
 

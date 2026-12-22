@@ -97,20 +97,16 @@ class StaffControl
 	 */
 	public function bp_delete_staff()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		global $wpdb;
 		$add_staff = $wpdb->prefix . self::$dp_prefix . 'staff_add';
 		$assign_staff_service = $wpdb->prefix . self::$dp_prefix . 'staff_assign_service';
 
 		self::$bookingorDb = $wpdb;
-		$staff_id = sanitize_text_field(wp_unslash($_REQUEST["id"] ?? ""));
-		if (isset($_POST['nonce'])) {
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
-			}
-		}
+		$staff_id = isset($_REQUEST["id"]) ? intval($_REQUEST["id"]) : 0;
 
 		$get_staff_email = self::$bookingorDb->get_results($wpdb->prepare("SELECT staff_email FROM %1\$s WHERE staff_id = %d", $add_staff, $staff_id));
 
@@ -143,6 +139,10 @@ class StaffControl
 	 */
 	public function bp_staff_update()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		global $wpdb;
 		$add_staff = $wpdb->prefix . self::$dp_prefix . 'staff_add';
 		$assign_staff_service = $wpdb->prefix . self::$dp_prefix . 'staff_assign_service';
@@ -150,14 +150,6 @@ class StaffControl
 
 		self::$bookingorDb = $wpdb;
 		$staff_get_id = isset($_REQUEST['get_staff_id']) ? intval($_REQUEST['get_staff_id']) : 0;
-		if (isset($_POST['nonce'])) {
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
-			}
-		}
 		if (isset($_REQUEST['action'])) {
 			$staff_first_name = sanitize_text_field(wp_unslash($_POST['staff_first_name'] ?? ''));
 			$staff_last_name = sanitize_text_field(wp_unslash($_POST['staff_last_name'] ?? ''));
@@ -562,6 +554,9 @@ class StaffControl
 	public static function bp_get_staff_data()
 	{
 		$staffDetails = new stdClass();
+		if (!current_user_can('manage_options')) {
+			return $staffDetails;
+		}
 		global $wpdb;
 		self::$bookingorDb = $wpdb;
 		$get_staff_data = $wpdb->prefix . self::$dp_prefix . 'staff_add';
@@ -570,10 +565,7 @@ class StaffControl
 		$id = isset($_REQUEST['id']) ? intval($_REQUEST['id']) : 0;
 		if (isset($_POST['nonce'])) {
 			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
+				wp_send_json_error(['message' => 'Nonce verification failed.'], 403);
 			}
 		}
 

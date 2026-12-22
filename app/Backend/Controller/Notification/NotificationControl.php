@@ -224,6 +224,10 @@ class NotificationControl
 	 */
 	public function bookingor_api_handler()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		$call = isset($_REQUEST['call']) ? sanitize_text_field(wp_unslash($_REQUEST['call'])) : '';
 		if ($call === '/notifications/scheduled/send') {
 			$this->bookingor_send_reminders_callback();

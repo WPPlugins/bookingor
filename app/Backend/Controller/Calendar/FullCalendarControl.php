@@ -11,6 +11,10 @@ class FullCalendarControl
 
 	public function show_events_full_calender()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		global $wpdb;
 		self::$bookedingorDb = $wpdb;
 		$customer = $wpdb->prefix . self::$dp_prefix . 'customer_add';

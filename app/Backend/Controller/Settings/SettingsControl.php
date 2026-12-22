@@ -52,17 +52,9 @@ class SettingsControl
     public function bp_settings_email_test()
     {
         if (isset($_REQUEST['action'])) {
-
-
-            if (isset($_POST['nonce'])) {
-                if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-                    $response = [
-                        'status' => htmlspecialchars('error'),
-                        'message' => htmlspecialchars('Nonce verification failed.')
-                    ];
-                    echo wp_json_encode($response);
-                    die;
-                }
+            check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+            if (!current_user_can('manage_options')) {
+                wp_send_json_error(['message' => 'You do not have permission.'], 403);
             }
 
             $mail_type = get_option(self::$name_prefix . '_settings_email_type') ?: 'wp_mail';
@@ -324,6 +316,7 @@ class SettingsControl
                         'message' => htmlspecialchars('Nonce verification failed.')
                     ];
                     echo wp_json_encode($response);
+                    die();
                 }
             }
             if (!current_user_can('manage_options')) {
@@ -417,6 +410,7 @@ class SettingsControl
                         'message' => htmlspecialchars('Nonce verification failed.')
                     ];
                     echo wp_json_encode($response);
+                    die();
                 }
             }
 

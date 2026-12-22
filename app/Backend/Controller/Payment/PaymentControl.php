@@ -97,6 +97,10 @@ class PaymentControl
 	 */
 	public function update_paid_n_pay_status()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		$response  = new \stdclass();
 		$response->success = false;
 		global $wpdb;
@@ -107,15 +111,6 @@ class PaymentControl
 		$customer_booked = $wpdb->prefix . self::$dp_prefix . 'booked_appointment';
 		$payment = $wpdb->prefix . self::$dp_prefix . 'customers_payment';
 		$get_pay_id = isset($_REQUEST['get_pay_id']) ? intval($_REQUEST['get_pay_id']) : 0;
-		if (isset($_POST['nonce'])) {
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
-				echo wp_json_encode($response);
-			}
-		}
 
 		$response = self::$bookingorDb->get_results($wpdb->prepare(
 			"SELECT Distinct 
@@ -207,21 +202,16 @@ class PaymentControl
 	 */
 	public function update_paid_amount()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		$response  = new \stdclass();
 		$response->success = false;
 		global $wpdb;
 		self::$bookingorDb = $wpdb;
 		$payment = $wpdb->prefix . self::$dp_prefix . 'customers_payment';
 		$get_pay_id = isset($_REQUEST['pay_stats_id']) ? intval($_REQUEST['pay_stats_id']) : 0;
-		if (isset($_POST['nonce'])) {
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
-				echo wp_json_encode($response);
-			}
-		}
 		$get_paid_amount = sanitize_text_field(wp_unslash($_POST['paid_amount'] ?? ""));
 		$get_due_amount = sanitize_text_field(wp_unslash($_POST['due_amount'] ?? ""));
 		if ($response) {

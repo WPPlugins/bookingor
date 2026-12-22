@@ -39,30 +39,16 @@ class CategoryControl
 	 */
 	public function bp_delete_category()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		global $wpdb;
 		self::$bookingorDb = $wpdb;
 		$category = $wpdb->prefix . self::$dp_prefix . 'categories';
 		$booked = $wpdb->prefix . self::$dp_prefix . 'booked_appointment';
 
 		if (sanitize_text_field(wp_unslash(isset($_REQUEST["id"])))) {
-			if (isset($_POST['nonce'])) {
-				if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-					$response = [
-						'status' => htmlspecialchars('error'),
-						'message' => htmlspecialchars('Nonce verification failed.')
-					];
-				}
-			}
-			if (isset($_REQUEST['action'])) {
-				if (isset($_POST['nonce'])) {
-					if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-						$response = [
-							'status' => htmlspecialchars('error'),
-							'message' => htmlspecialchars('Nonce verification failed.')
-						];
-					}
-				}
-			}
 			$id = stripslashes(filter_var(wp_unslash($_REQUEST["id"]), FILTER_SANITIZE_NUMBER_INT));
 			$get_category_in_booking = self::$bookingorDb->get_results(
 				$wpdb->prepare(
@@ -259,6 +245,10 @@ class CategoryControl
 	 */
 	public function bp_get_category()
 	{
+		check_ajax_referer('bookingor_ajax_nonce', 'nonce');
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error(['message' => 'You do not have permission.'], 403);
+		}
 		$response  = new \stdclass();
 		$response->success = false;
 		global $wpdb;
@@ -266,17 +256,6 @@ class CategoryControl
 		$subcategory = $wpdb->prefix . self::$dp_prefix . 'subcategory';
 		$category = $wpdb->prefix . self::$dp_prefix . 'categories';
 		$category_id = isset($_REQUEST['category_id']) ? intval($_REQUEST['category_id']) : 0;
-
-
-		if (isset($_POST['nonce'])) {
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'bookingor_ajax_nonce')) {
-				$response = [
-					'status' => htmlspecialchars('error'),
-					'message' => htmlspecialchars('Nonce verification failed.')
-				];
-				echo wp_json_encode($response);
-			}
-		}
 		if (class_exists('Bookingor\Backend\Controller\Subcategory\SubcategoryControl')) {
 			$subcategoryHandler =  SubcategoryControl::bp_get_category_and_subcategory();
 			$subcategoryHandler->bp_get_category_and_subcategory();
